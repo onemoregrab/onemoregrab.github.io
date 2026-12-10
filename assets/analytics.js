@@ -1,6 +1,6 @@
 // GA4(구글 애널리틱스 4) 연결 — 측정 ID가 없으면 아무 것도 하지 않는다(요청·쿠키 0).
 // 켜는 방법: assets/config.js 의 ga4Id 에 GA4 속성의 측정 ID(G-XXXXXXXXXX)를 넣는다. 이 파일은 고치지 않는다.
-//   GA4 속성은 analytics.google.com > 관리 > 속성 만들기 > 데이터 스트림(웹, https://onemoregrab.github.io)에서 만든다.
+//   GA4 속성은 analytics.google.com > 관리 > 속성 만들기 > 데이터 스트림(웹, https://onemoregrab.com)에서 만든다.
 (function () {
   'use strict'
   var cfg = window.OMG || {}

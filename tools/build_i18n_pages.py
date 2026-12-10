@@ -19,7 +19,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://onemoregrab.github.io'
+SITE = 'https://onemoregrab.com'
 
 # 언어 -> (경로, html lang, og:locale)
 LANGS = [
