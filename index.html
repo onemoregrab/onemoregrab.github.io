@@ -854,6 +854,18 @@
     transform: translate(-50%, -50%);
     border: 0;
   }
+  .hero-video video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw;
+    min-height: 100%;
+    min-width: 177.78vh;
+    transform: translate(-50%, -50%);
+    border: 0;
+    object-fit: cover;
+  }
   .hero-shade {
     position: absolute;
     inset: 0;
@@ -1009,7 +1021,7 @@
 <main id="main">
   <section class="hero hero-studio">
     <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-video" aria-hidden="true"><iframe src="https://www.youtube.com/embed/-RBsQ-R8SkY?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=-RBsQ-R8SkY&amp;controls=0&amp;playsinline=1&amp;rel=0&amp;modestbranding=1" title="한 판 더! 인형뽑기 8개국 오락실 30초 투어" allow="autoplay; encrypted-media; picture-in-picture" tabindex="-1"></iframe></div>
+    <div class="hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="pv-site/assets/img/hero-video-poster.jpg" title="NJ Studio — 한 판 더! 인형뽑기 8개국 키아트 투어"><source src="pv-site/assets/video/njstudio-hero-16x9-30s.mp4" type="video/mp4"></video></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-content">
       <span class="hero-kicker">NJ STUDIO · GAME STUDIO</span>
