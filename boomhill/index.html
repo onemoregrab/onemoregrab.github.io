@@ -18,41 +18,41 @@
 <meta name="twitter:title" content="한 판 더! 붐힐마을 인형뽑기 — NJ Studio">
 <meta name="twitter:description" content="붐힐마을이 인형뽑기 기계 안으로 들어왔어요. 다오·배찌 등 12종 인형과 5개 지역을 즐기는 3D 물리 인형뽑기.">
 <meta name="twitter:image" content="https://onemoregrab.com/pv-site/assets/img/boomhill-feature-1024x500.jpg">
-<meta name="theme-color" content="#0D1321">
+<meta name="theme-color" content="#17102B">
 <link rel="icon" type="image/png" href="../pv-site/assets/img/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../pv-site/assets/portal.css?v=20261211b">
+<link rel="stylesheet" href="../pv-site/assets/portal.css?v=20261211d">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--cream-bg); color: var(--ink-dark); font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height: 1.7; -webkit-text-size-adjust: 100%; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
   /* 히어로와 섹션은 /game/ 상세 페이지와 같은 패턴: 네이비 히어로 + 크림 본문 */
-  .game-hero { background: var(--navy-bg); color: #F7F7F5; padding: 56px 0 64px; text-align: center; }
+  .game-hero { background: var(--navy-bg); color: #FFF7EC; padding: 56px 0 64px; text-align: center; }
   .game-hero .hero-banner { max-width: 880px; margin: 0 auto 28px; padding: 0 20px; }
   .game-hero .hero-banner img { width: 100%; border-radius: 12px; display: block; }
   .game-kicker { margin: 0 0 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold); }
   .game-hero h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
-  .game-hero .game-sub { margin: 14px auto 0; max-width: 34em; font-size: 15.5px; line-height: 1.7; color: #D1D5DB; }
+  .game-hero .game-sub { margin: 14px auto 0; max-width: 34em; font-size: 15.5px; line-height: 1.7; color: #B9B0D6; }
   .game-badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 26px; }
   .game-badges a { display: inline-block; line-height: 0; }
   .game-badges img { height: 44px; width: auto; display: block; }
-  .game-meta { margin: 18px 0 0; font-size: 13px; font-weight: 700; color: #9CA3AF; }
+  .game-meta { margin: 18px 0 0; font-size: 13px; font-weight: 700; color: #7E74A3; }
   .game-sec { padding: 64px 0; }
-  .game-sec.alt { background: #fff; }
+  .game-sec.alt { background: rgba(255, 247, 236, 0.03); }
   .game-sec h2 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; }
   .game-sec .lead { margin: 0; max-width: 46em; font-size: 15px; line-height: 1.7; color: var(--ink-muted); }
   .game-sec .note { margin: 14px 0 0; max-width: 46em; font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
   .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
-  .spec-cell { padding: 18px; border: 1px solid var(--cream-line); background: #F7F8FA; border-radius: 8px; }
+  .spec-cell { padding: 18px; border: 1px solid var(--cream-line); background: rgba(255, 247, 236, 0.055); backdrop-filter: blur(8px); border-radius: 8px; }
   .spec-cell strong { display: block; font-size: 16px; font-weight: 900; line-height: 1.4; }
   .spec-cell span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
   .area-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 28px; }
-  .area-cell { padding: 18px 12px; border: 1px solid var(--cream-line); background: #F7F8FA; border-radius: 8px; text-align: center; }
+  .area-cell { padding: 18px 12px; border: 1px solid var(--cream-line); background: rgba(255, 247, 236, 0.055); backdrop-filter: blur(8px); border-radius: 8px; text-align: center; }
   .area-cell .area-num { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--accent-main); }
   .area-cell strong { display: block; margin-top: 4px; font-size: 16px; font-weight: 900; line-height: 1.4; }
   .char-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-  .char-chips span { padding: 8px 16px; border: 1px solid var(--cream-line); background: #fff; border-radius: 999px; font-size: 13.5px; font-weight: 800; }
-  .boss-callout { margin-top: 28px; padding: 18px 20px; background: var(--navy-bg); border-radius: 8px; color: #F7F7F5; font-weight: 700; font-size: 15px; }
+  .char-chips span { padding: 8px 16px; border: 1px solid var(--cream-line); background: rgba(255, 247, 236, 0.055); border-radius: 999px; font-size: 13.5px; font-weight: 800; }
+  .boss-callout { margin-top: 28px; padding: 18px 20px; background: #221238; border: 1px solid rgba(139, 92, 246, 0.35); border-radius: 8px; color: #FFF7EC; font-weight: 700; font-size: 15px; }
   .boss-callout b { color: var(--gold); }
   .shots { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 12px; margin-top: 28px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
   .shots img { width: 180px; flex: 0 0 auto; border: 1px solid var(--cream-line); border-radius: 12px; display: block; scroll-snap-align: start; }
@@ -253,6 +253,6 @@
 <script src="/assets/i18n-dict-a.js?v=20261211b" defer></script>
 <script src="/assets/i18n-dict-b.js?v=20261211b" defer></script>
 <script src="/assets/i18n.js?v=20261115i" defer></script>
-<script src="../pv-site/assets/portal.js?v=20261211c" defer></script>
+<script src="../pv-site/assets/portal.js?v=20261211d" defer></script>
 </body>
 </html>
