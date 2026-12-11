@@ -10,14 +10,24 @@
 <meta property="og:title" content="한 판 더! 붐힐마을 인형뽑기 — NJ Studio">
 <meta property="og:description" content="붐힐마을이 인형뽑기 기계 안으로 들어왔어요. 다오·배찌 등 12종 인형과 5개 지역을 즐기는 3D 물리 인형뽑기.">
 <meta property="og:url" content="https://onemoregrab.com/boomhill/">
+<meta property="og:image" content="https://onemoregrab.com/pv-site/assets/img/boomhill-feature-1024x500.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="한 판 더! 붐힐마을 인형뽑기 — NJ Studio">
+<meta name="twitter:description" content="붐힐마을이 인형뽑기 기계 안으로 들어왔어요. 다오·배찌 등 12종 인형과 5개 지역을 즐기는 3D 물리 인형뽑기.">
+<meta name="twitter:image" content="https://onemoregrab.com/pv-site/assets/img/boomhill-feature-1024x500.jpg">
 <meta name="theme-color" content="#2f7bff">
+<link rel="icon" type="image/png" href="../pv-site/assets/img/icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../pv-site/assets/portal.css?v=20261211a">
 <style>
   :root { --ink:#12306b; --blue:#2f7bff; --bg:#e6f1ff; --card:#fff; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; line-height:1.75; -webkit-text-size-adjust:100%; }
-  header { background:linear-gradient(#4a93ff,#2f7bff); color:#fff; padding:44px 20px 36px; text-align:center; }
-  header h1 { margin:0 0 8px; font-size:1.8rem; line-height:1.3; }
-  header p { margin:0; opacity:.95; }
+  .bh-hero { background:linear-gradient(#4a93ff,#2f7bff); color:#fff; padding:44px 20px 36px; text-align:center; }
+  .bh-hero h1 { margin:0 0 8px; font-size:1.8rem; line-height:1.3; }
+  .bh-hero p { margin:0; opacity:.95; }
   .back { display:inline-block; margin-bottom:16px; font-size:.8rem; font-weight:700; color:#eaf3ff; opacity:.9; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.45); }
   .back:hover { opacity:1; }
   main { max-width:760px; margin:0 auto; padding:20px 16px 40px; }
@@ -34,34 +44,100 @@
   .keyart figcaption { margin-top:8px; text-align:center; font-size:.8rem; color:#4a608f; }
   .areas { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin:10px 0 14px; }
   .area { padding:12px 6px; background:#e6f1ff; border:2px solid var(--ink); border-radius:14px; text-align:center; font-weight:800; font-size:.92rem; line-height:1.4; }
+  .area-num { display:block; font-size:.72rem; color:#4a608f; font-weight:700; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; }
   .chips span { padding:5px 13px; background:#fff7d6; border:2px solid #b45a00; border-radius:999px; font-weight:700; font-size:.88rem; color:#5a3b00; }
   .boss { margin:4px 0 14px; padding:10px 14px; background:#12306b; border-radius:12px; color:#fff; font-weight:700; font-size:.92rem; }
   .boss b { color:#ffd24a; }
+  .shots { display:flex; gap:12px; overflow-x:auto; padding:4px 2px 12px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
+  .shots img { width:180px; flex:0 0 auto; border:3px solid var(--ink); border-radius:16px; display:block; scroll-snap-align:start; }
+  .shots-hint { margin:0 0 12px; font-size:.78rem; color:#4a608f; }
+  .qr-row { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:16px; }
+  .qr-row img { width:96px; height:96px; }
+  .qr-row p { margin:0; font-size:.85rem; line-height:1.7; color:#3d5a8f; }
+  .qr-row p strong { display:block; color:var(--ink); }
   .links a { display:inline-block; margin:2px 10px 2px 0; }
   .nx { text-align:center; margin:22px 0 8px; font-size:.85rem; color:#4a608f; }
   .nx img { width:100%; max-width:360px; border-radius:8px; display:block; margin:0 auto 8px; }
   footer { max-width:760px; margin:0 auto; padding:0 16px 36px; font-size:.82rem; color:#4a608f; }
   @media (max-width: 600px) {
     .areas { grid-template-columns:repeat(2, 1fr); }
-    header h1 { font-size:1.5rem; }
+    .bh-hero h1 { font-size:1.5rem; }
   }
 </style>
 </head>
-<body>
-<header>
-  <a class="back" href="../">← NJ Studio</a>
+<body data-page="boomhill">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="riot-bar">
+  <div class="riot-bar-inner">
+    <div class="bar-left">
+      <a class="studio-mark" href="../">NJ STUDIO</a>
+      <nav class="nav-list" aria-label="주 메뉴">
+        <div class="nav-item">
+          <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false">제품 ▾</button>
+          <div class="nav-dropdown">
+            <a href="../game/">한 판 더! 인형뽑기</a>
+            <a href="./" aria-current="page">한 판 더! 붐힐마을 인형뽑기</a>
+          </div>
+        </div>
+        <div class="nav-item"><a class="nav-link" href="../#news">새소식</a></div>
+        <div class="nav-item"><a class="nav-link" href="../#collection">인형 도감</a></div>
+        <div class="nav-item"><a class="nav-link" href="./" aria-current="page">붐힐마을</a></div>
+        <div class="nav-item">
+          <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false">공식 SNS ▾</button>
+          <div class="nav-dropdown">
+            <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
+            <a href="https://www.tiktok.com/@ongmoregrab" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X (트위터)</a>
+            <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">네이버 블로그</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div class="bar-right">
+      <a class="bar-btn-cta" href="#download">지금 다운로드</a>
+      <button class="mob-toggle" id="mob-btn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="mob-drawer">☰</button>
+    </div>
+  </div>
+  <nav class="mob-drawer" id="mob-drawer">
+    <div class="mob-sns">
+      <span class="mob-sns-title">제품</span>
+      <div class="mob-sns-links">
+        <a href="../game/">한 판 더! 인형뽑기</a>
+        <a href="./">붐힐마을 인형뽑기</a>
+      </div>
+    </div>
+    <a href="../#news">새소식</a>
+    <a href="../#collection">인형 도감</a>
+    <a href="./">붐힐마을</a>
+    <a href="https://onemoregrab.com/support/">고객센터</a>
+    <div class="mob-sns">
+      <span class="mob-sns-title">공식 SNS</span>
+      <div class="mob-sns-links">
+        <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@ongmoregrab" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X</a>
+        <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">블로그</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<div class="bh-hero">
   <h1>한 판 더! 붐힐마을 인형뽑기</h1>
   <p>붐힐마을이 인형뽑기 기계 안으로 들어왔어요.</p>
   <span class="pill">iOS 출시 중 · Android 준비 중 (대한민국)</span>
   <br>
   <a class="store-badge" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="44"></a>
   <p class="store-note">iOS에서 지금 바로 플레이할 수 있어요. Android는 준비 중이에요.</p>
-</header>
-<main>
+</div>
+<main id="main">
   <figure class="keyart">
-    <img src="../pv-site/assets/img/boomhill-game.webp" alt="붐힐마을 인형뽑기 실제 인게임 화면: 집게와 붐힐마을 캐릭터 인형" width="970" height="1213">
-    <figcaption>실제 인게임 화면</figcaption>
+    <img src="../pv-site/assets/img/boomhill-feature-1024x500.jpg" alt="한 판 더! 붐힐마을 인형뽑기 키아트: 다오, 배찌와 붐힐마을 친구들" width="1024" height="500">
+    <figcaption>붐힐마을 키아트 — NEXON REPLAY 2차 창작</figcaption>
   </figure>
   <section>
     <h2>게임 소개</h2>
@@ -73,13 +149,24 @@
     </ul>
   </section>
   <section>
+    <h2>게임 화면</h2>
+    <p class="shots-hint">좌우로 밀어서 더 볼 수 있어요.</p>
+    <div class="shots">
+      <img src="../pv-site/assets/img/boomhill-shot-01.webp" alt="물풍선 집게로 인형을 뽑는 게임 화면" width="400" height="866" loading="lazy">
+      <img src="../pv-site/assets/img/boomhill-shot-02.webp" alt="붐힐마을 열 개 스테이지 지도 화면" width="400" height="866" loading="lazy">
+      <img src="../pv-site/assets/img/boomhill-shot-03.webp" alt="1-10 대왕 해적 로두마니 보스 스테이지 화면" width="400" height="866" loading="lazy">
+      <img src="../pv-site/assets/img/boomhill-shot-04.webp" alt="인형 12종 도감 화면" width="400" height="866" loading="lazy">
+      <img src="../pv-site/assets/img/boomhill-shot-05.webp" alt="스테이지 입장 화면: 입장은 무료, 한 판 10코인" width="400" height="866" loading="lazy">
+    </div>
+  </section>
+  <section>
     <h2>5개 지역을 여행해요</h2>
     <div class="areas">
-      <div class="area">붐힐광장</div>
-      <div class="area">아케이드거리</div>
-      <div class="area">크레이지파크</div>
-      <div class="area">버블하버</div>
-      <div class="area">해적만</div>
+      <div class="area"><span class="area-num">지역 1</span>붐힐광장</div>
+      <div class="area"><span class="area-num">지역 2</span>아케이드거리</div>
+      <div class="area"><span class="area-num">지역 3</span>크레이지파크</div>
+      <div class="area"><span class="area-num">지역 4</span>버블하버</div>
+      <div class="area"><span class="area-num">지역 5</span>해적만</div>
     </div>
     <p>지역마다 다른 무대와 기믹이 기다려요. 해적만 끝에 있는 최종 보스를 만나보세요.</p>
     <p class="boss">최종 보스: <b>대 해적왕 로두마니</b></p>
@@ -91,10 +178,14 @@
     </div>
     <p>공식 3D 캐릭터 7종을 포함해 모두 12종 인형을 뽑아 도감을 완성하세요.</p>
   </section>
-  <section>
+  <section id="download">
     <h2>다운로드</h2>
     <p>iOS에서는 지금 바로 플레이할 수 있어요.</p>
     <a class="store-badge" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="44"></a>
+    <div class="qr-row">
+      <img src="../pv-site/assets/img/qr-boomhill-appstore.png" alt="붐힐마을 인형뽑기 App Store 다운로드 QR 코드" width="96" height="96" loading="lazy">
+      <p><strong>스마트폰으로 스캔하면 App Store로 이동해요.</strong>아이폰 카메라로 QR 코드를 비추면 바로 다운로드할 수 있어요.</p>
+    </div>
     <p class="store-note">Android 버전은 준비 중이에요. 준비되는 대로 이 페이지에서 안내할게요.</p>
   </section>
   <section>
@@ -116,5 +207,6 @@
 <footer>
   상호: 엔제이스튜디오(NJ Studio) · 대표: 김종욱 · 사업자등록번호: 840-37-01529 · 통신판매업 신고번호: 2026-서울강동-1664 · 주소: 서울특별시 강동구 성내로15길 64-11 · 고객센터: 010-9426-4567
 </footer>
+<script src="../pv-site/assets/portal.js?v=20261211a" defer></script>
 </body>
 </html>
