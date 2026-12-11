@@ -32,7 +32,7 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
     'sns.blogShort': 'Blog',
     'lang.label': 'Idioma',
 
-    'hero.kicker': 'NJ STUDIO · GAME STUDIO',
+    'hero.kicker': 'NJ STUDIO',
     'hero.title': 'NJ Studio<span>¡Una más! · Boomhill Village</span>',
     'hero.desc': 'Un estudio que crea juegos de grúas con motores de física reales.<br>Conoce ¡Una más! y Boomhill Village, dos juegos con la misma esencia.',
     'hero.cta': 'Ver productos',
@@ -474,7 +474,7 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
     'sns.blogShort': 'Blog',
     'lang.label': 'Idioma',
 
-    'hero.kicker': 'NJ STUDIO · GAME STUDIO',
+    'hero.kicker': 'NJ STUDIO',
     'hero.title': 'NJ Studio<span>Mais uma! · Boomhill Village</span>',
     'hero.desc': 'Um estúdio que cria jogos de garra com motores de física reais.<br>Conheça Mais uma! e Boomhill Village, dois jogos com a mesma essência.',
     'hero.cta': 'Ver produtos',
@@ -916,7 +916,7 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
     'sns.blogShort': 'المدونة',
     'lang.label': 'اللغة',
 
-    'hero.kicker': 'NJ STUDIO · GAME STUDIO',
+    'hero.kicker': 'NJ STUDIO',
     'hero.title': 'NJ Studio<span>مرة أخرى! · Boomhill Village</span>',
     'hero.desc': 'استوديو يصنع ألعاب كلّاب بمحركات فيزياء حقيقية.<br>تعرّف على «مرة أخرى!» وBoomhill Village، لعبتان بإحساس واحد.',
     'hero.cta': 'عرض المنتجات',
