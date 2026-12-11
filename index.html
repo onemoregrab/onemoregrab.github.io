@@ -28,19 +28,19 @@
 <meta property="og:title" content="NJ Studio — 한 판 더! 인형뽑기 · 붐힐마을 인형뽑기">
 <meta property="og:description" content="NJ Studio는 100% 실시간 3D 물리 인형뽑기 게임을 만듭니다. 한 판 더! 인형뽑기와 붐힐마을 인형뽑기를 만나보세요.">
 <meta property="og:url" content="https://onemoregrab.com/">
-<meta property="og:image" content="https://onemoregrab.com/pv-site/assets/img/og-njstudio.jpg">
+<meta property="og:image" content="https://onemoregrab.com//pv-site/assets/img/og-njstudio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NJ Studio — 한 판 더! 인형뽑기 · 붐힐마을 인형뽑기">
 <meta name="twitter:description" content="NJ Studio의 3D 물리 인형뽑기 게임 — 한 판 더! 인형뽑기와 붐힐마을 인형뽑기.">
-<meta name="twitter:image" content="https://onemoregrab.com/pv-site/assets/img/og-njstudio.jpg">
-<link rel="icon" type="image/png" href="pv-site/assets/img/icon-192.png">
-<link rel="apple-touch-icon" href="pv-site/assets/img/apple-touch-icon.png">
+<meta name="twitter:image" content="https://onemoregrab.com//pv-site/assets/img/og-njstudio.jpg">
+<link rel="icon" type="image/png" href="/pv-site/assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="/pv-site/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="pv-site/assets/portal.css?v=20261211b">
-<script src="pv-site/assets/config.js?v=20261211a"></script>
+<link rel="stylesheet" href="/pv-site/assets/portal.css?v=20261211b">
+<script src="/pv-site/assets/config.js?v=20261211a"></script>
 <script src="/assets/analytics.js?v=20261115i" defer></script>
 <style>
   /* 2. 풀스크린 중앙 정렬 히어로 — Pretendard 900 각진 타이포 */
@@ -60,7 +60,7 @@
     inset: 0;
     background:
       linear-gradient(180deg, rgba(10, 13, 20, 0.78) 0%, rgba(13, 19, 33, 0.72) 55%, rgba(13, 19, 33, 0.96) 100%),
-      url("pv-site/assets/img/play-korea.webp") center/cover no-repeat;
+      url("/pv-site/assets/img/play-korea.webp") center/cover no-repeat;
     filter: grayscale(20%) contrast(1.08);
     z-index: 0;
   }
@@ -790,19 +790,19 @@
 </style>
 </head>
 <body data-page="home">
-<a class="skip" href="#main">본문으로 건너뛰기</a>
+<a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
 
 <header class="riot-bar">
   <div class="riot-bar-inner">
     <div class="bar-left">
       <a class="studio-mark" href="./">NJ STUDIO</a>
-      <nav class="nav-list" aria-label="주 메뉴">
-        <div class="nav-item"><a class="nav-link" href="./game/" data-i18n="nav.game">한 판 더! 인형뽑기</a></div>
-        <div class="nav-item"><a class="nav-link" href="./boomhill/" data-i18n="nav.boomhill">한 판 더! 붐힐마을 인형뽑기</a></div>
-        <div class="nav-item"><a class="nav-link" href="#news">새소식</a></div>
-        <div class="nav-item"><a class="nav-link" href="#collection">인형 도감</a></div>
+      <nav class="nav-list" aria-label="주 메뉴" data-i18n-aria-label="nav.mainAria">
+        <div class="nav-item"><a class="nav-link" href="/game/" data-i18n="nav.game">한 판 더! 인형뽑기</a></div>
+        <div class="nav-item"><a class="nav-link" href="/boomhill/" data-i18n="nav.boomhill">한 판 더! 붐힐마을 인형뽑기</a></div>
+        <div class="nav-item"><a class="nav-link" href="#news" data-i18n="nav.news">새소식</a></div>
+        <div class="nav-item"><a class="nav-link" href="#collection" data-i18n="nav.dolls">인형 도감</a></div>
         <div class="nav-item">
-          <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false">공식 SNS ▾</button>
+          <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.sns">공식 SNS</span> ▾</button>
           <div class="nav-dropdown">
             <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
             <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
@@ -814,24 +814,24 @@
       </nav>
     </div>
     <div class="bar-right">
-      <a class="bar-btn-cta" href="#products">지금 다운로드</a>
-      <button class="mob-toggle" id="mob-btn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="mob-drawer">☰</button>
+      <a class="bar-btn-cta" href="#products" data-i18n="cta.download">지금 다운로드</a>
+      <button class="mob-toggle" id="mob-btn" type="button" aria-label="메뉴" data-i18n-aria-label="a11y.menu" aria-expanded="false" aria-controls="mob-drawer">☰</button>
     </div>
   </div>
   <nav class="mob-drawer" id="mob-drawer">
-    <a href="./game/" data-i18n="nav.game">한 판 더! 인형뽑기</a>
-    <a href="./boomhill/" data-i18n="nav.boomhill">한 판 더! 붐힐마을 인형뽑기</a>
-    <a href="#news">새소식</a>
-    <a href="#collection">인형 도감</a>
-    <a href="https://onemoregrab.com/support/">고객센터</a>
+    <a href="/game/" data-i18n="nav.game">한 판 더! 인형뽑기</a>
+    <a href="/boomhill/" data-i18n="nav.boomhill">한 판 더! 붐힐마을 인형뽑기</a>
+    <a href="#news" data-i18n="nav.news">새소식</a>
+    <a href="#collection" data-i18n="nav.dolls">인형 도감</a>
+    <a href="https://onemoregrab.com/support/" data-i18n="nav.support">고객센터</a>
     <div class="mob-sns">
-      <span class="mob-sns-title">공식 SNS</span>
+      <span class="mob-sns-title" data-i18n="sns.title">공식 SNS</span>
       <div class="mob-sns-links">
         <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.tiktok.com/@ongmoregrab" target="_blank" rel="noopener">TikTok</a>
         <a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X</a>
-        <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">블로그</a>
+        <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener" data-i18n="sns.blogShort">블로그</a>
       </div>
     </div>
   </nav>
@@ -840,15 +840,15 @@
 <main id="main">
   <section class="hero hero-studio">
     <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="pv-site/assets/img/hero-video-poster.jpg" title="NJ Studio — 한 판 더! 인형뽑기 8개국 키아트 투어"><source src="pv-site/assets/video/njstudio-hero-16x9-30s.mp4" type="video/mp4"></video></div>
+    <div class="hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="/pv-site/assets/img/hero-video-poster.jpg" title="NJ Studio — 한 판 더! 인형뽑기 8개국 키아트 투어" data-i18n-title="hero.videoTitle"><source src="/pv-site/assets/video/njstudio-hero-16x9-30s.mp4" type="video/mp4"></video></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-content">
-      <span class="hero-kicker fade-up" style="--d:.05s">NJ STUDIO · GAME STUDIO</span>
-      <h1 class="hero-logo-title fade-up" style="--d:.15s">NJ Studio<span>한 판 더! 인형뽑기 · 붐힐마을 인형뽑기</span></h1>
-      <p class="hero-desc fade-up" style="--d:.25s">진짜 물리 엔진을 담은 인형뽑기 게임을 만드는 스튜디오입니다.<br>한 판 더! 인형뽑기와 붐힐마을 인형뽑기, 두 개의 게임을 만나보세요.</p>
+      <span class="hero-kicker fade-up" style="--d:.05s" data-i18n="hero.kicker">NJ STUDIO · GAME STUDIO</span>
+      <h1 class="hero-logo-title fade-up" style="--d:.15s" data-i18n-html="hero.title">NJ Studio<span>한 판 더! 인형뽑기 · 붐힐마을 인형뽑기</span></h1>
+      <p class="hero-desc fade-up" style="--d:.25s" data-i18n-html="hero.desc">진짜 물리 엔진을 담은 인형뽑기 게임을 만드는 스튜디오입니다.<br>한 판 더! 인형뽑기와 붐힐마을 인형뽑기, 두 개의 게임을 만나보세요.</p>
       <div class="hero-cta-row fade-up" style="--d:.35s">
-        <a class="tft-btn" href="#products">제품 보기</a>
-        <a class="tft-btn-ghost" href="#trailer">30초 트레일러 보기</a>
+        <a class="tft-btn" href="#products" data-i18n="hero.cta">제품 보기</a>
+        <a class="tft-btn-ghost" href="#trailer" data-i18n="hero.cta2">30초 트레일러 보기</a>
       </div>
     </div>
   </section>
@@ -856,37 +856,37 @@
   <section class="sec-products" id="products">
     <div class="wrap">
       <div class="products-head reveal">
-        <p class="cream-kicker">OUR GAMES</p>
-        <h2 class="cream-title">NJ Studio의 게임</h2>
-        <p class="products-lead">두 개의 인형뽑기 게임, 하나의 손맛. 진짜 기계처럼 흔들리는 집게로 인형을 뽑아 모으세요.</p>
+        <p class="cream-kicker" data-i18n="products.kicker">OUR GAMES</p>
+        <h2 class="cream-title" data-i18n="products.title">NJ Studio의 게임</h2>
+        <p class="products-lead" data-i18n="products.lead">두 개의 인형뽑기 게임, 하나의 손맛. 진짜 기계처럼 흔들리는 집게로 인형을 뽑아 모으세요.</p>
       </div>
       <div class="products-grid">
         <article class="product-card reveal">
-          <div class="product-media"><a href="./game/" aria-label="한 판 더! 인형뽑기 자세히 보기"><img src="pv-site/assets/img/product-onemoregrab-16x9.webp?v=winter1" alt="한 판 더! 인형뽑기 키아트" width="1280" height="720" loading="lazy"></a></div>
+          <div class="product-media"><a href="/game/" aria-label="한 판 더! 인형뽑기 자세히 보기" data-i18n-aria-label="products.omk.aria"><img src="/pv-site/assets/img/product-onemoregrab-16x9.webp?v=winter1" alt="한 판 더! 인형뽑기 키아트" data-i18n-alt="products.omk.img" width="1280" height="720" loading="lazy"></a></div>
           <div class="product-body">
-            <p class="product-kicker">FLAGSHIP · 2026. 11. 13 출시</p>
+            <p class="product-kicker" data-i18n="products.omk.kicker">FLAGSHIP · 2026. 11. 13 출시</p>
             <h3 class="product-title">한 판 더! 인형뽑기</h3>
-            <p class="product-lead">확률 조작 없는 100% 실시간 3D 물리 인형뽑기. 8개국 160스테이지, 48종 인형을 뽑아 도감을 완성하세요.</p>
-            <div class="product-chips"><span>8개국 160스테이지</span><span>48종 인형</span><span>146개국 출시</span><span>무료 플레이</span></div>
+            <p class="product-lead" data-i18n="products.omk.lead">확률 조작 없는 100% 실시간 3D 물리 인형뽑기. 8개국 160스테이지, 48종 인형을 뽑아 도감을 완성하세요.</p>
+            <div class="product-chips"><span data-i18n="products.omk.chip1">8개국 160스테이지</span><span data-i18n="products.omk.chip2">48종 인형</span><span data-i18n="products.omk.chip3">146개국 출시</span><span data-i18n="products.omk.chip4">무료 플레이</span></div>
             <div class="product-badges">
-              <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_products_ko" target="_blank" rel="noopener"><img src="pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="40" loading="lazy"></a>
-              <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dko%26utm_content%3Dproducts" target="_blank" rel="noopener"><img src="pv-site/assets/img/google-play-badge-ko.png" alt="Google Play에서 다운로드하기" width="103" height="40" loading="lazy"></a>
+              <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_products_ko" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="40" loading="lazy"></a>
+              <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dko%26utm_content%3Dproducts" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-ko.png" alt="Google Play에서 다운로드하기" data-i18n-alt="img.play" width="103" height="40" loading="lazy"></a>
             </div>
-            <a class="product-more" href="./game/">자세히 보기 &rarr;</a>
+            <a class="product-more" href="/game/" data-i18n="products.more">자세히 보기 &rarr;</a>
           </div>
         </article>
         <article class="product-card bh reveal">
-          <div class="product-media"><a href="./boomhill/" aria-label="한 판 더! 붐힐마을 인형뽑기 자세히 보기"><img src="pv-site/assets/img/product-boomhill-16x9.webp?v=art1" alt="붐힐마을 인형뽑기 키아트" width="1280" height="720" loading="lazy"></a></div>
+          <div class="product-media"><a href="/boomhill/" aria-label="한 판 더! 붐힐마을 인형뽑기 자세히 보기" data-i18n-aria-label="products.bh.aria"><img src="/pv-site/assets/img/product-boomhill-16x9.webp?v=art1" alt="붐힐마을 인형뽑기 키아트" data-i18n-alt="products.bh.img" width="1280" height="720" loading="lazy"></a></div>
           <div class="product-body">
-            <p class="product-kicker">NEXON REPLAY · 2차 창작</p>
+            <p class="product-kicker" data-i18n="products.bh.kicker">NEXON REPLAY · 2차 창작</p>
             <h3 class="product-title">한 판 더! 붐힐마을 인형뽑기</h3>
-            <p class="product-lead">붐힐마을이 인형뽑기 기계 안으로 들어왔어요. 다오·배찌 등 12종 인형, 5개 지역 10스테이지, 최종 보스 대 해적왕 로두마니.</p>
-            <div class="product-chips"><span>5개 지역 10스테이지</span><span>12종 인형</span><span>광고 없음</span><span>iOS 출시 중</span></div>
+            <p class="product-lead" data-i18n="products.bh.lead">붐힐마을이 인형뽑기 기계 안으로 들어왔어요. 다오·배찌 등 12종 인형, 5개 지역 10스테이지, 최종 보스 대 해적왕 로두마니.</p>
+            <div class="product-chips"><span data-i18n="products.bh.chip1">5개 지역 10스테이지</span><span data-i18n="products.bh.chip2">12종 인형</span><span data-i18n="products.bh.chip3">광고 없음</span><span data-i18n="products.bh.chip4">iOS 출시 중</span></div>
             <div class="product-badges">
-              <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="40" loading="lazy"></a>
-              <span class="badge-soon">Android 준비 중</span>
+              <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="40" loading="lazy"></a>
+              <span class="badge-soon" data-i18n="products.bh.android">Android 준비 중</span>
             </div>
-            <a class="product-more" href="./boomhill/">자세히 보기 &rarr;</a>
+            <a class="product-more" href="/boomhill/" data-i18n="products.more">자세히 보기 &rarr;</a>
           </div>
         </article>
       </div>
@@ -896,25 +896,25 @@
   <section class="sec-trailer" id="trailer">
     <div class="wrap trailer-grid">
       <div class="trailer-copy reveal">
-        <p class="red-kicker">30-SECOND TRAILER</p>
-        <h2 class="red-title">30초로 보는<br>한 판 더! 인형뽑기</h2>
-        <p class="red-lead">크리스마스 시즌을 맞아 새로 만든 30초 광고 영상이에요. 흔들리는 집게와 무게에 따라 다르게 집히는 인형까지, 실제 플레이 화면으로 담았어요.</p>
+        <p class="red-kicker" data-i18n="trailer.kicker">30-SECOND TRAILER</p>
+        <h2 class="red-title" data-i18n-html="trailer.title">30초로 보는<br>한 판 더! 인형뽑기</h2>
+        <p class="red-lead" data-i18n="trailer.lead">크리스마스 시즌을 맞아 새로 만든 30초 광고 영상이에요. 흔들리는 집게와 무게에 따라 다르게 집히는 인형까지, 실제 플레이 화면으로 담았어요.</p>
         <dl class="trailer-facts">
-          <div><dt>길이</dt><dd>30초</dd></div>
-          <div><dt>언어</dt><dd>한국어</dd></div>
-          <div><dt>공개</dt><dd>2026. 12. 10</dd></div>
+          <div><dt data-i18n="trailer.factLen">길이</dt><dd data-i18n="trailer.len">30초</dd></div>
+          <div><dt data-i18n="trailer.factLang">언어</dt><dd data-i18n="trailer.lang">한국어</dd></div>
+          <div><dt data-i18n="trailer.factDate">공개</dt><dd>2026. 12. 10</dd></div>
         </dl>
-        <a class="trailer-link" href="https://www.youtube.com/shorts/K-aA-uAVpAA" target="_blank" rel="noopener">유튜브에서 보기</a>
+        <a class="trailer-link" href="https://www.youtube.com/shorts/K-aA-uAVpAA" target="_blank" rel="noopener" data-i18n="trailer.youtube">유튜브에서 보기</a>
       </div>
       <div class="trailer-player reveal">
         <div class="phone-frame">
-          <button class="yt-facade" type="button" data-yt="K-aA-uAVpAA" aria-label="30초 광고 영상 재생">
-            <img src="pv-site/assets/img/trailer-poster.webp" width="720" height="1280" alt="한 판 더! 인형뽑기 30초 광고 영상 표지">
+          <button class="yt-facade" type="button" data-yt="K-aA-uAVpAA" aria-label="30초 광고 영상 재생" data-i18n-aria-label="trailer.play">
+            <img src="/pv-site/assets/img/trailer-poster.webp" width="720" height="1280" alt="한 판 더! 인형뽑기 30초 광고 영상 표지" data-i18n-alt="trailer.poster">
             <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="yt-label">30초 광고 재생</span>
+            <span class="yt-label" data-i18n="trailer.playLabel">30초 광고 재생</span>
           </button>
         </div>
-        <p class="trailer-cap">실제 인게임 화면 · 크리스마스 시즌</p>
+        <p class="trailer-cap" data-i18n="trailer.cap">실제 인게임 화면 · 크리스마스 시즌</p>
       </div>
     </div>
   </section>
@@ -922,28 +922,28 @@
   <section class="sec-accent" id="physics">
     <div class="wrap red-grid">
       <div class="reveal">
-        <p class="red-kicker">SYSTEM OVERVIEW</p>
-        <h2 class="red-title">조작한 그대로 반응하는<br>100% 리얼 물리 엔진</h2>
-        <p class="red-lead">관성에 따라 흔들리는 3D 크레인 집게와 무게 중심에 따라 움직이는 인형 물리. 한국에서 시작해 8개국으로 이어지는 월드투어, 나라마다 20스테이지, 모두 160스테이지를 정복하세요.</p>
-        <p class="red-note">나라마다 기믹이 달라요. 일본은 경사로와 계단, 프랑스는 선반·서랍·피라미드, 미국은 경사로와 굴러가는 인형, 브라질은 리듬 진동 바닥, 호주는 깡충 패드, 뉴질랜드는 집게에만 부는 산들바람, 캐나다는 얼음 바닥이에요.</p>
+        <p class="red-kicker" data-i18n="physics.kicker">SYSTEM OVERVIEW</p>
+        <h2 class="red-title" data-i18n-html="physics.title">조작한 그대로 반응하는<br>100% 리얼 물리 엔진</h2>
+        <p class="red-lead" data-i18n="physics.lead">관성에 따라 흔들리는 3D 크레인 집게와 무게 중심에 따라 움직이는 인형 물리. 한국에서 시작해 8개국으로 이어지는 월드투어, 나라마다 20스테이지, 모두 160스테이지를 정복하세요.</p>
+        <p class="red-note" data-i18n="physics.gimmick">나라마다 기믹이 달라요. 일본은 경사로와 계단, 프랑스는 선반·서랍·피라미드, 미국은 경사로와 굴러가는 인형, 브라질은 리듬 진동 바닥, 호주는 깡충 패드, 뉴질랜드는 집게에만 부는 산들바람, 캐나다는 얼음 바닥이에요.</p>
         <div class="red-specs">
           <div class="spec-cell reveal">
-            <strong>8개국 48종 세계 인형</strong>
-            <span>나라마다 6종, 국가별 테마 기계와 보스 인형</span>
+            <strong data-i18n="physics.spec1t">8개국 48종 세계 인형</strong>
+            <span data-i18n="physics.spec1d">나라마다 6종, 국가별 테마 기계와 보스 인형</span>
           </div>
           <div class="spec-cell reveal">
-            <strong>8개국 160스테이지</strong>
-            <span>나라마다 20스테이지와 다른 기믹</span>
+            <strong data-i18n="physics.spec2t">8개국 160스테이지</strong>
+            <span data-i18n="physics.spec2d">나라마다 20스테이지와 다른 기믹</span>
           </div>
           <div class="spec-cell reveal">
-            <strong>146개국 출시</strong>
-            <span>별도 로그인 없이 설치 즉시 플레이</span>
+            <strong data-i18n="physics.spec3t">146개국 출시</strong>
+            <span data-i18n="physics.spec3d">별도 로그인 없이 설치 즉시 플레이</span>
           </div>
         </div>
       </div>
       <div class="red-visual reveal">
-        <div class="frame-sharp"><img src="pv-site/assets/img/play-korea.webp" alt="실제 인게임 화면: 크레인 집게와 스테이지 1-1 인형들" width="432" height="993"></div>
-        <div class="frame-sharp shift"><img src="pv-site/assets/img/worldmap.webp" alt="실제 세계 지도 화면: 한국·일본·호주로 이어지는 월드투어" width="431" height="992"></div>
+        <div class="frame-sharp"><img src="/pv-site/assets/img/play-korea.webp" alt="실제 인게임 화면: 크레인 집게와 스테이지 1-1 인형들" data-i18n-alt="img.playShot" width="432" height="993"></div>
+        <div class="frame-sharp shift"><img src="/pv-site/assets/img/worldmap.webp" alt="실제 세계 지도 화면: 한국·일본·호주로 이어지는 월드투어" data-i18n-alt="img.mapShot" width="431" height="992"></div>
       </div>
     </div>
   </section>
@@ -952,109 +952,109 @@
     <div class="wrap">
       <div class="cream-header reveal">
         <div>
-          <p class="cream-kicker">LATEST NEWS</p>
-          <h2 class="cream-title">최신 소식</h2>
+          <p class="cream-kicker" data-i18n="news.kicker">LATEST NEWS</p>
+          <h2 class="cream-title" data-i18n="news.title">최신 소식</h2>
         </div>
-        <a class="cream-more" href="https://onemoregrab.com/notice/">전체 공지 보기 &rarr;</a>
+        <a class="cream-more" href="https://onemoregrab.com/notice/" data-i18n="news.more">전체 공지 보기 &rarr;</a>
       </div>
       <div class="news-grid">
         <a class="news-card reveal" href="https://onemoregrab.com/notice/">
           <div class="news-thumb">
-            <img src="pv-site/assets/img/trailer-poster.webp" alt="한 판 더! 인형뽑기 크리스마스 시즌 한정 아이템 이벤트" loading="lazy">
-            <span class="news-badge gold">이벤트</span>
+            <img src="/pv-site/assets/img/trailer-poster.webp" alt="한 판 더! 인형뽑기 크리스마스 시즌 한정 아이템 이벤트" data-i18n-alt="img.news1" loading="lazy">
+            <span class="news-badge gold" data-i18n="news.1.badge">이벤트</span>
           </div>
           <div class="news-body">
             <span class="news-meta">2026. 12. 11</span>
-            <h3 class="news-head">1월 5일까지 접속하면 한정 아이템 증정!</h3>
-            <p class="news-txt">1월 5일까지 게임에 접속하면 크리스마스 시즌 한정 아이템을 받을 수 있어요. 매일 접속해서 한정 아이템을 놓치지 마세요.</p>
+            <h3 class="news-head" data-i18n="news.1.head">1월 5일까지 접속하면 한정 아이템 증정!</h3>
+            <p class="news-txt" data-i18n="news.1.text">1월 5일까지 게임에 접속하면 크리스마스 시즌 한정 아이템을 받을 수 있어요. 매일 접속해서 한정 아이템을 놓치지 마세요.</p>
           </div>
         </a>
         <a class="news-card reveal" href="https://onemoregrab.com/notice/">
           <div class="news-thumb">
-            <img src="pv-site/assets/img/news-reddit-gotd.webp" alt="Reddit Game of the Day 출품 소식: 트로피와 인형뽑기 기계" loading="lazy">
-            <span class="news-badge">해커톤</span>
+            <img src="/pv-site/assets/img/news-reddit-gotd.webp" alt="Reddit Game of the Day 출품 소식: 트로피와 인형뽑기 기계" data-i18n-alt="img.news2" loading="lazy">
+            <span class="news-badge" data-i18n="news.2.badge">해커톤</span>
           </div>
           <div class="news-body">
             <span class="news-meta">2026. 12. 11</span>
-            <h3 class="news-head">Reddit Game of the Day 출품 — 심사 중</h3>
-            <p class="news-txt">한 판 더! 인형뽑기를 Reddit Game of the Day에 출품했어요. 지금 심사 중이고, 12월 18일경 발표돼요.</p>
+            <h3 class="news-head" data-i18n="news.2.head">Reddit Game of the Day 출품 — 심사 중</h3>
+            <p class="news-txt" data-i18n="news.2.text">한 판 더! 인형뽑기를 Reddit Game of the Day에 출품했어요. 지금 심사 중이고, 12월 18일경 발표돼요.</p>
           </div>
         </a>
         <a class="news-card reveal" href="https://onemoregrab.com/notice/">
           <div class="news-thumb">
-            <img src="pv-site/assets/img/news-grok-sail.webp" alt="Grok/Sail 해커톤 참가 소식: 로봇과 인형뽑기 기계, 돛단배" loading="lazy">
-            <span class="news-badge">해커톤</span>
+            <img src="/pv-site/assets/img/news-grok-sail.webp" alt="Grok/Sail 해커톤 참가 소식: 로봇과 인형뽑기 기계, 돛단배" data-i18n-alt="img.news3" loading="lazy">
+            <span class="news-badge" data-i18n="news.3.badge">해커톤</span>
           </div>
           <div class="news-body">
             <span class="news-meta">2026. 12. 11</span>
-            <h3 class="news-head">Grok/Sail 해커톤 참가</h3>
-            <p class="news-txt">Grok/Sail 해커톤에 참가했어요. 결과 발표를 기다리고 있어요.</p>
+            <h3 class="news-head" data-i18n="news.3.head">Grok/Sail 해커톤 참가</h3>
+            <p class="news-txt" data-i18n="news.3.text">Grok/Sail 해커톤에 참가했어요. 결과 발표를 기다리고 있어요.</p>
           </div>
         </a>
         <a class="news-card reveal" href="https://onemoregrab.com/notice/">
           <div class="news-thumb">
-            <img src="pv-site/assets/img/news-jetbrains.webp" alt="Cloud9 x JetBrains 해커톤 참가 소식: 코딩하는 인형 캐릭터들" loading="lazy">
-            <span class="news-badge">해커톤</span>
+            <img src="/pv-site/assets/img/news-jetbrains.webp" alt="Cloud9 x JetBrains 해커톤 참가 소식: 코딩하는 인형 캐릭터들" data-i18n-alt="img.news4" loading="lazy">
+            <span class="news-badge" data-i18n="news.4.badge">해커톤</span>
           </div>
           <div class="news-body">
             <span class="news-meta">2026. 12. 10</span>
-            <h3 class="news-head">Cloud9 x JetBrains 해커톤 참가</h3>
-            <p class="news-txt">Cloud9 x JetBrains 해커톤에 등록했어요. JetBrains All Products Pack + AI Ultimate 2개월 무료 혜택과 함께 도전해요.</p>
+            <h3 class="news-head" data-i18n="news.4.head">Cloud9 x JetBrains 해커톤 참가</h3>
+            <p class="news-txt" data-i18n="news.4.text">Cloud9 x JetBrains 해커톤에 등록했어요. JetBrains All Products Pack + AI Ultimate 2개월 무료 혜택과 함께 도전해요.</p>
           </div>
         </a>
         <a class="news-card reveal" href="https://onemoregrab.com/notice/">
           <div class="news-thumb">
-            <img src="pv-site/assets/img/news-hackathon-next.webp" alt="다가오는 해커톤 출품 준비 소식: 인형뽑기 기계와 게임 컨트롤러" loading="lazy">
-            <span class="news-badge">해커톤</span>
+            <img src="/pv-site/assets/img/news-hackathon-next.webp" alt="다가오는 해커톤 출품 준비 소식: 인형뽑기 기계와 게임 컨트롤러" data-i18n-alt="img.news5" loading="lazy">
+            <span class="news-badge" data-i18n="news.5.badge">해커톤</span>
           </div>
           <div class="news-body">
             <span class="news-meta">2026. 12. 11</span>
-            <h3 class="news-head">Verse8×VARCO·Tripothon 출품 준비 중</h3>
-            <p class="news-txt">Verse8×VARCO(12월 29일 마감)와 Tripothon S1.5(1월 1일 제출 오픈) 출품을 준비하고 있어요.</p>
+            <h3 class="news-head" data-i18n="news.5.head">Verse8×VARCO·Tripothon 출품 준비 중</h3>
+            <p class="news-txt" data-i18n="news.5.text">Verse8×VARCO(12월 29일 마감)와 Tripothon S1.5(1월 1일 제출 오픈) 출품을 준비하고 있어요.</p>
           </div>
         </a>
-        <a class="news-card reveal" href="./boomhill/">
+        <a class="news-card reveal" href="/boomhill/">
           <div class="news-thumb">
-            <img src="pv-site/assets/img/boomhill-news.webp" alt="붐힐마을 인형뽑기 실제 인게임 화면: 기계 안의 붐힐마을 캐릭터 인형들" loading="lazy">
-            <span class="news-badge gold">출시</span>
+            <img src="/pv-site/assets/img/boomhill-news.webp" alt="붐힐마을 인형뽑기 실제 인게임 화면: 기계 안의 붐힐마을 캐릭터 인형들" data-i18n-alt="img.news6" loading="lazy">
+            <span class="news-badge gold" data-i18n="news.6.badge">출시</span>
           </div>
           <div class="news-body">
             <span class="news-meta">2026. 12. 07</span>
-            <h3 class="news-head">넥슨 리플레이 붐힐마을 인형뽑기 App Store 출시</h3>
-            <p class="news-txt">붐힐마을 캐릭터가 3D 인형뽑기 기계로. iOS 1.0.2 라이브, Android는 준비 중이에요.</p>
+            <h3 class="news-head" data-i18n="news.6.head">넥슨 리플레이 붐힐마을 인형뽑기 App Store 출시</h3>
+            <p class="news-txt" data-i18n="news.6.text">붐힐마을 캐릭터가 3D 인형뽑기 기계로. iOS 1.0.2 라이브, Android는 준비 중이에요.</p>
           </div>
         </a>
         <a class="news-card reveal" href="https://onemoregrab.com/notice/">
           <div class="news-thumb">
-            <img src="pv-site/assets/img/home-menu.webp" alt="인게임 로비 화면: 게임 시작과 세계 지도" loading="lazy">
-            <span class="news-badge">업데이트</span>
+            <img src="/pv-site/assets/img/home-menu.webp" alt="인게임 로비 화면: 게임 시작과 세계 지도" data-i18n-alt="img.news7" loading="lazy">
+            <span class="news-badge" data-i18n="news.7.badge">업데이트</span>
           </div>
           <div class="news-body">
             <span class="news-meta">2026. 12. 02</span>
-            <h3 class="news-head">본편 v1.0.9 크리스마스 시즌 업데이트</h3>
-            <p class="news-txt">겨울 테마와 크리스마스 연출을 담았어요. iOS 1.0.9, Android 1.0.8로 배포했어요.</p>
+            <h3 class="news-head" data-i18n="news.7.head">본편 v1.0.9 크리스마스 시즌 업데이트</h3>
+            <p class="news-txt" data-i18n="news.7.text">겨울 테마와 크리스마스 연출을 담았어요. iOS 1.0.9, Android 1.0.8로 배포했어요.</p>
           </div>
         </a>
         <a class="news-card reveal" href="https://onemoregrab.com/notice/#worldtour">
           <div class="news-thumb">
-            <img src="pv-site/assets/img/stage-road.webp" alt="한국에서 시작해 일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다로 이어지는 세계 지도 경로" loading="lazy">
-            <span class="news-badge">업데이트</span>
+            <img src="/pv-site/assets/img/stage-road.webp" alt="한국에서 시작해 일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다로 이어지는 세계 지도 경로" data-i18n-alt="img.news8" loading="lazy">
+            <span class="news-badge" data-i18n="news.8.badge">업데이트</span>
           </div>
           <div class="news-body">
             <span class="news-meta">2026. 11. 16</span>
-            <h3 class="news-head">세계 지도로 떠나는 8개국 월드투어</h3>
-            <p class="news-txt">한국부터 일본, 프랑스, 미국, 브라질, 호주, 뉴질랜드, 캐나다까지 나라마다 20스테이지가 길로 이어집니다.</p>
+            <h3 class="news-head" data-i18n="news.8.head">세계 지도로 떠나는 8개국 월드투어</h3>
+            <p class="news-txt" data-i18n="news.8.text">한국부터 일본, 프랑스, 미국, 브라질, 호주, 뉴질랜드, 캐나다까지 나라마다 20스테이지가 길로 이어집니다.</p>
           </div>
         </a>
         <a class="news-card reveal" href="#collection">
           <div class="news-thumb">
-            <img src="pv-site/assets/img/collection.webp" alt="실제 인형 도감 화면: 나라별 인형 도감" loading="lazy">
-            <span class="news-badge">안내</span>
+            <img src="/pv-site/assets/img/collection.webp" alt="실제 인형 도감 화면: 나라별 인형 도감" data-i18n-alt="img.news9" loading="lazy">
+            <span class="news-badge" data-i18n="news.9.badge">안내</span>
           </div>
           <div class="news-body">
-            <span class="news-meta">상시 운영</span>
-            <h3 class="news-head">8개국 48종 세계 인형 도감</h3>
-            <p class="news-txt">나라마다 인형 6종씩, 모두 48종을 뽑아 8개국 도감을 채워 보세요. 모은 인형은 나라별 도감에서 다시 볼 수 있어요.</p>
+            <span class="news-meta" data-i18n="news.9.meta">상시 운영</span>
+            <h3 class="news-head" data-i18n="news.9.head">8개국 48종 세계 인형 도감</h3>
+            <p class="news-txt" data-i18n="news.9.text">나라마다 인형 6종씩, 모두 48종을 뽑아 8개국 도감을 채워 보세요. 모은 인형은 나라별 도감에서 다시 볼 수 있어요.</p>
           </div>
         </a>
       </div>
@@ -1063,18 +1063,18 @@
 
   <section class="sec-dark" id="collection">
     <div class="wrap">
-      <p class="red-kicker" style="color:var(--gold)">COLLECTION</p>
-      <h2 class="cream-title reveal" style="color:#fff">8개국 48종 인형 도감</h2>
+      <p class="red-kicker" style="color:var(--gold)" data-i18n="coll.kicker">COLLECTION</p>
+      <h2 class="cream-title reveal" style="color:#fff" data-i18n="coll.title">8개국 48종 인형 도감</h2>
       <div class="tabs reveal" id="doll-tabs">
-        <button class="tab-btn is-active" data-tab="all" type="button" data-name="전체 대표" data-stages="8개국 160스테이지" data-doll="나라마다 6종씩 48종" data-boss="나라마다 마지막 스테이지" data-desc="한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다 8개국, 나라마다 인형 6종씩 모두 48종이에요. 아래 카드는 그중 대표 6종이에요.">전체 대표</button>
-        <button class="tab-btn" data-tab="korea" type="button" data-name="한국" data-stages="20스테이지 · 1-1 ~ 1-20" data-doll="몽글곰 · 송편 말랑이 · 달토끼 · 까봉이 · 복주머니 키링 · 까치호랑이 대장" data-boss="1-20 대왕 까치호랑이" data-desc="가장 먼저 열려 있는 첫 나라예요. 기본 집게 조작을 익히기 좋아요.">한국</button>
-        <button class="tab-btn" data-tab="japan" type="button" data-name="일본" data-stages="20스테이지 · 2-1 ~ 2-20" data-doll="모찌몽 · 달마 오뚝이 · 여우 코코 · 너구리 폰타 · 코이 잉어 · 황금 복냥이 대장" data-boss="2-20 대왕 황금 복냥이" data-desc="경사로와 계단이 있는 기계예요. 마지막 스테이지 보스가 전설 등급 대왕 황금 복냥이예요.">일본</button>
-        <button class="tab-btn" data-tab="france" type="button" data-name="프랑스" data-stages="20스테이지 · 3-1 ~ 3-20" data-doll="마카롱 키링 · 크루아상 쿠션 · 바게트 인형 · 불독 불봉 · 베레모 수탉 · 마카롱 탑 대왕" data-boss="3-20 대왕 마카롱 탑" data-desc="선반·서랍·피라미드 구조몰이 인형을 가려요. 일본을 클리어하거나 국가 해금권으로 입장할 수 있어요.">프랑스</button>
-        <button class="tab-btn" data-tab="usa" type="button" data-name="미국" data-stages="20스테이지 · 4-1 ~ 4-20" data-doll="핫도그 키링 · 팝콘 통 쿠션 · 들소 인형 · 야구공 말랑이 · 우주비행사 곰 · 대머리독수리 대장" data-boss="4-20 대왕 대머리독수리 대장" data-desc="경사로와 굴러가는 인형이 있어요. 프랑스를 클리어하거나 국가 해금권으로 입장할 수 있어요.">미국</button>
-        <button class="tab-btn" data-tab="brazil" type="button" data-name="브라질" data-stages="20스테이지 · 5-1 ~ 5-20" data-doll="축구공 키링 · 파인애플 쿠션 · 투칸 인형 · 나무늘보 인형 · 카피바라 인형 · 축제 깃털 앵무새" data-boss="5-20 대왕 축제 깃털 앵무새" data-desc="리듬 진동 바닥이 박자마다 인형을 흔들어요. 미국을 클리어하거나 국가 해금권으로 입장할 수 있어요.">브라질</button>
-        <button class="tab-btn" data-tab="australia" type="button" data-name="호주" data-stages="20스테이지 · 6-1 ~ 6-20" data-doll="코알라 인형 · 웜뱃 인형 · 쿼카 인형 · 쿠카부라 인형 · 오리너구리 인형 · 아기 품은 캥거루" data-boss="6-20 대왕 아기 품은 캥거루" data-desc="깡충 패드가 박자마다 바닥 인형을 톡 튀게 해요. 브라질을 클리어하거나 국가 해금권으로 입장할 수 있어요.">호주</button>
-        <button class="tab-btn" data-tab="newzealand" type="button" data-name="뉴질랜드" data-stages="20스테이지 · 7-1 ~ 7-20" data-doll="키위 열매 쿠션 · 뭉치양 · 꼬마펭귄 · 투아타라 인형 · 카카포 인형 · 키위새" data-boss="7-20 대왕 키위새" data-desc="산들바람이 집게에만 작용해 조준을 흔들어요. 호주를 클리어하거나 국가 해금권으로 입장할 수 있어요.">뉴질랜드</button>
-        <button class="tab-btn" data-tab="canada" type="button" data-name="캐나다" data-stages="20스테이지 · 8-1 ~ 8-20" data-doll="박새 인형 · 푸틴 컵 쿠션 · 메이플시럽 병 키링 · 무스 인형 · 북극곰 인형 · 통나무 비버 대장" data-boss="8-20 대왕 통나무 비버" data-desc="얼음 바닥에서 인형이 미끄러워요. 뉴질랜드를 클리어하거나 국가 해금권으로 입장할 수 있어요.">캐나다</button>
+        <button class="tab-btn is-active" data-tab="all" type="button" data-name="전체 대표" data-stages="8개국 160스테이지" data-doll="나라마다 6종씩 48종" data-boss="나라마다 마지막 스테이지" data-desc="한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다 8개국, 나라마다 인형 6종씩 모두 48종이에요. 아래 카드는 그중 대표 6종이에요. data-i18n="tab.all" data-i18n-data-name="tab.all.name" data-i18n-data-stages="tab.all.stages" data-i18n-data-doll="tab.all.doll" data-i18n-data-boss="tab.all.boss" data-i18n-data-desc="tab.all.desc">전체 대표</button>
+        <button class="tab-btn" data-tab="korea" type="button" data-name="한국" data-stages="20스테이지 · 1-1 ~ 1-20" data-doll="몽글곰 · 송편 말랑이 · 달토끼 · 까봉이 · 복주머니 키링 · 까치호랑이 대장" data-boss="1-20 대왕 까치호랑이" data-desc="가장 먼저 열려 있는 첫 나라예요. 기본 집게 조작을 익히기 좋아요. data-i18n="tab.korea" data-i18n-data-name="tab.korea.name" data-i18n-data-stages="tab.korea.stages" data-i18n-data-doll="tab.korea.doll" data-i18n-data-boss="tab.korea.boss" data-i18n-data-desc="tab.korea.desc">한국</button>
+        <button class="tab-btn" data-tab="japan" type="button" data-name="일본" data-stages="20스테이지 · 2-1 ~ 2-20" data-doll="모찌몽 · 달마 오뚝이 · 여우 코코 · 너구리 폰타 · 코이 잉어 · 황금 복냥이 대장" data-boss="2-20 대왕 황금 복냥이" data-desc="경사로와 계단이 있는 기계예요. 마지막 스테이지 보스가 전설 등급 대왕 황금 복냥이예요. data-i18n="tab.japan" data-i18n-data-name="tab.japan.name" data-i18n-data-stages="tab.japan.stages" data-i18n-data-doll="tab.japan.doll" data-i18n-data-boss="tab.japan.boss" data-i18n-data-desc="tab.japan.desc">일본</button>
+        <button class="tab-btn" data-tab="france" type="button" data-name="프랑스" data-stages="20스테이지 · 3-1 ~ 3-20" data-doll="마카롱 키링 · 크루아상 쿠션 · 바게트 인형 · 불독 불봉 · 베레모 수탉 · 마카롱 탑 대왕" data-boss="3-20 대왕 마카롱 탑" data-desc="선반·서랍·피라미드 구조몰이 인형을 가려요. 일본을 클리어하거나 국가 해금권으로 입장할 수 있어요. data-i18n="tab.france" data-i18n-data-name="tab.france.name" data-i18n-data-stages="tab.france.stages" data-i18n-data-doll="tab.france.doll" data-i18n-data-boss="tab.france.boss" data-i18n-data-desc="tab.france.desc">프랑스</button>
+        <button class="tab-btn" data-tab="usa" type="button" data-name="미국" data-stages="20스테이지 · 4-1 ~ 4-20" data-doll="핫도그 키링 · 팝콘 통 쿠션 · 들소 인형 · 야구공 말랑이 · 우주비행사 곰 · 대머리독수리 대장" data-boss="4-20 대왕 대머리독수리 대장" data-desc="경사로와 굴러가는 인형이 있어요. 프랑스를 클리어하거나 국가 해금권으로 입장할 수 있어요. data-i18n="tab.usa" data-i18n-data-name="tab.usa.name" data-i18n-data-stages="tab.usa.stages" data-i18n-data-doll="tab.usa.doll" data-i18n-data-boss="tab.usa.boss" data-i18n-data-desc="tab.usa.desc">미국</button>
+        <button class="tab-btn" data-tab="brazil" type="button" data-name="브라질" data-stages="20스테이지 · 5-1 ~ 5-20" data-doll="축구공 키링 · 파인애플 쿠션 · 투칸 인형 · 나무늘보 인형 · 카피바라 인형 · 축제 깃털 앵무새" data-boss="5-20 대왕 축제 깃털 앵무새" data-desc="리듬 진동 바닥이 박자마다 인형을 흔들어요. 미국을 클리어하거나 국가 해금권으로 입장할 수 있어요. data-i18n="tab.brazil" data-i18n-data-name="tab.brazil.name" data-i18n-data-stages="tab.brazil.stages" data-i18n-data-doll="tab.brazil.doll" data-i18n-data-boss="tab.brazil.boss" data-i18n-data-desc="tab.brazil.desc">브라질</button>
+        <button class="tab-btn" data-tab="australia" type="button" data-name="호주" data-stages="20스테이지 · 6-1 ~ 6-20" data-doll="코알라 인형 · 웜뱃 인형 · 쿼카 인형 · 쿠카부라 인형 · 오리너구리 인형 · 아기 품은 캥거루" data-boss="6-20 대왕 아기 품은 캥거루" data-desc="깡충 패드가 박자마다 바닥 인형을 톡 튀게 해요. 브라질을 클리어하거나 국가 해금권으로 입장할 수 있어요. data-i18n="tab.australia" data-i18n-data-name="tab.australia.name" data-i18n-data-stages="tab.australia.stages" data-i18n-data-doll="tab.australia.doll" data-i18n-data-boss="tab.australia.boss" data-i18n-data-desc="tab.australia.desc">호주</button>
+        <button class="tab-btn" data-tab="newzealand" type="button" data-name="뉴질랜드" data-stages="20스테이지 · 7-1 ~ 7-20" data-doll="키위 열매 쿠션 · 뭉치양 · 꼬마펭귄 · 투아타라 인형 · 카카포 인형 · 키위새" data-boss="7-20 대왕 키위새" data-desc="산들바람이 집게에만 작용해 조준을 흔들어요. 호주를 클리어하거나 국가 해금권으로 입장할 수 있어요. data-i18n="tab.newzealand" data-i18n-data-name="tab.newzealand.name" data-i18n-data-stages="tab.newzealand.stages" data-i18n-data-doll="tab.newzealand.doll" data-i18n-data-boss="tab.newzealand.boss" data-i18n-data-desc="tab.newzealand.desc">뉴질랜드</button>
+        <button class="tab-btn" data-tab="canada" type="button" data-name="캐나다" data-stages="20스테이지 · 8-1 ~ 8-20" data-doll="박새 인형 · 푸틴 컵 쿠션 · 메이플시럽 병 키링 · 무스 인형 · 북극곰 인형 · 통나무 비버 대장" data-boss="8-20 대왕 통나무 비버" data-desc="얼음 바닥에서 인형이 미끄러워요. 뉴질랜드를 클리어하거나 국가 해금권으로 입장할 수 있어요. data-i18n="tab.canada" data-i18n-data-name="tab.canada.name" data-i18n-data-stages="tab.canada.stages" data-i18n-data-doll="tab.canada.doll" data-i18n-data-boss="tab.canada.boss" data-i18n-data-desc="tab.canada.desc">캐나다</button>
       </div>
       <div class="country-banner reveal">
         <div class="cb-top">
@@ -1082,9 +1082,9 @@
           <span class="cb-desc" id="cb-desc">한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다 8개국, 나라마다 인형 6종씩 모두 48종이에요. 아래 카드는 그중 대표 6종이에요.</span>
         </div>
         <dl class="cb-facts">
-          <div><dt>스테이지</dt><dd id="cb-stages">8개국 160스테이지</dd></div>
-          <div><dt>대표 인형</dt><dd id="cb-doll">나라마다 6종씩 48종</dd></div>
-          <div><dt>보스</dt><dd id="cb-boss">나라마다 마지막 스테이지</dd></div>
+          <div><dt data-i18n="cb.stages">스테이지</dt><dd id="cb-stages">8개국 160스테이지</dd></div>
+          <div><dt data-i18n="cb.doll">대표 인형</dt><dd id="cb-doll">나라마다 6종씩 48종</dd></div>
+          <div><dt data-i18n="cb.boss">보스</dt><dd id="cb-boss">나라마다 마지막 스테이지</dd></div>
         </dl>
       </div>
       <div class="doll-grid reveal" id="doll-grid"></div>
@@ -1093,24 +1093,24 @@
 
   <section class="sec-start" id="start">
     <div class="wrap">
-      <p class="start-kicker">PLAY NOW</p>
-      <h2 class="start-title reveal">지금 시작하세요</h2>
-      <p class="start-sub">App Store와 Google Play에서 무료로 내려받고 8개국 48종 세계 인형 도감을 완성하세요.</p>
+      <p class="start-kicker" data-i18n="start.kicker">PLAY NOW</p>
+      <h2 class="start-title reveal" data-i18n="start.title">지금 시작하세요</h2>
+      <p class="start-sub" data-i18n="start.sub">App Store와 Google Play에서 무료로 내려받고 8개국 48종 세계 인형 도감을 완성하세요.</p>
       <div class="start-actions reveal">
         <div class="start-store">
-          <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_start_ko" target="_blank" rel="noopener"><img src="pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="48" loading="lazy"></a>
-          <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dko%26utm_content%3Dstart" target="_blank" rel="noopener"><img src="pv-site/assets/img/google-play-badge-ko.png" alt="Google Play에서 다운로드하기" width="124" height="48" loading="lazy"></a>
+          <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_start_ko" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
+          <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dko%26utm_content%3Dstart" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-ko.png" alt="Google Play에서 다운로드하기" data-i18n-alt="img.play" width="124" height="48" loading="lazy"></a>
         </div>
         <div class="qr-box">
-          <img src="pv-site/assets/img/qr-download.png" alt="한 판 더! 인형뽑기 다운로드 QR 코드 (스마트폰으로 스캔하면 스토어로 이동)" width="96" height="96">
-          <p><strong>스마트폰 카메라로 스캔하면 바로 다운로드</strong>QR을 찍으면 휴대폰에 맞는 App Store나 Google Play로 바로 이동해요.</p>
+          <img src="/pv-site/assets/img/qr-download.png" alt="한 판 더! 인형뽑기 다운로드 QR 코드 (스마트폰으로 스캔하면 스토어로 이동)" data-i18n-alt="img.qr" width="96" height="96">
+          <p><strong data-i18n="start.qrTitle">스마트폰 카메라로 스캔하면 바로 다운로드</strong><span data-i18n="start.qrDesc">QR을 찍으면 휴대폰에 맞는 App Store나 Google Play로 바로 이동해요.</span></p>
         </div>
       </div>
     </div>
       <div class="start-bh reveal">
-        <p>붐힐마을 인형뽑기 — iOS 출시 중</p>
-        <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="40" loading="lazy"></a>
-        <span class="badge-soon">Android 준비 중</span>
+        <p data-i18n="start.bh">붐힐마을 인형뽑기 — iOS 출시 중</p>
+        <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="40" loading="lazy"></a>
+        <span class="badge-soon" data-i18n="products.bh.android">Android 준비 중</span>
       </div>
   </section>
 </main>
@@ -1118,8 +1118,8 @@
 <footer class="foot">
   <div class="wrap foot-inner">
     <div class="foot-brand-col">
-      <p class="foot-brand">NJ Studio</p>
-      <p class="foot-note">NJ Studio는 3D 물리 인형뽑기 게임을 만드는 스튜디오입니다. 한 판 더! 인형뽑기와 붐힐마을 인형뽑기, 두 개의 게임으로 진짜 기계처럼 흔들리는 집게의 손맛을 전합니다.<br>이 게임은 광고를 포함하며 앱 내 구매가 있어요. 게임 코인은 게임 안에서만 쓰는 가상 재화이고, 실제 인형은 배송되지 않아요.</p>
+      <p class="foot-brand" data-i18n="foot.brand">NJ Studio</p>
+      <p class="foot-note" data-i18n-html="foot.note">NJ Studio는 3D 물리 인형뽑기 게임을 만드는 스튜디오입니다. 한 판 더! 인형뽑기와 붐힐마을 인형뽑기, 두 개의 게임으로 진짜 기계처럼 흔들리는 집게의 손맛을 전합니다.<br>이 게임은 광고를 포함하며 앱 내 구매가 있어요. 게임 코인은 게임 안에서만 쓰는 가상 재화이고, 실제 인형은 배송되지 않아요.</p>
       <div class="foot-sns">
         <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
@@ -1129,23 +1129,23 @@
       </div>
     </div>
     <div class="foot-right">
-      <nav class="foot-links" aria-label="제품">
-        <a href="./game/" data-i18n="nav.game">한 판 더! 인형뽑기</a>
-        <a href="./boomhill/">붐힐마을 인형뽑기</a>
+      <nav class="foot-links" aria-label="제품" data-i18n-aria-label="foot.products">
+        <a href="/game/" data-i18n="nav.game">한 판 더! 인형뽑기</a>
+        <a href="/boomhill/" data-i18n="nav.boomhill">붐힐마을 인형뽑기</a>
       </nav>
-      <nav class="foot-links" aria-label="약관과 정책">
-        <a href="https://onemoregrab.com/legal/terms/">이용약관</a>
-        <a href="https://onemoregrab.com/legal/privacy/">개인정보처리방침</a>
-        <a href="https://onemoregrab.com/legal/refund/">환불정책</a>
-        <a href="https://onemoregrab.com/legal/delete-request/">데이터 삭제 요청</a>
-        <a href="https://onemoregrab.com/support/">고객센터</a>
+      <nav class="foot-links" aria-label="약관과 정책" data-i18n-aria-label="foot.policyAria">
+        <a href="https://onemoregrab.com/legal/terms/" data-i18n="foot.terms">이용약관</a>
+        <a href="https://onemoregrab.com/legal/privacy/" data-i18n="foot.privacy">개인정보처리방침</a>
+        <a href="https://onemoregrab.com/legal/refund/" data-i18n="foot.refund">환불정책</a>
+        <a href="https://onemoregrab.com/legal/delete-request/" data-i18n="foot.delete">데이터 삭제 요청</a>
+        <a href="https://onemoregrab.com/support/" data-i18n="nav.support">고객센터</a>
       </nav>
       <details class="foot-biz-details">
-        <summary>사업자 정보</summary>
+        <summary data-i18n="foot.bizSummary">사업자 정보</summary>
         <div class="foot-biz">
-          <p>상호: 엔제이스튜디오(NJ Studio) · 대표: 김종욱 · 사업자등록번호: 840-37-01529</p>
-          <p>통신판매업신고: 2026-서울강동-1664 · 게임제작업등록: 제2026-000010호</p>
-          <p>주소: 서울특별시 강동구 성내로15길 64-11 · 전화: 010-9426-4567 · 문의: njstudio0603@gmail.com</p>
+          <p data-i18n="foot.biz1">상호: 엔제이스튜디오(NJ Studio) · 대표: 김종욱 · 사업자등록번호: 840-37-01529</p>
+          <p data-i18n="foot.biz2">통신판매업신고: 2026-서울강동-1664 · 게임제작업등록: 제2026-000010호</p>
+          <p data-i18n="foot.biz3">주소: 서울특별시 강동구 성내로15길 64-11 · 전화: 010-9426-4567 · 문의: njstudio0603@gmail.com</p>
         </div>
       </details>
       <p class="foot-copy">&copy; 2026 NJ Studio. All rights reserved.</p>
@@ -1153,7 +1153,7 @@
   </div>
 </footer>
 
-<script src="pv-site/assets/portal.js?v=20261211c" defer></script>
+<script src="/pv-site/assets/portal.js?v=20261211c" defer></script>
 <script src="pv-site/assets/i18n.js?v=20261211a" defer></script>
 <script>
   (function () {
@@ -1172,7 +1172,7 @@
         var id = facade.getAttribute('data-yt');
         var iframe = document.createElement('iframe');
         iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
-        iframe.title = '한 판 더! 인형뽑기 30초 광고 영상';
+        iframe.title = tr('trailer.playAria', '한 판 더! 인형뽑기 30초 광고 영상');
         iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
         iframe.setAttribute('allowfullscreen', '');
         iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
@@ -1305,11 +1305,13 @@
 
     function card(d) {
       var cls = 'doll-card' + (d.boss ? ' is-boss' : '');
+      var name = tr('doll.' + d.id + '.name', d.name);
+      var stage = String(d.stage).replace(' 보스', ' ' + tr('doll.boss', '보스'));
       return '<article class="' + cls + '">' +
-        '<img src="pv-site/assets/img/dolls/' + d.id + '.webp" alt="' + d.name + '" width="84" height="84" loading="lazy">' +
-        '<span class="doll-grade">' + GRADE[d.grade] + '</span>' +
-        '<h3 class="doll-name">' + d.name + '</h3>' +
-        '<span class="doll-stage">' + d.countryName + ' · ' + d.stage + '</span>' +
+        '<img src="/pv-site/assets/img/dolls/' + d.id + '.webp" alt="' + name + '" width="84" height="84" loading="lazy">' +
+        '<span class="doll-grade">' + tr('grade.' + d.grade, GRADE[d.grade]) + '</span>' +
+        '<h3 class="doll-name">' + name + '</h3>' +
+        '<span class="doll-stage">' + d.countryName + ' · ' + stage + '</span>' +
         '</article>';
     }
 
@@ -1320,11 +1322,31 @@
     var fDoll = document.getElementById('cb-doll');
     var fBoss = document.getElementById('cb-boss');
 
-    function withCountry(c) {
+    var DICT = window.OMG_I18N_DICT || {};
+    function dictLang() {
+      if (window.OMG_I18N && window.OMG_I18N.lang) return window.OMG_I18N.lang();
+      var l = document.documentElement.lang || 'ko';
+      return l === 'zh-Hant' ? 'zh-TW' : l;
+    }
+    function tr(key, fb) {
+      var lang = dictLang();
+      if (lang === 'ko') return fb;
+      var d = DICT[lang] || {};
+      if (d[key] != null) return d[key];
+      var e = DICT.en || {};
+      return e[key] != null ? e[key] : fb;
+    }
+    function countryName(key) {
+      var btn = document.querySelector('#doll-tabs .tab-btn[data-tab="' + key + '"]');
+      return btn ? (btn.getAttribute('data-name') || COUNTRY[key].name) : COUNTRY[key].name;
+    }
+
+    function withCountry(key) {
+      var c = COUNTRY[key];
       return c.dolls.map(function (d) {
         var copy = {};
         for (var k in d) copy[k] = d[k];
-        copy.countryName = c.name;
+        copy.countryName = countryName(key);
         return copy;
       });
     }
@@ -1337,12 +1359,12 @@
           var copy = {};
           for (var k in d) copy[k] = d[k];
           for (var key in COUNTRY) {
-            if (COUNTRY[key].dolls.indexOf(d) >= 0) copy.countryName = COUNTRY[key].name;
+            if (COUNTRY[key].dolls.indexOf(d) >= 0) copy.countryName = countryName(key);
           }
           return copy;
         });
       } else {
-        cards = withCountry(COUNTRY[tab]);
+        cards = withCountry(tab);
       }
       fName.textContent = btn.getAttribute('data-name') || '';
       fDesc.textContent = btn.getAttribute('data-desc') || '';
@@ -1365,7 +1387,9 @@
         paint(btn);
       });
     });
-    paint(document.querySelector('#doll-tabs .tab-btn.is-active'));
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(function () { paint(document.querySelector('#doll-tabs .tab-btn.is-active')); }, 0);
+    });
   })();
 </script>
 </body>
