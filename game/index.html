@@ -16,45 +16,45 @@
 <meta name="twitter:title" content="한 판 더! 인형뽑기 | NJ Studio">
 <meta name="twitter:description" content="확률 조작 없는 100% 실시간 3D 물리 인형뽑기. 8개국 160스테이지, 48종 인형.">
 <meta name="twitter:image" content="https://onemoregrab.com/pv-site/assets/img/product-onemoregrab-16x9.webp?v=winter1">
-<meta name="theme-color" content="#0D1321">
+<meta name="theme-color" content="#17102B">
 <link rel="icon" type="image/png" href="../pv-site/assets/img/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../pv-site/assets/portal.css?v=20261211b">
+<link rel="stylesheet" href="../pv-site/assets/portal.css?v=20261211d">
 <script src="../pv-site/assets/config.js?v=20261211a"></script>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--cream-bg); color: var(--ink-dark); font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height: 1.7; -webkit-text-size-adjust: 100%; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  .game-hero { background: var(--navy-bg); color: #F7F7F5; padding: 56px 0 64px; text-align: center; }
+  .game-hero { background: var(--navy-bg); color: #FFF7EC; padding: 56px 0 64px; text-align: center; }
   .game-hero .hero-banner { max-width: 880px; margin: 0 auto 28px; }
   .game-hero .hero-banner img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block; }
   .game-kicker { margin: 0 0 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold); }
   .game-hero h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
-  .game-hero .game-sub { margin: 14px auto 0; max-width: 34em; font-size: 15.5px; line-height: 1.7; color: #D1D5DB; }
+  .game-hero .game-sub { margin: 14px auto 0; max-width: 34em; font-size: 15.5px; line-height: 1.7; color: #B9B0D6; }
   .game-badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 26px; }
   .game-badges a { display: inline-block; line-height: 0; }
   .game-badges img { height: 44px; width: auto; display: block; }
-  .game-meta { margin: 18px 0 0; font-size: 13px; font-weight: 700; color: #9CA3AF; }
+  .game-meta { margin: 18px 0 0; font-size: 13px; font-weight: 700; color: #7E74A3; }
   .game-sec { padding: 64px 0; }
-  .game-sec.alt { background: #fff; }
+  .game-sec.alt { background: rgba(255, 247, 236, 0.03); }
   .game-sec h2 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; }
   .game-sec .lead { margin: 0; max-width: 46em; font-size: 15px; line-height: 1.7; color: var(--ink-muted); }
   .game-sec .note { margin: 14px 0 0; max-width: 46em; font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
   .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
-  .spec-cell { padding: 18px; border: 1px solid var(--cream-line); background: #F7F8FA; border-radius: 8px; }
+  .spec-cell { padding: 18px; border: 1px solid var(--cream-line); background: rgba(255, 247, 236, 0.055); backdrop-filter: blur(8px); border-radius: 8px; }
   .spec-cell strong { display: block; font-size: 16px; font-weight: 900; line-height: 1.4; }
   .spec-cell span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
   .trailer-box { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; margin-top: 8px; }
   .trailer-poster { position: relative; display: block; line-height: 0; border-radius: 12px; overflow: hidden; max-width: 360px; margin: 0 auto; }
   .trailer-poster img { width: 100%; display: block; }
-  .trailer-poster .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(13, 19, 33, 0.72); display: flex; align-items: center; justify-content: center; }
-  .trailer-poster .play svg { width: 28px; height: 28px; fill: #fff; margin-left: 3px; }
+  .trailer-poster .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(30, 20, 58, 0.72); display: flex; align-items: center; justify-content: center; }
+  .trailer-poster .play svg { width: 28px; height: 28px; fill: #FFF7EC; margin-left: 3px; }
   .trailer-facts { margin: 18px 0 0; }
   .trailer-facts div { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--cream-line); font-size: 14px; }
   .trailer-facts dt { min-width: 52px; font-weight: 800; color: var(--ink-dark); }
   .trailer-facts dd { margin: 0; color: var(--ink-muted); }
   .country-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-  .country-chips span { padding: 8px 16px; border: 1px solid var(--cream-line); background: #fff; border-radius: 999px; font-size: 13.5px; font-weight: 800; }
+  .country-chips span { padding: 8px 16px; border: 1px solid var(--cream-line); background: rgba(255, 247, 236, 0.055); border-radius: 999px; font-size: 13.5px; font-weight: 800; }
   .game-links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .game-links a { font-size: 14px; font-weight: 800; color: var(--accent-main); text-decoration: none; }
   .game-links a:hover { text-decoration: underline; }
@@ -237,6 +237,6 @@
 <script src="/assets/i18n-dict-a.js?v=20261211b" defer></script>
 <script src="/assets/i18n-dict-b.js?v=20261211b" defer></script>
 <script src="/assets/i18n.js?v=20261115i" defer></script>
-<script src="../pv-site/assets/portal.js?v=20261211c" defer></script>
+<script src="../pv-site/assets/portal.js?v=20261211d" defer></script>
 </body>
 </html>
