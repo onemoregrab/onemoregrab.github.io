@@ -174,7 +174,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(12px);
 }
-.nav-item:hover .nav-dropdown, .nav-item:focus-within .nav-dropdown { display: flex; flex-direction: column; }
+.nav-item:not(.is-closed):hover .nav-dropdown, .nav-item:not(.is-closed):focus-within .nav-dropdown { display: flex; flex-direction: column; }
 .nav-dropdown a {
   padding: 10px 12px;
   font-size: 13px;
