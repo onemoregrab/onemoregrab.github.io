@@ -309,11 +309,13 @@ def rewrite_stores(src, lang):
 
 
 # 언어별 공식 스토어 배지 이미지(새 파일, pv-site/assets/img/).
-# Apple: en·ja만 공식 현지화 SVG를 받았고(es·pt·ar·zh-TW는 Marketing Tools 생성기/
-# 336MB 패키지가 필요해 브라우저 작업으로 받아야 함) 그 외 언어는 한국어 배지를 유지한다.
+# Apple: en·ja·es·pt·ar·zh-TW 공식 현지화 SVG를 받았고, 그 외 언어는 한국어 배지를 유지한다.
 # Google Play: 6개 언어 모두 play.google.com 공식 현지화 PNG를 받았다.
-APPLE_BADGE = {'en': 'app-store-badge-en.svg', 'ja': 'app-store-badge-ja.svg'}
-APPLE_BADGE_W = {'en': '144', 'ja': '131'}
+APPLE_BADGE = {'en': 'app-store-badge-en.svg', 'ja': 'app-store-badge-ja.svg',
+               'es': 'app-store-badge-es.svg', 'pt': 'app-store-badge-pt.svg',
+               'ar': 'app-store-badge-ar.svg', 'zh-TW': 'app-store-badge-zh-tw.svg'}
+APPLE_BADGE_W = {'en': '144', 'ja': '131', 'es': '144', 'pt': '144',
+                 'ar': '144', 'zh-TW': '162'}
 PLAY_BADGE = {'en': 'en', 'ja': 'ja', 'zh-TW': 'zh-tw',
               'es': 'es', 'pt': 'pt', 'ar': 'ar'}
 
