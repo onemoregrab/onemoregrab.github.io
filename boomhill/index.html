@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var L=['ko','en','ja','zh-TW','es','pt','ar'];var p=new URLSearchParams(location.search).get('lang');var s=p||localStorage.getItem('omg-lang')||'';for(var i=0;i<L.length;i++){if(L[i].toLowerCase()===String(s).toLowerCase()){var l=L[i];document.documentElement.lang=(l==='zh-TW'?'zh-Hant':l);if(l==='ar')document.documentElement.dir='rtl';break;}}}catch(e){}})()</script>
 <title>한 판 더! 붐힐마을 인형뽑기 — NJ Studio</title>
 <meta name="description" content="붐힐마을이 인형뽑기 기계 안으로! 다오, 배찌 등 12종 인형과 5개 지역 10개 스테이지, 최종 보스 대 해적왕 로두마니를 즐기는 3D 물리 인형뽑기. 대한민국 서비스.">
 <link rel="canonical" href="https://onemoregrab.com/boomhill/">
@@ -73,19 +74,19 @@
 </style>
 </head>
 <body data-page="boomhill">
-<a class="skip" href="#main">본문으로 건너뛰기</a>
+<a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
 
 <header class="riot-bar">
   <div class="riot-bar-inner">
     <div class="bar-left">
       <a class="studio-mark" href="../">NJ STUDIO</a>
-      <nav class="nav-list" aria-label="주 메뉴">
+      <nav class="nav-list" aria-label="주 메뉴" data-i18n-aria-label="nav.mainAria">
         <div class="nav-item"><a class="nav-link" href="../game/" data-i18n="nav.game">한 판 더! 인형뽑기</a></div>
         <div class="nav-item"><a class="nav-link" href="./" aria-current="page" data-i18n="nav.boomhill">한 판 더! 붐힐마을 인형뽑기</a></div>
-        <div class="nav-item"><a class="nav-link" href="../#news">새소식</a></div>
-        <div class="nav-item"><a class="nav-link" href="../#collection">인형 도감</a></div>
+        <div class="nav-item"><a class="nav-link" href="../#news" data-i18n="nav.news">새소식</a></div>
+        <div class="nav-item"><a class="nav-link" href="../#collection" data-i18n="nav.dolls">인형 도감</a></div>
         <div class="nav-item">
-          <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false">공식 SNS ▾</button>
+          <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.sns">공식 SNS</span> ▾</button>
           <div class="nav-dropdown">
             <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
             <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
@@ -97,24 +98,24 @@
       </nav>
     </div>
     <div class="bar-right">
-      <a class="bar-btn-cta" href="#download">지금 다운로드</a>
-      <button class="mob-toggle" id="mob-btn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="mob-drawer">☰</button>
+      <a class="bar-btn-cta" href="#download" data-i18n="cta.download">지금 다운로드</a>
+      <button class="mob-toggle" id="mob-btn" type="button" aria-label="메뉴" data-i18n-aria-label="a11y.menu" aria-expanded="false" aria-controls="mob-drawer">☰</button>
     </div>
   </div>
   <nav class="mob-drawer" id="mob-drawer">
     <a href="../game/" data-i18n="nav.game">한 판 더! 인형뽑기</a>
     <a href="./" data-i18n="nav.boomhill">한 판 더! 붐힐마을 인형뽑기</a>
-    <a href="../#news">새소식</a>
-    <a href="../#collection">인형 도감</a>
-    <a href="https://onemoregrab.com/support/">고객센터</a>
+    <a href="../#news" data-i18n="nav.news">새소식</a>
+    <a href="../#collection" data-i18n="nav.dolls">인형 도감</a>
+    <a href="https://onemoregrab.com/support/" data-i18n="nav.support">고객센터</a>
     <div class="mob-sns">
-      <span class="mob-sns-title">공식 SNS</span>
+      <span class="mob-sns-title" data-i18n="sns.title">공식 SNS</span>
       <div class="mob-sns-links">
         <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
         <a href="https://www.tiktok.com/@ongmoregrab" target="_blank" rel="noopener">TikTok</a>
         <a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X</a>
-        <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">블로그</a>
+        <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener" data-i18n="sns.blogShort">블로그</a>
       </div>
     </div>
   </nav>
@@ -122,84 +123,84 @@
 
 <main id="main">
   <section class="game-hero">
-    <div class="hero-banner fade-up" style="--d:.05s"><img src="../pv-site/assets/img/boomhill-feature-1024x500.jpg" alt="한 판 더! 붐힐마을 인형뽑기 키아트: 다오, 배찌와 붐힐마을 친구들" width="1024" height="500"></div>
-    <p class="game-kicker fade-up" style="--d:.15s">NJ STUDIO · NEXON REPLAY 2차 창작</p>
-    <h1 class="fade-up" style="--d:.25s">한 판 더! 붐힐마을 인형뽑기</h1>
-    <p class="game-sub fade-up" style="--d:.35s">다오·배찌 등 12종 인형과 5개 지역 10개 스테이지. 최종 보스 대 해적왕 로두마니가 기다리는 3D 물리 인형뽑기.</p>
+    <div class="hero-banner fade-up" style="--d:.05s"><img src="../pv-site/assets/img/boomhill-feature-1024x500.jpg" alt="한 판 더! 붐힐마을 인형뽑기 키아트: 다오, 배찌와 붐힐마을 친구들" data-i18n-alt="bh.heroImg" width="1024" height="500"></div>
+    <p class="game-kicker fade-up" style="--d:.15s" data-i18n="bh.kicker">NJ STUDIO · NEXON REPLAY 2차 창작</p>
+    <h1 class="fade-up" style="--d:.25s" data-i18n="nav.boomhill">한 판 더! 붐힐마을 인형뽑기</h1>
+    <p class="game-sub fade-up" style="--d:.35s" data-i18n="products.bh.lead">다오·배찌 등 12종 인형과 5개 지역 10개 스테이지. 최종 보스 대 해적왕 로두마니가 기다리는 3D 물리 인형뽑기.</p>
     <div class="game-badges fade-up" style="--d:.45s">
-      <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="44"></a>
+      <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="44"></a>
     </div>
-    <p class="game-meta fade-up" style="--d:.55s">iOS 출시 중 · Android 준비 중 · 대한민국 서비스</p>
+    <p class="game-meta fade-up" style="--d:.55s" data-i18n="bh.meta">iOS 출시 중 · Android 준비 중 · 대한민국 서비스</p>
   </section>
 
   <section class="game-sec">
     <div class="wrap">
-      <h2>붐힐마을이 인형뽑기 기계 안으로</h2>
-      <p class="lead">흔들리는 집게와 인형이 진짜처럼 움직이는 3D 물리 인형뽑기. 붐힐마을 친구들을 직접 뽑아 도감을 완성하세요.</p>
+      <h2 data-i18n="bh.introTitle">붐힐마을이 인형뽑기 기계 안으로</h2>
+      <p class="lead" data-i18n="bh.introLead">흔들리는 집게와 인형이 진짜처럼 움직이는 3D 물리 인형뽑기. 붐힐마을 친구들을 직접 뽑아 도감을 완성하세요.</p>
       <div class="spec-grid">
-        <div class="spec-cell reveal"><strong>100% 리얼 물리 엔진</strong><span>흔들리는 집게와 인형이 진짜처럼 움직여요.</span></div>
-        <div class="spec-cell reveal"><strong>12종 인형 도감</strong><span>공식 3D 캐릭터 7종을 포함해 모두 12종 인형.</span></div>
-        <div class="spec-cell reveal"><strong>5개 지역 · 10개 스테이지</strong><span>붐힐광장부터 해적만까지, 지역마다 다른 무대와 기믹.</span></div>
+        <div class="spec-cell reveal"><strong data-i18n="bh.spec1t">100% 리얼 물리 엔진</strong><span data-i18n="bh.spec1d">흔들리는 집게와 인형이 진짜처럼 움직여요.</span></div>
+        <div class="spec-cell reveal"><strong data-i18n="bh.spec2t">12종 인형 도감</strong><span data-i18n="bh.spec2d">공식 3D 캐릭터 7종을 포함해 모두 12종 인형.</span></div>
+        <div class="spec-cell reveal"><strong data-i18n="bh.spec3t">5개 지역 · 10개 스테이지</strong><span data-i18n="bh.spec3d">붐힐광장부터 해적만까지, 지역마다 다른 무대와 기믹.</span></div>
       </div>
     </div>
   </section>
 
   <section class="game-sec alt">
     <div class="wrap">
-      <h2>게임 화면</h2>
-      <p class="shots-hint">좌우로 밀어서 더 볼 수 있어요.</p>
+      <h2 data-i18n="bh.shotsTitle">게임 화면</h2>
+      <p class="shots-hint" data-i18n="bh.shotsHint">좌우로 밀어서 더 볼 수 있어요.</p>
       <div class="shots reveal">
-        <img src="../pv-site/assets/img/boomhill-shot-01.webp" alt="물풍선 집게로 인형을 뽑는 게임 화면" width="400" height="866" loading="lazy">
-        <img src="../pv-site/assets/img/boomhill-shot-02.webp" alt="붐힐마을 열 개 스테이지 지도 화면" width="400" height="866" loading="lazy">
-        <img src="../pv-site/assets/img/boomhill-shot-03.webp" alt="1-10 대왕 해적 로두마니 보스 스테이지 화면" width="400" height="866" loading="lazy">
-        <img src="../pv-site/assets/img/boomhill-shot-04.webp" alt="인형 12종 도감 화면" width="400" height="866" loading="lazy">
-        <img src="../pv-site/assets/img/boomhill-shot-05.webp" alt="스테이지 입장 화면: 입장은 무료, 한 판 10코인" width="400" height="866" loading="lazy">
+        <img src="../pv-site/assets/img/boomhill-shot-01.webp" alt="물풍선 집게로 인형을 뽑는 게임 화면" data-i18n-alt="bh.shot1" width="400" height="866" loading="lazy">
+        <img src="../pv-site/assets/img/boomhill-shot-02.webp" alt="붐힐마을 열 개 스테이지 지도 화면" data-i18n-alt="bh.shot2" width="400" height="866" loading="lazy">
+        <img src="../pv-site/assets/img/boomhill-shot-03.webp" alt="1-10 대왕 해적 로두마니 보스 스테이지 화면" data-i18n-alt="bh.shot3" width="400" height="866" loading="lazy">
+        <img src="../pv-site/assets/img/boomhill-shot-04.webp" alt="인형 12종 도감 화면" data-i18n-alt="bh.shot4" width="400" height="866" loading="lazy">
+        <img src="../pv-site/assets/img/boomhill-shot-05.webp" alt="스테이지 입장 화면: 입장은 무료, 한 판 10코인" data-i18n-alt="bh.shot5" width="400" height="866" loading="lazy">
       </div>
     </div>
   </section>
 
   <section class="game-sec">
     <div class="wrap">
-      <h2>5개 지역을 여행해요</h2>
-      <p class="lead">지역마다 다른 무대와 기믹이 기다려요. 해적만 끝에 있는 최종 보스를 만나보세요.</p>
+      <h2 data-i18n="bh.areasTitle">5개 지역을 여행해요</h2>
+      <p class="lead" data-i18n="bh.areasLead">지역마다 다른 무대와 기믹이 기다려요. 해적만 끝에 있는 최종 보스를 만나보세요.</p>
       <div class="area-grid">
-        <div class="area-cell reveal"><span class="area-num">지역 1</span><strong>붐힐광장</strong></div>
-        <div class="area-cell reveal"><span class="area-num">지역 2</span><strong>아케이드거리</strong></div>
-        <div class="area-cell reveal"><span class="area-num">지역 3</span><strong>크레이지파크</strong></div>
-        <div class="area-cell reveal"><span class="area-num">지역 4</span><strong>버블하버</strong></div>
-        <div class="area-cell reveal"><span class="area-num">지역 5</span><strong>해적만</strong></div>
+        <div class="area-cell reveal"><span class="area-num" data-i18n="bh.areaNum1">지역 1</span><strong data-i18n="bh.area1">붐힐광장</strong></div>
+        <div class="area-cell reveal"><span class="area-num" data-i18n="bh.areaNum2">지역 2</span><strong data-i18n="bh.area2">아케이드거리</strong></div>
+        <div class="area-cell reveal"><span class="area-num" data-i18n="bh.areaNum3">지역 3</span><strong data-i18n="bh.area3">크레이지파크</strong></div>
+        <div class="area-cell reveal"><span class="area-num" data-i18n="bh.areaNum4">지역 4</span><strong data-i18n="bh.area4">버블하버</strong></div>
+        <div class="area-cell reveal"><span class="area-num" data-i18n="bh.areaNum5">지역 5</span><strong data-i18n="bh.area5">해적만</strong></div>
       </div>
-      <div class="boss-callout reveal">최종 보스: <b>대 해적왕 로두마니</b></div>
+      <div class="boss-callout reveal" data-i18n-html="bh.boss">최종 보스: <b>대 해적왕 로두마니</b></div>
     </div>
   </section>
 
   <section class="game-sec alt">
     <div class="wrap">
-      <h2>캐릭터 인형 12종</h2>
-      <p class="lead">공식 3D 캐릭터 7종을 포함해 모두 12종 인형을 뽑아 도감을 완성하세요.</p>
+      <h2 data-i18n="bh.charsTitle">캐릭터 인형 12종</h2>
+      <p class="lead" data-i18n="bh.charsLead">공식 3D 캐릭터 7종을 포함해 모두 12종 인형을 뽑아 도감을 완성하세요.</p>
       <div class="char-chips reveal">
-        <span>다오</span><span>배찌</span><span>디지니</span><span>마리드</span><span>케피</span><span>우니</span><span>로두마니</span>
+        <span data-i18n="bh.char.dao">다오</span><span data-i18n="bh.char.bazzi">배찌</span><span data-i18n="bh.char.dizni">디지니</span><span data-i18n="bh.char.marid">마리드</span><span data-i18n="bh.char.kephi">케피</span><span data-i18n="bh.char.uni">우니</span><span data-i18n="bh.char.lodumani">로두마니</span>
       </div>
     </div>
   </section>
 
   <section class="game-sec alt" id="download">
     <div class="wrap reveal">
-      <h2>지금 시작하세요</h2>
-      <p class="lead">iOS에서 지금 바로 플레이할 수 있어요. Android는 준비 중이에요.</p>
+      <h2 data-i18n="start.title">지금 시작하세요</h2>
+      <p class="lead" data-i18n="bh.downloadLead">iOS에서 지금 바로 플레이할 수 있어요. Android는 준비 중이에요.</p>
       <div class="game-badges" style="justify-content:flex-start">
         <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="44" loading="lazy"></a>
       </div>
-      <div style="margin-top:20px"><a class="btn-grad" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener">App Store에서 다운로드</a></div>
+      <div style="margin-top:20px"><a class="btn-grad" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener" data-i18n="bh.dlBtn">App Store에서 다운로드</a></div>
       <div class="qr-row">
-        <img src="../pv-site/assets/img/qr-boomhill-appstore.png" alt="붐힐마을 인형뽑기 App Store 다운로드 QR 코드" width="96" height="96" loading="lazy">
-        <p><strong>스마트폰 카메라로 스캔하면 바로 다운로드</strong>아이폰 카메라로 QR 코드를 비추면 App Store로 바로 이동해요.</p>
+        <img src="../pv-site/assets/img/qr-boomhill-appstore.png" alt="붐힐마을 인형뽑기 App Store 다운로드 QR 코드" data-i18n-alt="bh.qrImg" width="96" height="96" loading="lazy">
+        <p><strong data-i18n="start.qrTitle">스마트폰 카메라로 스캔하면 바로 다운로드</strong><span data-i18n="bh.qrDesc">아이폰 카메라로 QR 코드를 비추면 App Store로 바로 이동해요.</span></p>
       </div>
       <div class="game-links">
-        <a href="https://onemoregrab.com/omg-policy/privacy-boomhill.html">개인정보처리방침</a>
-        <a href="https://onemoregrab.com/omg-policy/terms-boomhill.html">이용약관</a>
-        <a href="https://onemoregrab.com/omg-policy/refund-boomhill.html">환불정책</a>
-        <a href="https://onemoregrab.com/support/">고객센터</a>
+        <a href="https://onemoregrab.com/omg-policy/privacy-boomhill.html" data-i18n="foot.privacy">개인정보처리방침</a>
+        <a href="https://onemoregrab.com/omg-policy/terms-boomhill.html" data-i18n="foot.terms">이용약관</a>
+        <a href="https://onemoregrab.com/omg-policy/refund-boomhill.html" data-i18n="foot.refund">환불정책</a>
+        <a href="https://onemoregrab.com/support/" data-i18n="nav.support">고객센터</a>
       </div>
     </div>
   </section>
@@ -207,15 +208,15 @@
   <div class="nx">
     <img src="replay-footer.png" alt="NEXON REPLAY">
     <div>붐힐마을 © NEXON Korea Corporation. All Rights Reserved.</div>
-    <div>이 게임은 NEXON REPLAY를 통해 이용 허락을 받은 2차 창작 콘텐츠입니다. 콘텐츠 고유번호 RL-26G-BH-PN1RT-A</div>
+    <div data-i18n="bh.nx2">이 게임은 NEXON REPLAY를 통해 이용 허락을 받은 2차 창작 콘텐츠입니다. 콘텐츠 고유번호 RL-26G-BH-PN1RT-A</div>
   </div>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-inner">
     <div class="foot-brand-col">
-      <p class="foot-brand">NJ Studio</p>
-      <p class="foot-note">NJ Studio는 3D 물리 인형뽑기 게임을 만드는 스튜디오입니다. 한 판 더! 인형뽑기와 붐힐마을 인형뽑기, 두 개의 게임으로 진짜 기계처럼 흔들리는 집게의 손맛을 전합니다.<br>붐힐마을 인형뽑기는 광고 없이 즐길 수 있고, 코인 팩과 개발자 후원만 앱 내 결제로 있어요.</p>
+      <p class="foot-brand" data-i18n="foot.brand">NJ Studio</p>
+      <p class="foot-note" data-i18n-html="foot.noteBh">NJ Studio는 3D 물리 인형뽑기 게임을 만드는 스튜디오입니다. 한 판 더! 인형뽑기와 붐힐마을 인형뽑기, 두 개의 게임으로 진짜 기계처럼 흔들리는 집게의 손맛을 전합니다.<br>붐힐마을 인형뽑기는 광고 없이 즐길 수 있고, 코인 팩과 개발자 후원만 앱 내 결제로 있어요.</p>
       <div class="foot-sns">
         <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
@@ -225,23 +226,23 @@
       </div>
     </div>
     <div class="foot-right">
-      <nav class="foot-links" aria-label="제품">
+      <nav class="foot-links" aria-label="제품" data-i18n-aria-label="foot.products">
         <a href="../game/" data-i18n="nav.game">한 판 더! 인형뽑기</a>
-        <a href="./">붐힐마을 인형뽑기</a>
+        <a href="./" data-i18n="nav.boomhill">붐힐마을 인형뽑기</a>
       </nav>
-      <nav class="foot-links" aria-label="약관과 정책">
-        <a href="https://onemoregrab.com/omg-policy/privacy-boomhill.html">개인정보처리방침</a>
-        <a href="https://onemoregrab.com/omg-policy/terms-boomhill.html">이용약관</a>
-        <a href="https://onemoregrab.com/omg-policy/refund-boomhill.html">환불정책</a>
-        <a href="https://onemoregrab.com/legal/delete-request/">데이터 삭제 요청</a>
-        <a href="https://onemoregrab.com/support/">고객센터</a>
+      <nav class="foot-links" aria-label="약관과 정책" data-i18n-aria-label="foot.policyAria">
+        <a href="https://onemoregrab.com/omg-policy/privacy-boomhill.html" data-i18n="foot.privacy">개인정보처리방침</a>
+        <a href="https://onemoregrab.com/omg-policy/terms-boomhill.html" data-i18n="foot.terms">이용약관</a>
+        <a href="https://onemoregrab.com/omg-policy/refund-boomhill.html" data-i18n="foot.refund">환불정책</a>
+        <a href="https://onemoregrab.com/legal/delete-request/" data-i18n="foot.delete">데이터 삭제 요청</a>
+        <a href="https://onemoregrab.com/support/" data-i18n="nav.support">고객센터</a>
       </nav>
       <details class="foot-biz-details">
-        <summary>사업자 정보</summary>
+        <summary data-i18n="foot.bizSummary">사업자 정보</summary>
         <div class="foot-biz">
-          <p>상호: 엔제이스튜디오(NJ Studio) · 대표: 김종욱 · 사업자등록번호: 840-37-01529</p>
-          <p>통신판매업신고: 2026-서울강동-1664 · 게임제작업등록: 제2026-000010호</p>
-          <p>주소: 서울특별시 강동구 성내로15길 64-11 · 전화: 010-9426-4567 · 문의: njstudio0603@gmail.com</p>
+          <p data-i18n="foot.biz1">상호: 엔제이스튜디오(NJ Studio) · 대표: 김종욱 · 사업자등록번호: 840-37-01529</p>
+          <p data-i18n="foot.biz2">통신판매업신고: 2026-서울강동-1664 · 게임제작업등록: 제2026-000010호</p>
+          <p data-i18n="foot.biz3">주소: 서울특별시 강동구 성내로15길 64-11 · 전화: 010-9426-4567 · 문의: njstudio0603@gmail.com</p>
         </div>
       </details>
       <p class="foot-copy">&copy; 2026 NJ Studio. All rights reserved.</p>
@@ -249,6 +250,9 @@
   </div>
 </footer>
 
+<script src="/assets/i18n-dict-a.js?v=20261211b" defer></script>
+<script src="/assets/i18n-dict-b.js?v=20261211b" defer></script>
+<script src="/assets/i18n.js?v=20261115i" defer></script>
 <script src="../pv-site/assets/portal.js?v=20261211c" defer></script>
 </body>
 </html>
