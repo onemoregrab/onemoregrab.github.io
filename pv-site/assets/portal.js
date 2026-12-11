@@ -53,6 +53,7 @@
       Array.prototype.forEach.call(items, function (item) {
         if (item === except) return
         item.classList.remove('is-open')
+        item.classList.remove('is-closed')
         var b = item.querySelector('button.nav-link')
         if (b) b.setAttribute('aria-expanded', 'false')
       })
@@ -68,7 +69,14 @@
         var open = !item.classList.contains('is-open')
         closeAll(item)
         item.classList.toggle('is-open', open)
+        // 버튼으로 명시적으로 닫은 뒤에는 마우스가 항목 위에 그대로 있어도
+        // :hover/:focus-within 규칙으로 패널이 다시 보이지 않게 한다.
+        item.classList.toggle('is-closed', !open)
         trigger.setAttribute('aria-expanded', open ? 'true' : 'false')
+      })
+      // 포인터가 항목을 벗어나면 명시적 닫힘 표시를 풀어 hover로 다시 열리게 한다.
+      item.addEventListener('mouseleave', function () {
+        item.classList.remove('is-closed')
       })
     })
 
@@ -76,6 +84,7 @@
       Array.prototype.forEach.call(items, function (item) {
         if (item.contains(e.target)) return
         item.classList.remove('is-open')
+        item.classList.remove('is-closed')
         var b = item.querySelector('button.nav-link')
         if (b) b.setAttribute('aria-expanded', 'false')
       })
