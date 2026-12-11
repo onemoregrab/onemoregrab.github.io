@@ -223,15 +223,17 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
   justify-content: center;
   height: 36px;
   padding: 0 18px;
-  border-radius: 2px;
-  background: var(--accent-main);
+  border-radius: 999px;
+  background: linear-gradient(92deg, #FF8FB8, #FFC53D);
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.04em;
-  color: #fff;
+  color: #33160A;
   white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(255,120,150,.35);
+  transition: transform .15s ease, box-shadow .15s ease;
 }
-.bar-btn-cta:hover { background: var(--accent-hi); }
+.bar-btn-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(255,120,150,.45); }
 
 .mob-toggle {
   display: none;
