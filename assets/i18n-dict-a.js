@@ -33,7 +33,7 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
     'sns.blogShort': 'Blog',
     'lang.label': 'Language',
 
-    'hero.kicker': 'NJ STUDIO · GAME STUDIO',
+    'hero.kicker': 'NJ STUDIO',
     'hero.title': 'NJ Studio<span>One More Grab · Boomhill Village</span>',
     'hero.desc': 'A studio making claw machine games with real physics engines.<br>Meet One More Grab and Boomhill Village — two games, one feel.',
     'hero.cta': 'View products',
@@ -475,7 +475,7 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
     'sns.blogShort': 'ブログ',
     'lang.label': '言語',
 
-    'hero.kicker': 'NJ STUDIO · GAME STUDIO',
+    'hero.kicker': 'NJ STUDIO',
     'hero.title': 'NJ Studio<span>もう一回！ · Boomhill Village</span>',
     'hero.desc': '本物の物理エンジンを込めたクレーンゲームを作るスタジオです。<br>もう一回！とブムヒル村のクレーンゲーム、2つのゲームに出会ってください。',
     'hero.cta': '製品を見る',
@@ -917,7 +917,7 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
     'sns.blogShort': '部落格',
     'lang.label': '語言',
 
-    'hero.kicker': 'NJ STUDIO · GAME STUDIO',
+    'hero.kicker': 'NJ STUDIO',
     'hero.title': 'NJ Studio<span>再來一次！夾娃娃機 · Boomhill Village</span>',
     'hero.desc': '我們是打造真實物理引擎夾娃娃機遊戲的團隊。<br>來認識再來一次！夾娃娃機與蹦丘村夾娃娃機，兩款遊戲。',
     'hero.cta': '查看產品',
