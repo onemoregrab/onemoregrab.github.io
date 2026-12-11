@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NJ Studio — ¡Una más! · Boomhill Village</title>
-<meta name="description" content="NJ Studio crea juegos de grúas con física 3D 100% en tiempo real. Conoce ¡Una más! (8 países, 160 niveles, 48 peluches) y Boomhill Village (obra derivada de Nexon Replay).">
+<meta name="description" content="NJ Studio crea juegos de grúas con física 3D 100% en tiempo real. Conoce ¡Una más! (11 países, 190 niveles, 66 peluches) y Boomhill Village (obra derivada de Nexon Replay).">
 <link rel="canonical" href="https://onemoregrab.com/es/">
 <link rel="alternate" hreflang="ko" href="https://onemoregrab.com/">
 <link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/">
@@ -25,14 +25,14 @@
 <meta property="og:locale:alternate" content="ar_AR">
 <meta property="og:site_name" content="Una más!">
 <meta property="og:title" content="NJ Studio — ¡Una más! · Boomhill Village">
-<meta property="og:description" content="NJ Studio crea juegos de grúas con física 3D 100% en tiempo real. Conoce ¡Una más! (8 países, 160 niveles, 48 peluches) y Boomhill Village (obra derivada de Nexon Replay).">
+<meta property="og:description" content="NJ Studio crea juegos de grúas con física 3D 100% en tiempo real. Conoce ¡Una más! (11 países, 190 niveles, 66 peluches) y Boomhill Village (obra derivada de Nexon Replay).">
 <meta property="og:url" content="https://onemoregrab.com/es/">
 <meta property="og:image" content="https://onemoregrab.com//pv-site/assets/img/og-njstudio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NJ Studio — ¡Una más! · Boomhill Village">
-<meta name="twitter:description" content="NJ Studio crea juegos de grúas con física 3D 100% en tiempo real. Conoce ¡Una más! (8 países, 160 niveles, 48 peluches) y Boomhill Village (obra derivada de Nexon Replay).">
+<meta name="twitter:description" content="NJ Studio crea juegos de grúas con física 3D 100% en tiempo real. Conoce ¡Una más! (11 países, 190 niveles, 66 peluches) y Boomhill Village (obra derivada de Nexon Replay).">
 <meta name="twitter:image" content="https://onemoregrab.com//pv-site/assets/img/og-njstudio.jpg">
 <link rel="icon" type="image/png" href="/pv-site/assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="/pv-site/assets/img/apple-touch-icon.png">
@@ -352,6 +352,25 @@
     border-color: transparent;
     color: #33160A;
   }
+  .tab-btn[data-pusher]::after {
+    content: "푸셔";
+    margin-left: 6px;
+    padding: 1px 6px;
+    border: 1px solid rgba(255, 197, 61, 0.55);
+    border-radius: 2px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    vertical-align: 1px;
+  }
+  .tab-btn.is-active[data-pusher]::after { color: #33160A; border-color: rgba(51, 22, 10, 0.5); }
+  html[lang="en"] .tab-btn[data-pusher]::after { content: "Pusher"; }
+  html[lang="ja"] .tab-btn[data-pusher]::after { content: "プッシャー"; }
+  html[lang="zh-Hant"] .tab-btn[data-pusher]::after { content: "推幣機"; }
+  html[lang="es"] .tab-btn[data-pusher]::after { content: "Pusher"; }
+  html[lang="pt"] .tab-btn[data-pusher]::after { content: "Pusher"; }
+  html[lang="ar"] .tab-btn[data-pusher]::after { content: "بوشر"; }
   .doll-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -437,7 +456,7 @@
     gap: 28px;
     margin-top: 32px;
   }
-  .start-store { display: flex; flex-wrap: wrap; gap: 10px; }
+  .start-store { display: flex; flex-wrap: wrap; gap: 12px; }
   .qr-box {
     display: flex;
     align-items: center;
@@ -492,6 +511,20 @@
     letter-spacing: -0.01em;
     color: #FFF7EC;
   }
+  .cb-pusher {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 197, 61, 0.55);
+    background: rgba(255, 197, 61, 0.12);
+    border-radius: 2px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .cb-pusher[hidden] { display: none; }
   .cb-desc {
     font-size: 13px;
     line-height: 1.5;
@@ -764,13 +797,13 @@
   .product-lead { margin: 12px 0 0; font-size: 14.5px; line-height: 1.65; color: var(--ink-muted); }
   .product-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .product-chips span { padding: 4px 10px; border: 1px solid var(--cream-line); background: rgba(255, 247, 236, 0.055); font-size: 11.5px; font-weight: 800; color: #B9B0D6; }
-  .product-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+  .product-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; }
   .product-badges a { display: inline-block; line-height: 0; }
-  .product-badges img { height: 40px; width: auto; display: block; }
+  .product-badges img { height: 48px; width: auto; display: block; }
   .badge-soon {
     display: inline-flex;
     align-items: center;
-    height: 40px;
+    height: 48px;
     padding: 0 16px;
     border: 1px solid rgba(139, 92, 246, 0.45);
     background: rgba(139, 92, 246, 0.12);
@@ -779,7 +812,7 @@
     font-size: 12.5px;
     font-weight: 800;
   }
-  .product-more { margin-top: auto; padding-top: 18px; font-size: 13.5px; font-weight: 800; color: var(--accent-main); }
+  .product-more { margin-top: 0; padding-top: 18px; font-size: 13.5px; font-weight: 800; color: var(--accent-main); }
   .product-more:hover { text-decoration: underline; }
 
   /* 시작 섹션 스토어 배지 */
@@ -789,7 +822,7 @@
   .start-bh { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
   .start-bh p { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--muted-light); }
   .start-bh a { display: inline-block; line-height: 0; }
-  .start-bh a img { display: block; height: 40px; width: auto; }
+  .start-bh a img { display: block; height: 48px; width: auto; }
 
   @media (max-width: 960px) {
     .products-grid { grid-template-columns: 1fr; }
@@ -853,7 +886,7 @@
 <main id="main">
   <section class="hero hero-studio">
     <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="/pv-site/assets/img/hero-video-poster.jpg" title="NJ Studio — Gira de arte clave de ¡Una más! por 8 países" data-i18n-title="hero.videoTitle"><source src="/pv-site/assets/video/njstudio-hero-16x9-30s.mp4" type="video/mp4"></video></div>
+    <div class="hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="/pv-site/assets/img/hero-video-poster.jpg" title="NJ Studio — Gira de arte clave de ¡Una más! por 11 países" data-i18n-title="hero.videoTitle"><source src="/pv-site/assets/video/njstudio-hero-16x9-30s.mp4" type="video/mp4"></video></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-content">
       <span class="hero-kicker fade-up" style="--d:.05s" data-i18n="hero.kicker">NJ STUDIO · GAME STUDIO</span>
@@ -879,11 +912,11 @@
           <div class="product-body">
             <p class="product-kicker" data-i18n="products.omk.kicker">FLAGSHIP · Lanzado el 13 nov 2026</p>
             <h3 class="product-title">한 판 더! 인형뽑기</h3>
-            <p class="product-lead" data-i18n="products.omk.lead">Una grúa 3D con física 100% en tiempo real y sin probabilidades amañadas. Gana 48 peluches en 160 niveles de 8 países y completa la colección.</p>
-            <div class="product-chips"><span data-i18n="products.omk.chip1">160 niveles en 8 países</span><span data-i18n="products.omk.chip2">48 peluches</span><span data-i18n="products.omk.chip3">Disponible en 146 países</span><span data-i18n="products.omk.chip4">Gratis</span></div>
+            <p class="product-lead" data-i18n="products.omk.lead">Una grúa 3D con física 100% en tiempo real y sin probabilidades amañadas. Gana 66 peluches en 190 niveles de 11 países y completa la colección.</p>
+            <div class="product-chips"><span data-i18n="products.omk.chip1">190 niveles en 11 países</span><span data-i18n="products.omk.chip2">66 peluches</span><span data-i18n="products.omk.chip3">Disponible en 146 países</span><span data-i18n="products.omk.chip4">Gratis</span></div>
             <div class="product-badges">
-              <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_es" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="Descargar en la App Store" data-i18n-alt="img.appstore" width="130" height="40" loading="lazy"></a>
-              <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Des%26utm_content%3Dhero" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-ko.png" alt="Disponible en Google Play" data-i18n-alt="img.play" width="103" height="40" loading="lazy"></a>
+              <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_es" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="Descargar en la App Store" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
+              <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Des%26utm_content%3Dhero" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-ko.png" alt="Disponible en Google Play" data-i18n-alt="img.play" width="124" height="48" loading="lazy"></a>
             </div>
             <a class="product-more" href="/game/" data-i18n="products.more">Más información →</a>
           </div>
@@ -896,7 +929,7 @@
             <p class="product-lead" data-i18n="products.bh.lead">Boomhill Village se ha mudado dentro de una grúa. 12 peluches, entre ellos Dao y Bazzi, 5 zonas, 10 niveles y el jefe final, el gran rey pirata Lodumani.</p>
             <div class="product-chips"><span data-i18n="products.bh.chip1">5 zonas, 10 niveles</span><span data-i18n="products.bh.chip2">12 peluches</span><span data-i18n="products.bh.chip3">Sin anuncios</span><span data-i18n="products.bh.chip4">Ya en iOS</span></div>
             <div class="product-badges">
-              <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="Descargar en la App Store" data-i18n-alt="img.appstore" width="130" height="40" loading="lazy"></a>
+              <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="Descargar en la App Store" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
               <span class="badge-soon" data-i18n="products.bh.android">Android próximamente</span>
             </div>
             <a class="product-more" href="/boomhill/" data-i18n="products.more">Más información →</a>
@@ -937,16 +970,16 @@
       <div class="reveal">
         <p class="red-kicker" data-i18n="physics.kicker">VISIÓN DEL SISTEMA</p>
         <h2 class="red-title" data-i18n-html="physics.title">Un motor físico 100% real<br>que responde a cada movimiento</h2>
-        <p class="red-lead" data-i18n="physics.lead">Una garra 3D que se balancea por la inercia y peluches que se mueven según su centro de gravedad. Empieza en Corea y recorre una vuelta al mundo de 8 países: 20 niveles en cada uno, 160 en total.</p>
+        <p class="red-lead" data-i18n="physics.lead">Una garra 3D que se balancea por la inercia y peluches que se mueven según su centro de gravedad. Empieza en Corea y recorre una vuelta al mundo de 11 países: 190 niveles en total.</p>
         <p class="red-note" data-i18n="physics.gimmick">Cada país se juega distinto. Japón tiene rampas y escaleras; Francia, estanterías, cajones y pirámides; EE. UU., rampas y peluches que ruedan; Brasil, un suelo que vibra al ritmo; Australia, plataformas de rebote; Nueva Zelanda, un viento que solo mueve la garra; Canadá, un suelo helado.</p>
         <div class="red-specs">
           <div class="spec-cell reveal">
-            <strong data-i18n="physics.spec1t">48 peluches de 8 países</strong>
+            <strong data-i18n="physics.spec1t">66 peluches de 11 países</strong>
             <span data-i18n="physics.spec1d">6 peluches por país, con máquinas temáticas y peluches jefe</span>
           </div>
           <div class="spec-cell reveal">
-            <strong data-i18n="physics.spec2t">160 niveles en 8 países</strong>
-            <span data-i18n="physics.spec2d">20 niveles y un mecanismo distinto en cada país</span>
+            <strong data-i18n="physics.spec2t">190 niveles en 11 países</strong>
+            <span data-i18n="physics.spec2d">10–20 niveles y un mecanismo distinto en cada país</span>
           </div>
           <div class="spec-cell reveal">
             <strong data-i18n="physics.spec3t">Disponible en 146 países</strong>
@@ -1055,8 +1088,8 @@
           </div>
           <div class="news-body">
             <span class="news-meta">2026. 11. 16</span>
-            <h3 class="news-head" data-i18n="news.8.head">Una gira mundial por 8 países en el mapa del mundo</h3>
-            <p class="news-txt" data-i18n="news.8.text">Desde Corea, pasando por Japón, Francia, EE. UU., Brasil, Australia, Nueva Zelanda y Canadá: 20 niveles por país unidos en un solo camino.</p>
+            <h3 class="news-head" data-i18n="news.8.head">Una gira mundial por 11 países en el mapa del mundo</h3>
+            <p class="news-txt" data-i18n="news.8.text">Desde Corea, pasando por Japón, Francia, EE. UU., Brasil, Australia, Nueva Zelanda, Canadá, México, Indonesia y Filipinas: 11 países unidos en un solo camino.</p>
           </div>
         </a>
         <a class="news-card reveal" href="#collection">
@@ -1066,8 +1099,8 @@
           </div>
           <div class="news-body">
             <span class="news-meta" data-i18n="news.9.meta">Siempre activo</span>
-            <h3 class="news-head" data-i18n="news.9.head">Colección de 48 peluches de 8 países</h3>
-            <p class="news-txt" data-i18n="news.9.text">Seis peluches por país, 48 en total: completa la colección de 8 países. Los peluches que consigas se pueden volver a ver en la colección de cada país.</p>
+            <h3 class="news-head" data-i18n="news.9.head">Colección de 66 peluches de 11 países</h3>
+            <p class="news-txt" data-i18n="news.9.text">Seis peluches por país, 66 en total: completa la colección de 11 países. Los peluches que consigas se pueden volver a ver en la colección de cada país.</p>
           </div>
         </a>
       </div>
@@ -1077,26 +1110,30 @@
   <section class="sec-dark" id="collection">
     <div class="wrap">
       <p class="red-kicker" style="color:var(--gold)" data-i18n="coll.kicker">COLECCIÓN</p>
-      <h2 class="cream-title reveal" style="color:#FFF7EC" data-i18n="coll.title">48 peluches en 8 países</h2>
+      <h2 class="cream-title reveal" style="color:#FFF7EC" data-i18n="coll.title">66 peluches en 11 países</h2>
       <div class="tabs reveal" id="doll-tabs">
-        <button class="tab-btn is-active" data-tab="all" type="button" data-name="Todos" data-stages="160 niveles en 8 países" data-doll="6 peluches por país, 48 en total" data-boss="Último nivel de cada país" data-desc="Ocho países — Corea, Japón, Francia, EE. UU., Brasil, Australia, Nueva Zelanda y Canadá — con 6 peluches cada uno, 48 en total. Las tarjetas de abajo muestran 6 de ellos."tab.all" data-i18n-data-name="tab.all.name" data-i18n-data-stages="tab.all.stages" data-i18n-data-doll="tab.all.doll" data-i18n-data-boss="tab.all.boss" data-i18n-data-desc="tab.all.desc">전체 대표</button>
-        <button class="tab-btn" data-tab="korea" type="button" data-name="Corea" data-stages="20 niveles · 1-1 a 1-20" data-doll="Oso Mongle · Songpyeon Blandito · Conejo Luna · Urraca Kkabong · Llavero Bolsa de la Suerte · Jefe Tigre Urraca" data-boss="1-20 Gran Tigre Urraca" data-desc="El primer país abierto. Ideal para aprender el manejo básico de la garra."tab.korea" data-i18n-data-name="tab.korea.name" data-i18n-data-stages="tab.korea.stages" data-i18n-data-doll="tab.korea.doll" data-i18n-data-boss="tab.korea.boss" data-i18n-data-desc="tab.korea.desc">한국</button>
-        <button class="tab-btn" data-tab="japan" type="button" data-name="Japón" data-stages="20 niveles · 2-1 a 2-20" data-doll="Mochi Mong · Daruma Tentetieso · Coco la Zorra · Ponta el Tanuki · Carpa Koi · Jefe Gato Dorado de la Suerte" data-boss="2-20 Gran Gato Dorado de la Suerte" data-desc="Una máquina con rampas y escaleras. El jefe final es el legendario Gran Gato Dorado de la Suerte."tab.japan" data-i18n-data-name="tab.japan.name" data-i18n-data-stages="tab.japan.stages" data-i18n-data-doll="tab.japan.doll" data-i18n-data-boss="tab.japan.boss" data-i18n-data-desc="tab.japan.desc">일본</button>
-        <button class="tab-btn" data-tab="france" type="button" data-name="Francia" data-stages="20 niveles · 3-1 a 3-20" data-doll="Llavero Macaron · Cojín Cruasán · Muñeco Baguette · Bulldog Francés · Gallo con Boina · Gran Torre Macaron" data-boss="3-20 Gran Torre Macaron" data-desc="Estanterías, cajones y pirámides esconden los peluches. Supera Japón o usa un pase de desbloqueo de país para entrar."tab.france" data-i18n-data-name="tab.france.name" data-i18n-data-stages="tab.france.stages" data-i18n-data-doll="tab.france.doll" data-i18n-data-boss="tab.france.boss" data-i18n-data-desc="tab.france.desc">프랑스</button>
-        <button class="tab-btn" data-tab="usa" type="button" data-name="EE. UU." data-stages="20 niveles · 4-1 a 4-20" data-doll="Llavero Perrito Caliente · Cojín Cubo de Palomitas · Muñeco Bisonte · Pelota de Béisbol Blandita · Oso Astro · Jefe Águila Calva" data-boss="4-20 Gran Águila Calva" data-desc="Rampas y peluches que ruedan. Supera Francia o usa un pase de desbloqueo de país para entrar."tab.usa" data-i18n-data-name="tab.usa.name" data-i18n-data-stages="tab.usa.stages" data-i18n-data-doll="tab.usa.doll" data-i18n-data-boss="tab.usa.boss" data-i18n-data-desc="tab.usa.desc">미국</button>
-        <button class="tab-btn" data-tab="brazil" type="button" data-name="Brasil" data-stages="20 niveles · 5-1 a 5-20" data-doll="Llavero Balón de Fútbol · Cojín Piña · Tucán Tropical · Muñeco Perezoso · Muñeco Capibara · Loro de Plumas de Fiesta" data-boss="5-20 Gran Loro de Plumas de Fiesta" data-desc="Un suelo que vibra al ritmo mueve los peluches en cada pulso. Supera EE. UU. o usa un pase de desbloqueo de país para entrar."tab.brazil" data-i18n-data-name="tab.brazil.name" data-i18n-data-stages="tab.brazil.stages" data-i18n-data-doll="tab.brazil.doll" data-i18n-data-boss="tab.brazil.boss" data-i18n-data-desc="tab.brazil.desc">브라질</button>
-        <button class="tab-btn" data-tab="australia" type="button" data-name="Australia" data-stages="20 niveles · 6-1 a 6-20" data-doll="Muñeco Koala · Muñeco Wombat · Muñeco Quokka · Muñeco Cucaburra · Muñeco Ornitorrinco · Canguro con su Cría" data-boss="6-20 Gran Canguro con su Cría" data-desc="Las plataformas de rebote hacen saltar a los peluches del suelo al ritmo. Supera Brasil o usa un pase de desbloqueo de país para entrar."tab.australia" data-i18n-data-name="tab.australia.name" data-i18n-data-stages="tab.australia.stages" data-i18n-data-doll="tab.australia.doll" data-i18n-data-boss="tab.australia.boss" data-i18n-data-desc="tab.australia.desc">호주</button>
-        <button class="tab-btn" data-tab="newzealand" type="button" data-name="Nueva Zelanda" data-stages="20 niveles · 7-1 a 7-20" data-doll="Cojín Kiwi · Oveja Esponjosa · Pingüinito · Muñeco Tuatara · Muñeco Kakapo · Kiwi" data-boss="7-20 Gran Kiwi" data-desc="Un viento que solo mueve la garra hace que la puntería se desvíe. Supera Australia o usa un pase de desbloqueo de país para entrar."tab.newzealand" data-i18n-data-name="tab.newzealand.name" data-i18n-data-stages="tab.newzealand.stages" data-i18n-data-doll="tab.newzealand.doll" data-i18n-data-boss="tab.newzealand.boss" data-i18n-data-desc="tab.newzealand.desc">뉴질랜드</button>
-        <button class="tab-btn" data-tab="canada" type="button" data-name="Canadá" data-stages="20 niveles · 8-1 a 8-20" data-doll="Muñeco Carbonero · Cojín Taza de Poutine · Llavero Botella de Sirope de Arce · Muñeco Alce · Muñeco Oso Polar · Jefe Castor de Troncos" data-boss="8-20 Gran Castor de Troncos" data-desc="El suelo helado hace que los peluches resbalen. Supera Nueva Zelanda o usa un pase de desbloqueo de país para entrar."tab.canada" data-i18n-data-name="tab.canada.name" data-i18n-data-stages="tab.canada.stages" data-i18n-data-doll="tab.canada.doll" data-i18n-data-boss="tab.canada.boss" data-i18n-data-desc="tab.canada.desc">캐나다</button>
+        <button class="tab-btn is-active" data-tab="all" type="button" data-name="Todos" data-stages="190 niveles en 11 países" data-doll="6 peluches por país, 66 en total" data-boss="Último nivel de cada país" data-desc="Once países — Corea, Japón, Francia, EE. UU., Brasil, Australia, Nueva Zelanda, Canadá, México, Indonesia y Filipinas — con 6 peluches cada uno, 66 en total. Las tarjetas de abajo muestran 6 de ellos." data-i18n="tab.all" data-i18n-data-name="tab.all.name" data-i18n-data-stages="tab.all.stages" data-i18n-data-doll="tab.all.doll" data-i18n-data-boss="tab.all.boss" data-i18n-data-desc="tab.all.desc">Todos</button>
+        <button class="tab-btn" data-tab="korea" type="button" data-name="Corea" data-stages="20 niveles · 1-1 a 1-20" data-doll="Oso Mongle · Songpyeon Blandito · Conejo Luna · Urraca Kkabong · Llavero Bolsa de la Suerte · Jefe Tigre Urraca" data-boss="1-20 Gran Tigre Urraca" data-desc="El primer país abierto. Ideal para aprender el manejo básico de la garra." data-i18n="tab.korea" data-i18n-data-name="tab.korea.name" data-i18n-data-stages="tab.korea.stages" data-i18n-data-doll="tab.korea.doll" data-i18n-data-boss="tab.korea.boss" data-i18n-data-desc="tab.korea.desc">Corea</button>
+        <button class="tab-btn" data-tab="japan" type="button" data-name="Japón" data-stages="20 niveles · 2-1 a 2-20" data-doll="Mochi Mong · Daruma Tentetieso · Coco la Zorra · Ponta el Tanuki · Carpa Koi · Jefe Gato Dorado de la Suerte" data-boss="2-20 Gran Gato Dorado de la Suerte" data-desc="Una máquina con rampas y escaleras. El jefe final es el legendario Gran Gato Dorado de la Suerte." data-i18n="tab.japan" data-i18n-data-name="tab.japan.name" data-i18n-data-stages="tab.japan.stages" data-i18n-data-doll="tab.japan.doll" data-i18n-data-boss="tab.japan.boss" data-i18n-data-desc="tab.japan.desc">Japón</button>
+        <button class="tab-btn" data-tab="france" type="button" data-name="Francia" data-stages="20 niveles · 3-1 a 3-20" data-doll="Llavero Macaron · Cojín Cruasán · Muñeco Baguette · Bulldog Francés · Gallo con Boina · Gran Torre Macaron" data-boss="3-20 Gran Torre Macaron" data-desc="Estanterías, cajones y pirámides esconden los peluches. Supera Japón o usa un pase de desbloqueo de país para entrar." data-i18n="tab.france" data-i18n-data-name="tab.france.name" data-i18n-data-stages="tab.france.stages" data-i18n-data-doll="tab.france.doll" data-i18n-data-boss="tab.france.boss" data-i18n-data-desc="tab.france.desc">Francia</button>
+        <button class="tab-btn" data-tab="usa" type="button" data-name="EE. UU." data-stages="20 niveles · 4-1 a 4-20" data-doll="Llavero Perrito Caliente · Cojín Cubo de Palomitas · Muñeco Bisonte · Pelota de Béisbol Blandita · Oso Astro · Jefe Águila Calva" data-boss="4-20 Gran Águila Calva" data-desc="Rampas y peluches que ruedan. Supera Francia o usa un pase de desbloqueo de país para entrar." data-i18n="tab.usa" data-i18n-data-name="tab.usa.name" data-i18n-data-stages="tab.usa.stages" data-i18n-data-doll="tab.usa.doll" data-i18n-data-boss="tab.usa.boss" data-i18n-data-desc="tab.usa.desc">EE. UU.</button>
+        <button class="tab-btn" data-tab="brazil" type="button" data-name="Brasil" data-stages="20 niveles · 5-1 a 5-20" data-doll="Llavero Balón de Fútbol · Cojín Piña · Tucán Tropical · Muñeco Perezoso · Muñeco Capibara · Loro de Plumas de Fiesta" data-boss="5-20 Gran Loro de Plumas de Fiesta" data-desc="Un suelo que vibra al ritmo mueve los peluches en cada pulso. Supera EE. UU. o usa un pase de desbloqueo de país para entrar." data-i18n="tab.brazil" data-i18n-data-name="tab.brazil.name" data-i18n-data-stages="tab.brazil.stages" data-i18n-data-doll="tab.brazil.doll" data-i18n-data-boss="tab.brazil.boss" data-i18n-data-desc="tab.brazil.desc">Brasil</button>
+        <button class="tab-btn" data-tab="australia" type="button" data-name="Australia" data-stages="20 niveles · 6-1 a 6-20" data-doll="Muñeco Koala · Muñeco Wombat · Muñeco Quokka · Muñeco Cucaburra · Muñeco Ornitorrinco · Canguro con su Cría" data-boss="6-20 Gran Canguro con su Cría" data-desc="Las plataformas de rebote hacen saltar a los peluches del suelo al ritmo. Supera Brasil o usa un pase de desbloqueo de país para entrar." data-i18n="tab.australia" data-i18n-data-name="tab.australia.name" data-i18n-data-stages="tab.australia.stages" data-i18n-data-doll="tab.australia.doll" data-i18n-data-boss="tab.australia.boss" data-i18n-data-desc="tab.australia.desc">Australia</button>
+        <button class="tab-btn" data-tab="newzealand" type="button" data-name="Nueva Zelanda" data-stages="20 niveles · 7-1 a 7-20" data-doll="Cojín Kiwi · Oveja Esponjosa · Pingüinito · Muñeco Tuatara · Muñeco Kakapo · Kiwi" data-boss="7-20 Gran Kiwi" data-desc="Un viento que solo mueve la garra hace que la puntería se desvíe. Supera Australia o usa un pase de desbloqueo de país para entrar." data-i18n="tab.newzealand" data-i18n-data-name="tab.newzealand.name" data-i18n-data-stages="tab.newzealand.stages" data-i18n-data-doll="tab.newzealand.doll" data-i18n-data-boss="tab.newzealand.boss" data-i18n-data-desc="tab.newzealand.desc">Nueva Zelanda</button>
+        <button class="tab-btn" data-tab="canada" type="button" data-name="Canadá" data-stages="20 niveles · 8-1 a 8-20" data-doll="Muñeco Carbonero · Cojín Taza de Poutine · Llavero Botella de Sirope de Arce · Muñeco Alce · Muñeco Oso Polar · Jefe Castor de Troncos" data-boss="8-20 Gran Castor de Troncos" data-desc="El suelo helado hace que los peluches resbalen. Supera Nueva Zelanda o usa un pase de desbloqueo de país para entrar." data-i18n="tab.canada" data-i18n-data-name="tab.canada.name" data-i18n-data-stages="tab.canada.stages" data-i18n-data-doll="tab.canada.doll" data-i18n-data-boss="tab.canada.boss" data-i18n-data-desc="tab.canada.desc">Canadá</button>
+        <button class="tab-btn" data-tab="mexico" type="button" data-name="México" data-stages="10 niveles · 9-1 a 9-10" data-doll="Cojín de Aguacate · Muñeco Cactus · Muñeco Alebrije · Muñeco Ajolote · Caja Mariposa Monarca · Jefe Burro de Piñata" data-boss="9-Gran Burro de Piñata" data-desc="Una máquina de empuje (pusher). La placa empuja los peluches hasta caer. Supera Canadá o usa un pase de desbloqueo de país para entrar." data-i18n="tab.mexico" data-i18n-data-name="tab.mexico.name" data-i18n-data-stages="tab.mexico.stages" data-i18n-data-doll="tab.mexico.doll" data-i18n-data-boss="tab.mexico.boss" data-i18n-data-desc="tab.mexico.desc" data-pusher>México</button>
+        <button class="tab-btn" data-tab="indonesia" type="button" data-name="Indonesia" data-stages="10 niveles · 10-1 a 10-10" data-doll="Cojín Brocheta de Satay · Muñeco Orangután · Muñeco Elefante Batik · Figura Rinoceronte de Java · Caja Cálao · Jefe Dragón de Komodo" data-boss="10-Gran Dragón de Komodo" data-desc="Una máquina de empuje (pusher). Sincroniza tus intentos con la placa. Supera México o usa un pase de desbloqueo de país para entrar." data-i18n="tab.indonesia" data-i18n-data-name="tab.indonesia.name" data-i18n-data-stages="tab.indonesia.stages" data-i18n-data-doll="tab.indonesia.doll" data-i18n-data-boss="tab.indonesia.boss" data-i18n-data-desc="tab.indonesia.desc" data-pusher>Indonesia</button>
+        <button class="tab-btn" data-tab="philippines" type="button" data-name="Filipinas" data-stages="10 niveles · 11-1 a 11-10" data-doll="Cojín Taza de Halo-halo · Muñeco Mango · Muñeco Tarsero · Figura Carabao · Caja Jeepney · Jefe Águila Filipina" data-boss="11-Gran Águila Filipina" data-desc="Una máquina de empuje (pusher). La placa empuja los peluches hasta caer. Supera Indonesia o usa un pase de desbloqueo de país para entrar." data-i18n="tab.philippines" data-i18n-data-name="tab.philippines.name" data-i18n-data-stages="tab.philippines.stages" data-i18n-data-doll="tab.philippines.doll" data-i18n-data-boss="tab.philippines.boss" data-i18n-data-desc="tab.philippines.desc" data-pusher>Filipinas</button>
       </div>
       <div class="country-banner reveal">
         <div class="cb-top">
           <span class="cb-name" id="cb-name">Todos</span>
-          <span class="cb-desc" id="cb-desc">Ocho países — Corea, Japón, Francia, EE. UU., Brasil, Australia, Nueva Zelanda y Canadá — con 6 peluches cada uno, 48 en total. Las tarjetas de abajo muestran 6 de ellos.</span>
+          <span class="cb-pusher" id="cb-pusher" hidden>푸셔</span>
+          <span class="cb-desc" id="cb-desc">Once países — Corea, Japón, Francia, EE. UU., Brasil, Australia, Nueva Zelanda, Canadá, México, Indonesia y Filipinas — con 6 peluches cada uno, 66 en total. Las tarjetas de abajo muestran 6 de ellos.</span>
         </div>
         <dl class="cb-facts">
-          <div><dt data-i18n="cb.stages">Niveles</dt><dd id="cb-stages">160 niveles en 8 países</dd></div>
-          <div><dt data-i18n="cb.doll">Peluches destacados</dt><dd id="cb-doll">6 peluches por país, 48 en total</dd></div>
+          <div><dt data-i18n="cb.stages">Niveles</dt><dd id="cb-stages">190 niveles en 11 países</dd></div>
+          <div><dt data-i18n="cb.doll">Peluches destacados</dt><dd id="cb-doll">6 peluches por país, 66 en total</dd></div>
           <div><dt data-i18n="cb.boss">Jefe</dt><dd id="cb-boss">Último nivel de cada país</dd></div>
         </dl>
       </div>
@@ -1108,7 +1145,7 @@
     <div class="wrap">
       <p class="start-kicker" data-i18n="start.kicker">JUEGA YA</p>
       <h2 class="start-title reveal" data-i18n="start.title">Empieza ahora</h2>
-      <p class="start-sub" data-i18n="start.sub">Descárgalo gratis en el App Store y Google Play y completa la colección de 48 peluches de 8 países.</p>
+      <p class="start-sub" data-i18n="start.sub">Descárgalo gratis en el App Store y Google Play y completa la colección de 66 peluches de 11 países.</p>
       <div class="start-actions reveal">
         <div class="start-store">
           <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_es" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="Descargar en la App Store" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
@@ -1119,12 +1156,12 @@
           <p><strong data-i18n="start.qrTitle">Escanea con la cámara del móvil para descargar</strong><span data-i18n="start.qrDesc">Al escanear el código irás directo al App Store o Google Play de tu móvil.</span></p>
         </div>
       </div>
-    </div>
       <div class="start-bh reveal">
         <p data-i18n="start.bh">Boomhill Village — ya en iOS</p>
-        <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="Descargar en la App Store" data-i18n-alt="img.appstore" width="130" height="40" loading="lazy"></a>
+        <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="Descargar en la App Store" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
         <span class="badge-soon" data-i18n="products.bh.android">Android próximamente</span>
       </div>
+    </div>
   </section>
 </main>
 
@@ -1166,10 +1203,10 @@
   </div>
 </footer>
 
-<script src="/assets/i18n-dict-a.js?v=20261211b" defer></script>
-<script src="/assets/i18n-dict-b.js?v=20261211b" defer></script>
-<script src="/assets/i18n.js?v=20261115i" defer></script>
 <script src="/pv-site/assets/portal.js?v=20261211d" defer></script>
+<script src="/assets/i18n-dict-a.js?v=20261211c" defer></script>
+<script src="/assets/i18n-dict-b.js?v=20261211c" defer></script>
+<script src="/assets/i18n.js?v=20261115i" defer></script>
 <script>
   (function () {
     'use strict';
@@ -1197,7 +1234,7 @@
 
     /* ---------- 인형 도감: 실제 게임 데이터(repos/onemoregrab-game/game/src) ----------
        이름·등급·보스 이름은 products_*.js(한국은 products.js), 인형이 처음 목표로 나오는
-       스테이지는 stages/*.js 의 quest/goals 에서 확인한 값. 보스는 마지막 스테이지(20) 표기. */
+       스테이지는 stages/*.js 의 quest/goals 에서 확인한 값. 보스는 마지막 스테이지(기존 20 / 신규 10) 표기. 밀판(푸셔) 3개국은 stages/*.js 에 인형별 첫 등장 스테이지가 없어(매 스테이지 6종 전부 등장) 등급 순서대로 1·2·3·4·7·보스 스테이지를 표기. */
     var GRADE = { 1: '★ 일반', 2: '★★ 레어', 3: '★★★ 에픽', 4: '★★★★ 전설' };
     var COUNTRY = {
       korea: {
@@ -1303,6 +1340,45 @@
           { id: 'polarbear', name: '북극곰 인형', grade: 3, stage: '8-11' },
           { id: 'logbeaver', name: '대왕 통나무 비버', grade: 4, stage: '8-20 보스', boss: true }
         ]
+      },
+      mexico: {
+        name: '멕시코', prefix: '9',
+        desc: '밀판(푸셔) 기계예요. 밀판이 인형을 밀어 떨어뜨려요. 캐나다를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '9-10 대왕 피냐타 당나귀',
+        dolls: [
+          { id: 'avocado', name: '아보카도 쿠션', grade: 1, stage: '9-1' },
+          { id: 'cactus', name: '선인장 인형', grade: 1, stage: '9-2' },
+          { id: 'alebrije', name: '알레브리헤 인형', grade: 2, stage: '9-3' },
+          { id: 'axolotl', name: '아홀로틀 인형', grade: 2, stage: '9-4' },
+          { id: 'monarch', name: '모나크 나비 박스', grade: 3, stage: '9-7' },
+          { id: 'pinata', name: '대왕 피냐타 당나귀', grade: 4, stage: '9-10 보스', boss: true }
+        ]
+      },
+      indonesia: {
+        name: '인도네시아', prefix: '10',
+        desc: '밀판(푸셔) 기계예요. 밀판 주기에 맞춰 인형을 떨어뜨려요. 멕시코를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '10-10 대왕 코모도 용',
+        dolls: [
+          { id: 'sate', name: '사테 꼬치 쿠션', grade: 1, stage: '10-1' },
+          { id: 'orangutan', name: '오랑우탄 인형', grade: 1, stage: '10-2' },
+          { id: 'elephant', name: '바틱 코끼리 인형', grade: 2, stage: '10-3' },
+          { id: 'rhino', name: '자바 코뿔소 피규어', grade: 2, stage: '10-4' },
+          { id: 'hornbill', name: '코뿔새 박스', grade: 3, stage: '10-7' },
+          { id: 'komodo', name: '대왕 코모도 용', grade: 4, stage: '10-10 보스', boss: true }
+        ]
+      },
+      philippines: {
+        name: '필리핀', prefix: '11',
+        desc: '밀판(푸셔) 기계예요. 밀판이 인형을 밀어 떨어뜨려요. 인도네시아를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '11-10 대왕 필리핀 독수리',
+        dolls: [
+          { id: 'halohalo', name: '할로할로 컵 쿠션', grade: 1, stage: '11-1' },
+          { id: 'mango', name: '망고 인형', grade: 1, stage: '11-2' },
+          { id: 'tarsier', name: '타르시어 인형', grade: 2, stage: '11-3' },
+          { id: 'carabao', name: '카라바오 피규어', grade: 2, stage: '11-4' },
+          { id: 'jeepney', name: '지프니 박스', grade: 3, stage: '11-7' },
+          { id: 'eagle_ph', name: '대왕 필리핀 독수리', grade: 4, stage: '11-10 보스', boss: true }
+        ]
       }
     };
 
@@ -1336,6 +1412,7 @@
     var fStages = document.getElementById('cb-stages');
     var fDoll = document.getElementById('cb-doll');
     var fBoss = document.getElementById('cb-boss');
+    var fPusher = document.getElementById('cb-pusher');
 
     var DICT = window.OMG_I18N_DICT || {};
     function dictLang() {
@@ -1386,6 +1463,7 @@
       fStages.textContent = btn.getAttribute('data-stages') || '';
       fDoll.textContent = btn.getAttribute('data-doll') || '';
       fBoss.textContent = btn.getAttribute('data-boss') || '';
+      if (fPusher) { var isPusher = btn.hasAttribute('data-pusher'); fPusher.hidden = !isPusher; if (isPusher) fPusher.textContent = tr('pusher.label', '푸셔'); }
       grid.innerHTML = cards.map(card).join('');
     }
 
