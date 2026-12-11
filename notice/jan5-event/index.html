@@ -35,13 +35,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="/pv-site/assets/portal.css?v=20261211e">
 <style>
-.article { max-width: 760px; }
+.article { max-width: 760px; margin: 0 auto; }
 .article-lead { font-size: 17px; font-weight: 600; line-height: 1.7; color: #FFF7EC; margin: 0 0 22px; }
 .article h2 { margin: 34px 0 12px; font-size: 22px; font-weight: 900; line-height: 1.35; letter-spacing: -0.02em; color: #FFF7EC; }
 .article p { margin: 0 0 14px; font-size: 15.5px; line-height: 1.75; color: rgba(255,247,236,0.92); }
 .article figure { margin: 22px 0; }
-.article figure img { width: 100%; border: 1px solid rgba(255,247,236,0.13); border-radius: 2px; }
-.article figcaption { margin-top: 8px; font-size: 13px; line-height: 1.6; color: #B9B0D6; }
+.article figure img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,247,236,0.13); border-radius: 12px; }
+.article figcaption { margin-top: 8px; font-size: 13px; line-height: 1.6; color: #B9B0D6; text-align: center; }
 .article-note { font-size: 13px !important; color: #B9B0D6 !important; border-top: 1px solid rgba(255,247,236,0.13); padding-top: 14px; }
 .article-back { margin-top: 34px; padding-top: 18px; border-top: 1px solid rgba(255,247,236,0.13); }
 .article-back a { font-size: 15px; font-weight: 800; color: #FF8FB8; }
@@ -52,6 +52,24 @@
 .doc-links li { margin: 6px 0; font-size: 15px; }
 .doc-links a { color: #FF8FB8; font-weight: 700; }
 .doc-links a:hover { color: #FFC53D; }
+
+.article-nav { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,247,236,0.13); }
+.article-nav-row { display: flex; gap: 12px; }
+.article-nav-link { flex: 1; display: block; padding: 14px 16px; background: rgba(255,247,236,0.055); border: 1px solid rgba(255,247,236,0.13); border-radius: 12px; text-decoration: none; }
+.article-nav-link:hover { border-color: rgba(255,143,184,0.55); }
+.article-nav-next { text-align: right; }
+.article-nav-label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; color: #B9B0D6; }
+.article-nav-title { display: block; font-size: 15px; font-weight: 800; line-height: 1.5; color: #FFF7EC; }
+.article-nav-disabled { cursor: default; }
+.article-nav-disabled:hover { border-color: rgba(255,247,236,0.13); }
+.article-nav-disabled .article-nav-title { color: #7E74A3; font-weight: 600; }
+.article-more h2 { margin: 28px 0 10px; font-size: 17px; }
+.article-more ul { margin: 0; padding: 0; list-style: none; }
+.article-more li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,247,236,0.08); font-size: 14.5px; line-height: 1.55; }
+.article-more li a { color: #FFF7EC; font-weight: 700; text-decoration: none; }
+.article-more li a:hover { color: #FFC53D; }
+.article-more li time { flex-shrink: 0; font-size: 12.5px; color: #B9B0D6; }
+@media (max-width: 640px) { .article-nav-row { flex-direction: column; } .article-nav-next { text-align: left; } .article-more li { flex-direction: column; gap: 2px; } }
 </style>
 
 </head>
@@ -128,7 +146,24 @@
       <h2>지금 바로 접속하세요</h2>
       <p>1월 5일까지, 시간이 얼마 남지 않았어요. 아직 접속하지 않았다면 오늘 바로 게임에 들어와 보세요. 크리스마스 시즌 한정 아이템은 이 기간에만 받을 수 있어요.</p>
       <p>한 판 더! 인형뽑기는 로그인 없이 설치하면 바로 플레이할 수 있어요. App Store와 Google Play에서 지금 바로 받을 수 있어요. 겨울 테마의 게임 안에서 한정 아이템과 함께 즐거운 연말을 보내세요.</p>
-      <p class="article-back"><a href="/notice/">목록으로 &rarr;</a></p>
+      <nav class="article-nav" aria-label="다른 공지">
+        <div class="article-nav-row">
+          <span class="article-nav-link article-nav-prev article-nav-disabled"><span class="article-nav-label">&larr; 이전 글</span><span class="article-nav-title">이전 글이 없습니다</span></span>
+          <a class="article-nav-link article-nav-next" href="/notice/boomhill-launch/?lang=ko"><span class="article-nav-label">다음 글 &rarr;</span><span class="article-nav-title">붐힐마을 인형뽑기 iPhone 출시</span></a>
+        </div>
+        <div class="article-more">
+          <h2>다른 공지</h2>
+          <ul>
+            <li><a href="/notice/boomhill-launch/?lang=ko">붐힐마을 인형뽑기 iPhone 출시</a><time datetime="2026-12-08">2026-12-08</time></li>
+            <li><a href="/notice/v105/?lang=ko">v1.0.5 업데이트 배포 완료</a><time datetime="2026-11-18">2026-11-18</time></li>
+            <li><a href="/notice/terms/?lang=ko">이용약관·환불정책·개인정보처리방침 개정 안내 (시행일 2026년 11월 26일)</a><time datetime="2026-11-18">2026-11-18</time></li>
+            <li><a href="/notice/worldtour/?lang=ko">v1.0.1 업데이트 배포 완료와 글로벌 월드투어 안내</a><time datetime="2026-11-15">2026-11-15</time></li>
+            <li><a href="/notice/trophy/?lang=ko">트로피 진열장과 트로피 모으기 안내</a><time datetime="2026-11-14">2026-11-14</time></li>
+            <li><a href="/notice/launch/?lang=ko">양대 마켓 146개국 정식 출시 완료</a><time datetime="2026-11-13">2026-11-13</time></li>
+          </ul>
+        </div>
+        <p class="article-back"><a href="/notice/?lang=ko">목록으로 &rarr;</a></p>
+      </nav>
       </div>
       <div class="article-lang-en" hidden>
       <p class="article-lead">Log in by January 5 and you&#x27;ll receive limited Christmas-season items. Check in every day so you don&#x27;t miss out.</p>
@@ -143,7 +178,24 @@
       <h2>Log in now</h2>
       <p>January 5 is coming up fast, so if you haven&#x27;t logged in yet, today is the day. These limited Christmas-season items are only available during this period.</p>
       <p>One More Grab needs no login — install it and play right away. It&#x27;s available now on the App Store and Google Play. Enjoy the winter-themed game, grab your limited items, and have a happy holiday season.</p>
-      <p class="article-back"><a href="/notice/">Back to notices &rarr;</a></p>
+      <nav class="article-nav" aria-label="More notices">
+        <div class="article-nav-row">
+          <span class="article-nav-link article-nav-prev article-nav-disabled"><span class="article-nav-label">&larr; Newer notice</span><span class="article-nav-title">No newer notice</span></span>
+          <a class="article-nav-link article-nav-next" href="/notice/boomhill-launch/?lang=en"><span class="article-nav-label">Older notice &rarr;</span><span class="article-nav-title">Boomhill Village claw game is live on iPhone</span></a>
+        </div>
+        <div class="article-more">
+          <h2>More notices</h2>
+          <ul>
+            <li><a href="/notice/boomhill-launch/?lang=en">Boomhill Village claw game is live on iPhone</a><time datetime="2026-12-08">2026-12-08</time></li>
+            <li><a href="/notice/v105/?lang=en">v1.0.5 update is live</a><time datetime="2026-11-18">2026-11-18</time></li>
+            <li><a href="/notice/terms/?lang=en">Terms, refund policy and privacy policy revision (effective Nov 26, 2026)</a><time datetime="2026-11-18">2026-11-18</time></li>
+            <li><a href="/notice/worldtour/?lang=en">v1.0.1 update is live and the world tour</a><time datetime="2026-11-15">2026-11-15</time></li>
+            <li><a href="/notice/trophy/?lang=en">The trophy hall and how trophies add up</a><time datetime="2026-11-14">2026-11-14</time></li>
+            <li><a href="/notice/launch/?lang=en">Launched in 146 countries</a><time datetime="2026-11-13">2026-11-13</time></li>
+          </ul>
+        </div>
+        <p class="article-back"><a href="/notice/?lang=en">Back to notices &rarr;</a></p>
+      </nav>
       </div>
     </article>
     <script>(function(){function show(){var l=(document.documentElement.lang||'ko').toLowerCase();var en=l.indexOf('en')===0;var q=function(s){return document.querySelectorAll(s)};q('.article-lang-ko').forEach(function(el){el.hidden=en});q('.article-lang-en').forEach(function(el){el.hidden=!en});q('.article-title-ko').forEach(function(el){el.hidden=en});q('.article-title-en').forEach(function(el){el.hidden=!en})}show();document.addEventListener('omg:langchange',show)})()</script>
