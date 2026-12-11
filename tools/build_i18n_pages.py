@@ -308,6 +308,30 @@ def rewrite_stores(src, lang):
     return src
 
 
+# 언어별 공식 스토어 배지 이미지(새 파일, pv-site/assets/img/).
+# Apple: en·ja만 공식 현지화 SVG를 받았고(es·pt·ar·zh-TW는 Marketing Tools 생성기/
+# 336MB 패키지가 필요해 브라우저 작업으로 받아야 함) 그 외 언어는 한국어 배지를 유지한다.
+# Google Play: 6개 언어 모두 play.google.com 공식 현지화 PNG를 받았다.
+APPLE_BADGE = {'en': 'app-store-badge-en.svg', 'ja': 'app-store-badge-ja.svg'}
+APPLE_BADGE_W = {'en': '144', 'ja': '131'}
+PLAY_BADGE = {'en': 'en', 'ja': 'ja', 'zh-TW': 'zh-tw',
+              'es': 'es', 'pt': 'pt', 'ar': 'ar'}
+
+
+def rewrite_badges(src, lang):
+    """홈 언어 페이지의 스토어 배지 이미지를 그 언어 공식 배지로 바꾼다(링크는 그대로)."""
+    if lang in APPLE_BADGE:
+        src = re.sub(r'/pv-site/assets/img/app-store-badge-ko\.svg',
+                     '/pv-site/assets/img/%s' % APPLE_BADGE[lang], src)
+        src = re.sub(r'(<img src="/pv-site/assets/img/%s"[^>]*?)width="156"'
+                     % re.escape(APPLE_BADGE[lang]),
+                     lambda m: m.group(1) + 'width="%s"' % APPLE_BADGE_W[lang], src)
+    if lang in PLAY_BADGE:
+        src = re.sub(r'/pv-site/assets/img/google-play-badge-ko\.png(?:\?v=[0-9a-z]+)?',
+                     '/pv-site/assets/img/google-play-badge-%s.png' % PLAY_BADGE[lang], src)
+    return src
+
+
 def set_head(src, lang, path, html_lang, og_locale, table, fallback):
     title = table.get('meta.home.title') or fallback.get('meta.home.title')
     desc = table.get('meta.home.desc') or fallback.get('meta.home.desc')
@@ -423,6 +447,7 @@ def build():
         src = render_body(src, table, fallback)
         src = set_country_banner(src, table, fallback)
         src = rewrite_stores(src, lang)
+        src = rewrite_badges(src, lang)
         results[path] = src
     return results
 
