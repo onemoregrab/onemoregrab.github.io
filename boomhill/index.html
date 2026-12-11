@@ -17,52 +17,60 @@
 <meta name="twitter:title" content="한 판 더! 붐힐마을 인형뽑기 — NJ Studio">
 <meta name="twitter:description" content="붐힐마을이 인형뽑기 기계 안으로 들어왔어요. 다오·배찌 등 12종 인형과 5개 지역을 즐기는 3D 물리 인형뽑기.">
 <meta name="twitter:image" content="https://onemoregrab.com/pv-site/assets/img/boomhill-feature-1024x500.jpg">
-<meta name="theme-color" content="#2f7bff">
+<meta name="theme-color" content="#0D1321">
 <link rel="icon" type="image/png" href="../pv-site/assets/img/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="../pv-site/assets/portal.css?v=20261211a">
 <style>
-  :root { --ink:#12306b; --blue:#2f7bff; --bg:#e6f1ff; --card:#fff; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; line-height:1.75; -webkit-text-size-adjust:100%; }
-  .bh-hero { background:linear-gradient(#4a93ff,#2f7bff); color:#fff; padding:44px 20px 36px; text-align:center; }
-  .bh-hero h1 { margin:0 0 8px; font-size:1.8rem; line-height:1.3; }
-  .bh-hero p { margin:0; opacity:.95; }
-  .back { display:inline-block; margin-bottom:16px; font-size:.8rem; font-weight:700; color:#eaf3ff; opacity:.9; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.45); }
-  .back:hover { opacity:1; }
-  main { max-width:760px; margin:0 auto; padding:20px 16px 40px; }
-  section { background:var(--card); border:3px solid var(--ink); border-radius:20px; padding:18px 20px 10px; margin:16px 0; }
-  h2 { font-size:1.15rem; margin:0 0 8px; }
-  ul { padding-left:1.2em; margin:6px 0 12px; }
-  a { color:#1f5fd6; }
-  .pill { display:inline-block; background:#ffd24a; color:#5a3b00; border:2px solid #b45a00; border-radius:999px; padding:4px 16px; font-weight:700; margin-top:14px; }
-  .store-badge { display:inline-block; margin-top:18px; line-height:0; }
-  .store-badge img { height:44px; width:auto; display:block; }
-  .store-note { margin:8px 0 0; font-size:.78rem; color:#3d5a8f; }
-  .keyart { margin:16px 0 0; padding:0; border:0; background:transparent; }
-  .keyart img { width:100%; border:3px solid var(--ink); border-radius:20px; display:block; }
-  .keyart figcaption { margin-top:8px; text-align:center; font-size:.8rem; color:#4a608f; }
-  .areas { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin:10px 0 14px; }
-  .area { padding:12px 6px; background:#e6f1ff; border:2px solid var(--ink); border-radius:14px; text-align:center; font-weight:800; font-size:.92rem; line-height:1.4; }
-  .area-num { display:block; font-size:.72rem; color:#4a608f; font-weight:700; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; }
-  .chips span { padding:5px 13px; background:#fff7d6; border:2px solid #b45a00; border-radius:999px; font-weight:700; font-size:.88rem; color:#5a3b00; }
-  .boss { margin:4px 0 14px; padding:10px 14px; background:#12306b; border-radius:12px; color:#fff; font-weight:700; font-size:.92rem; }
-  .boss b { color:#ffd24a; }
-  .shots { display:flex; gap:12px; overflow-x:auto; padding:4px 2px 12px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
-  .shots img { width:180px; flex:0 0 auto; border:3px solid var(--ink); border-radius:16px; display:block; scroll-snap-align:start; }
-  .shots-hint { margin:0 0 12px; font-size:.78rem; color:#4a608f; }
-  .qr-row { display:flex; flex-wrap:wrap; align-items:center; gap:16px; margin-top:16px; }
-  .qr-row img { width:96px; height:96px; }
-  .qr-row p { margin:0; font-size:.85rem; line-height:1.7; color:#3d5a8f; }
-  .qr-row p strong { display:block; color:var(--ink); }
-  .links a { display:inline-block; margin:2px 10px 2px 0; }
-  .nx { text-align:center; margin:22px 0 8px; font-size:.85rem; color:#4a608f; }
-  .nx img { width:100%; max-width:360px; border-radius:8px; display:block; margin:0 auto 8px; }
-  footer { max-width:760px; margin:0 auto; padding:0 16px 36px; font-size:.82rem; color:#4a608f; }
-  @media (max-width: 600px) {
-    .areas { grid-template-columns:repeat(2, 1fr); }
-    .bh-hero h1 { font-size:1.5rem; }
+  body { margin: 0; background: var(--cream-bg); color: var(--ink-dark); font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height: 1.7; -webkit-text-size-adjust: 100%; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  /* 히어로와 섹션은 /game/ 상세 페이지와 같은 패턴: 네이비 히어로 + 크림 본문 */
+  .game-hero { background: var(--navy-bg); color: #F7F7F5; padding: 56px 0 64px; text-align: center; }
+  .game-hero .hero-banner { max-width: 880px; margin: 0 auto 28px; padding: 0 20px; }
+  .game-hero .hero-banner img { width: 100%; border-radius: 12px; display: block; }
+  .game-kicker { margin: 0 0 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.16em; color: var(--gold); }
+  .game-hero h1 { margin: 0; font-size: clamp(32px, 5vw, 48px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
+  .game-hero .game-sub { margin: 14px auto 0; max-width: 34em; font-size: 15.5px; line-height: 1.7; color: #D1D5DB; }
+  .game-badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 26px; }
+  .game-badges a { display: inline-block; line-height: 0; }
+  .game-badges img { height: 44px; width: auto; display: block; }
+  .game-meta { margin: 18px 0 0; font-size: 13px; font-weight: 700; color: #9CA3AF; }
+  .btn-grad { display: inline-flex; align-items: center; justify-content: center; min-width: 230px; height: 50px; padding: 0 32px; background: linear-gradient(92deg, #FF8FB8, #FFC53D); color: #33160A; border-radius: 999px; font-size: 14.5px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 26px rgba(255, 120, 150, 0.35); transition: transform 0.18s, box-shadow 0.18s; }
+  .btn-grad:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(255, 120, 150, 0.45); }
+  .game-sec { padding: 64px 0; }
+  .game-sec.alt { background: #fff; }
+  .game-sec h2 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; }
+  .game-sec .lead { margin: 0; max-width: 46em; font-size: 15px; line-height: 1.7; color: var(--ink-muted); }
+  .game-sec .note { margin: 14px 0 0; max-width: 46em; font-size: 14px; line-height: 1.7; color: var(--ink-muted); }
+  .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+  .spec-cell { padding: 18px; border: 1px solid var(--cream-line); background: #F7F8FA; border-radius: 8px; }
+  .spec-cell strong { display: block; font-size: 16px; font-weight: 900; line-height: 1.4; }
+  .spec-cell span { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--ink-muted); }
+  .area-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 28px; }
+  .area-cell { padding: 18px 12px; border: 1px solid var(--cream-line); background: #F7F8FA; border-radius: 8px; text-align: center; }
+  .area-cell .area-num { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--accent-main); }
+  .area-cell strong { display: block; margin-top: 4px; font-size: 16px; font-weight: 900; line-height: 1.4; }
+  .char-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .char-chips span { padding: 8px 16px; border: 1px solid var(--cream-line); background: #fff; border-radius: 999px; font-size: 13.5px; font-weight: 800; }
+  .boss-callout { margin-top: 28px; padding: 18px 20px; background: var(--navy-bg); border-radius: 8px; color: #F7F7F5; font-weight: 700; font-size: 15px; }
+  .boss-callout b { color: var(--gold); }
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 12px; margin-top: 28px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+  .shots img { width: 180px; flex: 0 0 auto; border: 1px solid var(--cream-line); border-radius: 12px; display: block; scroll-snap-align: start; }
+  .shots-hint { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+  .qr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 28px; }
+  .qr-row img { width: 96px; height: 96px; }
+  .qr-row p { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--ink-muted); }
+  .qr-row p strong { display: block; color: var(--ink-dark); }
+  .game-links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .game-links a { font-size: 14px; font-weight: 800; color: var(--accent-main); text-decoration: none; }
+  .game-links a:hover { text-decoration: underline; }
+  .nx { text-align: center; margin: 0 auto; padding: 40px 20px; font-size: 13px; line-height: 1.7; color: var(--ink-muted); }
+  .nx img { width: 100%; max-width: 360px; border-radius: 8px; display: block; margin: 0 auto 12px; }
+  @media (max-width: 760px) {
+    .game-sec { padding: 48px 0; }
+    .spec-grid { grid-template-columns: 1fr; }
+    .area-grid { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -126,87 +134,135 @@
   </nav>
 </header>
 
-<div class="bh-hero">
-  <h1>한 판 더! 붐힐마을 인형뽑기</h1>
-  <p>붐힐마을이 인형뽑기 기계 안으로 들어왔어요.</p>
-  <span class="pill">iOS 출시 중 · Android 준비 중 (대한민국)</span>
-  <br>
-  <a class="store-badge" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="44"></a>
-  <p class="store-note">iOS에서 지금 바로 플레이할 수 있어요. Android는 준비 중이에요.</p>
-</div>
 <main id="main">
-  <figure class="keyart">
-    <img src="../pv-site/assets/img/boomhill-feature-1024x500.jpg" alt="한 판 더! 붐힐마을 인형뽑기 키아트: 다오, 배찌와 붐힐마을 친구들" width="1024" height="500">
-    <figcaption>붐힐마을 키아트 — NEXON REPLAY 2차 창작</figcaption>
-  </figure>
-  <section>
-    <h2>게임 소개</h2>
-    <ul>
-      <li>흔들리는 집게와 인형이 진짜처럼 움직이는 3D 물리 인형뽑기</li>
-      <li>다오, 배찌, 디지니, 마리드, 케피, 우니, 로두마니 — 공식 3D 캐릭터 7종을 포함한 12종 인형</li>
-      <li>붐힐마을 5개 지역, 10개 스테이지와 도감 모으기</li>
-      <li>광고 없이 즐기는 게임 (코인 팩과 개발자 후원만 앱 내 결제)</li>
-    </ul>
+  <section class="game-hero">
+    <div class="hero-banner"><img src="../pv-site/assets/img/boomhill-feature-1024x500.jpg" alt="한 판 더! 붐힐마을 인형뽑기 키아트: 다오, 배찌와 붐힐마을 친구들" width="1024" height="500"></div>
+    <p class="game-kicker">NJ STUDIO · NEXON REPLAY 2차 창작</p>
+    <h1>한 판 더! 붐힐마을 인형뽑기</h1>
+    <p class="game-sub">다오·배찌 등 12종 인형과 5개 지역 10개 스테이지. 최종 보스 대 해적왕 로두마니가 기다리는 3D 물리 인형뽑기.</p>
+    <div class="game-badges">
+      <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="44"></a>
+    </div>
+    <p class="game-meta">iOS 출시 중 · Android 준비 중 · 대한민국 서비스</p>
   </section>
-  <section>
-    <h2>게임 화면</h2>
-    <p class="shots-hint">좌우로 밀어서 더 볼 수 있어요.</p>
-    <div class="shots">
-      <img src="../pv-site/assets/img/boomhill-shot-01.webp" alt="물풍선 집게로 인형을 뽑는 게임 화면" width="400" height="866" loading="lazy">
-      <img src="../pv-site/assets/img/boomhill-shot-02.webp" alt="붐힐마을 열 개 스테이지 지도 화면" width="400" height="866" loading="lazy">
-      <img src="../pv-site/assets/img/boomhill-shot-03.webp" alt="1-10 대왕 해적 로두마니 보스 스테이지 화면" width="400" height="866" loading="lazy">
-      <img src="../pv-site/assets/img/boomhill-shot-04.webp" alt="인형 12종 도감 화면" width="400" height="866" loading="lazy">
-      <img src="../pv-site/assets/img/boomhill-shot-05.webp" alt="스테이지 입장 화면: 입장은 무료, 한 판 10코인" width="400" height="866" loading="lazy">
+
+  <section class="game-sec">
+    <div class="wrap">
+      <h2>붐힐마을이 인형뽑기 기계 안으로</h2>
+      <p class="lead">흔들리는 집게와 인형이 진짜처럼 움직이는 3D 물리 인형뽑기. 붐힐마을 친구들을 직접 뽑아 도감을 완성하세요.</p>
+      <div class="spec-grid">
+        <div class="spec-cell"><strong>100% 리얼 물리 엔진</strong><span>흔들리는 집게와 인형이 진짜처럼 움직여요.</span></div>
+        <div class="spec-cell"><strong>12종 인형 도감</strong><span>공식 3D 캐릭터 7종을 포함해 모두 12종 인형.</span></div>
+        <div class="spec-cell"><strong>5개 지역 · 10개 스테이지</strong><span>붐힐광장부터 해적만까지, 지역마다 다른 무대와 기믹.</span></div>
+      </div>
     </div>
   </section>
-  <section>
-    <h2>5개 지역을 여행해요</h2>
-    <div class="areas">
-      <div class="area"><span class="area-num">지역 1</span>붐힐광장</div>
-      <div class="area"><span class="area-num">지역 2</span>아케이드거리</div>
-      <div class="area"><span class="area-num">지역 3</span>크레이지파크</div>
-      <div class="area"><span class="area-num">지역 4</span>버블하버</div>
-      <div class="area"><span class="area-num">지역 5</span>해적만</div>
+
+  <section class="game-sec alt">
+    <div class="wrap">
+      <h2>게임 화면</h2>
+      <p class="shots-hint">좌우로 밀어서 더 볼 수 있어요.</p>
+      <div class="shots">
+        <img src="../pv-site/assets/img/boomhill-shot-01.webp" alt="물풍선 집게로 인형을 뽑는 게임 화면" width="400" height="866" loading="lazy">
+        <img src="../pv-site/assets/img/boomhill-shot-02.webp" alt="붐힐마을 열 개 스테이지 지도 화면" width="400" height="866" loading="lazy">
+        <img src="../pv-site/assets/img/boomhill-shot-03.webp" alt="1-10 대왕 해적 로두마니 보스 스테이지 화면" width="400" height="866" loading="lazy">
+        <img src="../pv-site/assets/img/boomhill-shot-04.webp" alt="인형 12종 도감 화면" width="400" height="866" loading="lazy">
+        <img src="../pv-site/assets/img/boomhill-shot-05.webp" alt="스테이지 입장 화면: 입장은 무료, 한 판 10코인" width="400" height="866" loading="lazy">
+      </div>
     </div>
-    <p>지역마다 다른 무대와 기믹이 기다려요. 해적만 끝에 있는 최종 보스를 만나보세요.</p>
-    <p class="boss">최종 보스: <b>대 해적왕 로두마니</b></p>
   </section>
-  <section>
-    <h2>캐릭터 인형 12종</h2>
-    <div class="chips">
-      <span>다오</span><span>배찌</span><span>디지니</span><span>마리드</span><span>케피</span><span>우니</span><span>로두마니</span>
+
+  <section class="game-sec">
+    <div class="wrap">
+      <h2>5개 지역을 여행해요</h2>
+      <p class="lead">지역마다 다른 무대와 기믹이 기다려요. 해적만 끝에 있는 최종 보스를 만나보세요.</p>
+      <div class="area-grid">
+        <div class="area-cell"><span class="area-num">지역 1</span><strong>붐힐광장</strong></div>
+        <div class="area-cell"><span class="area-num">지역 2</span><strong>아케이드거리</strong></div>
+        <div class="area-cell"><span class="area-num">지역 3</span><strong>크레이지파크</strong></div>
+        <div class="area-cell"><span class="area-num">지역 4</span><strong>버블하버</strong></div>
+        <div class="area-cell"><span class="area-num">지역 5</span><strong>해적만</strong></div>
+      </div>
+      <div class="boss-callout">최종 보스: <b>대 해적왕 로두마니</b></div>
     </div>
-    <p>공식 3D 캐릭터 7종을 포함해 모두 12종 인형을 뽑아 도감을 완성하세요.</p>
   </section>
-  <section id="download">
-    <h2>다운로드</h2>
-    <p>iOS에서는 지금 바로 플레이할 수 있어요.</p>
-    <a class="store-badge" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="44"></a>
-    <div class="qr-row">
-      <img src="../pv-site/assets/img/qr-boomhill-appstore.png" alt="붐힐마을 인형뽑기 App Store 다운로드 QR 코드" width="96" height="96" loading="lazy">
-      <p><strong>스마트폰으로 스캔하면 App Store로 이동해요.</strong>아이폰 카메라로 QR 코드를 비추면 바로 다운로드할 수 있어요.</p>
+
+  <section class="game-sec alt">
+    <div class="wrap">
+      <h2>캐릭터 인형 12종</h2>
+      <p class="lead">공식 3D 캐릭터 7종을 포함해 모두 12종 인형을 뽑아 도감을 완성하세요.</p>
+      <div class="char-chips">
+        <span>다오</span><span>배찌</span><span>디지니</span><span>마리드</span><span>케피</span><span>우니</span><span>로두마니</span>
+      </div>
     </div>
-    <p class="store-note">Android 버전은 준비 중이에요. 준비되는 대로 이 페이지에서 안내할게요.</p>
   </section>
-  <section>
-    <h2>약관과 문의</h2>
-    <p class="links">
-      <a href="https://onemoregrab.com/omg-policy/privacy-boomhill.html">개인정보처리방침</a>
-      <a href="https://onemoregrab.com/omg-policy/terms-boomhill.html">이용약관</a>
-      <a href="https://onemoregrab.com/omg-policy/refund-boomhill.html">환불정책</a>
-      <a href="https://onemoregrab.com/support/">고객센터</a>
-    </p>
-    <p>문의: <a href="mailto:njstudio0603@gmail.com">njstudio0603@gmail.com</a></p>
+
+  <section class="game-sec alt" id="download">
+    <div class="wrap">
+      <h2>지금 시작하세요</h2>
+      <p class="lead">iOS에서 지금 바로 플레이할 수 있어요. Android는 준비 중이에요.</p>
+      <div class="game-badges" style="justify-content:flex-start">
+        <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="44" loading="lazy"></a>
+      </div>
+      <div style="margin-top:20px"><a class="btn-grad" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener">App Store에서 다운로드</a></div>
+      <div class="qr-row">
+        <img src="../pv-site/assets/img/qr-boomhill-appstore.png" alt="붐힐마을 인형뽑기 App Store 다운로드 QR 코드" width="96" height="96" loading="lazy">
+        <p><strong>스마트폰 카메라로 스캔하면 바로 다운로드</strong>아이폰 카메라로 QR 코드를 비추면 App Store로 바로 이동해요.</p>
+      </div>
+      <div class="game-links">
+        <a href="https://onemoregrab.com/omg-policy/privacy-boomhill.html">개인정보처리방침</a>
+        <a href="https://onemoregrab.com/omg-policy/terms-boomhill.html">이용약관</a>
+        <a href="https://onemoregrab.com/omg-policy/refund-boomhill.html">환불정책</a>
+        <a href="https://onemoregrab.com/support/">고객센터</a>
+      </div>
+    </div>
   </section>
+
   <div class="nx">
     <img src="replay-footer.png" alt="NEXON REPLAY">
     <div>붐힐마을 © NEXON Korea Corporation. All Rights Reserved.</div>
     <div>이 게임은 NEXON REPLAY를 통해 이용 허락을 받은 2차 창작 콘텐츠입니다. 콘텐츠 고유번호 RL-26G-BH-PN1RT-A</div>
   </div>
 </main>
-<footer>
-  상호: 엔제이스튜디오(NJ Studio) · 대표: 김종욱 · 사업자등록번호: 840-37-01529 · 통신판매업 신고번호: 2026-서울강동-1664 · 주소: 서울특별시 강동구 성내로15길 64-11 · 고객센터: 010-9426-4567
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand-col">
+      <p class="foot-brand">NJ Studio</p>
+      <p class="foot-note">NJ Studio는 3D 물리 인형뽑기 게임을 만드는 스튜디오입니다. 한 판 더! 인형뽑기와 붐힐마을 인형뽑기, 두 개의 게임으로 진짜 기계처럼 흔들리는 집게의 손맛을 전합니다.<br>붐힐마을 인형뽑기는 광고 없이 즐길 수 있고, 코인 팩과 개발자 후원만 앱 내 결제로 있어요.</p>
+      <div class="foot-sns">
+        <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@ongmoregrab" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X</a>
+        <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">Naver Blog</a>
+      </div>
+    </div>
+    <div class="foot-right">
+      <nav class="foot-links" aria-label="제품">
+        <a href="../game/">한 판 더! 인형뽑기</a>
+        <a href="./">붐힐마을 인형뽑기</a>
+      </nav>
+      <nav class="foot-links" aria-label="약관과 정책">
+        <a href="https://onemoregrab.com/omg-policy/privacy-boomhill.html">개인정보처리방침</a>
+        <a href="https://onemoregrab.com/omg-policy/terms-boomhill.html">이용약관</a>
+        <a href="https://onemoregrab.com/omg-policy/refund-boomhill.html">환불정책</a>
+        <a href="https://onemoregrab.com/legal/delete-request/">데이터 삭제 요청</a>
+        <a href="https://onemoregrab.com/support/">고객센터</a>
+      </nav>
+      <details class="foot-biz-details">
+        <summary>사업자 정보</summary>
+        <div class="foot-biz">
+          <p>상호: 엔제이스튜디오(NJ Studio) · 대표: 김종욱 · 사업자등록번호: 840-37-01529</p>
+          <p>통신판매업신고: 2026-서울강동-1664 · 게임제작업등록: 제2026-000010호</p>
+          <p>주소: 서울특별시 강동구 성내로15길 64-11 · 전화: 010-9426-4567 · 문의: njstudio0603@gmail.com</p>
+        </div>
+      </details>
+      <p class="foot-copy">&copy; 2026 NJ Studio. All rights reserved.</p>
+    </div>
+  </div>
 </footer>
+
 <script src="../pv-site/assets/portal.js?v=20261211a" defer></script>
 </body>
 </html>
