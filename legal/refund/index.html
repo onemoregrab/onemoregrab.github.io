@@ -7,7 +7,7 @@
 <title>환불정책 — 한 판 더! 인형뽑기</title>
 <meta name="description" content="한 판 더! 인형뽑기 환불정책. 코인 팩, 광고 제거, 프리미엄 패스, 국가 해금권, 개발자 후원의 환불 기준과 신청 방법을 안내합니다.">
 <link rel="canonical" href="https://onemoregrab.com/legal/refund/">
-<meta name="theme-color" content="#0A0D14">
+<meta name="theme-color" content="#17102B">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="한 판 더! 인형뽑기">
@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/pv-site/assets/portal.css?v=20261211b">
+<link rel="stylesheet" href="/pv-site/assets/portal.css?v=20261211d">
 <style>
   .legal-wrap { max-width: 880px; }
   .legal-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
@@ -27,14 +27,15 @@
     display: inline-flex; align-items: center;
     min-height: 36px; padding: 0 14px;
     border: 1px solid var(--cream-line); border-radius: 2px;
-    background: #FFFFFF;
+    background: rgba(255, 247, 236, 0.055);
+    backdrop-filter: blur(8px);
     font-size: 12.5px; font-weight: 800; letter-spacing: 0.01em;
     color: var(--ink-muted);
   }
   .legal-nav a:hover { border-color: var(--accent-main); color: var(--accent-main); }
-  .legal-nav a[aria-current="page"] { background: var(--accent-main); border-color: var(--accent-main); color: #fff; }
+  .legal-nav a[aria-current="page"] { background: linear-gradient(92deg, #FF8FB8, #FFC53D); border-color: transparent; color: #33160A; }
 
-  .legal-doc { font-size: 15px; line-height: 1.78; color: #2A2E37; }
+  .legal-doc { font-size: 15px; line-height: 1.78; color: #FFF7EC; }
   .legal-doc h2 {
     margin: 34px 0 12px;
     padding-bottom: 9px;
@@ -50,17 +51,17 @@
   .legal-doc ul, .legal-doc ol { margin: 0 0 14px; padding-left: 1.3em; }
   .legal-doc li { margin: 5px 0; }
   .legal-doc li > ul, .legal-doc li > ol { margin: 5px 0 2px; }
-  .legal-doc b, .legal-doc strong { font-weight: 800; color: #111318; }
+  .legal-doc b, .legal-doc strong { font-weight: 800; color: #FFF7EC; }
   .legal-doc a { color: var(--accent-main); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
-  .legal-doc a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 2px; background: var(--accent-main); color: #fff; text-decoration: none; font-weight: 800; font-size: 13.5px; }
-  .legal-doc a.btn:hover { background: var(--accent-hi); }
+  .legal-doc a.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 2px; background: linear-gradient(92deg, #FF8FB8, #FFC53D); color: #33160A; text-decoration: none; font-weight: 800; font-size: 13.5px; }
+  .legal-doc a.btn:hover { background: linear-gradient(92deg, #FF8FB8, #FFC53D); filter: brightness(1.07); }
   .legal-doc table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 13.5px; display: block; overflow-x: auto; }
   .legal-doc th, .legal-doc td { border: 1px solid var(--cream-line); padding: 9px 11px; text-align: left; vertical-align: top; min-width: 96px; }
-  .legal-doc th { background: #EEF2FF; font-weight: 800; color: var(--ink-dark); }
-  .legal-doc code { background: #F1EFE9; border: 1px solid var(--cream-line); padding: 1px 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
-  .legal-doc .meta { font-size: 13px; color: var(--ink-muted); }
-  .legal-doc .tbd { background: #FFF1A8; padding: 0 4px; font-weight: 700; }
-  .legal-doc details { margin: 18px 0 0; padding: 12px 14px; background: #FCFCFA; border: 1px solid var(--cream-line); border-radius: 2px; }
+  .legal-doc th { background: rgba(255, 247, 236, 0.08); font-weight: 800; color: var(--ink-dark); }
+  .legal-doc code { background: rgba(255, 247, 236, 0.08); border: 1px solid var(--cream-line); padding: 1px 6px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  .legal-doc .meta { font-size: 13px; color: #7E74A3; }
+  .legal-doc .tbd { background: rgba(255, 197, 61, 0.28); padding: 0 4px; font-weight: 700; color: #FFF7EC; }
+  .legal-doc details { margin: 18px 0 0; padding: 12px 14px; background: rgba(255, 247, 236, 0.055); backdrop-filter: blur(8px); border: 1px solid var(--cream-line); border-radius: 2px; }
   .legal-doc details > summary { cursor: pointer; font-size: 12.5px; font-weight: 800; color: var(--ink-muted); list-style: none; }
   .legal-doc details > summary::-webkit-details-marker { display: none; }
   .legal-doc details > summary::after { content: " ＋"; color: var(--accent-main); }
@@ -316,7 +317,7 @@
 <script src="/assets/i18n-dict-a.js?v=20261211b" defer></script>
 <script src="/assets/i18n-dict-b.js?v=20261211b" defer></script>
 <script src="/assets/i18n.js?v=20261115i" defer></script>
-<script src="/pv-site/assets/portal.js?v=20261211c" defer></script>
+<script src="/pv-site/assets/portal.js?v=20261211d" defer></script>
 
 </body>
 </html>
