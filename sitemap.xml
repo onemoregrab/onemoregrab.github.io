@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://onemoregrab.com/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://onemoregrab.com/en/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://onemoregrab.com/ja/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://onemoregrab.com/zh-tw/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://onemoregrab.com/es/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://onemoregrab.com/pt/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -74,7 +74,7 @@
   </url>
   <url>
     <loc>https://onemoregrab.com/ar/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -84,10 +84,27 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/"/>
   </url>
-  <url><loc>https://onemoregrab.com/notice/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://onemoregrab.com/support/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://onemoregrab.com/legal/terms/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://onemoregrab.com/legal/privacy/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://onemoregrab.com/legal/refund/</loc><lastmod>2026-11-18</lastmod></url>
-  <url><loc>https://onemoregrab.com/legal/delete-request/</loc><lastmod>2026-11-18</lastmod></url>
+  <url><loc>https://onemoregrab.com/install/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/boomhill/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/game/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/support/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/boomhill-launch/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/cloud9-jetbrains/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/grok-builders/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/jan5-event/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/launch/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/reddit-gotd/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/sail-startups/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/terms/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/trophy/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/v1010/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/v105/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/v109-christmas/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/verse8-tripothon/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/notice/worldtour/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/legal/terms/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/legal/privacy/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/legal/refund/</loc><lastmod>2026-12-11</lastmod></url>
+  <url><loc>https://onemoregrab.com/legal/delete-request/</loc><lastmod>2026-12-11</lastmod></url>
 </urlset>
