@@ -514,28 +514,40 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
 /* 4. 푸터 */
 .foot {
   background: rgba(10, 6, 22, 0.45);
-  padding: 36px 0;
+  padding: 40px 0 32px;
   font-size: 12.5px;
   color: #7E74A3;
   border-top: 1px solid rgba(255, 247, 236, 0.08);
 }
 .foot-inner {
   display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+/* 상단: 브랜드 + 링크 그룹 */
+.foot-top {
+  display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 20px;
+  gap: 32px;
 }
-.foot-brand-col { max-width: 400px; }
+.foot-brand-col { max-width: 440px; }
 .foot-brand { margin: 0 0 6px; font-size: 13.5px; font-weight: 800; color: #FFF7EC; }
-.foot-note { margin: 0; line-height: 1.6; }
-.foot-sns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-weight: 700; color: #B9B0D6; }
+.foot-note { margin: 0; line-height: 1.65; }
+.foot-sns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-weight: 700; color: #B9B0D6; }
 .foot-sns a:hover { color: #FFF7EC; }
-.foot-right { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 700; color: #B9B0D6; }
+.foot-links-col { display: flex; flex-wrap: wrap; gap: 56px; }
+.foot-links-group { display: flex; flex-direction: column; gap: 12px; }
+.foot-links-title { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #FFF7EC; }
+.foot-links { display: flex; flex-direction: column; gap: 10px; font-weight: 700; color: #B9B0D6; }
 .foot-links a:hover { color: #FFF7EC; }
-.foot-biz { font-size: 12px; color: #7E74A3; line-height: 1.75; }
-.foot-biz p { margin: 0; }
-/* 사업자 정보는 기본 접힘 — summary 를 누르면 펼쳐진다 */
+/* 사업자 정보: 접지 않고 항상 표시 */
+.foot-biz-block { border-top: 1px solid rgba(255, 247, 236, 0.08); padding-top: 22px; }
+.foot-biz-title { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #B9B0D6; }
+.foot-biz { font-size: 12.5px; color: #7E74A3; line-height: 1.8; }
+.foot-biz p { margin: 0 0 4px; }
+.foot-biz p:last-child { margin-bottom: 0; }
+/* 구형 푸터 마크업용(캐시된 구 페이지) — 새 마크업에는 쓰이지 않음 */
 .foot-biz-details { margin: 0; padding: 0; }
 .foot-biz-details > summary {
   display: inline-flex;
@@ -578,7 +590,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
   .bar-right { flex-shrink: 0; }
   .game-mark { min-width: 0; }
   .game-mark span { display: block; overflow: hidden; text-overflow: ellipsis; }
-  .foot-inner { flex-direction: column; }
+  .foot-top { flex-direction: column; gap: 24px; }
   .page-hero { padding: 46px 0 34px; }
 }
 
@@ -595,7 +607,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
   .mob-drawer { padding: 8px var(--pad) 14px; }
   #main, section[id] { scroll-margin-top: 68px; }
   .foot { padding: 30px 0; }
-  .foot-links { gap: 14px 16px; }
+  .foot-links-col { flex-direction: column; gap: 24px; }
   .page-hero { padding: 34px 0 28px; }
   .page-title { font-size: 30px; }
   .page-lead { font-size: 14.5px; }
@@ -854,9 +866,9 @@ html:lang(zh) .qr-box p strong { word-break: normal; }
    푸터: 세로 스택형 로고. */
 .brand-logo-link { display: inline-flex; align-items: center; flex-shrink: 0; }
 .brand-logo { display: block; height: 38px; width: auto; }
-.foot-logo-link { display: inline-block; margin-bottom: 12px; }
-.foot-logo { display: block; width: 104px; height: auto; }
+.foot-logo-link { display: inline-block; margin-bottom: 14px; }
+.foot-logo { display: block; height: 44px; width: auto; }
 @media (max-width: 600px) {
   .brand-logo { height: 36px; }
-  .foot-logo { width: 92px; }
+  .foot-logo { height: 40px; }
 }
