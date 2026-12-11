@@ -242,11 +242,11 @@
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
      배지 이미지도 현재 언어로 바꾼다(공식 현지화 배지 파일 사용, 링크는 그대로).
-     Apple 배지는 en·ja만 공식 현지화 파일을 받았고, 그 외 언어는 한국어 배지를 유지한다. */
+     Apple 배지는 en·ja·es·pt·ar·zh-TW 공식 현지화 파일을 받았고, 그 외 언어는 한국어 배지를 유지한다. */
   (function () {
     'use strict';
-    var APPLE = { en: 'app-store-badge-en.svg', ja: 'app-store-badge-ja.svg' };
-    var APPLE_W = { en: '144', ja: '131' };
+    var APPLE = { en: 'app-store-badge-en.svg', ja: 'app-store-badge-ja.svg', es: 'app-store-badge-es.svg', pt: 'app-store-badge-pt.svg', ar: 'app-store-badge-ar.svg', 'zh-TW': 'app-store-badge-zh-tw.svg' };
+    var APPLE_W = { en: '144', ja: '131', es: '144', pt: '144', ar: '144', 'zh-TW': '162' };
     var PLAY = { en: 'en', ja: 'ja', 'zh-TW': 'zh-tw', es: 'es', pt: 'pt', ar: 'ar' };
     function lang() {
       if (window.OMG_I18N && window.OMG_I18N.lang) return window.OMG_I18N.lang();
@@ -264,7 +264,7 @@
           var f = APPLE[l];
           var src = img.getAttribute('src');
           if (f) {
-            img.setAttribute('src', src.replace(/app-store-badge-[a-z]+\.svg/, f));
+            img.setAttribute('src', src.replace(/app-store-badge-[a-z-]+\.svg/, f));
             if (APPLE_W[l]) img.setAttribute('width', APPLE_W[l]);
           } else {
             img.setAttribute('src', img.getAttribute('data-badge-ko'));
