@@ -38,7 +38,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/pv-site/assets/portal.css?v=20261211a">
+<link rel="stylesheet" href="/pv-site/assets/portal.css?v=20261211b">
 <script src="/assets/config.js?v=20261115i"></script>
 <script src="/assets/analytics.js?v=20261115i" defer></script>
 <style>
@@ -117,21 +117,6 @@
     transition: border-color 0.18s;
   }
   .tft-btn-wrap:hover { border-color: var(--gold); }
-  .tft-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 230px;
-    height: 50px;
-    padding: 0 32px;
-    background: var(--accent-main);
-    color: #FFFFFF;
-    font-size: 14.5px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    transition: background 0.18s;
-  }
-  .tft-btn:hover { background: var(--accent-hi); }
 
   .hero-platforms {
     margin-top: 34px;
@@ -149,20 +134,6 @@
     justify-content: center;
     gap: 8px;
   }
-  .store-rect {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 38px;
-    padding: 0 18px;
-    border-radius: 2px;
-    background: rgba(10, 13, 20, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    font-size: 13px;
-    font-weight: 700;
-    color: #fff;
-  }
-  .store-rect:hover { border-color: var(--gold); color: var(--gold); }
 
   /* 3. 코발트 딥 그라데이션 핵심 시스템 섹션 */
   .sec-accent {
@@ -446,36 +417,6 @@
     justify-content: center;
     gap: 10px;
   }
-  .store-rect {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    min-width: 170px;
-    height: 48px;
-    padding: 0 16px;
-    border-radius: 2px;
-    background: rgba(10, 13, 20, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    line-height: 1.15;
-    text-align: left;
-  }
-  .store-rect .sr-top {
-    display: block;
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #9CA3B5;
-    text-transform: uppercase;
-  }
-  .store-rect .sr-name {
-    display: block;
-    font-size: 15px;
-    font-weight: 800;
-    color: #fff;
-  }
-  .store-rect:hover { border-color: var(--gold); }
-  .store-rect:hover .sr-name { color: var(--gold); }
 
   /* 시작 섹션: 스토어 버튼 두 개 + PC 용 QR */
   .start-actions {
@@ -487,17 +428,6 @@
     margin-top: 32px;
   }
   .start-store { display: flex; flex-wrap: wrap; gap: 10px; }
-  .start-store .store-rect {
-    min-width: 200px;
-    height: 58px;
-    padding: 0 20px;
-    background: var(--accent-main);
-    border-color: rgba(255, 255, 255, 0.5);
-  }
-  .start-store .store-rect .sr-top { color: rgba(255, 255, 255, 0.82); }
-  .start-store .store-rect .sr-name { font-size: 16.5px; }
-  .start-store .store-rect:hover { background: var(--accent-hi); border-color: var(--gold); }
-  .start-store .store-rect:hover .sr-name { color: #fff; }
   .qr-box {
     display: flex;
     align-items: center;
@@ -665,14 +595,14 @@
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-content">
-      <span class="hero-kicker" data-i18n="hero.kicker">100% REAL PHYSICS ARCADE</span>
-      <h1 class="hero-logo-title" data-i18n-html="hero.title">ONE MORE GRAB<span>CLAW MACHINE · 48 DOLLS</span></h1>
-      <p class="hero-desc" data-i18n-html="hero.desc">A 100% real-time 3D physics arcade with no rigged odds.<br>Win all 48 dolls from 8 countries with nothing but angle and timing.</p>
-      <div class="tft-btn-wrap">
+      <span class="hero-kicker fade-up" style="--d:.05s" data-i18n="hero.kicker">100% REAL PHYSICS ARCADE</span>
+      <h1 class="hero-logo-title fade-up" style="--d:.15s" data-i18n-html="hero.title">ONE MORE GRAB<span>CLAW MACHINE · 48 DOLLS</span></h1>
+      <p class="hero-desc fade-up" style="--d:.25s" data-i18n-html="hero.desc">A 100% real-time 3D physics arcade with no rigged odds.<br>Win all 48 dolls from 8 countries with nothing but angle and timing.</p>
+      <div class="tft-btn-wrap fade-up" style="--d:.35s">
         <a class="tft-btn" id="hero-cta" href="#start" data-cta data-i18n="hero.cta" data-appstore="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_en" data-playstore="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Den%26utm_content%3Dhero">Play for free</a>
       </div>
-      <p class="hero-os-hint" id="hero-os-hint" data-i18n="hero.osHint">We open the right store for your device</p>
-      <div class="hero-platforms">
+      <p class="hero-os-hint fade-up" style="--d:.45s" id="hero-os-hint" data-i18n="hero.osHint">We open the right store for your device</p>
+      <div class="hero-platforms fade-up" style="--d:.55s">
         <p data-i18n="hero.platforms">Available on iOS · Android</p>
         <div class="store-row">
           <a class="store-rect" href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_en" target="_blank" rel="noopener"><span class="sr-top">Download on the</span><span class="sr-name">App Store</span></a>
@@ -684,27 +614,27 @@
 
   <section class="sec-accent" id="physics">
     <div class="wrap red-grid">
-      <div>
+      <div class="reveal">
         <p class="red-kicker" data-i18n="physics.kicker">SYSTEM OVERVIEW</p>
         <h2 class="red-title" data-i18n-html="physics.title">A 100% real physics engine<br>that answers every move</h2>
         <p class="red-lead" data-i18n="physics.lead">A 3D crane claw that swings on momentum, and dolls that shift with their centre of gravity. Start in Korea and work through a world tour of 8 countries: 20 stages each, 160 in all.</p>
         <p class="red-note" data-i18n="physics.gimmick">Every country plays differently. Japan has slopes and stairs, France has shelves, drawers and pyramids, the USA has ramps and rolling dolls, Brazil has a rhythm-shaking floor, Australia has bounce pads, New Zealand has a breeze that moves only the claw, and Canada has an icy floor.</p>
         <div class="red-specs">
-          <div class="spec-cell">
+          <div class="spec-cell reveal">
             <strong data-i18n="physics.spec1t">48 dolls from 8 countries</strong>
             <span data-i18n="physics.spec1d">6 dolls per country, with themed machines and boss dolls</span>
           </div>
-          <div class="spec-cell">
+          <div class="spec-cell reveal">
             <strong data-i18n="physics.spec2t">160 stages in 8 countries</strong>
             <span data-i18n="physics.spec2d">20 stages and a different gimmick in every country</span>
           </div>
-          <div class="spec-cell">
+          <div class="spec-cell reveal">
             <strong data-i18n="physics.spec3t">Live in 146 countries</strong>
             <span data-i18n="physics.spec3d">Install and play, no sign-in needed</span>
           </div>
         </div>
       </div>
-      <div class="red-visual">
+      <div class="red-visual reveal">
         <div class="frame-sharp"><img src="/assets/img/play-korea.webp" alt="Real in-game screen: the crane claw and the dolls of stage 1-1" data-i18n-alt="img.playShot" width="432" height="993"></div>
         <div class="frame-sharp shift"><img src="/assets/img/worldmap.webp" alt="Real world map screen: the world tour from Korea to Japan and Australia" data-i18n-alt="img.mapShot" width="431" height="992"></div>
       </div>
@@ -713,7 +643,7 @@
 
   <section class="sec-cream" id="news">
     <div class="wrap">
-      <div class="cream-header">
+      <div class="cream-header reveal">
         <div>
           <p class="cream-kicker" data-i18n="news.kicker">LATEST NEWS</p>
           <h2 class="cream-title" data-i18n="news.title">Latest news</h2>
@@ -721,7 +651,7 @@
         <a class="cream-more" href="/notice/" data-i18n="news.more">View all notices →</a>
       </div>
       <div class="news-grid">
-        <a class="news-card" href="/notice/#v105">
+        <a class="news-card reveal" href="/notice/#v105">
           <div class="news-thumb">
             <img src="/assets/img/home-menu.webp" alt="In-game lobby screen: the start button and the world map" data-i18n-alt="img.news1" loading="lazy">
             <span class="news-badge" data-i18n="news.1.badge">Update</span>
@@ -732,7 +662,7 @@
             <p class="news-txt" data-i18n="news.1.text">We refined in-game physics judging, play stability and screen display, with 160 stages across 8 countries (iOS).</p>
           </div>
         </a>
-        <a class="news-card" href="/notice/#worldtour">
+        <a class="news-card reveal" href="/notice/#worldtour">
           <div class="news-thumb">
             <img src="/assets/img/stage-road.webp" alt="World map route from Korea through Japan, France, USA, Brazil, Australia, New Zealand and Canada" data-i18n-alt="img.news2" loading="lazy">
             <span class="news-badge" data-i18n="news.2.badge">Update</span>
@@ -743,7 +673,7 @@
             <p class="news-txt" data-i18n="news.2.text">Korea, Japan, France, the USA, Brazil, Australia, New Zealand and Canada: 20 stages in each country, all on one road.</p>
           </div>
         </a>
-        <a class="news-card" href="/#collection">
+        <a class="news-card reveal" href="/#collection">
           <div class="news-thumb">
             <img src="/assets/img/collection.webp" alt="Real doll collection screen: the doll dex by country" data-i18n-alt="img.news3" loading="lazy">
             <span class="news-badge" data-i18n="news.3.badge">Info</span>
@@ -761,8 +691,8 @@
   <section class="sec-dark" id="collection">
     <div class="wrap">
       <p class="red-kicker" style="color:var(--gold)" data-i18n="coll.kicker">COLLECTION</p>
-      <h2 class="cream-title" style="color:#fff" data-i18n="coll.title">48 dolls across 8 countries</h2>
-      <div class="tabs">
+      <h2 class="cream-title reveal" style="color:#fff" data-i18n="coll.title">48 dolls across 8 countries</h2>
+      <div class="tabs reveal">
         <button class="tab-btn is-active" data-tab="all" type="button" data-name="All picks" data-stages="160 stages in 8 countries" data-doll="6 dolls per country, 48 in all" data-boss="Final stage of each country" data-desc="Eight countries — Korea, Japan, France, the USA, Brazil, Australia, New Zealand and Canada — with 6 dolls each, 48 in all. The cards below show 6 of them." data-i18n="tab.all" data-i18n-data-name="tab.all.name" data-i18n-data-stages="tab.all.stages" data-i18n-data-doll="tab.all.doll" data-i18n-data-boss="tab.all.boss" data-i18n-data-desc="tab.all.desc">All picks</button>
         <button class="tab-btn" data-tab="korea" type="button" data-name="Korea" data-stages="20 stages · 1-1 to 1-20" data-doll="Mongle Bear · Moon Rabbit" data-boss="1-20 boss doll" data-desc="The first country open to you. A good place to learn the basic claw." data-i18n="tab.korea" data-i18n-data-name="tab.korea.name" data-i18n-data-stages="tab.korea.stages" data-i18n-data-doll="tab.korea.doll" data-i18n-data-boss="tab.korea.boss" data-i18n-data-desc="tab.korea.desc">Korea</button>
         <button class="tab-btn" data-tab="japan" type="button" data-name="Japan" data-stages="20 stages · 2-1 to 2-20" data-doll="Golden Daruma" data-boss="2-20 Golden Daruma" data-desc="A machine with slopes and stairs. The final stage boss is the legendary Golden Daruma." data-i18n="tab.japan" data-i18n-data-name="tab.japan.name" data-i18n-data-stages="tab.japan.stages" data-i18n-data-doll="tab.japan.doll" data-i18n-data-boss="tab.japan.boss" data-i18n-data-desc="tab.japan.desc">Japan</button>
@@ -773,7 +703,7 @@
         <button class="tab-btn" data-tab="newzealand" type="button" data-name="New Zealand" data-stages="20 stages · 7-1 to 7-20" data-doll="Fluffy Sheep · Kiwi Fruit · Little Penguin · Tuatara · Kakapo · Kiwi Bird" data-boss="7-20 Great Kiwi Bird" data-desc="A breeze that moves only the claw makes your aim drift. Clear Australia or use a country unlock ticket to enter." data-i18n="tab.newzealand" data-i18n-data-name="tab.newzealand.name" data-i18n-data-stages="tab.newzealand.stages" data-i18n-data-doll="tab.newzealand.doll" data-i18n-data-boss="tab.newzealand.boss" data-i18n-data-desc="tab.newzealand.desc">New Zealand</button>
         <button class="tab-btn" data-tab="canada" type="button" data-name="Canada" data-stages="20 stages · 8-1 to 8-20" data-doll="Chickadee · Poutine Cup · Maple Syrup Bottle · Moose · Polar Bear · Log Beaver" data-boss="8-20 Great Log Beaver" data-desc="The icy floor makes the dolls slide. Clear New Zealand or use a country unlock ticket to enter." data-i18n="tab.canada" data-i18n-data-name="tab.canada.name" data-i18n-data-stages="tab.canada.stages" data-i18n-data-doll="tab.canada.doll" data-i18n-data-boss="tab.canada.boss" data-i18n-data-desc="tab.canada.desc">Canada</button>
       </div>
-      <div class="country-banner">
+      <div class="country-banner reveal">
         <div class="cb-top">
           <span class="cb-name" id="cb-name">All picks</span>
           <span class="cb-desc" id="cb-desc">Eight countries — Korea, Japan, France, the USA, Brazil, Australia, New Zealand and Canada — with 6 dolls each, 48 in all. The cards below show 6 of them.</span>
@@ -785,37 +715,37 @@
         </dl>
       </div>
       <div class="doll-grid">
-        <article class="doll-card" data-country="korea">
+        <article class="doll-card reveal" data-country="korea">
           <img src="/assets/img/dolls/mongle.webp" alt="Mongle Bear" data-i18n-alt="doll.mongle.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.mongle.grade">★ Common</span>
           <h3 class="doll-name" data-i18n="doll.mongle.name">Mongle Bear</h3>
           <span class="doll-stage" data-i18n="doll.mongle.stage">Korea · 1-1</span>
         </article>
-        <article class="doll-card" data-country="korea">
+        <article class="doll-card reveal" data-country="korea">
           <img src="/assets/img/dolls/rabbit.webp" alt="Moon Rabbit" data-i18n-alt="doll.rabbit.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.rabbit.grade">★★ Rare</span>
           <h3 class="doll-name" data-i18n="doll.rabbit.name">Moon Rabbit</h3>
           <span class="doll-stage" data-i18n="doll.rabbit.stage">Korea · 1-4</span>
         </article>
-        <article class="doll-card" data-country="japan">
+        <article class="doll-card reveal" data-country="japan">
           <img src="/assets/img/dolls/daruma.webp" alt="Golden Daruma" data-i18n-alt="doll.daruma.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.daruma.grade">★★★★ Legendary</span>
           <h3 class="doll-name" data-i18n="doll.daruma.name">Golden Daruma</h3>
           <span class="doll-stage" data-i18n="doll.daruma.stage">Japan · 2-20 boss</span>
         </article>
-        <article class="doll-card" data-country="france">
+        <article class="doll-card reveal" data-country="france">
           <img src="/assets/img/dolls/bulldog.webp" alt="French Bulldog" data-i18n-alt="doll.bulldog.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.bulldog.grade">★★ Rare</span>
           <h3 class="doll-name" data-i18n="doll.bulldog.name">French Bulldog</h3>
           <span class="doll-stage" data-i18n="doll.bulldog.stage">France · 3-8</span>
         </article>
-        <article class="doll-card" data-country="usa">
+        <article class="doll-card reveal" data-country="usa">
           <img src="/assets/img/dolls/astrobear.webp" alt="Astro Bear" data-i18n-alt="doll.astrobear.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.astrobear.grade">★★★ Epic</span>
           <h3 class="doll-name" data-i18n="doll.astrobear.name">Astro Bear</h3>
           <span class="doll-stage" data-i18n="doll.astrobear.stage">USA · 4-15</span>
         </article>
-        <article class="doll-card" data-country="brazil">
+        <article class="doll-card reveal" data-country="brazil">
           <img src="/assets/img/dolls/toucan.webp" alt="Tropical Toucan" data-i18n-alt="doll.toucan.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.toucan.grade">★★ Rare</span>
           <h3 class="doll-name" data-i18n="doll.toucan.name">Tropical Toucan</h3>
@@ -828,9 +758,9 @@
   <section class="sec-start" id="start">
     <div class="wrap">
       <p class="start-kicker" data-i18n="start.kicker">PLAY NOW</p>
-      <h2 class="start-title" data-i18n="start.title">Start playing now</h2>
+      <h2 class="start-title reveal" data-i18n="start.title">Start playing now</h2>
       <p class="start-sub" data-i18n="start.sub">Download it free from the App Store and Google Play and complete the 48-doll collection across 8 countries.</p>
-      <div class="start-actions">
+      <div class="start-actions reveal">
         <div class="start-store">
           <a class="store-rect" href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_start_en" target="_blank" rel="noopener"><span class="sr-top">Download on the</span><span class="sr-name" data-i18n="start.ios">App Store</span></a>
           <a class="store-rect" href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Den%26utm_content%3Dstart" target="_blank" rel="noopener"><span class="sr-top">Get it on</span><span class="sr-name" data-i18n="start.android">Google Play</span></a>
@@ -881,7 +811,7 @@
 <script src="/assets/i18n-dict-a.js?v=20261211a" defer></script>
 <script src="/assets/i18n-dict-b.js?v=20261211a" defer></script>
 <script src="/assets/i18n.js?v=20261115i" defer></script>
-<script src="/pv-site/assets/portal.js?v=20261211a" defer></script>
+<script src="/pv-site/assets/portal.js?v=20261211b" defer></script>
 <script>
   (function () {
     var tabs = document.querySelectorAll('.tab-btn');
