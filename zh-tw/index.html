@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NJ Studio — 再來一次！夾娃娃機 · Boomhill Village</title>
-<meta name="description" content="NJ Studio 打造 100% 即時 3D 物理夾娃娃機遊戲。來認識再來一次！夾娃娃機（8 國 160 關卡 48 種娃娃）與蹦丘村夾娃娃機（Nexon Replay 二次創作）。">
+<meta name="description" content="NJ Studio 打造 100% 即時 3D 物理夾娃娃機遊戲。來認識再來一次！夾娃娃機（11 國 190 關卡 66 種娃娃）與蹦丘村夾娃娃機（Nexon Replay 二次創作）。">
 <link rel="canonical" href="https://onemoregrab.com/zh-tw/">
 <link rel="alternate" hreflang="ko" href="https://onemoregrab.com/">
 <link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/">
@@ -25,14 +25,14 @@
 <meta property="og:locale:alternate" content="ar_AR">
 <meta property="og:site_name" content="再來一次！夾娃娃機">
 <meta property="og:title" content="NJ Studio — 再來一次！夾娃娃機 · Boomhill Village">
-<meta property="og:description" content="NJ Studio 打造 100% 即時 3D 物理夾娃娃機遊戲。來認識再來一次！夾娃娃機（8 國 160 關卡 48 種娃娃）與蹦丘村夾娃娃機（Nexon Replay 二次創作）。">
+<meta property="og:description" content="NJ Studio 打造 100% 即時 3D 物理夾娃娃機遊戲。來認識再來一次！夾娃娃機（11 國 190 關卡 66 種娃娃）與蹦丘村夾娃娃機（Nexon Replay 二次創作）。">
 <meta property="og:url" content="https://onemoregrab.com/zh-tw/">
 <meta property="og:image" content="https://onemoregrab.com//pv-site/assets/img/og-njstudio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NJ Studio — 再來一次！夾娃娃機 · Boomhill Village">
-<meta name="twitter:description" content="NJ Studio 打造 100% 即時 3D 物理夾娃娃機遊戲。來認識再來一次！夾娃娃機（8 國 160 關卡 48 種娃娃）與蹦丘村夾娃娃機（Nexon Replay 二次創作）。">
+<meta name="twitter:description" content="NJ Studio 打造 100% 即時 3D 物理夾娃娃機遊戲。來認識再來一次！夾娃娃機（11 國 190 關卡 66 種娃娃）與蹦丘村夾娃娃機（Nexon Replay 二次創作）。">
 <meta name="twitter:image" content="https://onemoregrab.com//pv-site/assets/img/og-njstudio.jpg">
 <link rel="icon" type="image/png" href="/pv-site/assets/img/icon-192.png">
 <link rel="apple-touch-icon" href="/pv-site/assets/img/apple-touch-icon.png">
@@ -352,6 +352,25 @@
     border-color: transparent;
     color: #33160A;
   }
+  .tab-btn[data-pusher]::after {
+    content: "푸셔";
+    margin-left: 6px;
+    padding: 1px 6px;
+    border: 1px solid rgba(255, 197, 61, 0.55);
+    border-radius: 2px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    vertical-align: 1px;
+  }
+  .tab-btn.is-active[data-pusher]::after { color: #33160A; border-color: rgba(51, 22, 10, 0.5); }
+  html[lang="en"] .tab-btn[data-pusher]::after { content: "Pusher"; }
+  html[lang="ja"] .tab-btn[data-pusher]::after { content: "プッシャー"; }
+  html[lang="zh-Hant"] .tab-btn[data-pusher]::after { content: "推幣機"; }
+  html[lang="es"] .tab-btn[data-pusher]::after { content: "Pusher"; }
+  html[lang="pt"] .tab-btn[data-pusher]::after { content: "Pusher"; }
+  html[lang="ar"] .tab-btn[data-pusher]::after { content: "بوشر"; }
   .doll-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -437,7 +456,7 @@
     gap: 28px;
     margin-top: 32px;
   }
-  .start-store { display: flex; flex-wrap: wrap; gap: 10px; }
+  .start-store { display: flex; flex-wrap: wrap; gap: 12px; }
   .qr-box {
     display: flex;
     align-items: center;
@@ -492,6 +511,20 @@
     letter-spacing: -0.01em;
     color: #FFF7EC;
   }
+  .cb-pusher {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 197, 61, 0.55);
+    background: rgba(255, 197, 61, 0.12);
+    border-radius: 2px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .cb-pusher[hidden] { display: none; }
   .cb-desc {
     font-size: 13px;
     line-height: 1.5;
@@ -764,13 +797,13 @@
   .product-lead { margin: 12px 0 0; font-size: 14.5px; line-height: 1.65; color: var(--ink-muted); }
   .product-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .product-chips span { padding: 4px 10px; border: 1px solid var(--cream-line); background: rgba(255, 247, 236, 0.055); font-size: 11.5px; font-weight: 800; color: #B9B0D6; }
-  .product-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+  .product-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; }
   .product-badges a { display: inline-block; line-height: 0; }
-  .product-badges img { height: 40px; width: auto; display: block; }
+  .product-badges img { height: 48px; width: auto; display: block; }
   .badge-soon {
     display: inline-flex;
     align-items: center;
-    height: 40px;
+    height: 48px;
     padding: 0 16px;
     border: 1px solid rgba(139, 92, 246, 0.45);
     background: rgba(139, 92, 246, 0.12);
@@ -779,7 +812,7 @@
     font-size: 12.5px;
     font-weight: 800;
   }
-  .product-more { margin-top: auto; padding-top: 18px; font-size: 13.5px; font-weight: 800; color: var(--accent-main); }
+  .product-more { margin-top: 0; padding-top: 18px; font-size: 13.5px; font-weight: 800; color: var(--accent-main); }
   .product-more:hover { text-decoration: underline; }
 
   /* 시작 섹션 스토어 배지 */
@@ -789,7 +822,7 @@
   .start-bh { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
   .start-bh p { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--muted-light); }
   .start-bh a { display: inline-block; line-height: 0; }
-  .start-bh a img { display: block; height: 40px; width: auto; }
+  .start-bh a img { display: block; height: 48px; width: auto; }
 
   @media (max-width: 960px) {
     .products-grid { grid-template-columns: 1fr; }
@@ -853,7 +886,7 @@
 <main id="main">
   <section class="hero hero-studio">
     <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="/pv-site/assets/img/hero-video-poster.jpg" title="NJ Studio — 再來一次！夾娃娃機 8 國主視覺巡迴" data-i18n-title="hero.videoTitle"><source src="/pv-site/assets/video/njstudio-hero-16x9-30s.mp4" type="video/mp4"></video></div>
+    <div class="hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="/pv-site/assets/img/hero-video-poster.jpg" title="NJ Studio — 再來一次！夾娃娃機 11 國主視覺巡迴" data-i18n-title="hero.videoTitle"><source src="/pv-site/assets/video/njstudio-hero-16x9-30s.mp4" type="video/mp4"></video></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-content">
       <span class="hero-kicker fade-up" style="--d:.05s" data-i18n="hero.kicker">NJ STUDIO · GAME STUDIO</span>
@@ -879,11 +912,11 @@
           <div class="product-body">
             <p class="product-kicker" data-i18n="products.omk.kicker">FLAGSHIP · 2026 年 11 月 13 日上線</p>
             <h3 class="product-title">한 판 더! 인형뽑기</h3>
-            <p class="product-lead" data-i18n="products.omk.lead">沒有機率操作的 100% 即時 3D 物理夾娃娃機。8 國 160 關卡、48 種娃娃，集滿圖鑑吧。</p>
-            <div class="product-chips"><span data-i18n="products.omk.chip1">8 國 160 關卡</span><span data-i18n="products.omk.chip2">48 種娃娃</span><span data-i18n="products.omk.chip3">146 國上線</span><span data-i18n="products.omk.chip4">免費遊玩</span></div>
+            <p class="product-lead" data-i18n="products.omk.lead">沒有機率操作的 100% 即時 3D 物理夾娃娃機。11 國 190 關卡、66 種娃娃，集滿圖鑑吧。</p>
+            <div class="product-chips"><span data-i18n="products.omk.chip1">11 國 190 關卡</span><span data-i18n="products.omk.chip2">66 種娃娃</span><span data-i18n="products.omk.chip3">146 國上線</span><span data-i18n="products.omk.chip4">免費遊玩</span></div>
             <div class="product-badges">
-              <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_zhTW" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="在 App Store 下載" data-i18n-alt="img.appstore" width="130" height="40" loading="lazy"></a>
-              <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dzh-TW%26utm_content%3Dhero" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-ko.png" alt="在 Google Play 下載" data-i18n-alt="img.play" width="103" height="40" loading="lazy"></a>
+              <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_zhTW" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="在 App Store 下載" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
+              <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dzh-TW%26utm_content%3Dhero" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-ko.png" alt="在 Google Play 下載" data-i18n-alt="img.play" width="124" height="48" loading="lazy"></a>
             </div>
             <a class="product-more" href="/game/" data-i18n="products.more">了解更多 →</a>
           </div>
@@ -896,7 +929,7 @@
             <p class="product-lead" data-i18n="products.bh.lead">蹦丘村走進了夾娃娃機。包含道奧、巴茲等 12 種娃娃、5 個區域 10 個關卡，以及最終頭目大海賊王羅杜曼尼。</p>
             <div class="product-chips"><span data-i18n="products.bh.chip1">5 個區域 10 個關卡</span><span data-i18n="products.bh.chip2">12 種娃娃</span><span data-i18n="products.bh.chip3">無廣告</span><span data-i18n="products.bh.chip4">iOS 已上線</span></div>
             <div class="product-badges">
-              <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="在 App Store 下載" data-i18n-alt="img.appstore" width="130" height="40" loading="lazy"></a>
+              <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="在 App Store 下載" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
               <span class="badge-soon" data-i18n="products.bh.android">Android 準備中</span>
             </div>
             <a class="product-more" href="/boomhill/" data-i18n="products.more">了解更多 →</a>
@@ -937,16 +970,16 @@
       <div class="reveal">
         <p class="red-kicker" data-i18n="physics.kicker">系統概要</p>
         <h2 class="red-title" data-i18n-html="physics.title">照著操作反應的<br>100% 真實物理引擎</h2>
-        <p class="red-lead" data-i18n="physics.lead">依慣性擺動的 3D 機械爪，以及隨重心移動的娃娃物理。從韓國出發的 8 國世界巡迴，各國 20 關卡、共 160 關卡等你征服。</p>
+        <p class="red-lead" data-i18n="physics.lead">依慣性擺動的 3D 機械爪，以及隨重心移動的娃娃物理。從韓國出發的 11 國世界巡迴、共 190 關卡等你征服。</p>
         <p class="red-note" data-i18n="physics.gimmick">各國機關都不一樣。日本是斜坡與樓梯，法國是層架、抽屜與金字塔，美國是斜坡與會滾動的娃娃，巴西是隨節奏震動的地板，澳洲是彈跳墊，紐西蘭是只吹向機械爪的風，加拿大是結冰的地板。</p>
         <div class="red-specs">
           <div class="spec-cell reveal">
-            <strong data-i18n="physics.spec1t">8 國 48 種娃娃</strong>
+            <strong data-i18n="physics.spec1t">11 國 66 種娃娃</strong>
             <span data-i18n="physics.spec1d">各國 6 種，各國主題機台與頭目娃娃</span>
           </div>
           <div class="spec-cell reveal">
-            <strong data-i18n="physics.spec2t">8 國 160 關卡</strong>
-            <span data-i18n="physics.spec2d">各國 20 關卡與不同機關</span>
+            <strong data-i18n="physics.spec2t">11 國 190 關卡</strong>
+            <span data-i18n="physics.spec2d">各國 10–20 關卡與不同機關</span>
           </div>
           <div class="spec-cell reveal">
             <strong data-i18n="physics.spec3t">146 國上市</strong>
@@ -1055,8 +1088,8 @@
           </div>
           <div class="news-body">
             <span class="news-meta">2026. 11. 16</span>
-            <h3 class="news-head" data-i18n="news.8.head">在世界地圖上展開 8 國巡迴</h3>
-            <p class="news-txt" data-i18n="news.8.text">從韓國出發，經過日本、法國、美國、巴西、澳洲、紐西蘭、加拿大，各國 20 個關卡連成一條路。</p>
+            <h3 class="news-head" data-i18n="news.8.head">在世界地圖上展開 11 國巡迴</h3>
+            <p class="news-txt" data-i18n="news.8.text">從韓國出發，經過日本、法國、美國、巴西、澳洲、紐西蘭、加拿大、墨西哥、印尼、菲律賓，11 國巡迴連成一條路。</p>
           </div>
         </a>
         <a class="news-card reveal" href="#collection">
@@ -1066,8 +1099,8 @@
           </div>
           <div class="news-body">
             <span class="news-meta" data-i18n="news.9.meta">長期開放</span>
-            <h3 class="news-head" data-i18n="news.9.head">8 國 48 種世界娃娃圖鑑</h3>
-            <p class="news-txt" data-i18n="news.9.text">每國 6 種、共 48 種，把 8 國圖鑑集滿吧。收集到的娃娃可以在各國圖鑑中再次查看。</p>
+            <h3 class="news-head" data-i18n="news.9.head">11 國 66 種世界娃娃圖鑑</h3>
+            <p class="news-txt" data-i18n="news.9.text">每國 6 種、共 66 種，把 11 國圖鑑集滿吧。收集到的娃娃可以在各國圖鑑中再次查看。</p>
           </div>
         </a>
       </div>
@@ -1077,26 +1110,30 @@
   <section class="sec-dark" id="collection">
     <div class="wrap">
       <p class="red-kicker" style="color:var(--gold)" data-i18n="coll.kicker">娃娃圖鑑</p>
-      <h2 class="cream-title reveal" style="color:#FFF7EC" data-i18n="coll.title">8 國 48 種娃娃圖鑑</h2>
+      <h2 class="cream-title reveal" style="color:#FFF7EC" data-i18n="coll.title">11 國 66 種娃娃圖鑑</h2>
       <div class="tabs reveal" id="doll-tabs">
-        <button class="tab-btn is-active" data-tab="all" type="button" data-name="全部代表" data-stages="8 國 160 關卡" data-doll="各國 6 種、共 48 種" data-boss="各國最後一關" data-desc="韓國、日本、法國、美國、巴西、澳洲、紐西蘭、加拿大 8 國，各國 6 種、共 48 種。下方卡片是其中 6 種。"tab.all" data-i18n-data-name="tab.all.name" data-i18n-data-stages="tab.all.stages" data-i18n-data-doll="tab.all.doll" data-i18n-data-boss="tab.all.boss" data-i18n-data-desc="tab.all.desc">전체 대표</button>
-        <button class="tab-btn" data-tab="korea" type="button" data-name="韓國" data-stages="20 關卡 · 1-1 ~ 1-20" data-doll="蒙格熊 · 松餅軟糖 · 月兔 · 卡蓬鵲 · 福袋鑰匙圈 · 鵲虎大將" data-boss="1-20 大王鵲虎" data-desc="最早開放的國家，適合熟悉基本夾爪操作。"tab.korea" data-i18n-data-name="tab.korea.name" data-i18n-data-stages="tab.korea.stages" data-i18n-data-doll="tab.korea.doll" data-i18n-data-boss="tab.korea.boss" data-i18n-data-desc="tab.korea.desc">한국</button>
-        <button class="tab-btn" data-tab="japan" type="button" data-name="日本" data-stages="20 關卡 · 2-1 ~ 2-20" data-doll="麻糬夢 · 達摩不倒翁 · 狐狸可可 · 狸貓龐塔 · 錦鯉 · 金招財貓大將" data-boss="2-20 大王金招財貓" data-desc="有斜坡與樓梯的機台，最終關卡頭目是傳說級大王金招財貓。"tab.japan" data-i18n-data-name="tab.japan.name" data-i18n-data-stages="tab.japan.stages" data-i18n-data-doll="tab.japan.doll" data-i18n-data-boss="tab.japan.boss" data-i18n-data-desc="tab.japan.desc">일본</button>
-        <button class="tab-btn" data-tab="france" type="button" data-name="法國" data-stages="20 關卡 · 3-1 ~ 3-20" data-doll="馬卡龍鑰匙圈 · 可頌抱枕 · 法國麵包娃娃 · 法國鬥牛犬 · 貝雷帽公雞 · 馬卡龍塔大王" data-boss="3-20 大王馬卡龍塔" data-desc="層架、抽屜與金字塔結構會遮住娃娃。通關日本或使用國家解鎖券即可進入。"tab.france" data-i18n-data-name="tab.france.name" data-i18n-data-stages="tab.france.stages" data-i18n-data-doll="tab.france.doll" data-i18n-data-boss="tab.france.boss" data-i18n-data-desc="tab.france.desc">프랑스</button>
-        <button class="tab-btn" data-tab="usa" type="button" data-name="美國" data-stages="20 關卡 · 4-1 ~ 4-20" data-doll="熱狗鑰匙圈 · 爆米花桶抱枕 · 野牛娃娃 · 棒球軟糖 · 太空熊 · 白頭海鵰大將" data-boss="4-20 大王白頭海鵰" data-desc="有斜坡與會滾動的娃娃。通關法國或使用國家解鎖券即可進入。"tab.usa" data-i18n-data-name="tab.usa.name" data-i18n-data-stages="tab.usa.stages" data-i18n-data-doll="tab.usa.doll" data-i18n-data-boss="tab.usa.boss" data-i18n-data-desc="tab.usa.desc">미국</button>
-        <button class="tab-btn" data-tab="brazil" type="button" data-name="巴西" data-stages="20 關卡 · 5-1 ~ 5-20" data-doll="足球鑰匙圈 · 鳳梨抱枕 · 熱帶巨嘴鳥 · 樹懶娃娃 · 水豚娃娃 · 嘉年華羽毛鸚鵡" data-boss="5-20 大王嘉年華羽毛鸚鵡" data-desc="隨節奏震動的地板會在每個節拍推動娃娃。通關美國或使用國家解鎖券即可進入。"tab.brazil" data-i18n-data-name="tab.brazil.name" data-i18n-data-stages="tab.brazil.stages" data-i18n-data-doll="tab.brazil.doll" data-i18n-data-boss="tab.brazil.boss" data-i18n-data-desc="tab.brazil.desc">브라질</button>
-        <button class="tab-btn" data-tab="australia" type="button" data-name="澳洲" data-stages="20 關卡 · 6-1 ~ 6-20" data-doll="無尾熊娃娃 · 袋熊娃娃 · 短尾矮袋鼠娃娃 · 笑翠鳥娃娃 · 鴨嘴獸娃娃 · 袋鼠媽媽" data-boss="6-20 大王袋鼠媽媽" data-desc="彈跳墊會隨節拍把地板上的娃娃彈起。通關巴西或使用國家解鎖券即可進入。"tab.australia" data-i18n-data-name="tab.australia.name" data-i18n-data-stages="tab.australia.stages" data-i18n-data-doll="tab.australia.doll" data-i18n-data-boss="tab.australia.boss" data-i18n-data-desc="tab.australia.desc">호주</button>
-        <button class="tab-btn" data-tab="newzealand" type="button" data-name="紐西蘭" data-stages="20 關卡 · 7-1 ~ 7-20" data-doll="奇異果抱枕 · 蓬鬆綿羊 · 小企鵝 · 喙頭蜥娃娃 · 鴞鸚鵡娃娃 · 奇異鳥" data-boss="7-20 大王奇異鳥" data-desc="只吹向機械爪的風會讓瞄準偏掉。通關澳洲或使用國家解鎖券即可進入。"tab.newzealand" data-i18n-data-name="tab.newzealand.name" data-i18n-data-stages="tab.newzealand.stages" data-i18n-data-doll="tab.newzealand.doll" data-i18n-data-boss="tab.newzealand.boss" data-i18n-data-desc="tab.newzealand.desc">뉴질랜드</button>
-        <button class="tab-btn" data-tab="canada" type="button" data-name="加拿大" data-stages="20 關卡 · 8-1 ~ 8-20" data-doll="山雀娃娃 · 肉汁薯條杯抱枕 · 楓糖漿瓶鑰匙圈 · 駝鹿娃娃 · 北極熊娃娃 · 原木河狸大將" data-boss="8-20 大王原木河狸" data-desc="結冰的地板會讓娃娃滑動。通關紐西蘭或使用國家解鎖券即可進入。"tab.canada" data-i18n-data-name="tab.canada.name" data-i18n-data-stages="tab.canada.stages" data-i18n-data-doll="tab.canada.doll" data-i18n-data-boss="tab.canada.boss" data-i18n-data-desc="tab.canada.desc">캐나다</button>
+        <button class="tab-btn is-active" data-tab="all" type="button" data-name="全部代表" data-stages="11 國 190 關卡" data-doll="各國 6 種、共 66 種" data-boss="各國最後一關" data-desc="韓國、日本、法國、美國、巴西、澳洲、紐西蘭、加拿大、墨西哥、印尼、菲律賓 11 國，各國 6 種、共 66 種。下方卡片是其中 6 種。" data-i18n="tab.all" data-i18n-data-name="tab.all.name" data-i18n-data-stages="tab.all.stages" data-i18n-data-doll="tab.all.doll" data-i18n-data-boss="tab.all.boss" data-i18n-data-desc="tab.all.desc">全部代表</button>
+        <button class="tab-btn" data-tab="korea" type="button" data-name="韓國" data-stages="20 關卡 · 1-1 ~ 1-20" data-doll="蒙格熊 · 松餅軟糖 · 月兔 · 卡蓬鵲 · 福袋鑰匙圈 · 鵲虎大將" data-boss="1-20 大王鵲虎" data-desc="最早開放的國家，適合熟悉基本夾爪操作。" data-i18n="tab.korea" data-i18n-data-name="tab.korea.name" data-i18n-data-stages="tab.korea.stages" data-i18n-data-doll="tab.korea.doll" data-i18n-data-boss="tab.korea.boss" data-i18n-data-desc="tab.korea.desc">韓國</button>
+        <button class="tab-btn" data-tab="japan" type="button" data-name="日本" data-stages="20 關卡 · 2-1 ~ 2-20" data-doll="麻糬夢 · 達摩不倒翁 · 狐狸可可 · 狸貓龐塔 · 錦鯉 · 金招財貓大將" data-boss="2-20 大王金招財貓" data-desc="有斜坡與樓梯的機台，最終關卡頭目是傳說級大王金招財貓。" data-i18n="tab.japan" data-i18n-data-name="tab.japan.name" data-i18n-data-stages="tab.japan.stages" data-i18n-data-doll="tab.japan.doll" data-i18n-data-boss="tab.japan.boss" data-i18n-data-desc="tab.japan.desc">日本</button>
+        <button class="tab-btn" data-tab="france" type="button" data-name="法國" data-stages="20 關卡 · 3-1 ~ 3-20" data-doll="馬卡龍鑰匙圈 · 可頌抱枕 · 法國麵包娃娃 · 法國鬥牛犬 · 貝雷帽公雞 · 馬卡龍塔大王" data-boss="3-20 大王馬卡龍塔" data-desc="層架、抽屜與金字塔結構會遮住娃娃。通關日本或使用國家解鎖券即可進入。" data-i18n="tab.france" data-i18n-data-name="tab.france.name" data-i18n-data-stages="tab.france.stages" data-i18n-data-doll="tab.france.doll" data-i18n-data-boss="tab.france.boss" data-i18n-data-desc="tab.france.desc">法國</button>
+        <button class="tab-btn" data-tab="usa" type="button" data-name="美國" data-stages="20 關卡 · 4-1 ~ 4-20" data-doll="熱狗鑰匙圈 · 爆米花桶抱枕 · 野牛娃娃 · 棒球軟糖 · 太空熊 · 白頭海鵰大將" data-boss="4-20 大王白頭海鵰" data-desc="有斜坡與會滾動的娃娃。通關法國或使用國家解鎖券即可進入。" data-i18n="tab.usa" data-i18n-data-name="tab.usa.name" data-i18n-data-stages="tab.usa.stages" data-i18n-data-doll="tab.usa.doll" data-i18n-data-boss="tab.usa.boss" data-i18n-data-desc="tab.usa.desc">美國</button>
+        <button class="tab-btn" data-tab="brazil" type="button" data-name="巴西" data-stages="20 關卡 · 5-1 ~ 5-20" data-doll="足球鑰匙圈 · 鳳梨抱枕 · 熱帶巨嘴鳥 · 樹懶娃娃 · 水豚娃娃 · 嘉年華羽毛鸚鵡" data-boss="5-20 大王嘉年華羽毛鸚鵡" data-desc="隨節奏震動的地板會在每個節拍推動娃娃。通關美國或使用國家解鎖券即可進入。" data-i18n="tab.brazil" data-i18n-data-name="tab.brazil.name" data-i18n-data-stages="tab.brazil.stages" data-i18n-data-doll="tab.brazil.doll" data-i18n-data-boss="tab.brazil.boss" data-i18n-data-desc="tab.brazil.desc">巴西</button>
+        <button class="tab-btn" data-tab="australia" type="button" data-name="澳洲" data-stages="20 關卡 · 6-1 ~ 6-20" data-doll="無尾熊娃娃 · 袋熊娃娃 · 短尾矮袋鼠娃娃 · 笑翠鳥娃娃 · 鴨嘴獸娃娃 · 袋鼠媽媽" data-boss="6-20 大王袋鼠媽媽" data-desc="彈跳墊會隨節拍把地板上的娃娃彈起。通關巴西或使用國家解鎖券即可進入。" data-i18n="tab.australia" data-i18n-data-name="tab.australia.name" data-i18n-data-stages="tab.australia.stages" data-i18n-data-doll="tab.australia.doll" data-i18n-data-boss="tab.australia.boss" data-i18n-data-desc="tab.australia.desc">澳洲</button>
+        <button class="tab-btn" data-tab="newzealand" type="button" data-name="紐西蘭" data-stages="20 關卡 · 7-1 ~ 7-20" data-doll="奇異果抱枕 · 蓬鬆綿羊 · 小企鵝 · 喙頭蜥娃娃 · 鴞鸚鵡娃娃 · 奇異鳥" data-boss="7-20 大王奇異鳥" data-desc="只吹向機械爪的風會讓瞄準偏掉。通關澳洲或使用國家解鎖券即可進入。" data-i18n="tab.newzealand" data-i18n-data-name="tab.newzealand.name" data-i18n-data-stages="tab.newzealand.stages" data-i18n-data-doll="tab.newzealand.doll" data-i18n-data-boss="tab.newzealand.boss" data-i18n-data-desc="tab.newzealand.desc">紐西蘭</button>
+        <button class="tab-btn" data-tab="canada" type="button" data-name="加拿大" data-stages="20 關卡 · 8-1 ~ 8-20" data-doll="山雀娃娃 · 肉汁薯條杯抱枕 · 楓糖漿瓶鑰匙圈 · 駝鹿娃娃 · 北極熊娃娃 · 原木河狸大將" data-boss="8-20 大王原木河狸" data-desc="結冰的地板會讓娃娃滑動。通關紐西蘭或使用國家解鎖券即可進入。" data-i18n="tab.canada" data-i18n-data-name="tab.canada.name" data-i18n-data-stages="tab.canada.stages" data-i18n-data-doll="tab.canada.doll" data-i18n-data-boss="tab.canada.boss" data-i18n-data-desc="tab.canada.desc">加拿大</button>
+        <button class="tab-btn" data-tab="mexico" type="button" data-name="墨西哥" data-stages="10 關卡 · 9-1 ~ 9-10" data-doll="酪梨抱枕 · 仙人掌娃娃 · 阿萊布里赫娃娃 · 美西螈娃娃 · 帝王蝶盒 · 皮納塔驢大將" data-boss="9-大王皮納塔驢" data-desc="推幣機。推板會把娃娃推落。通關加拿大或使用國家解鎖券即可進入。" data-i18n="tab.mexico" data-i18n-data-name="tab.mexico.name" data-i18n-data-stages="tab.mexico.stages" data-i18n-data-doll="tab.mexico.doll" data-i18n-data-boss="tab.mexico.boss" data-i18n-data-desc="tab.mexico.desc" data-pusher>墨西哥</button>
+        <button class="tab-btn" data-tab="indonesia" type="button" data-name="印尼" data-stages="10 關卡 · 10-1 ~ 10-10" data-doll="沙嗲串抱枕 · 紅毛猩猩娃娃 · 巴迪克象娃娃 · 爪哇犀牛公仔 · 犀鳥盒 · 科莫多龍大將" data-boss="10-大王科莫多龍" data-desc="推幣機。配合推板的節奏讓娃娃掉落。通關墨西哥或使用國家解鎖券即可進入。" data-i18n="tab.indonesia" data-i18n-data-name="tab.indonesia.name" data-i18n-data-stages="tab.indonesia.stages" data-i18n-data-doll="tab.indonesia.doll" data-i18n-data-boss="tab.indonesia.boss" data-i18n-data-desc="tab.indonesia.desc" data-pusher>印尼</button>
+        <button class="tab-btn" data-tab="philippines" type="button" data-name="菲律賓" data-stages="10 關卡 · 11-1 ~ 11-10" data-doll="哈囉哈囉杯抱枕 · 芒果娃娃 · 眼鏡猴娃娃 · 卡拉寶公仔 · 吉普尼盒 · 菲律賓鷹大將" data-boss="11-大王菲律賓鷹" data-desc="推幣機。推板會把娃娃推落。通關印尼或使用國家解鎖券即可進入。" data-i18n="tab.philippines" data-i18n-data-name="tab.philippines.name" data-i18n-data-stages="tab.philippines.stages" data-i18n-data-doll="tab.philippines.doll" data-i18n-data-boss="tab.philippines.boss" data-i18n-data-desc="tab.philippines.desc" data-pusher>菲律賓</button>
       </div>
       <div class="country-banner reveal">
         <div class="cb-top">
           <span class="cb-name" id="cb-name">全部代表</span>
-          <span class="cb-desc" id="cb-desc">韓國、日本、法國、美國、巴西、澳洲、紐西蘭、加拿大 8 國，各國 6 種、共 48 種。下方卡片是其中 6 種。</span>
+          <span class="cb-pusher" id="cb-pusher" hidden>푸셔</span>
+          <span class="cb-desc" id="cb-desc">韓國、日本、法國、美國、巴西、澳洲、紐西蘭、加拿大、墨西哥、印尼、菲律賓 11 國，各國 6 種、共 66 種。下方卡片是其中 6 種。</span>
         </div>
         <dl class="cb-facts">
-          <div><dt data-i18n="cb.stages">關卡</dt><dd id="cb-stages">8 國 160 關卡</dd></div>
-          <div><dt data-i18n="cb.doll">代表娃娃</dt><dd id="cb-doll">各國 6 種、共 48 種</dd></div>
+          <div><dt data-i18n="cb.stages">關卡</dt><dd id="cb-stages">11 國 190 關卡</dd></div>
+          <div><dt data-i18n="cb.doll">代表娃娃</dt><dd id="cb-doll">各國 6 種、共 66 種</dd></div>
           <div><dt data-i18n="cb.boss">頭目</dt><dd id="cb-boss">各國最後一關</dd></div>
         </dl>
       </div>
@@ -1108,7 +1145,7 @@
     <div class="wrap">
       <p class="start-kicker" data-i18n="start.kicker">立即遊玩</p>
       <h2 class="start-title reveal" data-i18n="start.title">現在就開始</h2>
-      <p class="start-sub" data-i18n="start.sub">在 App Store 與 Google Play 免費下載，完成 8 國 48 種娃娃圖鑑。</p>
+      <p class="start-sub" data-i18n="start.sub">在 App Store 與 Google Play 免費下載，完成 11 國 66 種娃娃圖鑑。</p>
       <div class="start-actions reveal">
         <div class="start-store">
           <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_zhTW" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="在 App Store 下載" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
@@ -1119,12 +1156,12 @@
           <p><strong data-i18n="start.qrTitle">用手機相機掃描即可下載</strong><span data-i18n="start.qrDesc">掃描 QR 碼會直接前往手機對應的 App Store 或 Google Play。</span></p>
         </div>
       </div>
-    </div>
       <div class="start-bh reveal">
         <p data-i18n="start.bh">蹦丘村夾娃娃機 — iOS 已上線</p>
-        <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="在 App Store 下載" data-i18n-alt="img.appstore" width="130" height="40" loading="lazy"></a>
+        <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="在 App Store 下載" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
         <span class="badge-soon" data-i18n="products.bh.android">Android 準備中</span>
       </div>
+    </div>
   </section>
 </main>
 
@@ -1166,10 +1203,10 @@
   </div>
 </footer>
 
-<script src="/assets/i18n-dict-a.js?v=20261211b" defer></script>
-<script src="/assets/i18n-dict-b.js?v=20261211b" defer></script>
-<script src="/assets/i18n.js?v=20261115i" defer></script>
 <script src="/pv-site/assets/portal.js?v=20261211d" defer></script>
+<script src="/assets/i18n-dict-a.js?v=20261211c" defer></script>
+<script src="/assets/i18n-dict-b.js?v=20261211c" defer></script>
+<script src="/assets/i18n.js?v=20261115i" defer></script>
 <script>
   (function () {
     'use strict';
@@ -1197,7 +1234,7 @@
 
     /* ---------- 인형 도감: 실제 게임 데이터(repos/onemoregrab-game/game/src) ----------
        이름·등급·보스 이름은 products_*.js(한국은 products.js), 인형이 처음 목표로 나오는
-       스테이지는 stages/*.js 의 quest/goals 에서 확인한 값. 보스는 마지막 스테이지(20) 표기. */
+       스테이지는 stages/*.js 의 quest/goals 에서 확인한 값. 보스는 마지막 스테이지(기존 20 / 신규 10) 표기. 밀판(푸셔) 3개국은 stages/*.js 에 인형별 첫 등장 스테이지가 없어(매 스테이지 6종 전부 등장) 등급 순서대로 1·2·3·4·7·보스 스테이지를 표기. */
     var GRADE = { 1: '★ 일반', 2: '★★ 레어', 3: '★★★ 에픽', 4: '★★★★ 전설' };
     var COUNTRY = {
       korea: {
@@ -1303,6 +1340,45 @@
           { id: 'polarbear', name: '북극곰 인형', grade: 3, stage: '8-11' },
           { id: 'logbeaver', name: '대왕 통나무 비버', grade: 4, stage: '8-20 보스', boss: true }
         ]
+      },
+      mexico: {
+        name: '멕시코', prefix: '9',
+        desc: '밀판(푸셔) 기계예요. 밀판이 인형을 밀어 떨어뜨려요. 캐나다를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '9-10 대왕 피냐타 당나귀',
+        dolls: [
+          { id: 'avocado', name: '아보카도 쿠션', grade: 1, stage: '9-1' },
+          { id: 'cactus', name: '선인장 인형', grade: 1, stage: '9-2' },
+          { id: 'alebrije', name: '알레브리헤 인형', grade: 2, stage: '9-3' },
+          { id: 'axolotl', name: '아홀로틀 인형', grade: 2, stage: '9-4' },
+          { id: 'monarch', name: '모나크 나비 박스', grade: 3, stage: '9-7' },
+          { id: 'pinata', name: '대왕 피냐타 당나귀', grade: 4, stage: '9-10 보스', boss: true }
+        ]
+      },
+      indonesia: {
+        name: '인도네시아', prefix: '10',
+        desc: '밀판(푸셔) 기계예요. 밀판 주기에 맞춰 인형을 떨어뜨려요. 멕시코를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '10-10 대왕 코모도 용',
+        dolls: [
+          { id: 'sate', name: '사테 꼬치 쿠션', grade: 1, stage: '10-1' },
+          { id: 'orangutan', name: '오랑우탄 인형', grade: 1, stage: '10-2' },
+          { id: 'elephant', name: '바틱 코끼리 인형', grade: 2, stage: '10-3' },
+          { id: 'rhino', name: '자바 코뿔소 피규어', grade: 2, stage: '10-4' },
+          { id: 'hornbill', name: '코뿔새 박스', grade: 3, stage: '10-7' },
+          { id: 'komodo', name: '대왕 코모도 용', grade: 4, stage: '10-10 보스', boss: true }
+        ]
+      },
+      philippines: {
+        name: '필리핀', prefix: '11',
+        desc: '밀판(푸셔) 기계예요. 밀판이 인형을 밀어 떨어뜨려요. 인도네시아를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '11-10 대왕 필리핀 독수리',
+        dolls: [
+          { id: 'halohalo', name: '할로할로 컵 쿠션', grade: 1, stage: '11-1' },
+          { id: 'mango', name: '망고 인형', grade: 1, stage: '11-2' },
+          { id: 'tarsier', name: '타르시어 인형', grade: 2, stage: '11-3' },
+          { id: 'carabao', name: '카라바오 피규어', grade: 2, stage: '11-4' },
+          { id: 'jeepney', name: '지프니 박스', grade: 3, stage: '11-7' },
+          { id: 'eagle_ph', name: '대왕 필리핀 독수리', grade: 4, stage: '11-10 보스', boss: true }
+        ]
       }
     };
 
@@ -1336,6 +1412,7 @@
     var fStages = document.getElementById('cb-stages');
     var fDoll = document.getElementById('cb-doll');
     var fBoss = document.getElementById('cb-boss');
+    var fPusher = document.getElementById('cb-pusher');
 
     var DICT = window.OMG_I18N_DICT || {};
     function dictLang() {
@@ -1386,6 +1463,7 @@
       fStages.textContent = btn.getAttribute('data-stages') || '';
       fDoll.textContent = btn.getAttribute('data-doll') || '';
       fBoss.textContent = btn.getAttribute('data-boss') || '';
+      if (fPusher) { var isPusher = btn.hasAttribute('data-pusher'); fPusher.hidden = !isPusher; if (isPusher) fPusher.textContent = tr('pusher.label', '푸셔'); }
       grid.innerHTML = cards.map(card).join('');
     }
 
