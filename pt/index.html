@@ -1399,7 +1399,7 @@
       var name = tr('doll.' + d.id + '.name', d.name);
       var stage = String(d.stage).replace(' 보스', ' ' + tr('doll.boss', '보스'));
       return '<article class="' + cls + '">' +
-        '<img src="/pv-site/assets/img/dolls/' + d.id + '.webp" alt="' + name + '" width="84" height="84" loading="lazy">' +
+        '<img src="/pv-site/assets/img/dolls/' + d.id + '.webp?v=20261211b" alt="' + name + '" width="84" height="84" loading="lazy">' +
         '<span class="doll-grade">' + tr('grade.' + d.grade, GRADE[d.grade]) + '</span>' +
         '<h3 class="doll-name">' + name + '</h3>' +
         '<span class="doll-stage">' + d.countryName + ' · ' + stage + '</span>' +
