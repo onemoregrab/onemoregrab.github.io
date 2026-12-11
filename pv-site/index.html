@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="ko" data-lang-set="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한 판 더! 인형뽑기 — 흔들리는 집게의 3D 물리 인형뽑기 (개선 프리뷰)</title>
+<meta name="description" content="확률 조작 없는 100% 리얼 물리 손맛! 진짜 오락실처럼 흔들리는 집게로 8개국 48종 세계 인형을 뽑아 모으세요. 한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다 8개국 월드투어, 나라마다 20스테이지, 모두 160스테이지.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://onemoregrab.com/pv-site/">
+<meta name="theme-color" content="#0A0D14">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="한 판 더! 인형뽑기">
+<meta property="og:title" content="한 판 더! 인형뽑기 — 흔들리는 집게의 3D 물리 인형뽑기">
+<meta property="og:description" content="확률 조작 없는 100% 리얼 물리 손맛! 진짜 오락실처럼 흔들리는 집게로 8개국 48종 세계 인형을 뽑아 모으세요.">
+<meta property="og:url" content="https://onemoregrab.com/pv-site/">
+<meta property="og:image" content="https://onemoregrab.com/pv-site/assets/img/icon-512.png">
+<link rel="icon" type="image/png" href="assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/portal.css?v=20261211a">
+<script src="assets/config.js?v=20261211a"></script>
+<style>
+  /* 2. 풀스크린 중앙 정렬 히어로 — Pretendard 900 각진 타이포 */
+  .hero {
+    position: relative;
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 68px 0 60px;
+    overflow: hidden;
+    background: var(--navy-bg);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(10, 13, 20, 0.78) 0%, rgba(13, 19, 33, 0.72) 55%, rgba(13, 19, 33, 0.96) 100%),
+      url("assets/img/play-korea.webp") center/cover no-repeat;
+    filter: grayscale(20%) contrast(1.08);
+    z-index: 0;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 var(--pad);
+  }
+  .hero-kicker {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 4px 12px;
+    border: 1px solid rgba(229, 184, 66, 0.5);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+  }
+  .hero-logo-title {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-weight: 900;
+    font-size: clamp(44px, 6.8vw, 76px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    word-break: keep-all;
+    color: #FFFFFF;
+    text-transform: uppercase;
+  }
+  .hero-logo-title span {
+    display: block;
+    font-size: 0.44em;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    margin-top: 8px;
+  }
+  .hero-desc {
+    margin: 22px auto 0;
+    max-width: 34em;
+    font-size: clamp(15.5px, 1.8vw, 18px);
+    font-weight: 500;
+    line-height: 1.6;
+    color: #E2E8F0;
+  }
+
+  /* 이중 테두리 각진 버튼 */
+  .tft-btn-wrap {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    transition: border-color 0.18s;
+  }
+  .tft-btn-wrap:hover { border-color: var(--gold); }
+  .tft-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 230px;
+    height: 50px;
+    padding: 0 32px;
+    background: var(--accent-main);
+    color: #FFFFFF;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    transition: background 0.18s;
+  }
+  .tft-btn:hover { background: var(--accent-hi); }
+
+  .hero-platforms {
+    margin-top: 34px;
+  }
+  .hero-platforms p {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--muted-light);
+  }
+  .store-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .store-rect {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: 2px;
+    background: rgba(10, 13, 20, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .store-rect:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* 3. 코발트 딥 그라데이션 핵심 시스템 섹션 */
+  .sec-accent {
+    background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 60%, #1E40AF 100%);
+    color: #FFFFFF;
+    padding: 72px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  .red-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+  .red-kicker {
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: #DBEAFE;
+  }
+  .red-title {
+    margin: 0;
+    font-size: clamp(30px, 4.2vw, 44px);
+    font-weight: 900;
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+  }
+  .red-lead {
+    margin: 18px 0 0;
+    font-size: 15.5px;
+    font-weight: 400;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .red-note {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    border-left: 3px solid var(--gold);
+    background: rgba(10, 13, 20, 0.24);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .red-specs {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(10, 13, 20, 0.24);
+  }
+  .spec-cell {
+    padding: 16px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .spec-cell:last-child { border-right: 0; }
+  .spec-cell strong {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+  .spec-cell span {
+    display: block;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.45;
+  }
+  .red-visual {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 16px;
+  }
+  .frame-sharp {
+    width: min(235px, 46%);
+    padding: 6px;
+    border-radius: 4px;
+    background: #0A0D14;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+  }
+  .frame-sharp img {
+    width: 100%;
+    border-radius: 2px;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+  }
+  .frame-sharp.shift { margin-top: 28px; }
+
+  /* 4. 밝은 오프화이트 최신 소식 섹션 */
+  .sec-cream {
+    background: var(--cream-bg);
+    color: var(--ink-dark);
+    padding: 72px 0;
+  }
+  .cream-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--ink-dark);
+  }
+  .cream-kicker {
+    margin: 0 0 4px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--accent-main);
+  }
+  .cream-title {
+    margin: 0;
+    font-size: clamp(26px, 3.6vw, 38px);
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    color: var(--ink-dark);
+  }
+  .cream-more {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--accent-main);
+    white-space: nowrap;
+  }
+  .cream-more:hover { text-decoration: underline; }
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .news-card {
+    background: var(--cream-card);
+    border: 1px solid var(--cream-line);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.18s, transform 0.18s;
+  }
+  .news-card:hover {
+    border-color: var(--ink-dark);
+    transform: translateY(-3px);
+  }
+  .news-thumb {
+    aspect-ratio: 16 / 9;
+    position: relative;
+    overflow: hidden;
+    background: #0D1321;
+  }
+  .news-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .news-badge {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    padding: 4px 12px;
+    background: var(--accent-main);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .news-badge.gold { background: var(--gold); color: #1A1206; }
+  .news-body { padding: 20px; }
+  .news-meta { font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+  .news-head {
+    margin: 6px 0 8px;
+    font-size: 17.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--ink-dark);
+  }
+  .news-txt {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  /* 5. 딥 네이비 인형 도감 섹션 */
+  .sec-dark {
+    background: var(--navy-bg);
+    color: var(--text-light);
+    padding: 72px 0;
+    border-top: 1px solid var(--line-dark);
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 22px 0;
+  }
+  .tab-btn {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 2px;
+    background: var(--navy-card);
+    border: 1px solid var(--line-dark);
+    color: var(--muted-light);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tab-btn.is-active {
+    background: var(--accent-main);
+    border-color: var(--accent-main);
+    color: #fff;
+  }
+  .doll-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+  }
+  .doll-card {
+    background: var(--navy-card);
+    border: 1px solid var(--line-dark);
+    border-radius: 2px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .doll-card img { width: 84px; height: 84px; object-fit: contain; margin: 0 auto 10px; }
+  .doll-grade { font-size: 11px; font-weight: 800; color: var(--gold); }
+  .doll-name { margin: 4px 0 2px; font-size: 14.5px; font-weight: 700; color: #fff; }
+  .doll-stage { font-size: 12px; color: var(--muted-light); }
+
+  /* 6. 하단 시작하기 */
+  .sec-start {
+    background: #0A0D14;
+    padding: 72px 0;
+    text-align: center;
+    border-top: 1px solid var(--line-dark);
+  }
+  .start-kicker { margin: 0 0 6px; font-size: 12.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.14em; }
+  .start-title { margin: 0; font-size: clamp(32px, 4.8vw, 50px); font-weight: 900; letter-spacing: -0.02em; color: #FFFFFF; }
+  .start-sub { margin: 12px auto 0; max-width: 30em; font-size: 15px; color: var(--muted-light); }
+
+
+  @media (max-width: 1100px) {
+    .news-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 960px) {
+    .red-grid { grid-template-columns: 1fr; }
+    .red-specs { grid-template-columns: 1fr; }
+    .spec-cell { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+    .spec-cell:last-child { border-bottom: 0; }
+    .doll-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero { min-height: 480px; padding: 48px 0; }
+    .cream-header { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* 모바일: 섹션 여백과 타이포 압축 */
+  @media (max-width: 600px) {
+    .hero { min-height: 0; padding: 44px 0 52px; }
+    .hero-logo-title { font-size: clamp(38px, 10.4vw, 52px); }
+    .hero-desc { margin-top: 18px; font-size: 15px; }
+    .sec-accent, .sec-cream, .sec-dark, .sec-start { padding: 52px 0; }
+    .red-specs { margin-top: 22px; }
+    .red-visual { gap: 10px; }
+    .frame-sharp.shift { margin-top: 22px; }
+    .news-grid { grid-template-columns: 1fr; }
+    .doll-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* 320px 안전장치 */
+  @media (max-width: 360px) {
+    .hero-logo-title { font-size: 34px; }
+  }
+
+  /* ==== 기기별 CTA · 스토어 버튼 · QR ==== */
+  .hero-os-hint {
+    margin: 10px 0 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: rgba(226, 232, 240, 0.72);
+  }
+
+  .store-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .store-rect {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-width: 170px;
+    height: 48px;
+    padding: 0 16px;
+    border-radius: 2px;
+    background: rgba(10, 13, 20, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    line-height: 1.15;
+    text-align: left;
+  }
+  .store-rect .sr-top {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #9CA3B5;
+    text-transform: uppercase;
+  }
+  .store-rect .sr-name {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .store-rect:hover { border-color: var(--gold); }
+  .store-rect:hover .sr-name { color: var(--gold); }
+
+  .start-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 32px;
+  }
+  .start-store { display: flex; flex-wrap: wrap; gap: 10px; }
+  .start-store .store-rect {
+    min-width: 200px;
+    height: 58px;
+    padding: 0 20px;
+    background: var(--accent-main);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  .start-store .store-rect .sr-top { color: rgba(255, 255, 255, 0.82); }
+  .start-store .store-rect .sr-name { font-size: 16.5px; }
+  .start-store .store-rect:hover { background: var(--accent-hi); border-color: var(--gold); }
+  .start-store .store-rect:hover .sr-name { color: #fff; }
+  .qr-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    background: #0D1321;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-left: 3px solid var(--gold);
+  }
+  .qr-box img {
+    flex: none;
+    width: 96px;
+    height: 96px;
+    padding: 4px;
+    background: #fff;
+  }
+  .qr-box p {
+    margin: 0;
+    max-width: 17.5em;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--muted-light);
+    text-align: left;
+  }
+  .qr-box strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* 나라별 스포트라이트 배너 */
+  .country-banner {
+    margin: 0 0 20px;
+    padding: 18px 20px;
+    background: var(--navy-card);
+    border: 1px solid var(--line-dark);
+    border-left: 3px solid var(--gold);
+  }
+  .cb-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+  }
+  .cb-name {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  .cb-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted-light);
+  }
+  .cb-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-dark);
+  }
+  .cb-facts > div { min-width: 0; }
+  .cb-facts dt {
+    margin: 0 0 3px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+  }
+  .cb-facts dd {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #E5E7EB;
+    word-break: keep-all;
+  }
+
+  .doll-card {
+    position: relative;
+    transition: border-color 0.18s, opacity 0.18s, filter 0.18s, background 0.18s;
+  }
+  .doll-card.is-hot { border-color: var(--gold); background: #16203A; }
+  .doll-card.is-boss { border-color: rgba(229, 184, 66, 0.55); }
+  .doll-card.is-boss::after {
+    content: "BOSS";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 2px 7px;
+    background: var(--gold);
+    color: #1A1206;
+    font-size: 9.5px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+  }
+
+  /* ==== 이번 개선: 30초 트레일러 쇼케이스 ==== */
+  .sec-trailer {
+    background:
+      radial-gradient(120% 90% at 82% 0%, #17233D 0%, #0B1120 52%, #080C15 100%);
+    padding: 76px 0 72px;
+    border-top: 1px solid var(--line-dark);
+  }
+  .trailer-grid {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+  }
+  .trailer-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 26px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(10, 13, 20, 0.4);
+  }
+  .trailer-facts > div {
+    padding: 14px 16px;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .trailer-facts > div:last-child { border-right: 0; }
+  .trailer-facts dt {
+    margin: 0 0 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+  }
+  .trailer-facts dd {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .trailer-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    margin-top: 26px;
+    padding: 0 20px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    transition: border-color 0.18s, color 0.18s;
+  }
+  .trailer-link:hover { border-color: var(--gold); color: var(--gold); }
+  .trailer-player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .phone-frame {
+    position: relative;
+    width: min(318px, 76vw);
+    padding: 8px;
+    background: #0A0D14;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+  }
+  .phone-frame::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(229, 184, 66, 0.38);
+    pointer-events: none;
+    z-index: 3;
+  }
+  .yt-facade {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #000;
+    cursor: pointer;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+  }
+  .yt-facade img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .yt-facade::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 44%, rgba(0, 0, 0, 0.6) 100%);
+  }
+  .yt-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(10, 13, 20, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.18s, border-color 0.18s;
+  }
+  .yt-play svg { width: 22px; height: 22px; fill: #fff; margin-left: 4px; }
+  .yt-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    z-index: 2;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #fff;
+  }
+  .yt-facade:hover .yt-play,
+  .yt-facade:focus-visible .yt-play { background: rgba(29, 78, 216, 0.88); border-color: var(--gold); }
+  .phone-frame iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; }
+  .trailer-cap { margin: 0; font-size: 12px; color: var(--muted-light); text-align: center; }
+
+  /* ==== 이번 개선: 붐힐마을 스포트라이트 ==== */
+  .sec-boomhill {
+    background: var(--cream-bg);
+    color: var(--ink-dark);
+    padding: 64px 0;
+    border-top: 1px solid var(--cream-line);
+  }
+  .bh-card {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    background: #fff;
+    border: 1px solid var(--cream-line);
+    border-top: 3px solid var(--gold);
+    box-shadow: 0 18px 40px rgba(17, 19, 24, 0.08);
+  }
+  .bh-media { position: relative; background: #0D1321; border-right: 1px solid var(--cream-line); }
+  .bh-media img { width: 100%; height: 100%; object-fit: cover; display: block; aspect-ratio: 4 / 5; }
+  .bh-media .bh-shot {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    padding: 3px 9px;
+    background: rgba(10, 13, 20, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #fff;
+  }
+  .bh-body { padding: clamp(22px, 3.2vw, 36px); }
+  .bh-kicker {
+    margin: 0 0 10px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: var(--accent-main);
+  }
+  .bh-title {
+    margin: 0;
+    font-size: clamp(23px, 3.1vw, 33px);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--ink-dark);
+  }
+  .bh-lead {
+    margin: 12px 0 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
+  .bh-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .bh-badges span {
+    padding: 4px 10px;
+    border: 1px solid var(--cream-line);
+    background: #F7F8FA;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #3A3F4A;
+  }
+  .bh-badges .on { background: #0D1321; border-color: #0D1321; color: #fff; }
+  .bh-badges .soon { background: rgba(29, 78, 216, 0.07); border-color: rgba(29, 78, 216, 0.36); color: var(--accent-main); }
+  .bh-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .bh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    padding: 0 22px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .bh-btn.primary { background: var(--accent-main); color: #fff; }
+  .bh-btn.primary:hover { background: var(--accent-hi); }
+  .bh-btn.store { background: #0A0D14; color: #fff; border: 1px solid #0A0D14; }
+  .bh-btn.store:hover { border-color: var(--gold); color: var(--gold); }
+  .bh-legal { margin: 16px 0 0; font-size: 11.5px; color: #7A8090; }
+
+  @media (max-width: 960px) {
+    .trailer-grid { grid-template-columns: 1fr; }
+    .trailer-player { order: -1; }
+    .bh-card { grid-template-columns: 1fr; }
+    .bh-media { border-right: 0; border-bottom: 1px solid var(--cream-line); }
+    .bh-media img { aspect-ratio: 16 / 9; }
+  }
+  @media (max-width: 600px) {
+    .sec-trailer, .sec-boomhill { padding: 52px 0; }
+    .trailer-facts { grid-template-columns: 1fr; }
+    .trailer-facts > div { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+    .trailer-facts > div:last-child { border-bottom: 0; }
+    .cb-facts { grid-template-columns: 1fr; gap: 10px; }
+    .country-banner { padding: 16px; }
+    .cb-name { font-size: 17px; }
+    .cb-desc { font-size: 12.5px; }
+    .start-actions { flex-direction: column; gap: 18px; margin-top: 26px; }
+    .start-store { width: 100%; }
+    .start-store .store-rect { flex: 1 1 140px; min-width: 0; height: auto; min-height: 54px; padding: 9px 14px; }
+    .start-store .store-rect .sr-name { font-size: 14.5px; line-height: 1.2; }
+    .qr-box { width: 100%; padding: 12px 14px; }
+    .qr-box img { width: 84px; height: 84px; }
+    .qr-box p { max-width: none; font-size: 11.5px; }
+    .store-rect { flex: 1 1 140px; min-width: 0; }
+    .bh-actions .bh-btn { flex: 1 1 150px; }
+  }
+
+  /* 프리뷰 표시 */
+  .pv-note {
+    margin: 10px 0 0;
+    font-size: 11.5px;
+    color: #6B7280;
+  }
+</style>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="riot-bar">
+  <div class="riot-bar-inner">
+    <div class="bar-left">
+      <a class="studio-mark" href="./">NJ STUDIO</a>
+      <a class="game-mark" href="./">
+        <img src="assets/img/icon-192.png" alt="한 판 더! 인형뽑기 아이콘" width="28" height="28">
+        <span>한 판 더! 인형뽑기</span>
+      </a>
+      <nav class="nav-list" aria-label="주 메뉴">
+        <div class="nav-item">
+          <a class="nav-link" href="#news">새소식 ▾</a>
+          <div class="nav-dropdown">
+            <a href="#news">최신 소식</a>
+            <a href="https://onemoregrab.com/notice/">전체 공지</a>
+            <a href="https://onemoregrab.com/notice/#worldtour">업데이트 내역</a>
+          </div>
+        </div>
+        <div class="nav-item"><a class="nav-link" href="#collection">인형 도감</a></div>
+        <div class="nav-item"><a class="nav-link" href="./boomhill/">붐힐마을</a></div>
+        <div class="nav-item"><a class="nav-link" href="#physics">세계 여행</a></div>
+        <div class="nav-item">
+          <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false">공식 SNS ▾</button>
+          <div class="nav-dropdown">
+            <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
+            <a href="https://www.tiktok.com/@ongmoregrab" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X (트위터)</a>
+            <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">네이버 블로그</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div class="bar-right">
+      <a class="bar-btn-cta" href="#start">지금 다운로드</a>
+      <button class="mob-toggle" id="mob-btn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="mob-drawer">☰</button>
+    </div>
+  </div>
+  <nav class="mob-drawer" id="mob-drawer">
+    <a href="#news">새소식</a>
+    <a href="#collection">인형 도감</a>
+    <a href="./boomhill/">붐힐마을</a>
+    <a href="#physics">세계 여행</a>
+    <a href="https://onemoregrab.com/support/">고객센터</a>
+    <div class="mob-sns">
+      <span class="mob-sns-title">공식 SNS</span>
+      <div class="mob-sns-links">
+        <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@ongmoregrab" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X</a>
+        <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">블로그</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <span class="hero-kicker">100% REAL PHYSICS ARCADE</span>
+      <h1 class="hero-logo-title">한 판 더! 인형뽑기<span>ONE MORE GRAB</span></h1>
+      <p class="hero-desc">확률 조작 없는 100% 실시간 3D 물리 아케이드.<br>각도와 타이밍만으로 8개국 48종의 인형을 확보하세요.</p>
+      <div class="tft-btn-wrap">
+        <a class="tft-btn" id="hero-cta" href="#start" data-cta data-appstore="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_ko" data-playstore="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dko%26utm_content%3Dhero">무료로 플레이하기</a>
+      </div>
+      <p class="hero-os-hint" id="hero-os-hint">기기에 맞는 스토어로 바로 이동해요</p>
+      <div class="hero-platforms">
+        <p>iOS · Android 지원</p>
+        <div class="store-row">
+          <a class="store-rect" href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_ko" target="_blank" rel="noopener"><span class="sr-top">Download on the</span><span class="sr-name">App Store</span></a>
+          <a class="store-rect" href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dko%26utm_content%3Dhero" target="_blank" rel="noopener"><span class="sr-top">Get it on</span><span class="sr-name">Google Play</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-trailer" id="trailer">
+    <div class="wrap trailer-grid">
+      <div class="trailer-copy">
+        <p class="red-kicker">30-SECOND TRAILER</p>
+        <h2 class="red-title">30초로 보는<br>한 판 더! 인형뽑기</h2>
+        <p class="red-lead">크리스마스 시즌을 맞아 새로 만든 30초 광고 영상이에요. 흔들리는 집게와 무게에 따라 다르게 집히는 인형까지, 실제 플레이 화면으로 담았어요.</p>
+        <dl class="trailer-facts">
+          <div><dt>길이</dt><dd>30초</dd></div>
+          <div><dt>언어</dt><dd>한국어</dd></div>
+          <div><dt>공개</dt><dd>2026. 12. 10</dd></div>
+        </dl>
+        <a class="trailer-link" href="https://www.youtube.com/shorts/K-aA-uAVpAA" target="_blank" rel="noopener">유튜브에서 보기</a>
+      </div>
+      <div class="trailer-player">
+        <div class="phone-frame">
+          <button class="yt-facade" type="button" data-yt="K-aA-uAVpAA" aria-label="30초 광고 영상 재생">
+            <img src="assets/img/trailer-poster.webp" width="720" height="1280" alt="한 판 더! 인형뽑기 30초 광고 영상 표지">
+            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+            <span class="yt-label">30초 광고 재생</span>
+          </button>
+        </div>
+        <p class="trailer-cap">실제 인게임 화면 · 크리스마스 시즌</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-boomhill" id="boomhill">
+    <div class="wrap">
+      <article class="bh-card">
+        <div class="bh-media">
+          <img src="assets/img/boomhill-game.webp" width="970" height="1213" alt="붐힐마을 인형뽑기 실제 인게임 화면: 집게와 붐힐마을 캐릭터 인형" loading="lazy">
+          <span class="bh-shot">실제 인게임 화면</span>
+        </div>
+        <div class="bh-body">
+          <p class="bh-kicker">NEXON REPLAY · OFFICIAL</p>
+          <h2 class="bh-title">한 판 더! 붐힐마을 인형뽑기</h2>
+          <p class="bh-lead">붐힐마을이 인형뽑기 기계 안으로 들어왔어요. 다오, 배찌, 디지니, 마리드, 케피, 우니, 로두마니 공식 3D 캐릭터 7종과 붐힐마을 10개 스테이지를 광고 없이 즐기는 3D 물리 인형뽑기예요.</p>
+          <div class="bh-badges">
+            <span class="on">iOS 출시 중</span>
+            <span class="soon">Android 준비 중</span>
+            <span>대한민국</span>
+          </div>
+          <div class="bh-actions">
+            <a class="bh-btn primary" href="./boomhill/">붐힐마을 페이지</a>
+            <a class="bh-btn store" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener">App Store에서 받기</a>
+          </div>
+          <p class="bh-legal">© NEXON Korea Corp. &amp; NJ Studio · 콘텐츠 고유번호 RL-26G-BH-PN1RT-A</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec-accent" id="physics">
+    <div class="wrap red-grid">
+      <div>
+        <p class="red-kicker">SYSTEM OVERVIEW</p>
+        <h2 class="red-title">조작한 그대로 반응하는<br>100% 리얼 물리 엔진</h2>
+        <p class="red-lead">관성에 따라 흔들리는 3D 크레인 집게와 무게 중심에 따라 움직이는 인형 물리. 한국에서 시작해 8개국으로 이어지는 월드투어, 나라마다 20스테이지, 모두 160스테이지를 정복하세요.</p>
+        <p class="red-note">나라마다 기믹이 달라요. 일본은 경사로와 계단, 프랑스는 선반·서랍·피라미드, 미국은 경사로와 굴러가는 인형, 브라질은 리듬 진동 바닥, 호주는 깡충 패드, 뉴질랜드는 집게에만 부는 산들바람, 캐나다는 얼음 바닥이에요.</p>
+        <div class="red-specs">
+          <div class="spec-cell">
+            <strong>8개국 48종 세계 인형</strong>
+            <span>나라마다 6종, 국가별 테마 기계와 보스 인형</span>
+          </div>
+          <div class="spec-cell">
+            <strong>8개국 160스테이지</strong>
+            <span>나라마다 20스테이지와 다른 기믹</span>
+          </div>
+          <div class="spec-cell">
+            <strong>146개국 출시</strong>
+            <span>별도 로그인 없이 설치 즉시 플레이</span>
+          </div>
+        </div>
+      </div>
+      <div class="red-visual">
+        <div class="frame-sharp"><img src="assets/img/play-korea.webp" alt="실제 인게임 화면: 크레인 집게와 스테이지 1-1 인형들" width="432" height="993"></div>
+        <div class="frame-sharp shift"><img src="assets/img/worldmap.webp" alt="실제 세계 지도 화면: 한국·일본·호주로 이어지는 월드투어" width="431" height="992"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-cream" id="news">
+    <div class="wrap">
+      <div class="cream-header">
+        <div>
+          <p class="cream-kicker">LATEST NEWS</p>
+          <h2 class="cream-title">최신 소식</h2>
+        </div>
+        <a class="cream-more" href="https://onemoregrab.com/notice/">전체 공지 보기 &rarr;</a>
+      </div>
+      <div class="news-grid">
+        <a class="news-card" href="./boomhill/">
+          <div class="news-thumb">
+            <img src="assets/img/boomhill-news.webp" alt="붐힐마을 인형뽑기 실제 인게임 화면: 기계 안의 붐힐마을 캐릭터 인형들" loading="lazy">
+            <span class="news-badge gold">출시</span>
+          </div>
+          <div class="news-body">
+            <span class="news-meta">2026. 12. 07</span>
+            <h3 class="news-head">넥슨 리플레이 붐힐마을 인형뽑기 App Store 출시</h3>
+            <p class="news-txt">붐힐마을 캐릭터가 3D 인형뽑기 기계로. iOS 1.0.2 라이브, Android는 준비 중이에요.</p>
+          </div>
+        </a>
+        <a class="news-card" href="https://onemoregrab.com/notice/">
+          <div class="news-thumb">
+            <img src="assets/img/home-menu.webp" alt="인게임 로비 화면: 게임 시작과 세계 지도" loading="lazy">
+            <span class="news-badge">업데이트</span>
+          </div>
+          <div class="news-body">
+            <span class="news-meta">2026. 12. 02</span>
+            <h3 class="news-head">본편 v1.0.9 크리스마스 시즌 업데이트</h3>
+            <p class="news-txt">겨울 테마와 크리스마스 연출을 담았어요. iOS 1.0.9, Android 1.0.8로 배포했어요.</p>
+          </div>
+        </a>
+        <a class="news-card" href="https://onemoregrab.com/notice/#worldtour">
+          <div class="news-thumb">
+            <img src="assets/img/stage-road.webp" alt="한국에서 시작해 일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다로 이어지는 세계 지도 경로" loading="lazy">
+            <span class="news-badge">업데이트</span>
+          </div>
+          <div class="news-body">
+            <span class="news-meta">2026. 11. 16</span>
+            <h3 class="news-head">세계 지도로 떠나는 8개국 월드투어</h3>
+            <p class="news-txt">한국부터 일본, 프랑스, 미국, 브라질, 호주, 뉴질랜드, 캐나다까지 나라마다 20스테이지가 길로 이어집니다.</p>
+          </div>
+        </a>
+        <a class="news-card" href="#collection">
+          <div class="news-thumb">
+            <img src="assets/img/collection.webp" alt="실제 인형 도감 화면: 나라별 인형 도감" loading="lazy">
+            <span class="news-badge">안내</span>
+          </div>
+          <div class="news-body">
+            <span class="news-meta">상시 운영</span>
+            <h3 class="news-head">8개국 48종 세계 인형 도감</h3>
+            <p class="news-txt">나라마다 인형 6종씩, 모두 48종을 뽑아 8개국 도감을 채워 보세요. 모은 인형은 나라별 도감에서 다시 볼 수 있어요.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-dark" id="collection">
+    <div class="wrap">
+      <p class="red-kicker" style="color:var(--gold)">COLLECTION</p>
+      <h2 class="cream-title" style="color:#fff">8개국 48종 인형 도감</h2>
+      <div class="tabs" id="doll-tabs">
+        <button class="tab-btn is-active" data-tab="all" type="button">전체 대표</button>
+        <button class="tab-btn" data-tab="korea" type="button">한국</button>
+        <button class="tab-btn" data-tab="japan" type="button">일본</button>
+        <button class="tab-btn" data-tab="france" type="button">프랑스</button>
+        <button class="tab-btn" data-tab="usa" type="button">미국</button>
+        <button class="tab-btn" data-tab="brazil" type="button">브라질</button>
+        <button class="tab-btn" data-tab="australia" type="button">호주</button>
+        <button class="tab-btn" data-tab="newzealand" type="button">뉴질랜드</button>
+        <button class="tab-btn" data-tab="canada" type="button">캐나다</button>
+      </div>
+      <div class="country-banner">
+        <div class="cb-top">
+          <span class="cb-name" id="cb-name">전체 대표</span>
+          <span class="cb-desc" id="cb-desc">한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다 8개국, 나라마다 인형 6종씩 모두 48종이에요. 아래 카드는 그중 대표 6종이에요.</span>
+        </div>
+        <dl class="cb-facts">
+          <div><dt>스테이지</dt><dd id="cb-stages">8개국 160스테이지</dd></div>
+          <div><dt>대표 인형</dt><dd id="cb-doll">나라마다 6종씩 48종</dd></div>
+          <div><dt>보스</dt><dd id="cb-boss">나라마다 마지막 스테이지</dd></div>
+        </dl>
+      </div>
+      <div class="doll-grid" id="doll-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec-start" id="start">
+    <div class="wrap">
+      <p class="start-kicker">PLAY NOW</p>
+      <h2 class="start-title">지금 시작하세요</h2>
+      <p class="start-sub">App Store와 Google Play에서 무료로 내려받고 8개국 48종 세계 인형 도감을 완성하세요.</p>
+      <div class="start-actions">
+        <div class="start-store">
+          <a class="store-rect" href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_start_ko" target="_blank" rel="noopener"><span class="sr-top">Download on the</span><span class="sr-name">App Store에서 받기</span></a>
+          <a class="store-rect" href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dko%26utm_content%3Dstart" target="_blank" rel="noopener"><span class="sr-top">Get it on</span><span class="sr-name">Google Play에서 받기</span></a>
+        </div>
+        <div class="qr-box">
+          <img src="assets/img/qr-download.png" alt="한 판 더! 인형뽑기 다운로드 QR 코드 (스마트폰으로 스캔하면 스토어로 이동)" width="96" height="96">
+          <p><strong>스마트폰 카메라로 스캔하면 바로 다운로드</strong>QR을 찍으면 휴대폰에 맞는 App Store나 Google Play로 바로 이동해요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand-col">
+      <p class="foot-brand">한 판 더! 인형뽑기 · NJ Studio</p>
+      <p class="foot-note">NJ Studio가 만드는 3D 물리 인형뽑기 게임. 진짜 기계처럼 흔들리는 집게로 인형을 뽑아 모으는 즐거움을 전합니다.<br>이 게임은 광고를 포함하며 앱 내 구매가 있어요. 게임 코인은 게임 안에서만 쓰는 가상 재화이고, 실제 인형은 배송되지 않아요.</p>
+      <div class="foot-sns">
+        <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@ongmoregrab" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X</a>
+        <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">Naver Blog</a>
+      </div>
+    </div>
+    <div class="foot-right">
+      <nav class="foot-links" aria-label="약관과 정책">
+        <a href="https://onemoregrab.com/legal/terms/">이용약관</a>
+        <a href="https://onemoregrab.com/legal/privacy/">개인정보처리방침</a>
+        <a href="https://onemoregrab.com/legal/refund/">환불정책</a>
+        <a href="https://onemoregrab.com/legal/delete-request/">데이터 삭제 요청</a>
+        <a href="https://onemoregrab.com/support/">고객센터</a>
+      </nav>
+      <details class="foot-biz-details">
+        <summary>사업자 정보</summary>
+        <div class="foot-biz">
+          <p>상호: 엔제이스튜디오(NJ Studio) · 대표: 김종욱 · 사업자등록번호: 840-37-01529</p>
+          <p>통신판매업신고: 2026-서울강동-1664 · 게임제작업등록: 제2026-000010호</p>
+          <p>주소: 서울특별시 강동구 성내로15길 64-11 · 전화: 010-9426-4567 · 문의: njstudio0603@gmail.com</p>
+        </div>
+      </details>
+      <p class="foot-copy">&copy; 2026 NJ Studio. All rights reserved.</p>
+      <p class="pv-note">개선안 미리보기 페이지입니다. 운영 중인 <a href="https://onemoregrab.com/" style="text-decoration:underline">onemoregrab.com</a> 본페이지와는 별도로 제작했어요.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/portal.js?v=20261211a" defer></script>
+<script src="assets/i18n.js?v=20261211a" defer></script>
+<script>
+  (function () {
+    'use strict';
+
+    /* ---------- 30초 트레일러: 표지를 누르면 유튜브 재생기로 교체 ---------- */
+    var facade = document.querySelector('.yt-facade');
+    if (facade) {
+      facade.addEventListener('click', function () {
+        var id = facade.getAttribute('data-yt');
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+        iframe.title = '한 판 더! 인형뽑기 30초 광고 영상';
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        facade.parentNode.replaceChild(iframe, facade);
+      });
+    }
+
+    /* ---------- 인형 도감: 실제 게임 데이터(repos/onemoregrab-game/game/src) ----------
+       이름·등급·보스 이름은 products_*.js(한국은 products.js), 인형이 처음 목표로 나오는
+       스테이지는 stages/*.js 의 quest/goals 에서 확인한 값. 보스는 마지막 스테이지(20) 표기. */
+    var GRADE = { 1: '★ 일반', 2: '★★ 레어', 3: '★★★ 에픽', 4: '★★★★ 전설' };
+    var COUNTRY = {
+      korea: {
+        name: '한국', prefix: '1',
+        desc: '가장 먼저 열려 있는 첫 나라예요. 기본 집게 조작을 익히기 좋아요.',
+        boss: '1-20 대왕 까치호랑이',
+        dolls: [
+          { id: 'mongle', name: '몽글곰', grade: 1, stage: '1-1' },
+          { id: 'songpyeon', name: '송편 말랑이', grade: 1, stage: '1-3' },
+          { id: 'rabbit', name: '달토끼', grade: 2, stage: '1-4' },
+          { id: 'magpie', name: '까봉이', grade: 3, stage: '1-7' },
+          { id: 'bokju', name: '복주머니 키링', grade: 2, stage: '1-8' },
+          { id: 'tiger', name: '대왕 까치호랑이', grade: 4, stage: '1-20 보스', boss: true }
+        ]
+      },
+      japan: {
+        name: '일본', prefix: '2',
+        desc: '경사로와 계단이 있는 기계예요. 마지막 스테이지 보스가 전설 등급 대왕 황금 복냥이예요.',
+        boss: '2-20 대왕 황금 복냥이',
+        dolls: [
+          { id: 'mochi', name: '모찌몽', grade: 1, stage: '2-1' },
+          { id: 'daruma', name: '달마 오뚝이', grade: 1, stage: '2-2' },
+          { id: 'fox', name: '여우 코코', grade: 2, stage: '2-1' },
+          { id: 'tanuki', name: '너구리 폰타', grade: 2, stage: '2-3' },
+          { id: 'koi', name: '코이 잉어', grade: 3, stage: '2-7' },
+          { id: 'neko', name: '대왕 황금 복냥이', grade: 4, stage: '2-20 보스', boss: true }
+        ]
+      },
+      france: {
+        name: '프랑스', prefix: '3',
+        desc: '선반·서랍·피라미드 구조몰이 인형을 가려요. 일본을 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '3-20 대왕 마카롱 탑',
+        dolls: [
+          { id: 'macaron', name: '마카롱 키링', grade: 1, stage: '3-1' },
+          { id: 'croissant', name: '크루아상 쿠션', grade: 1, stage: '3-2' },
+          { id: 'baguette', name: '바게트 인형', grade: 2, stage: '3-3' },
+          { id: 'rooster', name: '베레모 수탉', grade: 3, stage: '3-7' },
+          { id: 'bulldog', name: '불독 불봉', grade: 2, stage: '3-9' },
+          { id: 'macatower', name: '대왕 마카롱 탑', grade: 4, stage: '3-20 보스', boss: true }
+        ]
+      },
+      usa: {
+        name: '미국', prefix: '4',
+        desc: '경사로와 굴러가는 인형이 있어요. 프랑스를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '4-20 대왕 대머리독수리 대장',
+        dolls: [
+          { id: 'hotdog', name: '핫도그 키링', grade: 1, stage: '4-1' },
+          { id: 'popcorn', name: '팝콘 통 쿠션', grade: 1, stage: '4-3' },
+          { id: 'bison', name: '들소 인형', grade: 2, stage: '4-4' },
+          { id: 'baseball', name: '야구공 말랑이', grade: 2, stage: '4-6' },
+          { id: 'astrobear', name: '우주비행사 곰', grade: 3, stage: '4-4' },
+          { id: 'eagle', name: '대왕 대머리독수리 대장', grade: 4, stage: '4-20 보스', boss: true }
+        ]
+      },
+      brazil: {
+        name: '브라질', prefix: '5',
+        desc: '리듬 진동 바닥이 박자마다 인형을 흔들어요. 미국을 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '5-20 대왕 축제 깃털 앵무새',
+        dolls: [
+          { id: 'soccerball', name: '축구공 키링', grade: 1, stage: '5-1' },
+          { id: 'pineapple', name: '파인애플 쿠션', grade: 1, stage: '5-2' },
+          { id: 'toucan', name: '투칸 인형', grade: 2, stage: '5-3' },
+          { id: 'sloth', name: '나무늘보 인형', grade: 2, stage: '5-4' },
+          { id: 'capybara', name: '카피바라 인형', grade: 3, stage: '5-6' },
+          { id: 'parrot', name: '대왕 축제 깃털 앵무새', grade: 4, stage: '5-20 보스', boss: true }
+        ]
+      },
+      australia: {
+        name: '호주', prefix: '6',
+        desc: '깡충 패드가 박자마다 바닥 인형을 톡 튀게 해요. 브라질을 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '6-20 대왕 아기 품은 캥거루',
+        dolls: [
+          { id: 'koala', name: '코알라 인형', grade: 1, stage: '6-1' },
+          { id: 'wombat', name: '웜뱃 인형', grade: 1, stage: '6-2' },
+          { id: 'quokka', name: '쿼카 인형', grade: 2, stage: '6-6' },
+          { id: 'kookaburra', name: '쿠카부라 인형', grade: 2, stage: '6-7' },
+          { id: 'platypus', name: '오리너구리 인형', grade: 3, stage: '6-11' },
+          { id: 'kangaroo', name: '대왕 아기 품은 캥거루', grade: 4, stage: '6-20 보스', boss: true }
+        ]
+      },
+      newzealand: {
+        name: '뉴질랜드', prefix: '7',
+        desc: '산들바람이 집게에만 작용해 조준을 흔들어요. 호주를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '7-20 대왕 키위새',
+        dolls: [
+          { id: 'sheep', name: '뭉치양', grade: 1, stage: '7-1' },
+          { id: 'kiwifruit', name: '키위 열매 쿠션', grade: 1, stage: '7-2' },
+          { id: 'penguin', name: '꼬마펭귄', grade: 2, stage: '7-6' },
+          { id: 'tuatara', name: '투아타라 인형', grade: 2, stage: '7-7' },
+          { id: 'kakapo', name: '카카포 인형', grade: 3, stage: '7-11' },
+          { id: 'kiwibird', name: '대왕 키위새', grade: 4, stage: '7-20 보스', boss: true }
+        ]
+      },
+      canada: {
+        name: '캐나다', prefix: '8',
+        desc: '얼음 바닥에서 인형이 미끄러워요. 뉴질랜드를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '8-20 대왕 통나무 비버',
+        dolls: [
+          { id: 'poutine', name: '푸틴 컵 쿠션', grade: 1, stage: '8-1' },
+          { id: 'chickadee', name: '박새 인형', grade: 1, stage: '8-2' },
+          { id: 'maplesyrup', name: '메이플시럽 병 키링', grade: 2, stage: '8-6' },
+          { id: 'moose', name: '무스 인형', grade: 2, stage: '8-7' },
+          { id: 'polarbear', name: '북극곰 인형', grade: 3, stage: '8-11' },
+          { id: 'logbeaver', name: '대왕 통나무 비버', grade: 4, stage: '8-20 보스', boss: true }
+        ]
+      }
+    };
+
+    /* 전체 탭: 지금 사이트에 있던 대표 6종을 그대로 보여 준다 */
+    var REPRESENT = ['mongle', 'rabbit', 'daruma', 'bulldog', 'astrobear', 'toucan'];
+
+    function findDoll(id) {
+      var keys = Object.keys(COUNTRY);
+      for (var i = 0; i < keys.length; i++) {
+        var list = COUNTRY[keys[i]].dolls;
+        for (var j = 0; j < list.length; j++) if (list[j].id === id) return list[j];
+      }
+      return null;
+    }
+
+    function card(d) {
+      var cls = 'doll-card' + (d.boss ? ' is-boss' : '');
+      return '<article class="' + cls + '">' +
+        '<img src="assets/img/dolls/' + d.id + '.webp" alt="' + d.name + ' 인형" width="84" height="84" loading="lazy">' +
+        '<span class="doll-grade">' + GRADE[d.grade] + '</span>' +
+        '<h3 class="doll-name">' + d.name + '</h3>' +
+        '<span class="doll-stage">' + d.countryName + ' · ' + d.stage + '</span>' +
+        '</article>';
+    }
+
+    var grid = document.getElementById('doll-grid');
+    var fName = document.getElementById('cb-name');
+    var fDesc = document.getElementById('cb-desc');
+    var fStages = document.getElementById('cb-stages');
+    var fDoll = document.getElementById('cb-doll');
+    var fBoss = document.getElementById('cb-boss');
+
+    function withCountry(c) {
+      return c.dolls.map(function (d) {
+        var copy = {};
+        for (var k in d) copy[k] = d[k];
+        copy.countryName = c.name;
+        return copy;
+      });
+    }
+
+    function paint(tab) {
+      var cards;
+      if (tab === 'all') {
+        cards = REPRESENT.map(findDoll).filter(Boolean).map(function (d) {
+          var copy = {};
+          for (var k in d) copy[k] = d[k];
+          for (var key in COUNTRY) {
+            if (COUNTRY[key].dolls.indexOf(d) >= 0) copy.countryName = COUNTRY[key].name;
+          }
+          return copy;
+        });
+        fName.textContent = '전체 대표';
+        fDesc.textContent = '한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다 8개국, 나라마다 인형 6종씩 모두 48종이에요. 아래 카드는 그중 대표 6종이에요.';
+        fStages.textContent = '8개국 160스테이지';
+        fDoll.textContent = '나라마다 6종씩 48종';
+        fBoss.textContent = '나라마다 마지막 스테이지';
+      } else {
+        var c = COUNTRY[tab];
+        cards = withCountry(c);
+        fName.textContent = c.name;
+        fDesc.textContent = c.desc;
+        fStages.textContent = '20스테이지 · ' + c.prefix + '-1 ~ ' + c.prefix + '-20';
+        fDoll.textContent = c.dolls.map(function (d) { return d.name; }).join(' · ');
+        fBoss.textContent = c.boss;
+      }
+      grid.innerHTML = cards.map(card).join('');
+    }
+
+    var tabs = document.querySelectorAll('#doll-tabs .tab-btn');
+    Array.prototype.forEach.call(tabs, function (btn) {
+      btn.setAttribute('aria-pressed', btn.classList.contains('is-active') ? 'true' : 'false');
+      btn.addEventListener('click', function () {
+        Array.prototype.forEach.call(tabs, function (b) {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-pressed', 'true');
+        paint(btn.getAttribute('data-tab'));
+      });
+    });
+    paint('all');
+  })();
+</script>
+</body>
+</html>
