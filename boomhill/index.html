@@ -263,9 +263,63 @@
   </div>
 </footer>
 
-<script src="/assets/i18n-dict-a.js?v=20261211c" defer></script>
+<script src="/assets/i18n-dict-a.js?v=20261211d" defer></script>
 <script src="/assets/i18n-dict-b.js?v=20261211c" defer></script>
 <script src="/assets/i18n.js?v=20261115i" defer></script>
 <script src="../pv-site/assets/portal.js?v=20261211d" defer></script>
+<script>
+  /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
+     배지 이미지도 현재 언어로 바꾼다(공식 현지화 배지 파일 사용, 링크는 그대로).
+     Apple 배지는 en·ja만 공식 현지화 파일을 받았고, 그 외 언어는 한국어 배지를 유지한다. */
+  (function () {
+    'use strict';
+    var APPLE = { en: 'app-store-badge-en.svg', ja: 'app-store-badge-ja.svg' };
+    var APPLE_W = { en: '144', ja: '131' };
+    var PLAY = { en: 'en', ja: 'ja', 'zh-TW': 'zh-tw', es: 'es', pt: 'pt', ar: 'ar' };
+    function lang() {
+      if (window.OMG_I18N && window.OMG_I18N.lang) return window.OMG_I18N.lang();
+      var l = document.documentElement.lang || 'ko';
+      return l === 'zh-Hant' ? 'zh-TW' : l;
+    }
+    function swap() {
+      try {
+        var l = lang();
+        Array.prototype.forEach.call(document.querySelectorAll('img[src*="app-store-badge-"]'), function (img) {
+          if (!img.getAttribute('data-badge-ko')) {
+            img.setAttribute('data-badge-ko', img.getAttribute('src'));
+            img.setAttribute('data-badge-ko-w', img.getAttribute('width') || '156');
+          }
+          var f = APPLE[l];
+          var src = img.getAttribute('src');
+          if (f) {
+            img.setAttribute('src', src.replace(/app-store-badge-[a-z]+\.svg/, f));
+            if (APPLE_W[l]) img.setAttribute('width', APPLE_W[l]);
+          } else {
+            img.setAttribute('src', img.getAttribute('data-badge-ko'));
+            img.setAttribute('width', img.getAttribute('data-badge-ko-w'));
+          }
+        });
+        var p = PLAY[l];
+        Array.prototype.forEach.call(document.querySelectorAll('img[src*="google-play-badge-"]'), function (img) {
+          if (!img.getAttribute('data-badge-ko')) {
+            img.setAttribute('data-badge-ko', img.getAttribute('src'));
+          }
+          var src = img.getAttribute('src');
+          if (p) {
+            img.setAttribute('src', src.replace(/google-play-badge-[a-z]+\.png(\?[^"]*)?/, 'google-play-badge-' + p + '.png'));
+          } else {
+            img.setAttribute('src', img.getAttribute('data-badge-ko'));
+          }
+        });
+      } catch (err) {
+        if (window.console && window.console.warn) window.console.warn('[badge]', err);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap);
+    else swap();
+    document.addEventListener('omg:langchange', swap);
+  })();
+</script>
 </body>
+
 </html>
