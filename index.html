@@ -901,6 +901,7 @@
   .product-card:hover { border-color: var(--ink-dark); transform: translateY(-3px); }
   .product-card.bh { border-top-color: #2f7bff; }
   .product-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .product-media a { display: block; }
   .product-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
   .product-kicker { margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-main); }
   .product-title { margin: 0; font-size: clamp(22px, 2.8vw, 28px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink-dark); }
@@ -953,7 +954,13 @@
     <div class="bar-left">
       <a class="studio-mark" href="./">NJ STUDIO</a>
       <nav class="nav-list" aria-label="주 메뉴">
-        <div class="nav-item"><a class="nav-link" href="#products">제품</a></div>
+        <div class="nav-item">
+          <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false">제품 ▾</button>
+          <div class="nav-dropdown">
+            <a href="./game/">한 판 더! 인형뽑기</a>
+            <a href="./boomhill/">한 판 더! 붐힐마을 인형뽑기</a>
+          </div>
+        </div>
         <div class="nav-item"><a class="nav-link" href="#news">새소식</a></div>
         <div class="nav-item"><a class="nav-link" href="#collection">인형 도감</a></div>
         <div class="nav-item"><a class="nav-link" href="./boomhill/">붐힐마을</a></div>
@@ -975,7 +982,13 @@
     </div>
   </div>
   <nav class="mob-drawer" id="mob-drawer">
-    <a href="#products">제품</a>
+    <div class="mob-sns">
+      <span class="mob-sns-title">제품</span>
+      <div class="mob-sns-links">
+        <a href="./game/">한 판 더! 인형뽑기</a>
+        <a href="./boomhill/">붐힐마을 인형뽑기</a>
+      </div>
+    </div>
     <a href="#news">새소식</a>
     <a href="#collection">인형 도감</a>
     <a href="./boomhill/">붐힐마을</a>
@@ -1018,7 +1031,7 @@
       </div>
       <div class="products-grid">
         <article class="product-card">
-          <div class="product-media"><img src="pv-site/assets/img/home-menu.webp" alt="한 판 더! 인형뽑기 인게임 로비 화면" width="720" height="405" loading="lazy"></div>
+          <div class="product-media"><a href="./game/" aria-label="한 판 더! 인형뽑기 자세히 보기"><img src="pv-site/assets/img/product-onemoregrab-16x9.webp" alt="한 판 더! 인형뽑기 실제 인게임 화면" width="1280" height="720" loading="lazy"></a></div>
           <div class="product-body">
             <p class="product-kicker">FLAGSHIP · 2026. 11. 13 출시</p>
             <h3 class="product-title">한 판 더! 인형뽑기</h3>
@@ -1028,11 +1041,11 @@
               <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_products_ko" target="_blank" rel="noopener"><img src="pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="40" loading="lazy"></a>
               <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dko%26utm_content%3Dproducts" target="_blank" rel="noopener"><img src="pv-site/assets/img/google-play-badge-ko.png" alt="Google Play에서 다운로드하기" width="103" height="40" loading="lazy"></a>
             </div>
-            <a class="product-more" href="#physics">게임 소개 보기 &rarr;</a>
+            <a class="product-more" href="./game/">자세히 보기 &rarr;</a>
           </div>
         </article>
         <article class="product-card bh">
-          <div class="product-media"><img src="pv-site/assets/img/boomhill-news.webp" alt="붐힐마을 인형뽑기 실제 인게임 화면" width="720" height="405" loading="lazy"></div>
+          <div class="product-media"><a href="./boomhill/" aria-label="한 판 더! 붐힐마을 인형뽑기 자세히 보기"><img src="pv-site/assets/img/product-boomhill-16x9.webp" alt="붐힐마을 인형뽑기 키아트" width="1280" height="720" loading="lazy"></a></div>
           <div class="product-body">
             <p class="product-kicker">NEXON REPLAY · 2차 창작</p>
             <h3 class="product-title">한 판 더! 붐힐마을 인형뽑기</h3>
@@ -1042,7 +1055,7 @@
               <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="40" loading="lazy"></a>
               <span class="badge-soon">Android 준비 중</span>
             </div>
-            <a class="product-more" href="./boomhill/">붐힐마을 페이지 &rarr;</a>
+            <a class="product-more" href="./boomhill/">자세히 보기 &rarr;</a>
           </div>
         </article>
       </div>
@@ -1242,7 +1255,7 @@
     </div>
     <div class="foot-right">
       <nav class="foot-links" aria-label="제품">
-        <a href="#products">한 판 더! 인형뽑기</a>
+        <a href="./game/">한 판 더! 인형뽑기</a>
         <a href="./boomhill/">붐힐마을 인형뽑기</a>
       </nav>
       <nav class="foot-links" aria-label="약관과 정책">
