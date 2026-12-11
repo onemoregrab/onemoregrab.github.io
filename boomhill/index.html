@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>한 판 더! 붐힐마을 인형뽑기</title>
-<meta name="description" content="붐힐마을이 인형뽑기 기계 안으로! 다오, 배찌 등 공식 캐릭터와 10개 스테이지를 즐기는 3D 물리 인형뽑기. 대한민국 서비스.">
+<title>한 판 더! 붐힐마을 인형뽑기 — NJ Studio</title>
+<meta name="description" content="붐힐마을이 인형뽑기 기계 안으로! 다오, 배찌 등 12종 인형과 5개 지역 10개 스테이지, 최종 보스 대 해적왕 로두마니를 즐기는 3D 물리 인형뽑기. 대한민국 서비스.">
 <link rel="canonical" href="https://onemoregrab.com/boomhill/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="한 판 더! 붐힐마을 인형뽑기">
-<meta property="og:description" content="붐힐마을이 인형뽑기 기계 안으로 들어왔어요.">
+<meta property="og:title" content="한 판 더! 붐힐마을 인형뽑기 — NJ Studio">
+<meta property="og:description" content="붐힐마을이 인형뽑기 기계 안으로 들어왔어요. 다오·배찌 등 12종 인형과 5개 지역을 즐기는 3D 물리 인형뽑기.">
 <meta property="og:url" content="https://onemoregrab.com/boomhill/">
 <meta name="theme-color" content="#2f7bff">
 <style>
@@ -26,40 +26,76 @@
   ul { padding-left:1.2em; margin:6px 0 12px; }
   a { color:#1f5fd6; }
   .pill { display:inline-block; background:#ffd24a; color:#5a3b00; border:2px solid #b45a00; border-radius:999px; padding:4px 16px; font-weight:700; margin-top:14px; }
-  .store-cta { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; min-width:232px; margin-top:18px; padding:9px 22px; background:#0A0D14; border:2px solid #0A0D14; border-radius:12px; color:#fff; text-decoration:none; line-height:1.2; }
-  .store-cta .top { font-size:10.5px; font-weight:700; letter-spacing:.12em; color:#9CA3B5; text-transform:uppercase; }
-  .store-cta .name { font-size:17px; font-weight:800; }
-  .store-cta:hover { border-color:#b45a00; }
-  .store-cta:hover .name { color:#ffd24a; }
+  .store-badge { display:inline-block; margin-top:18px; line-height:0; }
+  .store-badge img { height:44px; width:auto; display:block; }
   .store-note { margin:8px 0 0; font-size:.78rem; color:#3d5a8f; }
+  .keyart { margin:16px 0 0; padding:0; border:0; background:transparent; }
+  .keyart img { width:100%; border:3px solid var(--ink); border-radius:20px; display:block; }
+  .keyart figcaption { margin-top:8px; text-align:center; font-size:.8rem; color:#4a608f; }
+  .areas { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin:10px 0 14px; }
+  .area { padding:12px 6px; background:#e6f1ff; border:2px solid var(--ink); border-radius:14px; text-align:center; font-weight:800; font-size:.92rem; line-height:1.4; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 14px; }
+  .chips span { padding:5px 13px; background:#fff7d6; border:2px solid #b45a00; border-radius:999px; font-weight:700; font-size:.88rem; color:#5a3b00; }
+  .boss { margin:4px 0 14px; padding:10px 14px; background:#12306b; border-radius:12px; color:#fff; font-weight:700; font-size:.92rem; }
+  .boss b { color:#ffd24a; }
   .links a { display:inline-block; margin:2px 10px 2px 0; }
   .nx { text-align:center; margin:22px 0 8px; font-size:.85rem; color:#4a608f; }
   .nx img { width:100%; max-width:360px; border-radius:8px; display:block; margin:0 auto 8px; }
   footer { max-width:760px; margin:0 auto; padding:0 16px 36px; font-size:.82rem; color:#4a608f; }
+  @media (max-width: 600px) {
+    .areas { grid-template-columns:repeat(2, 1fr); }
+    header h1 { font-size:1.5rem; }
+  }
 </style>
 </head>
 <body>
 <header>
-  <a class="back" href="../">← 한 판 더! 인형뽑기</a>
+  <a class="back" href="../">← NJ Studio</a>
   <h1>한 판 더! 붐힐마을 인형뽑기</h1>
   <p>붐힐마을이 인형뽑기 기계 안으로 들어왔어요.</p>
   <span class="pill">iOS 출시 중 · Android 준비 중 (대한민국)</span>
   <br>
-  <a class="store-cta" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener">
-    <span class="top">Download on the</span>
-    <span class="name">App Store에서 받기</span>
-  </a>
+  <a class="store-badge" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="44"></a>
   <p class="store-note">iOS에서 지금 바로 플레이할 수 있어요. Android는 준비 중이에요.</p>
 </header>
 <main>
+  <figure class="keyart">
+    <img src="../pv-site/assets/img/boomhill-game.webp" alt="붐힐마을 인형뽑기 실제 인게임 화면: 집게와 붐힐마을 캐릭터 인형" width="970" height="1213">
+    <figcaption>실제 인게임 화면</figcaption>
+  </figure>
   <section>
     <h2>게임 소개</h2>
     <ul>
       <li>흔들리는 집게와 인형이 진짜처럼 움직이는 3D 물리 인형뽑기</li>
-      <li>다오, 배찌, 디지니, 마리드, 케피, 우니, 로두마니 — 공식 3D 캐릭터 7종</li>
-      <li>붐힐마을 10개 스테이지와 도감 모으기</li>
+      <li>다오, 배찌, 디지니, 마리드, 케피, 우니, 로두마니 — 공식 3D 캐릭터 7종을 포함한 12종 인형</li>
+      <li>붐힐마을 5개 지역, 10개 스테이지와 도감 모으기</li>
       <li>광고 없이 즐기는 게임 (코인 팩과 개발자 후원만 앱 내 결제)</li>
     </ul>
+  </section>
+  <section>
+    <h2>5개 지역을 여행해요</h2>
+    <div class="areas">
+      <div class="area">붐힐광장</div>
+      <div class="area">아케이드거리</div>
+      <div class="area">크레이지파크</div>
+      <div class="area">버블하버</div>
+      <div class="area">해적만</div>
+    </div>
+    <p>지역마다 다른 무대와 기믹이 기다려요. 해적만 끝에 있는 최종 보스를 만나보세요.</p>
+    <p class="boss">최종 보스: <b>대 해적왕 로두마니</b></p>
+  </section>
+  <section>
+    <h2>캐릭터 인형 12종</h2>
+    <div class="chips">
+      <span>다오</span><span>배찌</span><span>디지니</span><span>마리드</span><span>케피</span><span>우니</span><span>로두마니</span>
+    </div>
+    <p>공식 3D 캐릭터 7종을 포함해 모두 12종 인형을 뽑아 도감을 완성하세요.</p>
+  </section>
+  <section>
+    <h2>다운로드</h2>
+    <p>iOS에서는 지금 바로 플레이할 수 있어요.</p>
+    <a class="store-badge" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="44"></a>
+    <p class="store-note">Android 버전은 준비 중이에요. 준비되는 대로 이 페이지에서 안내할게요.</p>
   </section>
   <section>
     <h2>약관과 문의</h2>
