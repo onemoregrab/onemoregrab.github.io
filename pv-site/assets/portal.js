@@ -141,3 +141,24 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCta)
   else initCta()
 })()
+
+/* Scroll reveal: elements with .reveal fade up once when they enter view. */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'))
+  if (!els.length) return
+  if (reduce || !('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('is-visible') })
+    return
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry, i) {
+      if (!entry.isIntersecting) return
+      var el = entry.target
+      el.style.transitionDelay = Math.min(i * 70, 280) + 'ms'
+      el.classList.add('is-visible')
+      io.unobserve(el)
+    })
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' })
+  els.forEach(function (el) { io.observe(el) })
+})()
