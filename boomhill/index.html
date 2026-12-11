@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0D1321">
 <link rel="icon" type="image/png" href="../pv-site/assets/img/icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="../pv-site/assets/portal.css?v=20261211a">
+<link rel="stylesheet" href="../pv-site/assets/portal.css?v=20261211b">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--cream-bg); color: var(--ink-dark); font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height: 1.7; -webkit-text-size-adjust: 100%; }
@@ -36,8 +36,6 @@
   .game-badges a { display: inline-block; line-height: 0; }
   .game-badges img { height: 44px; width: auto; display: block; }
   .game-meta { margin: 18px 0 0; font-size: 13px; font-weight: 700; color: #9CA3AF; }
-  .btn-grad { display: inline-flex; align-items: center; justify-content: center; min-width: 230px; height: 50px; padding: 0 32px; background: linear-gradient(92deg, #FF8FB8, #FFC53D); color: #33160A; border-radius: 999px; font-size: 14.5px; font-weight: 800; text-decoration: none; box-shadow: 0 10px 26px rgba(255, 120, 150, 0.35); transition: transform 0.18s, box-shadow 0.18s; }
-  .btn-grad:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(255, 120, 150, 0.45); }
   .game-sec { padding: 64px 0; }
   .game-sec.alt { background: #fff; }
   .game-sec h2 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; }
@@ -124,14 +122,14 @@
 
 <main id="main">
   <section class="game-hero">
-    <div class="hero-banner"><img src="../pv-site/assets/img/boomhill-feature-1024x500.jpg" alt="한 판 더! 붐힐마을 인형뽑기 키아트: 다오, 배찌와 붐힐마을 친구들" width="1024" height="500"></div>
-    <p class="game-kicker">NJ STUDIO · NEXON REPLAY 2차 창작</p>
-    <h1>한 판 더! 붐힐마을 인형뽑기</h1>
-    <p class="game-sub">다오·배찌 등 12종 인형과 5개 지역 10개 스테이지. 최종 보스 대 해적왕 로두마니가 기다리는 3D 물리 인형뽑기.</p>
-    <div class="game-badges">
+    <div class="hero-banner fade-up" style="--d:.05s"><img src="../pv-site/assets/img/boomhill-feature-1024x500.jpg" alt="한 판 더! 붐힐마을 인형뽑기 키아트: 다오, 배찌와 붐힐마을 친구들" width="1024" height="500"></div>
+    <p class="game-kicker fade-up" style="--d:.15s">NJ STUDIO · NEXON REPLAY 2차 창작</p>
+    <h1 class="fade-up" style="--d:.25s">한 판 더! 붐힐마을 인형뽑기</h1>
+    <p class="game-sub fade-up" style="--d:.35s">다오·배찌 등 12종 인형과 5개 지역 10개 스테이지. 최종 보스 대 해적왕 로두마니가 기다리는 3D 물리 인형뽑기.</p>
+    <div class="game-badges fade-up" style="--d:.45s">
       <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="44"></a>
     </div>
-    <p class="game-meta">iOS 출시 중 · Android 준비 중 · 대한민국 서비스</p>
+    <p class="game-meta fade-up" style="--d:.55s">iOS 출시 중 · Android 준비 중 · 대한민국 서비스</p>
   </section>
 
   <section class="game-sec">
@@ -139,9 +137,9 @@
       <h2>붐힐마을이 인형뽑기 기계 안으로</h2>
       <p class="lead">흔들리는 집게와 인형이 진짜처럼 움직이는 3D 물리 인형뽑기. 붐힐마을 친구들을 직접 뽑아 도감을 완성하세요.</p>
       <div class="spec-grid">
-        <div class="spec-cell"><strong>100% 리얼 물리 엔진</strong><span>흔들리는 집게와 인형이 진짜처럼 움직여요.</span></div>
-        <div class="spec-cell"><strong>12종 인형 도감</strong><span>공식 3D 캐릭터 7종을 포함해 모두 12종 인형.</span></div>
-        <div class="spec-cell"><strong>5개 지역 · 10개 스테이지</strong><span>붐힐광장부터 해적만까지, 지역마다 다른 무대와 기믹.</span></div>
+        <div class="spec-cell reveal"><strong>100% 리얼 물리 엔진</strong><span>흔들리는 집게와 인형이 진짜처럼 움직여요.</span></div>
+        <div class="spec-cell reveal"><strong>12종 인형 도감</strong><span>공식 3D 캐릭터 7종을 포함해 모두 12종 인형.</span></div>
+        <div class="spec-cell reveal"><strong>5개 지역 · 10개 스테이지</strong><span>붐힐광장부터 해적만까지, 지역마다 다른 무대와 기믹.</span></div>
       </div>
     </div>
   </section>
@@ -150,7 +148,7 @@
     <div class="wrap">
       <h2>게임 화면</h2>
       <p class="shots-hint">좌우로 밀어서 더 볼 수 있어요.</p>
-      <div class="shots">
+      <div class="shots reveal">
         <img src="../pv-site/assets/img/boomhill-shot-01.webp" alt="물풍선 집게로 인형을 뽑는 게임 화면" width="400" height="866" loading="lazy">
         <img src="../pv-site/assets/img/boomhill-shot-02.webp" alt="붐힐마을 열 개 스테이지 지도 화면" width="400" height="866" loading="lazy">
         <img src="../pv-site/assets/img/boomhill-shot-03.webp" alt="1-10 대왕 해적 로두마니 보스 스테이지 화면" width="400" height="866" loading="lazy">
@@ -165,13 +163,13 @@
       <h2>5개 지역을 여행해요</h2>
       <p class="lead">지역마다 다른 무대와 기믹이 기다려요. 해적만 끝에 있는 최종 보스를 만나보세요.</p>
       <div class="area-grid">
-        <div class="area-cell"><span class="area-num">지역 1</span><strong>붐힐광장</strong></div>
-        <div class="area-cell"><span class="area-num">지역 2</span><strong>아케이드거리</strong></div>
-        <div class="area-cell"><span class="area-num">지역 3</span><strong>크레이지파크</strong></div>
-        <div class="area-cell"><span class="area-num">지역 4</span><strong>버블하버</strong></div>
-        <div class="area-cell"><span class="area-num">지역 5</span><strong>해적만</strong></div>
+        <div class="area-cell reveal"><span class="area-num">지역 1</span><strong>붐힐광장</strong></div>
+        <div class="area-cell reveal"><span class="area-num">지역 2</span><strong>아케이드거리</strong></div>
+        <div class="area-cell reveal"><span class="area-num">지역 3</span><strong>크레이지파크</strong></div>
+        <div class="area-cell reveal"><span class="area-num">지역 4</span><strong>버블하버</strong></div>
+        <div class="area-cell reveal"><span class="area-num">지역 5</span><strong>해적만</strong></div>
       </div>
-      <div class="boss-callout">최종 보스: <b>대 해적왕 로두마니</b></div>
+      <div class="boss-callout reveal">최종 보스: <b>대 해적왕 로두마니</b></div>
     </div>
   </section>
 
@@ -179,14 +177,14 @@
     <div class="wrap">
       <h2>캐릭터 인형 12종</h2>
       <p class="lead">공식 3D 캐릭터 7종을 포함해 모두 12종 인형을 뽑아 도감을 완성하세요.</p>
-      <div class="char-chips">
+      <div class="char-chips reveal">
         <span>다오</span><span>배찌</span><span>디지니</span><span>마리드</span><span>케피</span><span>우니</span><span>로두마니</span>
       </div>
     </div>
   </section>
 
   <section class="game-sec alt" id="download">
-    <div class="wrap">
+    <div class="wrap reveal">
       <h2>지금 시작하세요</h2>
       <p class="lead">iOS에서 지금 바로 플레이할 수 있어요. Android는 준비 중이에요.</p>
       <div class="game-badges" style="justify-content:flex-start">
@@ -251,6 +249,6 @@
   </div>
 </footer>
 
-<script src="../pv-site/assets/portal.js?v=20261211a" defer></script>
+<script src="../pv-site/assets/portal.js?v=20261211b" defer></script>
 </body>
 </html>
