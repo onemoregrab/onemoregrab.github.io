@@ -38,7 +38,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/pv-site/assets/portal.css?v=20261211a">
+<link rel="stylesheet" href="/pv-site/assets/portal.css?v=20261211b">
 <script src="/assets/config.js?v=20261115i"></script>
 <script src="/assets/analytics.js?v=20261115i" defer></script>
 <style>
@@ -117,21 +117,6 @@
     transition: border-color 0.18s;
   }
   .tft-btn-wrap:hover { border-color: var(--gold); }
-  .tft-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 230px;
-    height: 50px;
-    padding: 0 32px;
-    background: var(--accent-main);
-    color: #FFFFFF;
-    font-size: 14.5px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    transition: background 0.18s;
-  }
-  .tft-btn:hover { background: var(--accent-hi); }
 
   .hero-platforms {
     margin-top: 34px;
@@ -149,20 +134,6 @@
     justify-content: center;
     gap: 8px;
   }
-  .store-rect {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 38px;
-    padding: 0 18px;
-    border-radius: 2px;
-    background: rgba(10, 13, 20, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    font-size: 13px;
-    font-weight: 700;
-    color: #fff;
-  }
-  .store-rect:hover { border-color: var(--gold); color: var(--gold); }
 
   /* 3. 코발트 딥 그라데이션 핵심 시스템 섹션 */
   .sec-accent {
@@ -446,36 +417,6 @@
     justify-content: center;
     gap: 10px;
   }
-  .store-rect {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    min-width: 170px;
-    height: 48px;
-    padding: 0 16px;
-    border-radius: 2px;
-    background: rgba(10, 13, 20, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    line-height: 1.15;
-    text-align: left;
-  }
-  .store-rect .sr-top {
-    display: block;
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #9CA3B5;
-    text-transform: uppercase;
-  }
-  .store-rect .sr-name {
-    display: block;
-    font-size: 15px;
-    font-weight: 800;
-    color: #fff;
-  }
-  .store-rect:hover { border-color: var(--gold); }
-  .store-rect:hover .sr-name { color: var(--gold); }
 
   /* 시작 섹션: 스토어 버튼 두 개 + PC 용 QR */
   .start-actions {
@@ -487,17 +428,6 @@
     margin-top: 32px;
   }
   .start-store { display: flex; flex-wrap: wrap; gap: 10px; }
-  .start-store .store-rect {
-    min-width: 200px;
-    height: 58px;
-    padding: 0 20px;
-    background: var(--accent-main);
-    border-color: rgba(255, 255, 255, 0.5);
-  }
-  .start-store .store-rect .sr-top { color: rgba(255, 255, 255, 0.82); }
-  .start-store .store-rect .sr-name { font-size: 16.5px; }
-  .start-store .store-rect:hover { background: var(--accent-hi); border-color: var(--gold); }
-  .start-store .store-rect:hover .sr-name { color: #fff; }
   .qr-box {
     display: flex;
     align-items: center;
@@ -665,14 +595,14 @@
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-content">
-      <span class="hero-kicker" data-i18n="hero.kicker">100% REAL PHYSICS ARCADE</span>
-      <h1 class="hero-logo-title" data-i18n-html="hero.title">مرة أخرى!<span>لعبة الكلّاب · ONE MORE GRAB</span></h1>
-      <p class="hero-desc" data-i18n-html="hero.desc">أركيد فيزياء ثلاثي الأبعاد فوري 100% بلا احتمالات مُتلاعب بها.<br>اجمع 48 دمية من 8 دول بالزاوية والتوقيت فقط.</p>
-      <div class="tft-btn-wrap">
+      <span class="hero-kicker fade-up" style="--d:.05s" data-i18n="hero.kicker">100% REAL PHYSICS ARCADE</span>
+      <h1 class="hero-logo-title fade-up" style="--d:.15s" data-i18n-html="hero.title">مرة أخرى!<span>لعبة الكلّاب · ONE MORE GRAB</span></h1>
+      <p class="hero-desc fade-up" style="--d:.25s" data-i18n-html="hero.desc">أركيد فيزياء ثلاثي الأبعاد فوري 100% بلا احتمالات مُتلاعب بها.<br>اجمع 48 دمية من 8 دول بالزاوية والتوقيت فقط.</p>
+      <div class="tft-btn-wrap fade-up" style="--d:.35s">
         <a class="tft-btn" id="hero-cta" href="#start" data-cta data-i18n="hero.cta" data-appstore="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_ar" data-playstore="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dar%26utm_content%3Dhero">العب مجانًا</a>
       </div>
-      <p class="hero-os-hint" id="hero-os-hint" data-i18n="hero.osHint">سننقلك إلى المتجر المناسب لجهازك</p>
-      <div class="hero-platforms">
+      <p class="hero-os-hint fade-up" style="--d:.45s" id="hero-os-hint" data-i18n="hero.osHint">سننقلك إلى المتجر المناسب لجهازك</p>
+      <div class="hero-platforms fade-up" style="--d:.55s">
         <p data-i18n="hero.platforms">متوفر على iOS · Android</p>
         <div class="store-row">
           <a class="store-rect" href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_ar" target="_blank" rel="noopener"><span class="sr-top">Download on the</span><span class="sr-name">App Store</span></a>
@@ -684,27 +614,27 @@
 
   <section class="sec-accent" id="physics">
     <div class="wrap red-grid">
-      <div>
+      <div class="reveal">
         <p class="red-kicker" data-i18n="physics.kicker">نظرة على النظام</p>
         <h2 class="red-title" data-i18n-html="physics.title">محرك فيزياء حقيقي 100%<br>يستجيب لكل حركة</h2>
         <p class="red-lead" data-i18n="physics.lead">ذراع ثلاثي الأبعاد يتأرجح بالقصور الذاتي ودمى تتحرك حسب مركز ثقلها. ابدأ في كوريا وأكمل جولة عالمية في 8 دول: 20 مرحلة لكل دولة و160 مرحلة.</p>
         <p class="red-note" data-i18n="physics.gimmick">كل دولة تُلعب بطريقة مختلفة. اليابان فيها منحدرات وسلالم، وفرنسا أرفف وأدراج وأهرامات، وأمريكا منحدرات ودمى تتدحرج، والبرازيل أرضية تهتز على الإيقاع، وأستراليا منصات نطّ، ونيوزيلندا ريح تحرّك الذراع فقط، وكندا أرضية جليدية.</p>
         <div class="red-specs">
-          <div class="spec-cell">
+          <div class="spec-cell reveal">
             <strong data-i18n="physics.spec1t">48 دمية من 8 دول</strong>
             <span data-i18n="physics.spec1d">6 دمى لكل دولة مع ماكينات بطابع خاص ودمى زعيم</span>
           </div>
-          <div class="spec-cell">
+          <div class="spec-cell reveal">
             <strong data-i18n="physics.spec2t">160 مرحلة في 8 دول</strong>
             <span data-i18n="physics.spec2d">20 مرحلة وآلية مختلفة في كل دولة</span>
           </div>
-          <div class="spec-cell">
+          <div class="spec-cell reveal">
             <strong data-i18n="physics.spec3t">متوفر في 146 بلدًا</strong>
             <span data-i18n="physics.spec3d">ثبّت والعب بلا تسجيل</span>
           </div>
         </div>
       </div>
-      <div class="red-visual">
+      <div class="red-visual reveal">
         <div class="frame-sharp"><img src="/assets/img/play-korea.webp" alt="شاشة حقيقية من اللعبة: الكلّاب ودمى المرحلة 1-1" data-i18n-alt="img.playShot" width="432" height="993"></div>
         <div class="frame-sharp shift"><img src="/assets/img/worldmap.webp" alt="شاشة حقيقية لخريطة العالم: الجولة من كوريا إلى اليابان وأستراليا" data-i18n-alt="img.mapShot" width="431" height="992"></div>
       </div>
@@ -713,7 +643,7 @@
 
   <section class="sec-cream" id="news">
     <div class="wrap">
-      <div class="cream-header">
+      <div class="cream-header reveal">
         <div>
           <p class="cream-kicker" data-i18n="news.kicker">آخر الأخبار</p>
           <h2 class="cream-title" data-i18n="news.title">آخر الأخبار</h2>
@@ -721,7 +651,7 @@
         <a class="cream-more" href="/notice/" data-i18n="news.more">كل الإشعارات ←</a>
       </div>
       <div class="news-grid">
-        <a class="news-card" href="/notice/#v105">
+        <a class="news-card reveal" href="/notice/#v105">
           <div class="news-thumb">
             <img src="/assets/img/home-menu.webp" alt="شاشة اللعبة الفعلية: زر البدء وخريطة العالم" data-i18n-alt="img.news1" loading="lazy">
             <span class="news-badge" data-i18n="news.1.badge">تحديث</span>
@@ -732,7 +662,7 @@
             <p class="news-txt" data-i18n="news.1.text">حسّنّا حساب الفيزياء داخل اللعبة واستقرار اللعب والعرض على الشاشة، مع 160 مرحلة في 8 دول (iOS).</p>
           </div>
         </a>
-        <a class="news-card" href="/notice/#worldtour">
+        <a class="news-card reveal" href="/notice/#worldtour">
           <div class="news-thumb">
             <img src="/assets/img/stage-road.webp" alt="مسار الخريطة من كوريا إلى اليابان وفرنسا وأمريكا والبرازيل وأستراليا ونيوزيلندا وكندا" data-i18n-alt="img.news2" loading="lazy">
             <span class="news-badge" data-i18n="news.2.badge">تحديث</span>
@@ -743,7 +673,7 @@
             <p class="news-txt" data-i18n="news.2.text">كوريا واليابان وفرنسا وأمريكا والبرازيل وأستراليا ونيوزيلندا وكندا: 20 مرحلة في كل دولة على طريق واحد.</p>
           </div>
         </a>
-        <a class="news-card" href="/#collection">
+        <a class="news-card reveal" href="/#collection">
           <div class="news-thumb">
             <img src="/assets/img/collection.webp" alt="شاشة حقيقية لدليل الدمى: دليل الدمى حسب البلد" data-i18n-alt="img.news3" loading="lazy">
             <span class="news-badge" data-i18n="news.3.badge">معلومة</span>
@@ -761,8 +691,8 @@
   <section class="sec-dark" id="collection">
     <div class="wrap">
       <p class="red-kicker" style="color:var(--gold)" data-i18n="coll.kicker">المجموعة</p>
-      <h2 class="cream-title" style="color:#fff" data-i18n="coll.title">48 دمية في 8 دول</h2>
-      <div class="tabs">
+      <h2 class="cream-title reveal" style="color:#fff" data-i18n="coll.title">48 دمية في 8 دول</h2>
+      <div class="tabs reveal">
         <button class="tab-btn is-active" data-tab="all" type="button" data-name="الكل" data-stages="160 مرحلة في 8 دول" data-doll="6 دمى لكل دولة، 48 في المجموع" data-boss="المرحلة الأخيرة في كل بلد" data-desc="ثماني دول — كوريا واليابان وفرنسا وأمريكا والبرازيل وأستراليا ونيوزيلندا وكندا — 6 دمى لكل دولة و48 في المجموع. البطاقات أدناه تعرض ستًّا منها." data-i18n="tab.all" data-i18n-data-name="tab.all.name" data-i18n-data-stages="tab.all.stages" data-i18n-data-doll="tab.all.doll" data-i18n-data-boss="tab.all.boss" data-i18n-data-desc="tab.all.desc">الكل</button>
         <button class="tab-btn" data-tab="korea" type="button" data-name="كوريا" data-stages="20 مرحلة · 1-1 إلى 1-20" data-doll="دب مونغل · أرنب القمر" data-boss="دمية الزعيم 1-20" data-desc="أول بلد يُفتح لك، ومناسب لتعلّم التحكم الأساسي بالكلّاب." data-i18n="tab.korea" data-i18n-data-name="tab.korea.name" data-i18n-data-stages="tab.korea.stages" data-i18n-data-doll="tab.korea.doll" data-i18n-data-boss="tab.korea.boss" data-i18n-data-desc="tab.korea.desc">كوريا</button>
         <button class="tab-btn" data-tab="japan" type="button" data-name="اليابان" data-stages="20 مرحلة · 2-1 إلى 2-20" data-doll="داروما ذهبية" data-boss="2-20 داروما ذهبية" data-desc="ماكينة بمنحدرات وسلالم. زعيم المرحلة الأخيرة هو داروما الذهبي الأسطوري." data-i18n="tab.japan" data-i18n-data-name="tab.japan.name" data-i18n-data-stages="tab.japan.stages" data-i18n-data-doll="tab.japan.doll" data-i18n-data-boss="tab.japan.boss" data-i18n-data-desc="tab.japan.desc">اليابان</button>
@@ -773,7 +703,7 @@
         <button class="tab-btn" data-tab="newzealand" type="button" data-name="نيوزيلندا" data-stages="20 مرحلة · 7-1 إلى 7-20" data-doll="خروف صوفي · كيوي · بطريق صغير · توأتارا · كاكابو · طائر الكيوي" data-boss="7-20 طائر الكيوي العملاق" data-desc="ريح تحرّك الذراع فقط تجعل التصويب ينحرف. أكمل أستراليا أو استخدم تذكرة فتح دولة للدخول." data-i18n="tab.newzealand" data-i18n-data-name="tab.newzealand.name" data-i18n-data-stages="tab.newzealand.stages" data-i18n-data-doll="tab.newzealand.doll" data-i18n-data-boss="tab.newzealand.boss" data-i18n-data-desc="tab.newzealand.desc">نيوزيلندا</button>
         <button class="tab-btn" data-tab="canada" type="button" data-name="كندا" data-stages="20 مرحلة · 8-1 إلى 8-20" data-doll="طائر القرقف · كوب بوتين · زجاجة شراب القيقب · موظ · دب قطبي · قندس الجذع" data-boss="8-20 قندس الجذع العملاق" data-desc="الأرضية الجليدية تجعل الدمى تنزلق. أكمل نيوزيلندا أو استخدم تذكرة فتح دولة للدخول." data-i18n="tab.canada" data-i18n-data-name="tab.canada.name" data-i18n-data-stages="tab.canada.stages" data-i18n-data-doll="tab.canada.doll" data-i18n-data-boss="tab.canada.boss" data-i18n-data-desc="tab.canada.desc">كندا</button>
       </div>
-      <div class="country-banner">
+      <div class="country-banner reveal">
         <div class="cb-top">
           <span class="cb-name" id="cb-name">الكل</span>
           <span class="cb-desc" id="cb-desc">ثماني دول — كوريا واليابان وفرنسا وأمريكا والبرازيل وأستراليا ونيوزيلندا وكندا — 6 دمى لكل دولة و48 في المجموع. البطاقات أدناه تعرض ستًّا منها.</span>
@@ -785,37 +715,37 @@
         </dl>
       </div>
       <div class="doll-grid">
-        <article class="doll-card" data-country="korea">
+        <article class="doll-card reveal" data-country="korea">
           <img src="/assets/img/dolls/mongle.webp" alt="دب مونغل" data-i18n-alt="doll.mongle.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.mongle.grade">★ عادي</span>
           <h3 class="doll-name" data-i18n="doll.mongle.name">دب مونغل</h3>
           <span class="doll-stage" data-i18n="doll.mongle.stage">كوريا · 1-1</span>
         </article>
-        <article class="doll-card" data-country="korea">
+        <article class="doll-card reveal" data-country="korea">
           <img src="/assets/img/dolls/rabbit.webp" alt="أرنب القمر" data-i18n-alt="doll.rabbit.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.rabbit.grade">★★ نادر</span>
           <h3 class="doll-name" data-i18n="doll.rabbit.name">أرنب القمر</h3>
           <span class="doll-stage" data-i18n="doll.rabbit.stage">كوريا · 1-4</span>
         </article>
-        <article class="doll-card" data-country="japan">
+        <article class="doll-card reveal" data-country="japan">
           <img src="/assets/img/dolls/daruma.webp" alt="داروما ذهبية" data-i18n-alt="doll.daruma.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.daruma.grade">★★★★ أسطوري</span>
           <h3 class="doll-name" data-i18n="doll.daruma.name">داروما ذهبية</h3>
           <span class="doll-stage" data-i18n="doll.daruma.stage">اليابان · 2-20 زعيم</span>
         </article>
-        <article class="doll-card" data-country="france">
+        <article class="doll-card reveal" data-country="france">
           <img src="/assets/img/dolls/bulldog.webp" alt="بلدوغ فرنسي" data-i18n-alt="doll.bulldog.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.bulldog.grade">★★ نادر</span>
           <h3 class="doll-name" data-i18n="doll.bulldog.name">بلدوغ فرنسي</h3>
           <span class="doll-stage" data-i18n="doll.bulldog.stage">فرنسا · 3-8</span>
         </article>
-        <article class="doll-card" data-country="usa">
+        <article class="doll-card reveal" data-country="usa">
           <img src="/assets/img/dolls/astrobear.webp" alt="دب أسترو" data-i18n-alt="doll.astrobear.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.astrobear.grade">★★★ ملحمي</span>
           <h3 class="doll-name" data-i18n="doll.astrobear.name">دب أسترو</h3>
           <span class="doll-stage" data-i18n="doll.astrobear.stage">الولايات المتحدة · 4-15</span>
         </article>
-        <article class="doll-card" data-country="brazil">
+        <article class="doll-card reveal" data-country="brazil">
           <img src="/assets/img/dolls/toucan.webp" alt="طوقان استوائي" data-i18n-alt="doll.toucan.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.toucan.grade">★★ نادر</span>
           <h3 class="doll-name" data-i18n="doll.toucan.name">طوقان استوائي</h3>
@@ -828,9 +758,9 @@
   <section class="sec-start" id="start">
     <div class="wrap">
       <p class="start-kicker" data-i18n="start.kicker">العب الآن</p>
-      <h2 class="start-title" data-i18n="start.title">ابدأ اللعب الآن</h2>
+      <h2 class="start-title reveal" data-i18n="start.title">ابدأ اللعب الآن</h2>
       <p class="start-sub" data-i18n="start.sub">حمّله مجانًا من App Store وGoogle Play وأكمل سجل 48 دمية في 8 دول.</p>
-      <div class="start-actions">
+      <div class="start-actions reveal">
         <div class="start-store">
           <a class="store-rect" href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_start_ar" target="_blank" rel="noopener"><span class="sr-top">Download on the</span><span class="sr-name" data-i18n="start.ios">احصل عليه من App Store</span></a>
           <a class="store-rect" href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dar%26utm_content%3Dstart" target="_blank" rel="noopener"><span class="sr-top">Get it on</span><span class="sr-name" data-i18n="start.android">احصل عليه من Google Play</span></a>
@@ -881,7 +811,7 @@
 <script src="/assets/i18n-dict-a.js?v=20261211a" defer></script>
 <script src="/assets/i18n-dict-b.js?v=20261211a" defer></script>
 <script src="/assets/i18n.js?v=20261115i" defer></script>
-<script src="/pv-site/assets/portal.js?v=20261211a" defer></script>
+<script src="/pv-site/assets/portal.js?v=20261211b" defer></script>
 <script>
   (function () {
     var tabs = document.querySelectorAll('.tab-btn');
