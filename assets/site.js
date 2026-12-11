@@ -153,6 +153,8 @@
       if (noticeItems.length) lists.forEach(function (ul) { render(ul, noticeItems) })
     })
   }
+  var NOTICE_MORE = {ko:'자세히 보기 \u2192',en:'Read more \u2192',ja:'\u8a73\u3057\u304f\u898b\u308b \u2192','zh-Hant':'\u67e5\u770b\u8a73\u60c5 \u2192','zh-TW':'\u67e5\u770b\u8a73\u60c5 \u2192',es:'Leer m\u00e1s \u2192',pt:'Leia mais \u2192',ar:'\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0632\u064a\u062f \u2190'}
+  function noticeMoreText() { var l = document.documentElement.lang || 'ko'; return NOTICE_MORE[l] || NOTICE_MORE.ko }
   function render(ul, items) {
     var limit = parseInt(ul.getAttribute('data-limit') || '0', 10)
     var shown = limit > 0 ? items.slice(0, limit) : items
@@ -166,11 +168,13 @@
     shown.forEach(function (n) {
       var li = document.createElement('li')
       if (n.id) li.id = n.id
-      var h = document.createElement('h3'); h.textContent = locNotice(n, 'title')
+      var h = document.createElement('h3')
+      if (n.id) { var ha = document.createElement('a'); ha.href = '/notice/' + n.id + '/'; ha.textContent = locNotice(n, 'title'); h.appendChild(ha) } else { h.textContent = locNotice(n, 'title') }
       li.appendChild(h)
       if (n.from) { var t = document.createElement('time'); t.setAttribute('datetime', n.from); t.textContent = n.from; li.appendChild(t) }
       var body = locNotice(n, 'body')
       if (body) { var p = document.createElement('p'); p.textContent = body; li.appendChild(p) }
+      if (n.id) { var mp = document.createElement('p'); var ma = document.createElement('a'); ma.href = '/notice/' + n.id + '/'; ma.textContent = noticeMoreText(); mp.appendChild(ma); li.appendChild(mp) }
       ul.appendChild(li)
     })
   }
