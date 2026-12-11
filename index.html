@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var L=['ko','en','ja','zh-TW','es','pt','ar'];var p=new URLSearchParams(location.search).get('lang');var s=p||localStorage.getItem('omg-lang')||'';for(var i=0;i<L.length;i++){if(L[i].toLowerCase()===String(s).toLowerCase()){var l=L[i];document.documentElement.lang=(l==='zh-TW'?'zh-Hant':l);if(l==='ar')document.documentElement.dir='rtl';break;}}}catch(e){}})()</script>
 <title>NJ Studio — 한 판 더! 인형뽑기 · 붐힐마을 인형뽑기</title>
-<meta name="description" content="NJ Studio는 100% 실시간 3D 물리 인형뽑기 게임을 만드는 스튜디오입니다. 한 판 더! 인형뽑기(8개국 160스테이지 48종 인형)와 붐힐마을 인형뽑기(넥슨 리플레이 2차 창작)를 만나보세요.">
+<meta name="description" content="NJ Studio는 100% 실시간 3D 물리 인형뽑기 게임을 만드는 스튜디오입니다. 한 판 더! 인형뽑기(11개국 190스테이지 66종 인형)와 붐힐마을 인형뽑기(넥슨 리플레이 2차 창작)를 만나보세요.">
 <link rel="canonical" href="https://onemoregrab.com/">
 <link rel="alternate" hreflang="ko" href="https://onemoregrab.com/">
 <link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/">
@@ -353,6 +353,25 @@
     border-color: transparent;
     color: #33160A;
   }
+  .tab-btn[data-pusher]::after {
+    content: "푸셔";
+    margin-left: 6px;
+    padding: 1px 6px;
+    border: 1px solid rgba(255, 197, 61, 0.55);
+    border-radius: 2px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    vertical-align: 1px;
+  }
+  .tab-btn.is-active[data-pusher]::after { color: #33160A; border-color: rgba(51, 22, 10, 0.5); }
+  html[lang="en"] .tab-btn[data-pusher]::after { content: "Pusher"; }
+  html[lang="ja"] .tab-btn[data-pusher]::after { content: "プッシャー"; }
+  html[lang="zh-Hant"] .tab-btn[data-pusher]::after { content: "推幣機"; }
+  html[lang="es"] .tab-btn[data-pusher]::after { content: "Pusher"; }
+  html[lang="pt"] .tab-btn[data-pusher]::after { content: "Pusher"; }
+  html[lang="ar"] .tab-btn[data-pusher]::after { content: "بوشر"; }
   .doll-grid {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -438,7 +457,7 @@
     gap: 28px;
     margin-top: 32px;
   }
-  .start-store { display: flex; flex-wrap: wrap; gap: 10px; }
+  .start-store { display: flex; flex-wrap: wrap; gap: 12px; }
   .qr-box {
     display: flex;
     align-items: center;
@@ -493,6 +512,20 @@
     letter-spacing: -0.01em;
     color: #FFF7EC;
   }
+  .cb-pusher {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 197, 61, 0.55);
+    background: rgba(255, 197, 61, 0.12);
+    border-radius: 2px;
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+  .cb-pusher[hidden] { display: none; }
   .cb-desc {
     font-size: 13px;
     line-height: 1.5;
@@ -765,13 +798,13 @@
   .product-lead { margin: 12px 0 0; font-size: 14.5px; line-height: 1.65; color: var(--ink-muted); }
   .product-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .product-chips span { padding: 4px 10px; border: 1px solid var(--cream-line); background: rgba(255, 247, 236, 0.055); font-size: 11.5px; font-weight: 800; color: #B9B0D6; }
-  .product-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+  .product-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; }
   .product-badges a { display: inline-block; line-height: 0; }
-  .product-badges img { height: 40px; width: auto; display: block; }
+  .product-badges img { height: 48px; width: auto; display: block; }
   .badge-soon {
     display: inline-flex;
     align-items: center;
-    height: 40px;
+    height: 48px;
     padding: 0 16px;
     border: 1px solid rgba(139, 92, 246, 0.45);
     background: rgba(139, 92, 246, 0.12);
@@ -780,7 +813,7 @@
     font-size: 12.5px;
     font-weight: 800;
   }
-  .product-more { margin-top: auto; padding-top: 18px; font-size: 13.5px; font-weight: 800; color: var(--accent-main); }
+  .product-more { margin-top: 0; padding-top: 18px; font-size: 13.5px; font-weight: 800; color: var(--accent-main); }
   .product-more:hover { text-decoration: underline; }
 
   /* 시작 섹션 스토어 배지 */
@@ -790,7 +823,7 @@
   .start-bh { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
   .start-bh p { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--muted-light); }
   .start-bh a { display: inline-block; line-height: 0; }
-  .start-bh a img { display: block; height: 40px; width: auto; }
+  .start-bh a img { display: block; height: 48px; width: auto; }
 
   @media (max-width: 960px) {
     .products-grid { grid-template-columns: 1fr; }
@@ -854,7 +887,7 @@
 <main id="main">
   <section class="hero hero-studio">
     <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="/pv-site/assets/img/hero-video-poster.jpg" title="NJ Studio — 한 판 더! 인형뽑기 8개국 키아트 투어" data-i18n-title="hero.videoTitle"><source src="/pv-site/assets/video/njstudio-hero-16x9-30s.mp4" type="video/mp4"></video></div>
+    <div class="hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="/pv-site/assets/img/hero-video-poster.jpg" title="NJ Studio — 한 판 더! 인형뽑기 11개국 키아트 투어" data-i18n-title="hero.videoTitle"><source src="/pv-site/assets/video/njstudio-hero-16x9-30s.mp4" type="video/mp4"></video></div>
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-content">
       <span class="hero-kicker fade-up" style="--d:.05s" data-i18n="hero.kicker">NJ STUDIO · GAME STUDIO</span>
@@ -880,11 +913,11 @@
           <div class="product-body">
             <p class="product-kicker" data-i18n="products.omk.kicker">FLAGSHIP · 2026. 11. 13 출시</p>
             <h3 class="product-title">한 판 더! 인형뽑기</h3>
-            <p class="product-lead" data-i18n="products.omk.lead">확률 조작 없는 100% 실시간 3D 물리 인형뽑기. 8개국 160스테이지, 48종 인형을 뽑아 도감을 완성하세요.</p>
-            <div class="product-chips"><span data-i18n="products.omk.chip1">8개국 160스테이지</span><span data-i18n="products.omk.chip2">48종 인형</span><span data-i18n="products.omk.chip3">146개국 출시</span><span data-i18n="products.omk.chip4">무료 플레이</span></div>
+            <p class="product-lead" data-i18n="products.omk.lead">확률 조작 없는 100% 실시간 3D 물리 인형뽑기. 11개국 190스테이지, 66종 인형을 뽑아 도감을 완성하세요.</p>
+            <div class="product-chips"><span data-i18n="products.omk.chip1">11개국 190스테이지</span><span data-i18n="products.omk.chip2">66종 인형</span><span data-i18n="products.omk.chip3">146개국 출시</span><span data-i18n="products.omk.chip4">무료 플레이</span></div>
             <div class="product-badges">
-              <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_products_ko" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="40" loading="lazy"></a>
-              <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dko%26utm_content%3Dproducts" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-ko.png" alt="Google Play에서 다운로드하기" data-i18n-alt="img.play" width="103" height="40" loading="lazy"></a>
+              <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_products_ko" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
+              <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dko%26utm_content%3Dproducts" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-ko.png" alt="Google Play에서 다운로드하기" data-i18n-alt="img.play" width="124" height="48" loading="lazy"></a>
             </div>
             <a class="product-more" href="/game/" data-i18n="products.more">자세히 보기 &rarr;</a>
           </div>
@@ -897,7 +930,7 @@
             <p class="product-lead" data-i18n="products.bh.lead">붐힐마을이 인형뽑기 기계 안으로 들어왔어요. 다오·배찌 등 12종 인형, 5개 지역 10스테이지, 최종 보스 대 해적왕 로두마니.</p>
             <div class="product-chips"><span data-i18n="products.bh.chip1">5개 지역 10스테이지</span><span data-i18n="products.bh.chip2">12종 인형</span><span data-i18n="products.bh.chip3">광고 없음</span><span data-i18n="products.bh.chip4">iOS 출시 중</span></div>
             <div class="product-badges">
-              <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="40" loading="lazy"></a>
+              <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
               <span class="badge-soon" data-i18n="products.bh.android">Android 준비 중</span>
             </div>
             <a class="product-more" href="/boomhill/" data-i18n="products.more">자세히 보기 &rarr;</a>
@@ -938,16 +971,16 @@
       <div class="reveal">
         <p class="red-kicker" data-i18n="physics.kicker">SYSTEM OVERVIEW</p>
         <h2 class="red-title" data-i18n-html="physics.title">조작한 그대로 반응하는<br>100% 리얼 물리 엔진</h2>
-        <p class="red-lead" data-i18n="physics.lead">관성에 따라 흔들리는 3D 크레인 집게와 무게 중심에 따라 움직이는 인형 물리. 한국에서 시작해 8개국으로 이어지는 월드투어, 나라마다 20스테이지, 모두 160스테이지를 정복하세요.</p>
+        <p class="red-lead" data-i18n="physics.lead">관성에 따라 흔들리는 3D 크레인 집게와 무게 중심에 따라 움직이는 인형 물리. 한국에서 시작해 11개국으로 이어지는 월드투어, 모두 190스테이지를 정복하세요.</p>
         <p class="red-note" data-i18n="physics.gimmick">나라마다 기믹이 달라요. 일본은 경사로와 계단, 프랑스는 선반·서랍·피라미드, 미국은 경사로와 굴러가는 인형, 브라질은 리듬 진동 바닥, 호주는 깡충 패드, 뉴질랜드는 집게에만 부는 산들바람, 캐나다는 얼음 바닥이에요.</p>
         <div class="red-specs">
           <div class="spec-cell reveal">
-            <strong data-i18n="physics.spec1t">8개국 48종 세계 인형</strong>
+            <strong data-i18n="physics.spec1t">11개국 66종 세계 인형</strong>
             <span data-i18n="physics.spec1d">나라마다 6종, 국가별 테마 기계와 보스 인형</span>
           </div>
           <div class="spec-cell reveal">
-            <strong data-i18n="physics.spec2t">8개국 160스테이지</strong>
-            <span data-i18n="physics.spec2d">나라마다 20스테이지와 다른 기믹</span>
+            <strong data-i18n="physics.spec2t">11개국 190스테이지</strong>
+            <span data-i18n="physics.spec2d">나라마다 10~20스테이지와 다른 기믹</span>
           </div>
           <div class="spec-cell reveal">
             <strong data-i18n="physics.spec3t">146개국 출시</strong>
@@ -1056,8 +1089,8 @@
           </div>
           <div class="news-body">
             <span class="news-meta">2026. 11. 16</span>
-            <h3 class="news-head" data-i18n="news.8.head">세계 지도로 떠나는 8개국 월드투어</h3>
-            <p class="news-txt" data-i18n="news.8.text">한국부터 일본, 프랑스, 미국, 브라질, 호주, 뉴질랜드, 캐나다까지 나라마다 20스테이지가 길로 이어집니다.</p>
+            <h3 class="news-head" data-i18n="news.8.head">세계 지도로 떠나는 11개국 월드투어</h3>
+            <p class="news-txt" data-i18n="news.8.text">한국부터 일본, 프랑스, 미국, 브라질, 호주, 뉴질랜드, 캐나다, 멕시코, 인도네시아, 필리핀까지 11개국 월드투어가 길로 이어집니다.</p>
           </div>
         </a>
         <a class="news-card reveal" href="#collection">
@@ -1067,8 +1100,8 @@
           </div>
           <div class="news-body">
             <span class="news-meta" data-i18n="news.9.meta">상시 운영</span>
-            <h3 class="news-head" data-i18n="news.9.head">8개국 48종 세계 인형 도감</h3>
-            <p class="news-txt" data-i18n="news.9.text">나라마다 인형 6종씩, 모두 48종을 뽑아 8개국 도감을 채워 보세요. 모은 인형은 나라별 도감에서 다시 볼 수 있어요.</p>
+            <h3 class="news-head" data-i18n="news.9.head">11개국 66종 세계 인형 도감</h3>
+            <p class="news-txt" data-i18n="news.9.text">나라마다 인형 6종씩, 모두 66종을 뽑아 11개국 도감을 채워 보세요. 모은 인형은 나라별 도감에서 다시 볼 수 있어요.</p>
           </div>
         </a>
       </div>
@@ -1078,26 +1111,30 @@
   <section class="sec-dark" id="collection">
     <div class="wrap">
       <p class="red-kicker" style="color:var(--gold)" data-i18n="coll.kicker">COLLECTION</p>
-      <h2 class="cream-title reveal" style="color:#FFF7EC" data-i18n="coll.title">8개국 48종 인형 도감</h2>
+      <h2 class="cream-title reveal" style="color:#FFF7EC" data-i18n="coll.title">11개국 66종 인형 도감</h2>
       <div class="tabs reveal" id="doll-tabs">
-        <button class="tab-btn is-active" data-tab="all" type="button" data-name="전체 대표" data-stages="8개국 160스테이지" data-doll="나라마다 6종씩 48종" data-boss="나라마다 마지막 스테이지" data-desc="한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다 8개국, 나라마다 인형 6종씩 모두 48종이에요. 아래 카드는 그중 대표 6종이에요. data-i18n="tab.all" data-i18n-data-name="tab.all.name" data-i18n-data-stages="tab.all.stages" data-i18n-data-doll="tab.all.doll" data-i18n-data-boss="tab.all.boss" data-i18n-data-desc="tab.all.desc">전체 대표</button>
-        <button class="tab-btn" data-tab="korea" type="button" data-name="한국" data-stages="20스테이지 · 1-1 ~ 1-20" data-doll="몽글곰 · 송편 말랑이 · 달토끼 · 까봉이 · 복주머니 키링 · 까치호랑이 대장" data-boss="1-20 대왕 까치호랑이" data-desc="가장 먼저 열려 있는 첫 나라예요. 기본 집게 조작을 익히기 좋아요. data-i18n="tab.korea" data-i18n-data-name="tab.korea.name" data-i18n-data-stages="tab.korea.stages" data-i18n-data-doll="tab.korea.doll" data-i18n-data-boss="tab.korea.boss" data-i18n-data-desc="tab.korea.desc">한국</button>
-        <button class="tab-btn" data-tab="japan" type="button" data-name="일본" data-stages="20스테이지 · 2-1 ~ 2-20" data-doll="모찌몽 · 달마 오뚝이 · 여우 코코 · 너구리 폰타 · 코이 잉어 · 황금 복냥이 대장" data-boss="2-20 대왕 황금 복냥이" data-desc="경사로와 계단이 있는 기계예요. 마지막 스테이지 보스가 전설 등급 대왕 황금 복냥이예요. data-i18n="tab.japan" data-i18n-data-name="tab.japan.name" data-i18n-data-stages="tab.japan.stages" data-i18n-data-doll="tab.japan.doll" data-i18n-data-boss="tab.japan.boss" data-i18n-data-desc="tab.japan.desc">일본</button>
-        <button class="tab-btn" data-tab="france" type="button" data-name="프랑스" data-stages="20스테이지 · 3-1 ~ 3-20" data-doll="마카롱 키링 · 크루아상 쿠션 · 바게트 인형 · 불독 불봉 · 베레모 수탉 · 마카롱 탑 대왕" data-boss="3-20 대왕 마카롱 탑" data-desc="선반·서랍·피라미드 구조몰이 인형을 가려요. 일본을 클리어하거나 국가 해금권으로 입장할 수 있어요. data-i18n="tab.france" data-i18n-data-name="tab.france.name" data-i18n-data-stages="tab.france.stages" data-i18n-data-doll="tab.france.doll" data-i18n-data-boss="tab.france.boss" data-i18n-data-desc="tab.france.desc">프랑스</button>
-        <button class="tab-btn" data-tab="usa" type="button" data-name="미국" data-stages="20스테이지 · 4-1 ~ 4-20" data-doll="핫도그 키링 · 팝콘 통 쿠션 · 들소 인형 · 야구공 말랑이 · 우주비행사 곰 · 대머리독수리 대장" data-boss="4-20 대왕 대머리독수리 대장" data-desc="경사로와 굴러가는 인형이 있어요. 프랑스를 클리어하거나 국가 해금권으로 입장할 수 있어요. data-i18n="tab.usa" data-i18n-data-name="tab.usa.name" data-i18n-data-stages="tab.usa.stages" data-i18n-data-doll="tab.usa.doll" data-i18n-data-boss="tab.usa.boss" data-i18n-data-desc="tab.usa.desc">미국</button>
-        <button class="tab-btn" data-tab="brazil" type="button" data-name="브라질" data-stages="20스테이지 · 5-1 ~ 5-20" data-doll="축구공 키링 · 파인애플 쿠션 · 투칸 인형 · 나무늘보 인형 · 카피바라 인형 · 축제 깃털 앵무새" data-boss="5-20 대왕 축제 깃털 앵무새" data-desc="리듬 진동 바닥이 박자마다 인형을 흔들어요. 미국을 클리어하거나 국가 해금권으로 입장할 수 있어요. data-i18n="tab.brazil" data-i18n-data-name="tab.brazil.name" data-i18n-data-stages="tab.brazil.stages" data-i18n-data-doll="tab.brazil.doll" data-i18n-data-boss="tab.brazil.boss" data-i18n-data-desc="tab.brazil.desc">브라질</button>
-        <button class="tab-btn" data-tab="australia" type="button" data-name="호주" data-stages="20스테이지 · 6-1 ~ 6-20" data-doll="코알라 인형 · 웜뱃 인형 · 쿼카 인형 · 쿠카부라 인형 · 오리너구리 인형 · 아기 품은 캥거루" data-boss="6-20 대왕 아기 품은 캥거루" data-desc="깡충 패드가 박자마다 바닥 인형을 톡 튀게 해요. 브라질을 클리어하거나 국가 해금권으로 입장할 수 있어요. data-i18n="tab.australia" data-i18n-data-name="tab.australia.name" data-i18n-data-stages="tab.australia.stages" data-i18n-data-doll="tab.australia.doll" data-i18n-data-boss="tab.australia.boss" data-i18n-data-desc="tab.australia.desc">호주</button>
-        <button class="tab-btn" data-tab="newzealand" type="button" data-name="뉴질랜드" data-stages="20스테이지 · 7-1 ~ 7-20" data-doll="키위 열매 쿠션 · 뭉치양 · 꼬마펭귄 · 투아타라 인형 · 카카포 인형 · 키위새" data-boss="7-20 대왕 키위새" data-desc="산들바람이 집게에만 작용해 조준을 흔들어요. 호주를 클리어하거나 국가 해금권으로 입장할 수 있어요. data-i18n="tab.newzealand" data-i18n-data-name="tab.newzealand.name" data-i18n-data-stages="tab.newzealand.stages" data-i18n-data-doll="tab.newzealand.doll" data-i18n-data-boss="tab.newzealand.boss" data-i18n-data-desc="tab.newzealand.desc">뉴질랜드</button>
-        <button class="tab-btn" data-tab="canada" type="button" data-name="캐나다" data-stages="20스테이지 · 8-1 ~ 8-20" data-doll="박새 인형 · 푸틴 컵 쿠션 · 메이플시럽 병 키링 · 무스 인형 · 북극곰 인형 · 통나무 비버 대장" data-boss="8-20 대왕 통나무 비버" data-desc="얼음 바닥에서 인형이 미끄러워요. 뉴질랜드를 클리어하거나 국가 해금권으로 입장할 수 있어요. data-i18n="tab.canada" data-i18n-data-name="tab.canada.name" data-i18n-data-stages="tab.canada.stages" data-i18n-data-doll="tab.canada.doll" data-i18n-data-boss="tab.canada.boss" data-i18n-data-desc="tab.canada.desc">캐나다</button>
+        <button class="tab-btn is-active" data-tab="all" type="button" data-name="전체 대표" data-stages="11개국 190스테이지" data-doll="나라마다 6종씩 66종" data-boss="나라마다 마지막 스테이지" data-desc="한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다·멕시코·인도네시아·필리핀 11개국, 나라마다 인형 6종씩 모두 66종이에요. 아래 카드는 그중 대표 6종이에요." data-i18n="tab.all" data-i18n-data-name="tab.all.name" data-i18n-data-stages="tab.all.stages" data-i18n-data-doll="tab.all.doll" data-i18n-data-boss="tab.all.boss" data-i18n-data-desc="tab.all.desc">전체 대표</button>
+        <button class="tab-btn" data-tab="korea" type="button" data-name="한국" data-stages="20스테이지 · 1-1 ~ 1-20" data-doll="몽글곰 · 송편 말랑이 · 달토끼 · 까봉이 · 복주머니 키링 · 까치호랑이 대장" data-boss="1-20 대왕 까치호랑이" data-desc="가장 먼저 열려 있는 첫 나라예요. 기본 집게 조작을 익히기 좋아요." data-i18n="tab.korea" data-i18n-data-name="tab.korea.name" data-i18n-data-stages="tab.korea.stages" data-i18n-data-doll="tab.korea.doll" data-i18n-data-boss="tab.korea.boss" data-i18n-data-desc="tab.korea.desc">한국</button>
+        <button class="tab-btn" data-tab="japan" type="button" data-name="일본" data-stages="20스테이지 · 2-1 ~ 2-20" data-doll="모찌몽 · 달마 오뚝이 · 여우 코코 · 너구리 폰타 · 코이 잉어 · 황금 복냥이 대장" data-boss="2-20 대왕 황금 복냥이" data-desc="경사로와 계단이 있는 기계예요. 마지막 스테이지 보스가 전설 등급 대왕 황금 복냥이예요." data-i18n="tab.japan" data-i18n-data-name="tab.japan.name" data-i18n-data-stages="tab.japan.stages" data-i18n-data-doll="tab.japan.doll" data-i18n-data-boss="tab.japan.boss" data-i18n-data-desc="tab.japan.desc">일본</button>
+        <button class="tab-btn" data-tab="france" type="button" data-name="프랑스" data-stages="20스테이지 · 3-1 ~ 3-20" data-doll="마카롱 키링 · 크루아상 쿠션 · 바게트 인형 · 불독 불봉 · 베레모 수탉 · 마카롱 탑 대왕" data-boss="3-20 대왕 마카롱 탑" data-desc="선반·서랍·피라미드 구조몰이 인형을 가려요. 일본을 클리어하거나 국가 해금권으로 입장할 수 있어요." data-i18n="tab.france" data-i18n-data-name="tab.france.name" data-i18n-data-stages="tab.france.stages" data-i18n-data-doll="tab.france.doll" data-i18n-data-boss="tab.france.boss" data-i18n-data-desc="tab.france.desc">프랑스</button>
+        <button class="tab-btn" data-tab="usa" type="button" data-name="미국" data-stages="20스테이지 · 4-1 ~ 4-20" data-doll="핫도그 키링 · 팝콘 통 쿠션 · 들소 인형 · 야구공 말랑이 · 우주비행사 곰 · 대머리독수리 대장" data-boss="4-20 대왕 대머리독수리 대장" data-desc="경사로와 굴러가는 인형이 있어요. 프랑스를 클리어하거나 국가 해금권으로 입장할 수 있어요." data-i18n="tab.usa" data-i18n-data-name="tab.usa.name" data-i18n-data-stages="tab.usa.stages" data-i18n-data-doll="tab.usa.doll" data-i18n-data-boss="tab.usa.boss" data-i18n-data-desc="tab.usa.desc">미국</button>
+        <button class="tab-btn" data-tab="brazil" type="button" data-name="브라질" data-stages="20스테이지 · 5-1 ~ 5-20" data-doll="축구공 키링 · 파인애플 쿠션 · 투칸 인형 · 나무늘보 인형 · 카피바라 인형 · 축제 깃털 앵무새" data-boss="5-20 대왕 축제 깃털 앵무새" data-desc="리듬 진동 바닥이 박자마다 인형을 흔들어요. 미국을 클리어하거나 국가 해금권으로 입장할 수 있어요." data-i18n="tab.brazil" data-i18n-data-name="tab.brazil.name" data-i18n-data-stages="tab.brazil.stages" data-i18n-data-doll="tab.brazil.doll" data-i18n-data-boss="tab.brazil.boss" data-i18n-data-desc="tab.brazil.desc">브라질</button>
+        <button class="tab-btn" data-tab="australia" type="button" data-name="호주" data-stages="20스테이지 · 6-1 ~ 6-20" data-doll="코알라 인형 · 웜뱃 인형 · 쿼카 인형 · 쿠카부라 인형 · 오리너구리 인형 · 아기 품은 캥거루" data-boss="6-20 대왕 아기 품은 캥거루" data-desc="깡충 패드가 박자마다 바닥 인형을 톡 튀게 해요. 브라질을 클리어하거나 국가 해금권으로 입장할 수 있어요." data-i18n="tab.australia" data-i18n-data-name="tab.australia.name" data-i18n-data-stages="tab.australia.stages" data-i18n-data-doll="tab.australia.doll" data-i18n-data-boss="tab.australia.boss" data-i18n-data-desc="tab.australia.desc">호주</button>
+        <button class="tab-btn" data-tab="newzealand" type="button" data-name="뉴질랜드" data-stages="20스테이지 · 7-1 ~ 7-20" data-doll="키위 열매 쿠션 · 뭉치양 · 꼬마펭귄 · 투아타라 인형 · 카카포 인형 · 키위새" data-boss="7-20 대왕 키위새" data-desc="산들바람이 집게에만 작용해 조준을 흔들어요. 호주를 클리어하거나 국가 해금권으로 입장할 수 있어요." data-i18n="tab.newzealand" data-i18n-data-name="tab.newzealand.name" data-i18n-data-stages="tab.newzealand.stages" data-i18n-data-doll="tab.newzealand.doll" data-i18n-data-boss="tab.newzealand.boss" data-i18n-data-desc="tab.newzealand.desc">뉴질랜드</button>
+        <button class="tab-btn" data-tab="canada" type="button" data-name="캐나다" data-stages="20스테이지 · 8-1 ~ 8-20" data-doll="박새 인형 · 푸틴 컵 쿠션 · 메이플시럽 병 키링 · 무스 인형 · 북극곰 인형 · 통나무 비버 대장" data-boss="8-20 대왕 통나무 비버" data-desc="얼음 바닥에서 인형이 미끄러워요. 뉴질랜드를 클리어하거나 국가 해금권으로 입장할 수 있어요." data-i18n="tab.canada" data-i18n-data-name="tab.canada.name" data-i18n-data-stages="tab.canada.stages" data-i18n-data-doll="tab.canada.doll" data-i18n-data-boss="tab.canada.boss" data-i18n-data-desc="tab.canada.desc">캐나다</button>
+        <button class="tab-btn" data-tab="mexico" type="button" data-name="멕시코" data-stages="10스테이지 · 9-1 ~ 9-10" data-doll="아보카도 쿠션 · 선인장 인형 · 알레브리헤 인형 · 아홀로틀 인형 · 모나크 나비 박스 · 피냐타 당나귀 대장" data-boss="9-10 대왕 피냐타 당나귀" data-desc="밀판(푸셔) 기계예요. 밀판이 인형을 밀어 떨어뜨려요. 캐나다를 클리어하거나 국가 해금권으로 입장할 수 있어요." data-i18n="tab.mexico" data-i18n-data-name="tab.mexico.name" data-i18n-data-stages="tab.mexico.stages" data-i18n-data-doll="tab.mexico.doll" data-i18n-data-boss="tab.mexico.boss" data-i18n-data-desc="tab.mexico.desc" data-pusher>멕시코</button>
+        <button class="tab-btn" data-tab="indonesia" type="button" data-name="인도네시아" data-stages="10스테이지 · 10-1 ~ 10-10" data-doll="사테 꼬치 쿠션 · 오랑우탄 인형 · 바틱 코끼리 인형 · 자바 코뿔소 피규어 · 코뿔새 박스 · 코모도 용 대장" data-boss="10-10 대왕 코모도 용" data-desc="밀판(푸셔) 기계예요. 밀판 주기에 맞춰 인형을 떨어뜨려요. 멕시코를 클리어하거나 국가 해금권으로 입장할 수 있어요." data-i18n="tab.indonesia" data-i18n-data-name="tab.indonesia.name" data-i18n-data-stages="tab.indonesia.stages" data-i18n-data-doll="tab.indonesia.doll" data-i18n-data-boss="tab.indonesia.boss" data-i18n-data-desc="tab.indonesia.desc" data-pusher>인도네시아</button>
+        <button class="tab-btn" data-tab="philippines" type="button" data-name="필리핀" data-stages="10스테이지 · 11-1 ~ 11-10" data-doll="할로할로 컵 쿠션 · 망고 인형 · 타르시어 인형 · 카라바오 피규어 · 지프니 박스 · 필리핀 독수리 대장" data-boss="11-10 대왕 필리핀 독수리" data-desc="밀판(푸셔) 기계예요. 밀판이 인형을 밀어 떨어뜨려요. 인도네시아를 클리어하거나 국가 해금권으로 입장할 수 있어요." data-i18n="tab.philippines" data-i18n-data-name="tab.philippines.name" data-i18n-data-stages="tab.philippines.stages" data-i18n-data-doll="tab.philippines.doll" data-i18n-data-boss="tab.philippines.boss" data-i18n-data-desc="tab.philippines.desc" data-pusher>필리핀</button>
       </div>
       <div class="country-banner reveal">
         <div class="cb-top">
           <span class="cb-name" id="cb-name">전체 대표</span>
-          <span class="cb-desc" id="cb-desc">한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다 8개국, 나라마다 인형 6종씩 모두 48종이에요. 아래 카드는 그중 대표 6종이에요.</span>
+          <span class="cb-pusher" id="cb-pusher" hidden>푸셔</span>
+          <span class="cb-desc" id="cb-desc">한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다·멕시코·인도네시아·필리핀 11개국, 나라마다 인형 6종씩 모두 66종이에요. 아래 카드는 그중 대표 6종이에요.</span>
         </div>
         <dl class="cb-facts">
-          <div><dt data-i18n="cb.stages">스테이지</dt><dd id="cb-stages">8개국 160스테이지</dd></div>
-          <div><dt data-i18n="cb.doll">대표 인형</dt><dd id="cb-doll">나라마다 6종씩 48종</dd></div>
+          <div><dt data-i18n="cb.stages">스테이지</dt><dd id="cb-stages">11개국 190스테이지</dd></div>
+          <div><dt data-i18n="cb.doll">대표 인형</dt><dd id="cb-doll">나라마다 6종씩 66종</dd></div>
           <div><dt data-i18n="cb.boss">보스</dt><dd id="cb-boss">나라마다 마지막 스테이지</dd></div>
         </dl>
       </div>
@@ -1109,7 +1146,7 @@
     <div class="wrap">
       <p class="start-kicker" data-i18n="start.kicker">PLAY NOW</p>
       <h2 class="start-title reveal" data-i18n="start.title">지금 시작하세요</h2>
-      <p class="start-sub" data-i18n="start.sub">App Store와 Google Play에서 무료로 내려받고 8개국 48종 세계 인형 도감을 완성하세요.</p>
+      <p class="start-sub" data-i18n="start.sub">App Store와 Google Play에서 무료로 내려받고 11개국 66종 세계 인형 도감을 완성하세요.</p>
       <div class="start-actions reveal">
         <div class="start-store">
           <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_start_ko" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
@@ -1120,12 +1157,12 @@
           <p><strong data-i18n="start.qrTitle">스마트폰 카메라로 스캔하면 바로 다운로드</strong><span data-i18n="start.qrDesc">QR을 찍으면 휴대폰에 맞는 App Store나 Google Play로 바로 이동해요.</span></p>
         </div>
       </div>
-    </div>
       <div class="start-bh reveal">
         <p data-i18n="start.bh">붐힐마을 인형뽑기 — iOS 출시 중</p>
-        <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="40" loading="lazy"></a>
+        <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="48" loading="lazy"></a>
         <span class="badge-soon" data-i18n="products.bh.android">Android 준비 중</span>
       </div>
+    </div>
   </section>
 </main>
 
@@ -1196,7 +1233,7 @@
 
     /* ---------- 인형 도감: 실제 게임 데이터(repos/onemoregrab-game/game/src) ----------
        이름·등급·보스 이름은 products_*.js(한국은 products.js), 인형이 처음 목표로 나오는
-       스테이지는 stages/*.js 의 quest/goals 에서 확인한 값. 보스는 마지막 스테이지(20) 표기. */
+       스테이지는 stages/*.js 의 quest/goals 에서 확인한 값. 보스는 마지막 스테이지(기존 20 / 신규 10) 표기. 밀판(푸셔) 3개국은 stages/*.js 에 인형별 첫 등장 스테이지가 없어(매 스테이지 6종 전부 등장) 등급 순서대로 1·2·3·4·7·보스 스테이지를 표기. */
     var GRADE = { 1: '★ 일반', 2: '★★ 레어', 3: '★★★ 에픽', 4: '★★★★ 전설' };
     var COUNTRY = {
       korea: {
@@ -1302,6 +1339,45 @@
           { id: 'polarbear', name: '북극곰 인형', grade: 3, stage: '8-11' },
           { id: 'logbeaver', name: '대왕 통나무 비버', grade: 4, stage: '8-20 보스', boss: true }
         ]
+      },
+      mexico: {
+        name: '멕시코', prefix: '9',
+        desc: '밀판(푸셔) 기계예요. 밀판이 인형을 밀어 떨어뜨려요. 캐나다를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '9-10 대왕 피냐타 당나귀',
+        dolls: [
+          { id: 'avocado', name: '아보카도 쿠션', grade: 1, stage: '9-1' },
+          { id: 'cactus', name: '선인장 인형', grade: 1, stage: '9-2' },
+          { id: 'alebrije', name: '알레브리헤 인형', grade: 2, stage: '9-3' },
+          { id: 'axolotl', name: '아홀로틀 인형', grade: 2, stage: '9-4' },
+          { id: 'monarch', name: '모나크 나비 박스', grade: 3, stage: '9-7' },
+          { id: 'pinata', name: '대왕 피냐타 당나귀', grade: 4, stage: '9-10 보스', boss: true }
+        ]
+      },
+      indonesia: {
+        name: '인도네시아', prefix: '10',
+        desc: '밀판(푸셔) 기계예요. 밀판 주기에 맞춰 인형을 떨어뜨려요. 멕시코를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '10-10 대왕 코모도 용',
+        dolls: [
+          { id: 'sate', name: '사테 꼬치 쿠션', grade: 1, stage: '10-1' },
+          { id: 'orangutan', name: '오랑우탄 인형', grade: 1, stage: '10-2' },
+          { id: 'elephant', name: '바틱 코끼리 인형', grade: 2, stage: '10-3' },
+          { id: 'rhino', name: '자바 코뿔소 피규어', grade: 2, stage: '10-4' },
+          { id: 'hornbill', name: '코뿔새 박스', grade: 3, stage: '10-7' },
+          { id: 'komodo', name: '대왕 코모도 용', grade: 4, stage: '10-10 보스', boss: true }
+        ]
+      },
+      philippines: {
+        name: '필리핀', prefix: '11',
+        desc: '밀판(푸셔) 기계예요. 밀판이 인형을 밀어 떨어뜨려요. 인도네시아를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
+        boss: '11-10 대왕 필리핀 독수리',
+        dolls: [
+          { id: 'halohalo', name: '할로할로 컵 쿠션', grade: 1, stage: '11-1' },
+          { id: 'mango', name: '망고 인형', grade: 1, stage: '11-2' },
+          { id: 'tarsier', name: '타르시어 인형', grade: 2, stage: '11-3' },
+          { id: 'carabao', name: '카라바오 피규어', grade: 2, stage: '11-4' },
+          { id: 'jeepney', name: '지프니 박스', grade: 3, stage: '11-7' },
+          { id: 'eagle_ph', name: '대왕 필리핀 독수리', grade: 4, stage: '11-10 보스', boss: true }
+        ]
       }
     };
 
@@ -1335,6 +1411,7 @@
     var fStages = document.getElementById('cb-stages');
     var fDoll = document.getElementById('cb-doll');
     var fBoss = document.getElementById('cb-boss');
+    var fPusher = document.getElementById('cb-pusher');
 
     var DICT = window.OMG_I18N_DICT || {};
     function dictLang() {
@@ -1385,6 +1462,7 @@
       fStages.textContent = btn.getAttribute('data-stages') || '';
       fDoll.textContent = btn.getAttribute('data-doll') || '';
       fBoss.textContent = btn.getAttribute('data-boss') || '';
+      if (fPusher) { var isPusher = btn.hasAttribute('data-pusher'); fPusher.hidden = !isPusher; if (isPusher) fPusher.textContent = tr('pusher.label', '푸셔'); }
       grid.innerHTML = cards.map(card).join('');
     }
 
