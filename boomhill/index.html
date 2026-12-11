@@ -35,8 +35,20 @@
   .game-hero .game-sub { margin: 14px auto 0; max-width: 34em; font-size: 15.5px; line-height: 1.7; color: #B9B0D6; }
   .game-badges { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 26px; }
   .game-badges a { display: inline-block; line-height: 0; }
-  .game-badges img { height: 44px; width: auto; display: block; }
+  .game-badges img { height: 48px; width: auto; display: block; }
   .game-meta { margin: 18px 0 0; font-size: 13px; font-weight: 700; color: #7E74A3; }
+  .badge-soon {
+    display: inline-flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    background: rgba(139, 92, 246, 0.12);
+    border-radius: 2px;
+    color: #FFF7EC;
+    font-size: 12.5px;
+    font-weight: 800;
+  }
   .game-sec { padding: 64px 0; }
   .game-sec.alt { background: rgba(255, 247, 236, 0.03); }
   .game-sec h2 { margin: 0 0 12px; font-size: clamp(24px, 3.4vw, 32px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.3; }
@@ -128,9 +140,10 @@
     <h1 class="fade-up" style="--d:.25s" data-i18n="nav.boomhill">한 판 더! 붐힐마을 인형뽑기</h1>
     <p class="game-sub fade-up" style="--d:.35s" data-i18n="products.bh.lead">다오·배찌 등 12종 인형과 5개 지역 10개 스테이지. 최종 보스 대 해적왕 로두마니가 기다리는 3D 물리 인형뽑기.</p>
     <div class="game-badges fade-up" style="--d:.45s">
-      <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="44"></a>
+      <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" data-i18n-alt="img.appstore" width="130" height="48"></a>
+      <span class="badge-soon" data-i18n="products.bh.android">Android 준비 중</span>
     </div>
-    <p class="game-meta fade-up" style="--d:.55s" data-i18n="bh.meta">iOS 출시 중 · Android 준비 중 · 대한민국 서비스</p>
+    <p class="game-meta fade-up" style="--d:.55s" data-i18n="bh.meta">iOS 출시 중 · 대한민국 서비스</p>
   </section>
 
   <section class="game-sec">
@@ -187,11 +200,11 @@
   <section class="game-sec alt" id="download">
     <div class="wrap reveal">
       <h2 data-i18n="start.title">지금 시작하세요</h2>
-      <p class="lead" data-i18n="bh.downloadLead">iOS에서 지금 바로 플레이할 수 있어요. Android는 준비 중이에요.</p>
-      <div class="game-badges" style="justify-content:flex-start">
-        <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="44" loading="lazy"></a>
+      <p class="lead" data-i18n="bh.downloadLead">iOS에서 지금 바로 플레이할 수 있어요.</p>
+      <div class="game-badges">
+        <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="../pv-site/assets/img/app-store-badge-ko.svg" alt="App Store에서 다운로드하기" width="130" height="48" loading="lazy"></a>
+        <span class="badge-soon" data-i18n="products.bh.android">Android 준비 중</span>
       </div>
-      <div style="margin-top:20px"><a class="btn-grad" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener" data-i18n="bh.dlBtn">App Store에서 다운로드</a></div>
       <div class="qr-row">
         <img src="../pv-site/assets/img/qr-boomhill-appstore.png" alt="붐힐마을 인형뽑기 App Store 다운로드 QR 코드" data-i18n-alt="bh.qrImg" width="96" height="96" loading="lazy">
         <p><strong data-i18n="start.qrTitle">스마트폰 카메라로 스캔하면 바로 다운로드</strong><span data-i18n="bh.qrDesc">아이폰 카메라로 QR 코드를 비추면 App Store로 바로 이동해요.</span></p>
@@ -250,8 +263,8 @@
   </div>
 </footer>
 
-<script src="/assets/i18n-dict-a.js?v=20261211b" defer></script>
-<script src="/assets/i18n-dict-b.js?v=20261211b" defer></script>
+<script src="/assets/i18n-dict-a.js?v=20261211c" defer></script>
+<script src="/assets/i18n-dict-b.js?v=20261211c" defer></script>
 <script src="/assets/i18n.js?v=20261115i" defer></script>
 <script src="../pv-site/assets/portal.js?v=20261211d" defer></script>
 </body>
