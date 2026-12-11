@@ -846,3 +846,17 @@ html:lang(zh) .qr-box p strong { word-break: normal; }
   .fade-up { animation: none; }
   * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* ============ NJ Studio 로고 (2026-12-11) ============
+   헤더: 가로형 로고(다크 바 전용) — 기존 .studio-mark 텍스트 표기를 대체.
+   .studio-mark 숨김 규칙(<=560px, 비한국어 961~1200px)은 텍스트 표기용이라
+   새 .brand-logo-link에는 적용되지 않음: 로고는 모든 언어·너비에서 표시.
+   푸터: 세로 스택형 로고. */
+.brand-logo-link { display: inline-flex; align-items: center; flex-shrink: 0; }
+.brand-logo { display: block; height: 38px; width: auto; }
+.foot-logo-link { display: inline-block; margin-bottom: 12px; }
+.foot-logo { display: block; width: 104px; height: auto; }
+@media (max-width: 600px) {
+  .brand-logo { height: 36px; }
+  .foot-logo { width: 92px; }
+}
