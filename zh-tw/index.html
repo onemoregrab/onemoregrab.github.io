@@ -38,7 +38,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/pv-site/assets/portal.css?v=20261211a">
+<link rel="stylesheet" href="/pv-site/assets/portal.css?v=20261211b">
 <script src="/assets/config.js?v=20261115i"></script>
 <script src="/assets/analytics.js?v=20261115i" defer></script>
 <style>
@@ -117,21 +117,6 @@
     transition: border-color 0.18s;
   }
   .tft-btn-wrap:hover { border-color: var(--gold); }
-  .tft-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 230px;
-    height: 50px;
-    padding: 0 32px;
-    background: var(--accent-main);
-    color: #FFFFFF;
-    font-size: 14.5px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    transition: background 0.18s;
-  }
-  .tft-btn:hover { background: var(--accent-hi); }
 
   .hero-platforms {
     margin-top: 34px;
@@ -149,20 +134,6 @@
     justify-content: center;
     gap: 8px;
   }
-  .store-rect {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 38px;
-    padding: 0 18px;
-    border-radius: 2px;
-    background: rgba(10, 13, 20, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    font-size: 13px;
-    font-weight: 700;
-    color: #fff;
-  }
-  .store-rect:hover { border-color: var(--gold); color: var(--gold); }
 
   /* 3. 코발트 딥 그라데이션 핵심 시스템 섹션 */
   .sec-accent {
@@ -446,36 +417,6 @@
     justify-content: center;
     gap: 10px;
   }
-  .store-rect {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: center;
-    min-width: 170px;
-    height: 48px;
-    padding: 0 16px;
-    border-radius: 2px;
-    background: rgba(10, 13, 20, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    line-height: 1.15;
-    text-align: left;
-  }
-  .store-rect .sr-top {
-    display: block;
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #9CA3B5;
-    text-transform: uppercase;
-  }
-  .store-rect .sr-name {
-    display: block;
-    font-size: 15px;
-    font-weight: 800;
-    color: #fff;
-  }
-  .store-rect:hover { border-color: var(--gold); }
-  .store-rect:hover .sr-name { color: var(--gold); }
 
   /* 시작 섹션: 스토어 버튼 두 개 + PC 용 QR */
   .start-actions {
@@ -487,17 +428,6 @@
     margin-top: 32px;
   }
   .start-store { display: flex; flex-wrap: wrap; gap: 10px; }
-  .start-store .store-rect {
-    min-width: 200px;
-    height: 58px;
-    padding: 0 20px;
-    background: var(--accent-main);
-    border-color: rgba(255, 255, 255, 0.5);
-  }
-  .start-store .store-rect .sr-top { color: rgba(255, 255, 255, 0.82); }
-  .start-store .store-rect .sr-name { font-size: 16.5px; }
-  .start-store .store-rect:hover { background: var(--accent-hi); border-color: var(--gold); }
-  .start-store .store-rect:hover .sr-name { color: #fff; }
   .qr-box {
     display: flex;
     align-items: center;
@@ -665,14 +595,14 @@
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-content">
-      <span class="hero-kicker" data-i18n="hero.kicker">100% REAL PHYSICS ARCADE</span>
-      <h1 class="hero-logo-title" data-i18n-html="hero.title">再來一次！<span>夾娃娃機 · ONE MORE GRAB</span></h1>
-      <p class="hero-desc" data-i18n-html="hero.desc">沒有機率操作的 100% 即時 3D 物理機台。<br>只靠角度與時機，收集 8 國 48 種娃娃。</p>
-      <div class="tft-btn-wrap">
+      <span class="hero-kicker fade-up" style="--d:.05s" data-i18n="hero.kicker">100% REAL PHYSICS ARCADE</span>
+      <h1 class="hero-logo-title fade-up" style="--d:.15s" data-i18n-html="hero.title">再來一次！<span>夾娃娃機 · ONE MORE GRAB</span></h1>
+      <p class="hero-desc fade-up" style="--d:.25s" data-i18n-html="hero.desc">沒有機率操作的 100% 即時 3D 物理機台。<br>只靠角度與時機，收集 8 國 48 種娃娃。</p>
+      <div class="tft-btn-wrap fade-up" style="--d:.35s">
         <a class="tft-btn" id="hero-cta" href="#start" data-cta data-i18n="hero.cta" data-appstore="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_zhTW" data-playstore="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dzh-TW%26utm_content%3Dhero">免費遊玩</a>
       </div>
-      <p class="hero-os-hint" id="hero-os-hint" data-i18n="hero.osHint">會自動前往適合你裝置的商店</p>
-      <div class="hero-platforms">
+      <p class="hero-os-hint fade-up" style="--d:.45s" id="hero-os-hint" data-i18n="hero.osHint">會自動前往適合你裝置的商店</p>
+      <div class="hero-platforms fade-up" style="--d:.55s">
         <p data-i18n="hero.platforms">支援 iOS · Android</p>
         <div class="store-row">
           <a class="store-rect" href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_zhTW" target="_blank" rel="noopener"><span class="sr-top">Download on the</span><span class="sr-name">App Store</span></a>
@@ -684,27 +614,27 @@
 
   <section class="sec-accent" id="physics">
     <div class="wrap red-grid">
-      <div>
+      <div class="reveal">
         <p class="red-kicker" data-i18n="physics.kicker">系統概要</p>
         <h2 class="red-title" data-i18n-html="physics.title">照著操作反應的<br>100% 真實物理引擎</h2>
         <p class="red-lead" data-i18n="physics.lead">依慣性擺動的 3D 機械爪，以及隨重心移動的娃娃物理。從韓國出發的 8 國世界巡迴，各國 20 關卡、共 160 關卡等你征服。</p>
         <p class="red-note" data-i18n="physics.gimmick">各國機關都不一樣。日本是斜坡與樓梯，法國是層架、抽屜與金字塔，美國是斜坡與會滾動的娃娃，巴西是隨節奏震動的地板，澳洲是彈跳墊，紐西蘭是只吹向機械爪的風，加拿大是結冰的地板。</p>
         <div class="red-specs">
-          <div class="spec-cell">
+          <div class="spec-cell reveal">
             <strong data-i18n="physics.spec1t">8 國 48 種娃娃</strong>
             <span data-i18n="physics.spec1d">各國 6 種，各國主題機台與頭目娃娃</span>
           </div>
-          <div class="spec-cell">
+          <div class="spec-cell reveal">
             <strong data-i18n="physics.spec2t">8 國 160 關卡</strong>
             <span data-i18n="physics.spec2d">各國 20 關卡與不同機關</span>
           </div>
-          <div class="spec-cell">
+          <div class="spec-cell reveal">
             <strong data-i18n="physics.spec3t">146 國上市</strong>
             <span data-i18n="physics.spec3d">免登入，安裝即可遊玩</span>
           </div>
         </div>
       </div>
-      <div class="red-visual">
+      <div class="red-visual reveal">
         <div class="frame-sharp"><img src="/assets/img/play-korea.webp" alt="實際遊戲畫面：夾爪與第 1-1 關娃娃" data-i18n-alt="img.playShot" width="432" height="993"></div>
         <div class="frame-sharp shift"><img src="/assets/img/worldmap.webp" alt="實際世界地圖畫面：從韓國、日本延伸到澳洲的世界巡迴" data-i18n-alt="img.mapShot" width="431" height="992"></div>
       </div>
@@ -713,7 +643,7 @@
 
   <section class="sec-cream" id="news">
     <div class="wrap">
-      <div class="cream-header">
+      <div class="cream-header reveal">
         <div>
           <p class="cream-kicker" data-i18n="news.kicker">最新消息</p>
           <h2 class="cream-title" data-i18n="news.title">最新消息</h2>
@@ -721,7 +651,7 @@
         <a class="cream-more" href="/notice/" data-i18n="news.more">查看全部公告 →</a>
       </div>
       <div class="news-grid">
-        <a class="news-card" href="/notice/#v105">
+        <a class="news-card reveal" href="/notice/#v105">
           <div class="news-thumb">
             <img src="/assets/img/home-menu.webp" alt="實際遊戲畫面：開始按鈕與世界地圖" data-i18n-alt="img.news1" loading="lazy">
             <span class="news-badge" data-i18n="news.1.badge">更新</span>
@@ -732,7 +662,7 @@
             <p class="news-txt" data-i18n="news.1.text">調整了遊戲內物理判定、遊玩穩定性與畫面顯示，收錄 8 國 160 關卡（iOS）。</p>
           </div>
         </a>
-        <a class="news-card" href="/notice/#worldtour">
+        <a class="news-card reveal" href="/notice/#worldtour">
           <div class="news-thumb">
             <img src="/assets/img/stage-road.webp" alt="從韓國通往日本、法國、美國、巴西、澳洲、紐西蘭、加拿大的世界地圖路線" data-i18n-alt="img.news2" loading="lazy">
             <span class="news-badge" data-i18n="news.2.badge">更新</span>
@@ -743,7 +673,7 @@
             <p class="news-txt" data-i18n="news.2.text">從韓國到日本、法國、美國、巴西、澳洲、紐西蘭、加拿大，各國 20 關卡連成一條路。</p>
           </div>
         </a>
-        <a class="news-card" href="/#collection">
+        <a class="news-card reveal" href="/#collection">
           <div class="news-thumb">
             <img src="/assets/img/collection.webp" alt="實際娃娃圖鑑畫面：各國娃娃圖鑑" data-i18n-alt="img.news3" loading="lazy">
             <span class="news-badge" data-i18n="news.3.badge">說明</span>
@@ -761,8 +691,8 @@
   <section class="sec-dark" id="collection">
     <div class="wrap">
       <p class="red-kicker" style="color:var(--gold)" data-i18n="coll.kicker">娃娃圖鑑</p>
-      <h2 class="cream-title" style="color:#fff" data-i18n="coll.title">8 國 48 種娃娃圖鑑</h2>
-      <div class="tabs">
+      <h2 class="cream-title reveal" style="color:#fff" data-i18n="coll.title">8 國 48 種娃娃圖鑑</h2>
+      <div class="tabs reveal">
         <button class="tab-btn is-active" data-tab="all" type="button" data-name="全部代表" data-stages="8 國 160 關卡" data-doll="各國 6 種、共 48 種" data-boss="各國最後一關" data-desc="韓國、日本、法國、美國、巴西、澳洲、紐西蘭、加拿大 8 國，各國 6 種、共 48 種。下方卡片是其中 6 種。" data-i18n="tab.all" data-i18n-data-name="tab.all.name" data-i18n-data-stages="tab.all.stages" data-i18n-data-doll="tab.all.doll" data-i18n-data-boss="tab.all.boss" data-i18n-data-desc="tab.all.desc">全部代表</button>
         <button class="tab-btn" data-tab="korea" type="button" data-name="韓國" data-stages="20 關卡 · 1-1 ~ 1-20" data-doll="蒙格熊 · 月兔" data-boss="1-20 頭目娃娃" data-desc="最早開放的國家，適合熟悉基本夾爪操作。" data-i18n="tab.korea" data-i18n-data-name="tab.korea.name" data-i18n-data-stages="tab.korea.stages" data-i18n-data-doll="tab.korea.doll" data-i18n-data-boss="tab.korea.boss" data-i18n-data-desc="tab.korea.desc">韓國</button>
         <button class="tab-btn" data-tab="japan" type="button" data-name="日本" data-stages="20 關卡 · 2-1 ~ 2-20" data-doll="黃金達摩" data-boss="2-20 黃金達摩" data-desc="有斜坡與樓梯的機台。最後一關頭目是傳說級黃金達摩。" data-i18n="tab.japan" data-i18n-data-name="tab.japan.name" data-i18n-data-stages="tab.japan.stages" data-i18n-data-doll="tab.japan.doll" data-i18n-data-boss="tab.japan.boss" data-i18n-data-desc="tab.japan.desc">日本</button>
@@ -773,7 +703,7 @@
         <button class="tab-btn" data-tab="newzealand" type="button" data-name="紐西蘭" data-stages="20 關卡 · 7-1 ~ 7-20" data-doll="蓬鬆綿羊・奇異果・小藍企鵝・鱷蜥・鴞鸚鵡・奇異鳥" data-boss="7-20 大王奇異鳥" data-desc="只吹向機械爪的風會讓瞄準偏掉。通關澳洲或使用國家解鎖券即可進入。" data-i18n="tab.newzealand" data-i18n-data-name="tab.newzealand.name" data-i18n-data-stages="tab.newzealand.stages" data-i18n-data-doll="tab.newzealand.doll" data-i18n-data-boss="tab.newzealand.boss" data-i18n-data-desc="tab.newzealand.desc">紐西蘭</button>
         <button class="tab-btn" data-tab="canada" type="button" data-name="加拿大" data-stages="20 關卡 · 8-1 ~ 8-20" data-doll="山雀・肉汁薯條杯・楓糖漿瓶・麋鹿・北極熊・圓木河狸" data-boss="8-20 大王圓木河狸" data-desc="結冰的地板會讓娃娃滑動。通關紐西蘭或使用國家解鎖券即可進入。" data-i18n="tab.canada" data-i18n-data-name="tab.canada.name" data-i18n-data-stages="tab.canada.stages" data-i18n-data-doll="tab.canada.doll" data-i18n-data-boss="tab.canada.boss" data-i18n-data-desc="tab.canada.desc">加拿大</button>
       </div>
-      <div class="country-banner">
+      <div class="country-banner reveal">
         <div class="cb-top">
           <span class="cb-name" id="cb-name">全部代表</span>
           <span class="cb-desc" id="cb-desc">韓國、日本、法國、美國、巴西、澳洲、紐西蘭、加拿大 8 國，各國 6 種、共 48 種。下方卡片是其中 6 種。</span>
@@ -785,37 +715,37 @@
         </dl>
       </div>
       <div class="doll-grid">
-        <article class="doll-card" data-country="korea">
+        <article class="doll-card reveal" data-country="korea">
           <img src="/assets/img/dolls/mongle.webp" alt="蒙格熊" data-i18n-alt="doll.mongle.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.mongle.grade">★ 普通</span>
           <h3 class="doll-name" data-i18n="doll.mongle.name">蒙格熊</h3>
           <span class="doll-stage" data-i18n="doll.mongle.stage">韓國 · 1-1</span>
         </article>
-        <article class="doll-card" data-country="korea">
+        <article class="doll-card reveal" data-country="korea">
           <img src="/assets/img/dolls/rabbit.webp" alt="月兔" data-i18n-alt="doll.rabbit.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.rabbit.grade">★★ 稀有</span>
           <h3 class="doll-name" data-i18n="doll.rabbit.name">月兔</h3>
           <span class="doll-stage" data-i18n="doll.rabbit.stage">韓國 · 1-4</span>
         </article>
-        <article class="doll-card" data-country="japan">
+        <article class="doll-card reveal" data-country="japan">
           <img src="/assets/img/dolls/daruma.webp" alt="黃金達摩" data-i18n-alt="doll.daruma.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.daruma.grade">★★★★ 傳說</span>
           <h3 class="doll-name" data-i18n="doll.daruma.name">黃金達摩</h3>
           <span class="doll-stage" data-i18n="doll.daruma.stage">日本 · 2-20 頭目</span>
         </article>
-        <article class="doll-card" data-country="france">
+        <article class="doll-card reveal" data-country="france">
           <img src="/assets/img/dolls/bulldog.webp" alt="法國鬥牛犬" data-i18n-alt="doll.bulldog.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.bulldog.grade">★★ 稀有</span>
           <h3 class="doll-name" data-i18n="doll.bulldog.name">法國鬥牛犬</h3>
           <span class="doll-stage" data-i18n="doll.bulldog.stage">法國 · 3-8</span>
         </article>
-        <article class="doll-card" data-country="usa">
+        <article class="doll-card reveal" data-country="usa">
           <img src="/assets/img/dolls/astrobear.webp" alt="太空熊" data-i18n-alt="doll.astrobear.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.astrobear.grade">★★★ 史詩</span>
           <h3 class="doll-name" data-i18n="doll.astrobear.name">太空熊</h3>
           <span class="doll-stage" data-i18n="doll.astrobear.stage">美國 · 4-15</span>
         </article>
-        <article class="doll-card" data-country="brazil">
+        <article class="doll-card reveal" data-country="brazil">
           <img src="/assets/img/dolls/toucan.webp" alt="熱帶巨嘴鳥" data-i18n-alt="doll.toucan.name" width="84" height="84">
           <span class="doll-grade" data-i18n="doll.toucan.grade">★★ 稀有</span>
           <h3 class="doll-name" data-i18n="doll.toucan.name">熱帶巨嘴鳥</h3>
@@ -828,9 +758,9 @@
   <section class="sec-start" id="start">
     <div class="wrap">
       <p class="start-kicker" data-i18n="start.kicker">立即遊玩</p>
-      <h2 class="start-title" data-i18n="start.title">現在就開始</h2>
+      <h2 class="start-title reveal" data-i18n="start.title">現在就開始</h2>
       <p class="start-sub" data-i18n="start.sub">在 App Store 與 Google Play 免費下載，完成 8 國 48 種娃娃圖鑑。</p>
-      <div class="start-actions">
+      <div class="start-actions reveal">
         <div class="start-store">
           <a class="store-rect" href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_start_zhTW" target="_blank" rel="noopener"><span class="sr-top">Download on the</span><span class="sr-name" data-i18n="start.ios">在 App Store 取得</span></a>
           <a class="store-rect" href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dzh-TW%26utm_content%3Dstart" target="_blank" rel="noopener"><span class="sr-top">Get it on</span><span class="sr-name" data-i18n="start.android">在 Google Play 取得</span></a>
@@ -881,7 +811,7 @@
 <script src="/assets/i18n-dict-a.js?v=20261211a" defer></script>
 <script src="/assets/i18n-dict-b.js?v=20261211a" defer></script>
 <script src="/assets/i18n.js?v=20261115i" defer></script>
-<script src="/pv-site/assets/portal.js?v=20261211a" defer></script>
+<script src="/pv-site/assets/portal.js?v=20261211b" defer></script>
 <script>
   (function () {
     var tabs = document.querySelectorAll('.tab-btn');
