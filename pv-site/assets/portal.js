@@ -140,10 +140,10 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCta)
   else initCta()
-})()
+})();
 
 /* Scroll reveal: elements with .reveal fade up once when they enter view. */
-(function () {
+;(function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'))
   if (!els.length) return
