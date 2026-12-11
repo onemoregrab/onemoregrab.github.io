@@ -18,12 +18,20 @@
   header { background:linear-gradient(#4a93ff,#2f7bff); color:#fff; padding:44px 20px 36px; text-align:center; }
   header h1 { margin:0 0 8px; font-size:1.8rem; line-height:1.3; }
   header p { margin:0; opacity:.95; }
+  .back { display:inline-block; margin-bottom:16px; font-size:.8rem; font-weight:700; color:#eaf3ff; opacity:.9; text-decoration:none; border-bottom:1px solid rgba(255,255,255,.45); }
+  .back:hover { opacity:1; }
   main { max-width:760px; margin:0 auto; padding:20px 16px 40px; }
   section { background:var(--card); border:3px solid var(--ink); border-radius:20px; padding:18px 20px 10px; margin:16px 0; }
   h2 { font-size:1.15rem; margin:0 0 8px; }
   ul { padding-left:1.2em; margin:6px 0 12px; }
   a { color:#1f5fd6; }
   .pill { display:inline-block; background:#ffd24a; color:#5a3b00; border:2px solid #b45a00; border-radius:999px; padding:4px 16px; font-weight:700; margin-top:14px; }
+  .store-cta { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; min-width:232px; margin-top:18px; padding:9px 22px; background:#0A0D14; border:2px solid #0A0D14; border-radius:12px; color:#fff; text-decoration:none; line-height:1.2; }
+  .store-cta .top { font-size:10.5px; font-weight:700; letter-spacing:.12em; color:#9CA3B5; text-transform:uppercase; }
+  .store-cta .name { font-size:17px; font-weight:800; }
+  .store-cta:hover { border-color:#b45a00; }
+  .store-cta:hover .name { color:#ffd24a; }
+  .store-note { margin:8px 0 0; font-size:.78rem; color:#3d5a8f; }
   .links a { display:inline-block; margin:2px 10px 2px 0; }
   .nx { text-align:center; margin:22px 0 8px; font-size:.85rem; color:#4a608f; }
   .nx img { width:100%; max-width:360px; border-radius:8px; display:block; margin:0 auto 8px; }
@@ -32,9 +40,16 @@
 </head>
 <body>
 <header>
+  <a class="back" href="../">← 한 판 더! 인형뽑기</a>
   <h1>한 판 더! 붐힐마을 인형뽑기</h1>
   <p>붐힐마을이 인형뽑기 기계 안으로 들어왔어요.</p>
-  <span class="pill">출시 준비 중 · 대한민국</span>
+  <span class="pill">iOS 출시 중 · Android 준비 중 (대한민국)</span>
+  <br>
+  <a class="store-cta" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener">
+    <span class="top">Download on the</span>
+    <span class="name">App Store에서 받기</span>
+  </a>
+  <p class="store-note">iOS에서 지금 바로 플레이할 수 있어요. Android는 준비 중이에요.</p>
 </header>
 <main>
   <section>
@@ -49,15 +64,15 @@
   <section>
     <h2>약관과 문의</h2>
     <p class="links">
-      <a href="/omg-policy/privacy-boomhill.html">개인정보처리방침</a>
-      <a href="/omg-policy/terms-boomhill.html">이용약관</a>
-      <a href="/omg-policy/refund-boomhill.html">환불정책</a>
-      <a href="/support/">고객센터</a>
+      <a href="https://onemoregrab.com/omg-policy/privacy-boomhill.html">개인정보처리방침</a>
+      <a href="https://onemoregrab.com/omg-policy/terms-boomhill.html">이용약관</a>
+      <a href="https://onemoregrab.com/omg-policy/refund-boomhill.html">환불정책</a>
+      <a href="https://onemoregrab.com/support/">고객센터</a>
     </p>
     <p>문의: <a href="mailto:njstudio0603@gmail.com">njstudio0603@gmail.com</a></p>
   </section>
   <div class="nx">
-    <img src="./replay-footer.png" alt="NEXON REPLAY">
+    <img src="replay-footer.png" alt="NEXON REPLAY">
     <div>붐힐마을 © NEXON Korea Corporation. All Rights Reserved.</div>
     <div>이 게임은 NEXON REPLAY를 통해 이용 허락을 받은 2차 창작 콘텐츠입니다. 콘텐츠 고유번호 RL-26G-BH-PN1RT-A</div>
   </div>
