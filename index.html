@@ -1413,7 +1413,6 @@
     var fBoss = document.getElementById('cb-boss');
     var fPusher = document.getElementById('cb-pusher');
 
-    var DICT = window.OMG_I18N_DICT || {};
     function dictLang() {
       if (window.OMG_I18N && window.OMG_I18N.lang) return window.OMG_I18N.lang();
       var l = document.documentElement.lang || 'ko';
@@ -1422,6 +1421,9 @@
     function tr(key, fb) {
       var lang = dictLang();
       if (lang === 'ko') return fb;
+      // 사전 스크립트(defer)는 이 인라인 스크립트보다 늦게 실행되므로, 여기서
+      // 사전을 캡처해 두면 빈 객체가 영원히 남는다. 호출 때마다 직접 읽는다.
+      var DICT = window.OMG_I18N_DICT || {};
       var d = DICT[lang] || {};
       if (d[key] != null) return d[key];
       var e = DICT.en || {};
