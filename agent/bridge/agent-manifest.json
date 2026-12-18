@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "one_more_grab"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
