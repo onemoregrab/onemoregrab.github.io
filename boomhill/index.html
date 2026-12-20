@@ -72,6 +72,8 @@
   .shots-hint { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink-muted); }
   .qr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; margin-top: 28px; }
   .qr-row img { width: 96px; height: 96px; }
+  .qr-item { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; }
+  .qr-item figcaption { font-size: 12.5px; font-weight: 800; color: var(--ink-muted); }
   .qr-row p { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--ink-muted); }
   .qr-row p strong { display: block; color: var(--ink-dark); }
   .game-links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
@@ -209,8 +211,15 @@
         <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dko%26utm_content%3Ddownload" target="_blank" rel="noopener"><img src="../pv-site/assets/img/google-play-badge-ko.png?v=20261211e" alt="Google Play에서 다운로드하기" data-i18n-alt="img.play" width="130" height="48" loading="lazy"></a>
       </div>
       <div class="qr-row">
-        <img src="../pv-site/assets/img/qr-boomhill-appstore.png" alt="붐힐마을 인형뽑기 App Store 다운로드 QR 코드" data-i18n-alt="bh.qrImg" width="96" height="96" loading="lazy">
-        <p><strong data-i18n="start.qrTitle">스마트폰 카메라로 스캔하면 바로 다운로드</strong><span data-i18n="bh.qrDesc">아이폰 카메라로 QR 코드를 비추면 App Store로 바로 이동해요.</span></p>
+        <figure class="qr-item">
+          <img src="../pv-site/assets/img/qr-boomhill-appstore.png" alt="붐힐마을 인형뽑기 App Store 다운로드 QR 코드" data-i18n-alt="bh.qrImg" width="96" height="96" loading="lazy">
+          <figcaption>App Store</figcaption>
+        </figure>
+        <figure class="qr-item">
+          <img src="../pv-site/assets/img/qr-boomhill-googleplay.png" alt="붐힐마을 인형뽑기 Google Play 다운로드 QR 코드" data-i18n-alt="bh.qrImgPlay" width="96" height="96" loading="lazy">
+          <figcaption>Google Play</figcaption>
+        </figure>
+        <p><strong data-i18n="start.qrTitle">스마트폰 카메라로 스캔하면 바로 다운로드</strong><span data-i18n="bh.qrDesc">스마트폰 카메라로 QR 코드를 비추면 App Store나 Google Play로 바로 이동해요.</span></p>
       </div>
       <div class="game-links">
         <a href="https://onemoregrab.com/omg-policy/privacy-boomhill.html" data-i18n="foot.privacy">개인정보처리방침</a>
@@ -277,8 +286,8 @@
   </div>
 </footer>
 
-<script src="/assets/i18n-dict-a.js?v=20261221a" defer></script>
-<script src="/assets/i18n-dict-b.js?v=20261221a" defer></script>
+<script src="/assets/i18n-dict-a.js?v=20261221b" defer></script>
+<script src="/assets/i18n-dict-b.js?v=20261221b" defer></script>
 <script src="/assets/i18n.js?v=20261115i" defer></script>
 <script src="../pv-site/assets/portal.js?v=20261211h" defer></script>
 <script>
