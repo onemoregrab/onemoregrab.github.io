@@ -108,6 +108,23 @@
   .dex-status { display: flex; align-items: center; gap: 14px; margin-top: 16px; font-size: 12.5px; font-weight: 800; letter-spacing: .08em; color: var(--ink-muted); }
   .dex-status .dex-count { white-space: nowrap; }
   .dex-track { flex: 1; height: 4px; border-radius: 2px; background: rgba(242, 241, 236, 0.12); overflow: hidden; }
+  /* 43턴: 도감 찾기 도구 — 이름 검색 + 정렬(찜/뽑은/미보유/보스 먼저) */
+  .dex-find { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-top: 16px; }
+  .dex-find[hidden] { display: none; }
+  .dex-find label { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--ink-muted); }
+  .dex-find-search { flex: 1 1 240px; }
+  .dex-find-box { position: relative; display: block; }
+  .dex-find input[type="search"], .dex-find select { font: inherit; font-size: 15px; font-weight: 700; min-height: 48px; width: 100%; padding: 10px 44px 10px 14px; border: 1px solid var(--cream-line); border-radius: 12px; background: rgba(242,241,236,.07); color: var(--ink-dark); }
+  [dir="rtl"] .dex-find input[type="search"], [dir="rtl"] .dex-find select { padding: 10px 14px 10px 44px; }
+  .dex-find select { width: auto; padding-inline-end: 14px; cursor: pointer; }
+  .dex-find input[type="search"]::placeholder { color: var(--ink-muted); font-weight: 600; }
+  .dex-find input[type="search"]:focus-visible, .dex-find select:focus-visible, .dex-find-clear:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
+  .dex-find-clear { position: absolute; top: 50%; inset-inline-end: 4px; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--ink-muted); font-size: 18px; font-weight: 900; cursor: pointer; }
+  .dex-find-clear[hidden] { display: none; }
+  .dex-find-clear:hover { color: var(--ink-dark); background: rgba(242,241,236,.1); }
+  @media (max-width: 760px) { .dex-find-sort { flex: 1 1 160px; } .dex-find select { width: 100%; } }
+  .dex-find input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+  @media (forced-colors: active) { .dex-find input[type="search"], .dex-find select { border: 1px solid ButtonText; } }
   .dex-fill { height: 100%; width: 100%; border-radius: 2px; background: #3B82F6; transition: width .45s cubic-bezier(.22, 1, .36, 1); }
   .dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 12px; margin-top: 18px; padding: 0; list-style: none; }
   .dex-card { position: relative; overflow: hidden; padding: 16px 10px 13px; border: 1px solid var(--cream-line); background: rgba(242, 241, 236, 0.045); border-radius: 14px; text-align: center; transition: transform .22s, border-color .22s, background .22s; }
@@ -789,6 +806,10 @@
           <button class="dex-chip" type="button" data-dex-country="philippines" aria-pressed="false"><span data-i18n="tab.philippines">필리핀</span><span class="dex-n">6</span></button>
           <button class="dex-chip dex-boss-toggle" type="button" data-dex-boss aria-pressed="false">★★★★ <span data-i18n="doll.boss">보스</span><span class="dex-n">11</span></button>
         </div>
+        <div class="dex-find" id="dex-find" hidden>
+          <label class="dex-find-search"><span id="dex-find-label">인형 이름 찾기</span><span class="dex-find-box"><input id="dex-find-input" type="search" autocomplete="off" enterkeyhint="search" placeholder="예: 몽글곰, 여우, 09"><button class="dex-find-clear" type="button" id="dex-find-clear" aria-label="검색어 지우기" hidden>×</button></span></label>
+          <label class="dex-find-sort"><span id="dex-find-sort-label">정렬</span><select id="dex-find-sort"><option value="no">번호순</option><option value="name">이름순</option><option value="wish">♥ 찜한 인형 먼저</option><option value="owned">✓ 뽑은 인형 먼저</option><option value="missing">○ 아직 못 뽑은 인형 먼저</option><option value="boss">★★★★ 보스 먼저</option></select></label>
+        </div>
         <div class="dex-status"><span class="dex-count" role="status" aria-live="polite">ALL · 66 / 66</span><span class="dex-track" aria-hidden="true"><span class="dex-fill" style="display:block"></span></span></div>
         <div class="dex-mine" id="dex-mine" hidden>
           <div class="dex-mine-head"><span class="dex-mine-title" id="dex-mine-title">내 도감</span><span class="dex-mine-count" id="dex-mine-count"></span></div>
@@ -952,7 +973,7 @@
 
 
 
-<script src="/assets/topbar.js?v=377c0643" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
+<script src="/assets/topbar.js?v=8e47c232" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -1019,6 +1040,63 @@
   var fillEl = document.querySelector('.dex-fill');
   var country = 'all', bossOnly = false, interacted = false;
   var mine = 'all'; /* 21턴+37턴: all | owned | missing | wish */
+  /* 43턴: 도감 찾기 도구 — 이름·나라·번호·슬러그 검색 + 정렬.
+     검색은 나라·보스·내 도감 필터와 조합되고, 정렬은 필터·검색 상태를 건드리지 않는다.
+     정렬 선택만 이 기기에 기억한다(보기 설정이라 백업 기록에는 넣지 않음). */
+  var FIND_STR = {
+    ko: { label: '인형 이름 찾기', ph: '예: 몽글곰, 여우, 09', clear: '검색어 지우기', sort: '정렬', no: '번호순', name: '이름순', wish: '♥ 찜한 인형 먼저', owned: '✓ 뽑은 인형 먼저', missing: '○ 아직 못 뽑은 인형 먼저', boss: '★★★★ 보스 먼저', empty: function (q) { return '“' + q + '”에 맞는 인형이 없어요. 이름 일부나 번호로 찾아 보세요.'; } },
+    en: { label: 'Find a doll by name', ph: 'e.g. fox, Korea, 09', clear: 'Clear search', sort: 'Sort', no: 'By number', name: 'By name', wish: '♥ Wishlist first', owned: '✓ Grabbed first', missing: '○ Still missing first', boss: '★★★★ Bosses first', empty: function (q) { return 'No doll matches “' + q + '”. Try part of a name or its number.'; } },
+    ja: { label: '名前で人形を探す', ph: '例：キツネ、日本、09', clear: '検索語を消す', sort: '並び替え', no: '番号順', name: '名前順', wish: '♥ ほしいもの優先', owned: '✓ 取れたもの優先', missing: '○ まだのもの優先', boss: '★★★★ ボス優先', empty: function (q) { return '「' + q + '」に合う人形がありません。名前の一部や番号で探してみてください。'; } },
+    'zh-tw': { label: '用名字找娃娃', ph: '例如：狐狸、日本、09', clear: '清除搜尋', sort: '排序', no: '依編號', name: '依名字', wish: '♥ 收藏優先', owned: '✓ 抓到的優先', missing: '○ 還沒抓到的優先', boss: '★★★★ Boss 優先', empty: function (q) { return '沒有符合「' + q + '」的娃娃。試試名字的一部分或編號。'; } },
+    es: { label: 'Buscar un muñeco por nombre', ph: 'Ej.: zorro, Japón, 09', clear: 'Borrar búsqueda', sort: 'Ordenar', no: 'Por número', name: 'Por nombre', wish: '♥ Favoritos primero', owned: '✓ Conseguidos primero', missing: '○ Los que faltan primero', boss: '★★★★ Jefes primero', empty: function (q) { return 'Ningún muñeco coincide con «' + q + '». Prueba con parte del nombre o su número.'; } },
+    pt: { label: 'Buscar boneco pelo nome', ph: 'Ex.: raposa, Japão, 09', clear: 'Limpar busca', sort: 'Ordenar', no: 'Por número', name: 'Por nome', wish: '♥ Favoritos primeiro', owned: '✓ Pegos primeiro', missing: '○ Os que faltam primeiro', boss: '★★★★ Chefões primeiro', empty: function (q) { return 'Nenhum boneco combina com “' + q + '”. Tente parte do nome ou o número.'; } },
+    ar: { label: 'ابحث عن دمية بالاسم', ph: 'مثال: ثعلب، اليابان، 09', clear: 'مسح البحث', sort: 'الترتيب', no: 'حسب الرقم', name: 'حسب الاسم', wish: '♥ المفضلة أولًا', owned: '✓ ما حصلت عليه أولًا', missing: '○ ما ينقصني أولًا', boss: '★★★★ الزعماء أولًا', empty: function (q) { return 'لا توجد دمية تطابق «' + q + '». جرّب جزءًا من الاسم أو الرقم.'; } }
+  };
+  function findT() {
+    var l = (document.documentElement.lang || 'ko').toLowerCase();
+    if (l === 'zh-hant' || l.indexOf('zh') === 0) return FIND_STR['zh-tw'];
+    return FIND_STR[l] || FIND_STR.ko;
+  }
+  var query = '';
+  var sortMode = 'no';
+  try { var sv = localStorage.getItem('omg-dex-sort-v1'); if (['no','name','wish','owned','missing','boss'].indexOf(sv) >= 0) sortMode = sv; } catch (e) {}
+  function normQ(v) { return String(v || '').toLowerCase().replace(/[\s·._-]+/g, ''); }
+  function cardHay(card) {
+    var name = card.querySelector('.dex-name'), meta = card.querySelector('.dex-meta'), no = card.querySelector('.dex-no'), img = card.querySelector('img');
+    var m = img ? /dolls\/([a-z0-9_]+)\.webp/.exec(img.getAttribute('src') || '') : null;
+    return normQ((name ? name.textContent : '') + ' ' + (meta ? meta.textContent : '') + ' ' + (no ? no.textContent : '') + ' ' + (m ? m[1] : ''));
+  }
+  function sortCards() {
+    var order = cards.slice();
+    function rank(c) {
+      if (sortMode === 'wish') return c.classList.contains('is-wished') ? 0 : 1;
+      if (sortMode === 'owned') return c.classList.contains('is-owned') ? 0 : 1;
+      if (sortMode === 'missing') return c.classList.contains('is-owned') ? 1 : 0;
+      if (sortMode === 'boss') return c.hasAttribute('data-boss') ? 0 : 1;
+      return 0;
+    }
+    order.sort(function (a, b) {
+      if (sortMode === 'name') {
+        var an = a.querySelector('.dex-name'), bn = b.querySelector('.dex-name');
+        var cmp = (an ? an.textContent : '').localeCompare(bn ? bn.textContent : '', document.documentElement.lang || 'ko');
+        if (cmp) return cmp;
+      } else {
+        var d = rank(a) - rank(b);
+        if (d) return d;
+      }
+      return cards.indexOf(a) - cards.indexOf(b);
+    });
+    order.forEach(function (c) { grid.appendChild(c); });
+  }
+  function labelFind() {
+    var t = findT();
+    var lab = document.getElementById('dex-find-label'); if (lab) lab.textContent = t.label;
+    var inp = document.getElementById('dex-find-input'); if (inp) inp.placeholder = t.ph;
+    var clr = document.getElementById('dex-find-clear'); if (clr) clr.setAttribute('aria-label', t.clear);
+    var sl = document.getElementById('dex-find-sort-label'); if (sl) sl.textContent = t.sort;
+    var sel = document.getElementById('dex-find-sort');
+    if (sel) Array.prototype.forEach.call(sel.options, function (o) { if (t[o.value]) o.textContent = t[o.value]; });
+  }
   function label() {
     var chip = chips.filter(function (c) { return c.getAttribute('data-dex-country') === country; })[0];
     if (!chip || country === 'all') return 'ALL';
@@ -1030,7 +1108,8 @@
     cards.forEach(function (card) {
       var ok = (country === 'all' || card.getAttribute('data-country') === country) &&
                (!bossOnly || card.hasAttribute('data-boss')) &&
-               (mine === 'all' || (mine === 'wish' ? card.classList.contains('is-wished') : (mine === 'owned') === card.classList.contains('is-owned')));
+               (mine === 'all' || (mine === 'wish' ? card.classList.contains('is-wished') : (mine === 'owned') === card.classList.contains('is-owned'))) &&
+               (!query || cardHay(card).indexOf(query) >= 0);
       card.hidden = !ok;
       card.classList.remove('pop');
       if (ok) {
@@ -1040,12 +1119,12 @@
     });
     chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-dex-country') === country ? 'true' : 'false'); });
     if (bossBtn) bossBtn.setAttribute('aria-pressed', bossOnly ? 'true' : 'false');
-    if (countEl) countEl.textContent = label() + (bossOnly ? ' ★★★★' : '') + (mine === 'owned' ? ' ✓' : mine === 'missing' ? ' ○' : mine === 'wish' ? ' ♥' : '') + ' · ' + shown + ' / 66';
+    if (countEl) countEl.textContent = label() + (bossOnly ? ' ★★★★' : '') + (mine === 'owned' ? ' ✓' : mine === 'missing' ? ' ○' : mine === 'wish' ? ' ♥' : '') + (query ? ' 🔍' : '') + ' · ' + shown + ' / 66';
     if (fillEl) fillEl.style.width = (shown / 66 * 100) + '%';
     var emptyEl = document.getElementById('dex-empty');
     if (emptyEl) {
       emptyEl.hidden = shown > 0;
-      if (shown === 0) emptyEl.textContent = mine === 'wish' ? T().emptyWish : mine === 'missing' ? T().emptyMissing : T().emptyOwned;
+      if (shown === 0) emptyEl.textContent = query ? findT().empty(document.getElementById('dex-find-input').value.trim()) : mine === 'wish' ? T().emptyWish : mine === 'missing' ? T().emptyMissing : T().emptyOwned;
     }
     var ob = document.getElementById('dex-owned-only'), mb = document.getElementById('dex-missing-only'), wb = document.getElementById('dex-wish-only');
     if (ob) ob.setAttribute('aria-pressed', mine === 'owned' ? 'true' : 'false');
@@ -1099,7 +1178,7 @@
     else if (e.key === 'End') next = btns[btns.length - 1];
     if (next) { e.preventDefault(); next.focus(); }
   });
-  document.addEventListener('omg:langchange', function () { labelMine(); apply(false); });
+  document.addEventListener('omg:langchange', function () { labelMine(); labelFind(); if (sortMode === 'name') sortCards(); apply(false); });
   window.addEventListener('hashchange', function () { fromHash(false); });
 
   /* 21턴: 내 도감 체크리스트.
@@ -1380,6 +1459,31 @@
     labelMine();
   }
   initMine();
+  (function initFind() {
+    var box = document.getElementById('dex-find'), inp = document.getElementById('dex-find-input'),
+        clr = document.getElementById('dex-find-clear'), sel = document.getElementById('dex-find-sort');
+    if (!box || !inp || !sel) return;
+    box.hidden = false;
+    labelFind();
+    sel.value = sortMode;
+    if (sortMode !== 'no') sortCards();
+    inp.addEventListener('input', function () {
+      query = normQ(inp.value);
+      if (clr) clr.hidden = !inp.value;
+      apply(false);
+    });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && inp.value) { e.preventDefault(); inp.value = ''; query = ''; if (clr) clr.hidden = true; apply(false); }
+    });
+    if (clr) clr.addEventListener('click', function () {
+      inp.value = ''; query = ''; clr.hidden = true; apply(false); inp.focus();
+    });
+    sel.addEventListener('change', function () {
+      sortMode = sel.value;
+      try { localStorage.setItem('omg-dex-sort-v1', sortMode); } catch (e) {}
+      sortCards(); apply(true);
+    });
+  })();
   if (!fromHash(true)) apply(false);
 })();
 </script>
