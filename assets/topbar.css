@@ -124,3 +124,12 @@
 .notice-pill{display:inline-block;vertical-align:middle;margin-inline-start:10px;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#FF4D6D;color:#fff;font-size:13px;font-weight:900;line-height:24px;text-align:center}
 @media (forced-colors:active){.notice-dot,.notice-pill{border:1px solid ButtonText;forced-color-adjust:none;background:Highlight;color:HighlightText}}
 @media print{.notice-dot,.notice-pill{display:none!important}}
+
+/* 메뉴 타이포 리프레시(2026-12-22): 굵고 진한 800 → 가볍고 힙한 에디토리얼 톤 */
+.panel-menu{color:#e9edf8}
+.panel-menu nav>a,.panel-menu nav>button.menu-top{font-size:clamp(23px,5.2vw,32px);font-weight:520;letter-spacing:-.035em;line-height:1.22;padding:9px 0;color:rgba(233,237,248,.92)}
+.panel-menu nav>a::before,.panel-menu nav>button.menu-top::before{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;font-weight:500;letter-spacing:.08em;color:rgba(110,168,255,.8)}
+.panel-menu nav>a.active,.panel-menu nav>button.menu-top[aria-expanded="true"]{color:#8fbcff}
+.panel-menu h2{font-weight:600;letter-spacing:.28em;color:rgba(157,180,216,.6)}
+.panel-menu .row a{font-weight:500;color:rgba(216,222,238,.88)}
+@media(min-width:761px){.panel-menu nav>a,.panel-menu nav>button.menu-top{font-size:34px;padding:8px 0}}
