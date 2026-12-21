@@ -546,7 +546,7 @@
   .course-target b { font-size: 14px; line-height: 1.4; word-break: keep-all; }
   .course-target span { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 800; color: var(--ink-muted); }
   .course-go { margin-top: auto; padding-top: 16px; }
-  .course-go button, .course-main, .course-share { font: inherit; font-weight: 900; border-radius: 999px; cursor: pointer; }
+  .course-go button, .course-main, .course-share, .course-trophy { font: inherit; font-weight: 900; border-radius: 999px; cursor: pointer; }
   .course-go button { width: 100%; min-height: 48px; padding: 11px 16px; border: 1px solid rgba(122,162,255,.65); background: rgba(59,130,246,.16); color: var(--ink-dark); font-size: 14px; }
   .course-stop.is-done .course-go button { border-color: rgba(53,196,141,.65); background: rgba(53,196,141,.14); }
   .course-go button:hover, .course-share:hover { border-color: #7AA2FF; }
@@ -554,10 +554,11 @@
   .course-main { min-height: 52px; padding: 12px 24px; border: 0; background: linear-gradient(180deg, #4C8DFF, #2563EB); color: #fff; font-size: 15px; box-shadow: 0 10px 26px rgba(37,99,235,.35); transition: transform .15s, filter .15s; }
   .course-main:hover { filter: brightness(1.1); }
   .course-main:active { transform: scale(.97); }
+  .course-trophy { display: inline-flex; align-items: center; min-height: 48px; padding: 11px 18px; border: 1px solid rgba(53,196,141,.65); background: rgba(53,196,141,.14); color: var(--ink-dark); font-size: 13.5px; text-decoration: none; }
   .course-share { min-height: 48px; padding: 11px 18px; border: 1px solid var(--cream-line); background: rgba(242,241,236,.06); color: var(--ink-dark); font-size: 13.5px; }
-  .course-share[hidden], .course-main[hidden] { display: none; }
+  .course-share[hidden], .course-main[hidden], .course-trophy[hidden] { display: none; }
   .course-share.is-primary { border: 0; background: linear-gradient(180deg, #4C8DFF, #2563EB); color: #fff; box-shadow: 0 10px 26px rgba(37,99,235,.35); }
-  .course-go button:focus-visible, .course-main:focus-visible, .course-share:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
+  .course-go button:focus-visible, .course-main:focus-visible, .course-share:focus-visible, .course-trophy:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
   .course-msg { margin: 12px 0 0; min-height: 1.5em; font-size: 14px; font-weight: 900; color: #35C48D; }
   .course-msg:empty { min-height: 0; margin-top: 0; }
   .course-note { margin: 10px 0 0; font-size: 12px; line-height: 1.65; color: var(--ink-muted); }
@@ -571,8 +572,8 @@
     .course-stop h3 { margin-top: 2px; }
   }
   @media (prefers-reduced-motion: reduce) { .course-fill, .course-main { transition: none; } .course-main:active { transform: none; } }
-  @media (forced-colors: active) { .course-box, .course-stop, .course-go button, .course-share { border: 1px solid ButtonText; } .course-fill, .course-stop.is-done .course-num { background: Highlight; } .course-list::before { border-color: ButtonText; } }
-  @media print { .course-actions, .course-go { display: none !important; } .course-stop { break-inside: avoid; } }
+  @media (forced-colors: active) { .course-box, .course-stop, .course-go button, .course-share, .course-trophy { border: 1px solid ButtonText; } .course-fill, .course-stop.is-done .course-num { background: Highlight; } .course-list::before { border-color: ButtonText; } }
+  @media print { .course-actions, .course-go, .course-trophy { display: none !important; } .course-stop { break-inside: avoid; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "한 판 더! 인형뽑기", "alternateName": "One More Grab", "url": "https://onemoregrab.com/game/", "image": "https://onemoregrab.com/pv-site/assets/img/product-onemoregrab-16x9.webp", "description": "확률 조작 없는 100% 실시간 3D 물리 인형뽑기. 11개국 190스테이지, 66종 인형.", "gamePlatform": ["iOS", "Android"], "applicationCategory": "GameApplication", "operatingSystem": "iOS, Android", "inLanguage": ["ko", "en", "ja", "zh-TW", "es", "pt", "ar"], "author": {"@type": "Organization", "name": "NJ Studio", "url": "https://onemoregrab.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "sameAs": ["https://apps.apple.com/app/id6832755431", "https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame"]}</script></head>
 <body data-page="game">
@@ -669,6 +670,7 @@
         <div class="course-actions">
           <button class="course-main" type="button" id="course-next"></button>
           <button class="course-share" type="button" id="course-share" hidden></button>
+          <a class="course-trophy" id="course-trophy" href="/studio/#record" hidden></a>
         </div>
         <p class="course-msg" id="course-msg" role="status" aria-live="polite"></p>
         <p class="course-note" id="course-note">코스 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
@@ -2431,37 +2433,37 @@
   var cards = Array.prototype.slice.call(document.querySelectorAll('.dex-grid .dex-card'));
   if (!sec || cards.length !== 66) return;
   var STR = {
-    ko: { title:'오늘의 한 판 코스', lead:'웹에서 한 번 뽑고, 오늘의 인형 도장을 찍고, 목표 인형까지 챙겨 보세요.', progress:function(n){return n+' / 3 정거장 완료';}, record:function(s,n){return s>0?'연속 '+s+'일 · 총 '+n+'회 완주':'총 '+n+'회 완주';}, next:'다음 정거장으로 가기', share:'완주 기록 공유', copied:'공유 문구를 복사했어요.', allDone:'오늘 코스 완주! 내일 새 코스가 열려요.', oneDone:'정거장 완료! 다음으로 가 보세요.', note:'코스 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', aria:'오늘의 한 판 코스 진행', stops:[
+    ko: { title:'오늘의 한 판 코스', lead:'웹에서 한 번 뽑고, 오늘의 인형 도장을 찍고, 목표 인형까지 챙겨 보세요.', progress:function(n){return n+' / 3 정거장 완료';}, record:function(s,n){return s>0?'연속 '+s+'일 · 총 '+n+'회 완주':'총 '+n+'회 완주';}, next:'다음 정거장으로 가기', share:'완주 기록 공유', trophy:function(n){return n>=3?'🏁 코스 완주자 트로피 획득':'🏁 트로피까지 '+n+'/3회';}, trophyGo:'트로피 선반 보기 →', copied:'공유 문구를 복사했어요.', allDone:'오늘 코스 완주! 내일 새 코스가 열려요.', oneDone:'정거장 완료! 다음으로 가 보세요.', note:'코스 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', aria:'오늘의 한 판 코스 진행', stops:[
       {t:'웹에서 한 번 뽑기', d:'집게를 맞추고 한 번만 내려 보세요. 성공하지 않아도 완료예요.', go:'웹 뽑기로 가기', done:'✓ 뽑아 봤어요'},
       {t:'오늘의 인형 도장', d:function(n){return '오늘의 인형은 '+n+'예요. 만나서 도장을 찍어 보세요.';}, go:'도장 찍으러 가기', done:'✓ 오늘 도장 완료'},
       {t:'오늘의 목표 인형', wish:'찜해 둔 인형이에요. 뽑았다면 도감에 표시해 보세요.', fresh:'오늘은 이 인형을 찜하거나, 뽑았다면 표시해 보세요.', owned:'이미 뽑은 인형이에요.', go:'목표 인형 보기', done:'✓ 목표 챙겼어요'}],
       shareText:function(s,n){return '한 판 더! 인형뽑기 오늘의 한 판 코스 완주! 연속 '+s+'일 · 총 '+n+'회';} },
-    en: { title:"Today's One More Grab course", lead:"Try one web grab, stamp today's doll, and look after today's target doll.", progress:function(n){return n+' / 3 stops done';}, record:function(s,n){return s>0?s+'-day streak · '+n+' finishes':n+' finishes';}, next:'Go to the next stop', share:'Share finish', copied:'Share text copied.', allDone:"Course finished for today! A new one opens tomorrow.", oneDone:'Stop complete! On to the next one.', note:'Your course record stays on this device only and is not linked to your game account.', aria:"Today's course progress", stops:[
+    en: { title:"Today's One More Grab course", lead:"Try one web grab, stamp today's doll, and look after today's target doll.", progress:function(n){return n+' / 3 stops done';}, record:function(s,n){return s>0?s+'-day streak · '+n+' finishes':n+' finishes';}, next:'Go to the next stop', share:'Share finish', trophy:function(n){return n>=3?'🏁 Course finisher trophy earned':'🏁 Trophy at '+n+'/3 finishes';}, trophyGo:'See the trophy shelf →', copied:'Share text copied.', allDone:"Course finished for today! A new one opens tomorrow.", oneDone:'Stop complete! On to the next one.', note:'Your course record stays on this device only and is not linked to your game account.', aria:"Today's course progress", stops:[
       {t:'Try one web grab', d:'Line up the claw and drop it once. It counts even if you miss.', go:'Go to the web grab', done:'✓ Grab tried'},
       {t:"Stamp today's doll", d:function(n){return "Today's doll is "+n+'. Meet it and stamp your visit.';}, go:'Go stamp it', done:'✓ Stamped today'},
       {t:"Today's target doll", wish:'This one is on your wishlist. Mark it in the dex once you grab it.', fresh:'Wishlist this doll today, or mark it if you already grabbed it.', owned:'You already grabbed this doll.', go:'See target doll', done:'✓ Target looked after'}],
       shareText:function(s,n){return "I finished today's One More Grab course! "+s+'-day streak · '+n+' finishes';} },
-    ja: { title:'今日のもう一回コース', lead:'ウェブで一回つかみ、今日の人形にスタンプを押し、目標の人形まで見てみましょう。', progress:function(n){return n+' / 3 か所完了';}, record:function(s,n){return s>0?s+'日連続 · 合計'+n+'回完走':'合計'+n+'回完走';}, next:'次の場所へ行く', share:'完走記録をシェア', copied:'シェア文をコピーしました。', allDone:'今日のコース完走！明日また新しいコースが開きます。', oneDone:'完了！次へ進みましょう。', note:'コース記録はこの端末にのみ保存され、ゲームアカウントとは連携しません。', aria:'今日のコース進行', stops:[
+    ja: { title:'今日のもう一回コース', lead:'ウェブで一回つかみ、今日の人形にスタンプを押し、目標の人形まで見てみましょう。', progress:function(n){return n+' / 3 か所完了';}, record:function(s,n){return s>0?s+'日連続 · 合計'+n+'回完走':'合計'+n+'回完走';}, next:'次の場所へ行く', share:'完走記録をシェア', trophy:function(n){return n>=3?'🏁 コース完走者トロフィー獲得':'🏁 トロフィーまで'+n+'/3回';}, trophyGo:'トロフィー棚を見る →', copied:'シェア文をコピーしました。', allDone:'今日のコース完走！明日また新しいコースが開きます。', oneDone:'完了！次へ進みましょう。', note:'コース記録はこの端末にのみ保存され、ゲームアカウントとは連携しません。', aria:'今日のコース進行', stops:[
       {t:'ウェブで一回つかむ', d:'アームを合わせて一回だけ下ろしてみてください。取れなくても完了です。', go:'ウェブ体験へ行く', done:'✓ つかんでみました'},
       {t:'今日の人形スタンプ', d:function(n){return '今日の人形は'+n+'です。会ってスタンプを押しましょう。';}, go:'スタンプを押しに行く', done:'✓ 今日は押しました'},
       {t:'今日の目標人形', wish:'ほしいものに入れた人形です。取れたら図鑑に印を付けましょう。', fresh:'今日はこの人形をほしいものに入れるか、取れていたら印を付けましょう。', owned:'もう取れた人形です。', go:'目標人形を見る', done:'✓ 目標を確認しました'}],
       shareText:function(s,n){return 'もう一回！クレーンゲーム 今日のコース完走！'+s+'日連続 · 合計'+n+'回';} },
-    'zh-tw': { title:'今日的再來一次路線', lead:'在網頁抓一次、蓋今日娃娃的章，再照顧今天的目標娃娃。', progress:function(n){return '完成 '+n+' / 3 站';}, record:function(s,n){return s>0?'連續 '+s+' 天 · 共完成 '+n+' 次':'共完成 '+n+' 次';}, next:'前往下一站', share:'分享完成紀錄', copied:'已複製分享文字。', allDone:'今日路線完成！明天會有新路線。', oneDone:'這一站完成！前往下一站吧。', note:'路線紀錄只保存在這台裝置上，不會與遊戲帳號連動。', aria:'今日路線進度', stops:[
+    'zh-tw': { title:'今日的再來一次路線', lead:'在網頁抓一次、蓋今日娃娃的章，再照顧今天的目標娃娃。', progress:function(n){return '完成 '+n+' / 3 站';}, record:function(s,n){return s>0?'連續 '+s+' 天 · 共完成 '+n+' 次':'共完成 '+n+' 次';}, next:'前往下一站', share:'分享完成紀錄', trophy:function(n){return n>=3?'🏁 已獲得路線完成者獎盃':'🏁 獎盃進度 '+n+'/3 次';}, trophyGo:'查看獎盃架 →', copied:'已複製分享文字。', allDone:'今日路線完成！明天會有新路線。', oneDone:'這一站完成！前往下一站吧。', note:'路線紀錄只保存在這台裝置上，不會與遊戲帳號連動。', aria:'今日路線進度', stops:[
       {t:'在網頁抓一次', d:'對準爪子放下一次就好，沒抓到也算完成。', go:'前往網頁夾娃娃', done:'✓ 已試抓'},
       {t:'蓋今日娃娃的章', d:function(n){return '今日娃娃是'+n+'，來見見它並蓋章吧。';}, go:'去蓋章', done:'✓ 今天已蓋章'},
       {t:'今日目標娃娃', wish:'這隻在你的收藏清單裡，抓到後在圖鑑標記吧。', fresh:'今天收藏這隻娃娃，或在抓到後標記它。', owned:'這隻你已經抓到了。', go:'查看目標娃娃', done:'✓ 已照顧目標'}],
       shareText:function(s,n){return '再來一次！夾娃娃機今日路線完成！連續 '+s+' 天 · 共 '+n+' 次';} },
-    es: { title:'Ruta de hoy de ¡Una más!', lead:'Prueba una garra web, sella el muñeco de hoy y cuida el muñeco objetivo.', progress:function(n){return n+' / 3 paradas listas';}, record:function(s,n){return s>0?'Racha de '+s+' días · '+n+' rutas terminadas':n+' rutas terminadas';}, next:'Ir a la siguiente parada', share:'Compartir ruta', copied:'Texto para compartir copiado.', allDone:'¡Ruta de hoy terminada! Mañana se abre una nueva.', oneDone:'¡Parada lista! Vamos a la siguiente.', note:'Tu ruta se guarda solo en este dispositivo y no se vincula a tu cuenta del juego.', aria:'Progreso de la ruta de hoy', stops:[
+    es: { title:'Ruta de hoy de ¡Una más!', lead:'Prueba una garra web, sella el muñeco de hoy y cuida el muñeco objetivo.', progress:function(n){return n+' / 3 paradas listas';}, record:function(s,n){return s>0?'Racha de '+s+' días · '+n+' rutas terminadas':n+' rutas terminadas';}, next:'Ir a la siguiente parada', share:'Compartir ruta', trophy:function(n){return n>=3?'🏁 Trofeo de ruta terminada ganado':'🏁 Trofeo en '+n+'/3 rutas';}, trophyGo:'Ver el estante de trofeos →', copied:'Texto para compartir copiado.', allDone:'¡Ruta de hoy terminada! Mañana se abre una nueva.', oneDone:'¡Parada lista! Vamos a la siguiente.', note:'Tu ruta se guarda solo en este dispositivo y no se vincula a tu cuenta del juego.', aria:'Progreso de la ruta de hoy', stops:[
       {t:'Prueba una garra web', d:'Coloca la garra y bájala una vez. Cuenta aunque falles.', go:'Ir a la garra web', done:'✓ Garra probada'},
       {t:'Sella el muñeco de hoy', d:function(n){return 'El muñeco de hoy es '+n+'. Conócelo y sella tu visita.';}, go:'Ir a sellar', done:'✓ Sellado hoy'},
       {t:'Muñeco objetivo de hoy', wish:'Está en tus favoritos. Márcalo en la colección cuando lo agarres.', fresh:'Añade este muñeco a favoritos hoy, o márcalo si ya lo agarraste.', owned:'Ya agarraste este muñeco.', go:'Ver muñeco objetivo', done:'✓ Objetivo cuidado'}],
       shareText:function(s,n){return '¡Terminé la ruta de hoy de ¡Una más!! Racha de '+s+' días · '+n+' rutas';} },
-    pt: { title:'Rota de hoje de Mais uma!', lead:'Teste uma garra web, carimbe o boneco de hoje e cuide do boneco-alvo.', progress:function(n){return n+' / 3 paradas prontas';}, record:function(s,n){return s>0?'Sequência de '+s+' dias · '+n+' rotas concluídas':n+' rotas concluídas';}, next:'Ir à próxima parada', share:'Compartilhar rota', copied:'Texto de compartilhamento copiado.', allDone:'Rota de hoje concluída! Amanhã abre uma nova.', oneDone:'Parada pronta! Vamos à próxima.', note:'Sua rota fica só neste aparelho e não se conecta à sua conta do jogo.', aria:'Progresso da rota de hoje', stops:[
+    pt: { title:'Rota de hoje de Mais uma!', lead:'Teste uma garra web, carimbe o boneco de hoje e cuide do boneco-alvo.', progress:function(n){return n+' / 3 paradas prontas';}, record:function(s,n){return s>0?'Sequência de '+s+' dias · '+n+' rotas concluídas':n+' rotas concluídas';}, next:'Ir à próxima parada', share:'Compartilhar rota', trophy:function(n){return n>=3?'🏁 Troféu de rota concluída ganho':'🏁 Troféu em '+n+'/3 rotas';}, trophyGo:'Ver a prateleira de troféus →', copied:'Texto de compartilhamento copiado.', allDone:'Rota de hoje concluída! Amanhã abre uma nova.', oneDone:'Parada pronta! Vamos à próxima.', note:'Sua rota fica só neste aparelho e não se conecta à sua conta do jogo.', aria:'Progresso da rota de hoje', stops:[
       {t:'Teste uma garra web', d:'Posicione a garra e desça uma vez. Conta mesmo se errar.', go:'Ir à garra web', done:'✓ Garra testada'},
       {t:'Carimbe o boneco de hoje', d:function(n){return 'O boneco de hoje é '+n+'. Conheça e carimbe a visita.';}, go:'Ir carimbar', done:'✓ Carimbado hoje'},
       {t:'Boneco-alvo de hoje', wish:'Ele está nos favoritos. Marque na coleção quando pegar.', fresh:'Favorite este boneco hoje, ou marque se já pegou.', owned:'Você já pegou este boneco.', go:'Ver boneco-alvo', done:'✓ Alvo cuidado'}],
       shareText:function(s,n){return 'Concluí a rota de hoje de Mais uma! Sequência de '+s+' dias · '+n+' rotas';} },
-    ar: { title:'مسار اليوم في مرة أخرى!', lead:'جرّب قبضة ويب، واختم دمية اليوم، واعتنِ بدمية الهدف.', progress:function(n){return 'أنجزت '+n+' / 3 محطات';}, record:function(s,n){return s>0?'سلسلة '+s+' يوم · '+n+' مرة إكمال':n+' مرة إكمال';}, next:'اذهب إلى المحطة التالية', share:'شارك الإكمال', copied:'تم نسخ نص المشاركة.', allDone:'أكملت مسار اليوم! يفتح مسار جديد غدًا.', oneDone:'اكتملت المحطة! إلى التالية.', note:'يُحفظ سجل المسار على هذا الجهاز فقط ولا يرتبط بحساب اللعبة.', aria:'تقدم مسار اليوم', stops:[
+    ar: { title:'مسار اليوم في مرة أخرى!', lead:'جرّب قبضة ويب، واختم دمية اليوم، واعتنِ بدمية الهدف.', progress:function(n){return 'أنجزت '+n+' / 3 محطات';}, record:function(s,n){return s>0?'سلسلة '+s+' يوم · '+n+' مرة إكمال':n+' مرة إكمال';}, next:'اذهب إلى المحطة التالية', share:'شارك الإكمال', trophy:function(n){return n>=3?'🏁 حصلت على كأس مُكمل المسار':'🏁 الكأس عند '+n+'/3 مرات';}, trophyGo:'شاهد رفّ الكؤوس ←', copied:'تم نسخ نص المشاركة.', allDone:'أكملت مسار اليوم! يفتح مسار جديد غدًا.', oneDone:'اكتملت المحطة! إلى التالية.', note:'يُحفظ سجل المسار على هذا الجهاز فقط ولا يرتبط بحساب اللعبة.', aria:'تقدم مسار اليوم', stops:[
       {t:'جرّب قبضة ويب', d:'صوّب المخلب وأنزله مرة واحدة. تُحسب حتى لو أخطأت.', go:'اذهب إلى قبضة الويب', done:'✓ جرّبت القبضة'},
       {t:'اختم دمية اليوم', d:function(n){return 'دمية اليوم هي '+n+'. قابلها واختم زيارتك.';}, go:'اذهب للختم', done:'✓ خُتم اليوم'},
       {t:'دمية هدف اليوم', wish:'هذه في المفضلة. علّمها في المجموعة عندما تحصل عليها.', fresh:'أضف هذه الدمية إلى المفضلة اليوم، أو علّمها إن حصلت عليها.', owned:'لقد حصلت على هذه الدمية.', go:'شاهد دمية الهدف', done:'✓ اعتنيت بالهدف'}],
@@ -2540,7 +2542,7 @@
     document.getElementById('course-lead').textContent=t.lead;
     document.getElementById('course-note').textContent=t.note;
     document.getElementById('course-progress').textContent=t.progress(doneCount);
-    document.getElementById('course-record').textContent=t.record(streakN,total);
+    document.getElementById('course-record').textContent=t.record(streakN,total)+' · '+t.trophy(total);
     var fill=document.getElementById('course-fill');
     fill.style.width=(doneCount/3*100)+'%'; fill.setAttribute('aria-valuenow',String(doneCount)); fill.setAttribute('aria-label',t.aria);
     var list=document.getElementById('course-list'); list.innerHTML='';
@@ -2572,6 +2574,9 @@
     share.textContent=t.share; share.hidden=doneCount!==3; share.classList.toggle('is-primary',doneCount===3);
     main.onclick=function(){ goStop(nextIndex); };
     share.onclick=function(){ shareCourse(streakN,total); };
+    var trophy=document.getElementById('course-trophy');
+    trophy.textContent=t.trophyGo; trophy.hidden=doneCount!==3;
+    trophy.href='/studio/?lang='+langKey()+'#record';
     var msg=document.getElementById('course-msg');
     if(announce&&prevDone>=0&&doneCount>prevDone)msg.textContent=doneCount===3?t.allDone:t.oneDone;
     else if(!announce)msg.textContent=doneCount===3?t.allDone:'';
