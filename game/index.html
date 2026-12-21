@@ -288,6 +288,24 @@
   @media (prefers-reduced-motion: reduce) { .dex-team-main { transition: none; } .dex-team-main:hover { transform: none; } }
   @media (forced-colors: active) { .dex-team-main, .dex-team-x { border: 1px solid ButtonText; } .dex-team-slot.is-empty .dex-team-main { border-style: dashed; } }
   @media print { .dex-team-x { display: none !important; } .dex-team-slot { break-inside: avoid; } }
+  /* 46턴: 드림팀 카드 이미지 + 트로피 동선 */
+  .dex-team-trophy { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 9px 16px; border: 1px solid rgba(53,196,141,.65); background: rgba(53,196,141,.14); color: var(--ink-dark); border-radius: 999px; font-size: 13px; font-weight: 900; text-decoration: none; }
+  .dex-team-trophy[hidden] { display: none; }
+  .dex-team-trophy:hover { border-color: #35C48D; }
+  .dex-team-trophy:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
+  .dex-mine-btn:disabled { opacity: .45; cursor: default; }
+  .team-card-dlg { border: 0; padding: 0; background: transparent; width: min(680px, calc(100vw - 24px)); max-height: 92dvh; margin: auto; color: #F2F1EC; overflow: visible; }
+  .team-card-dlg::backdrop { background: rgba(2,3,10,.74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .team-card-sheet { background: #10131c; border: 1px solid rgba(122,162,255,.4); border-radius: 18px; padding: 18px; }
+  .team-card-sheet h4 { margin: 0 0 12px; font-size: 16px; font-weight: 900; }
+  .team-card-sheet img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  .team-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .team-card-actions a, .team-card-actions button { font: inherit; font-size: 13px; font-weight: 800; min-height: 44px; padding: 9px 16px; border: 1px solid rgba(242,241,236,.35); background: rgba(242,241,236,.06); color: #F2F1EC; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+  .team-card-actions a:hover, .team-card-actions button:hover { border-color: #3B82F6; }
+  .team-card-actions a:focus-visible, .team-card-actions button:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
+  .team-card-actions [hidden] { display: none; }
+  @media (forced-colors: active) { .dex-team-trophy, .team-card-sheet, .team-card-actions a, .team-card-actions button { border: 1px solid ButtonText; } }
+  @media print { .dex-team-trophy { display: none !important; } }
 
   /* 32턴: 인형 상세 시트 — 카드 클릭·#doll- 딥링크·보유/오늘/월드컵 연동 */
   .dex-open { position: absolute; inset: 0; z-index: 1; border: 0; background: transparent; cursor: pointer; border-radius: inherit; font: inherit; }
@@ -867,10 +885,13 @@
             <p class="dex-team-hint" id="dex-team-hint">인형 카드를 눌러 상세에서 드림팀에 넣어 보세요. 다섯 자리를 채우면 팀을 공유할 수 있어요.</p>
             <div class="dex-mine-actions">
               <button class="dex-mine-btn" type="button" id="dex-team-share">드림팀 공유</button>
+              <button class="dex-mine-btn" type="button" id="dex-team-card">팀 카드 이미지</button>
               <button class="dex-mine-btn" type="button" id="dex-team-auto">추천으로 채우기</button>
               <button class="dex-mine-btn" type="button" id="dex-team-clear">팀 비우기</button>
             </div>
+            <a class="dex-team-trophy" id="dex-team-trophy" href="/studio/#record" hidden></a>
             <p class="dex-mine-msg" id="dex-team-msg" role="status" aria-live="polite"></p>
+            <dialog class="team-card-dlg" id="dex-team-card-dlg" aria-labelledby="dex-team-card-title"><div class="team-card-sheet"><h4 id="dex-team-card-title"></h4><img id="dex-team-card-img" alt="" width="1200" height="630"><div class="team-card-actions"><a id="dex-team-card-dl" download="njstudio-dream-team.png"></a><button type="button" id="dex-team-card-share" hidden></button><button type="button" id="dex-team-card-close"></button></div><p class="dex-mine-msg" id="dex-team-card-msg" role="status" aria-live="polite"></p></div></dialog>
           </div>
           <p class="dex-mine-note" id="dex-mine-note">뽑은 인형에 표시해 보세요. 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
         </div>
@@ -1022,7 +1043,7 @@
 
 
 
-<script src="/assets/topbar.js?v=98f76b95" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
+<script src="/assets/topbar.js?v=ba1e4acb" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -1548,13 +1569,13 @@
     if (!box || cards.length !== 66) return;
     var KEY = 'omg-team-v1', MAX = 5;
     var STR = {
-      ko: { title:'내 드림팀 5', count:function(n){return n+' / 5 자리';}, stats:function(c,b,o,n){return c+'개국 · 보스 '+b+' · 뽑은 인형 '+o+'/'+n;}, hint:'인형 카드를 눌러 상세에서 드림팀에 넣어 보세요. 다섯 자리를 채우면 팀을 공유할 수 있어요.', share:'드림팀 공유', auto:'추천으로 채우기', clear:'팀 비우기', clearAsk:'정말 비울까요?', empty:'빈자리', pick:function(i){return i+'번 빈자리 — 인형 고르러 가기';}, open:function(i,n){return i+'번 자리 '+n+' 상세 보기';}, remove:function(n){return n+' 드림팀에서 빼기';}, added:function(n){return n+' 드림팀에 넣었어요.';}, removed:function(n){return n+' 드림팀에서 뺐어요.';}, full:'다섯 자리가 다 찼어요! 드림팀을 공유해 보세요.', autoDone:'추천 인형으로 빈자리를 채웠어요.', cleared:'드림팀을 비웠어요.', copied:'공유 문구를 복사했어요.', shareText:function(names){return '한 판 더! 인형뽑기 내 드림팀 5: '+names;} },
-      en: { title:'My dream team of 5', count:function(n){return n+' / 5 slots';}, stats:function(c,b,o,n){return c+' countries · '+b+' bosses · '+o+'/'+n+' grabbed';}, hint:'Tap a doll card and add it from its detail sheet. Fill all five slots to share your team.', share:'Share team', auto:'Fill with picks', clear:'Clear team', clearAsk:'Clear for sure?', empty:'Empty', pick:function(i){return 'Slot '+i+' is empty — pick a doll';}, open:function(i,n){return 'Slot '+i+': '+n+' details';}, remove:function(n){return 'Remove '+n+' from dream team';}, added:function(n){return n+' added to your dream team.';}, removed:function(n){return n+' removed from your dream team.';}, full:'All five slots are full! Share your dream team.', autoDone:'Empty slots filled with picks for you.', cleared:'Dream team cleared.', copied:'Share text copied.', shareText:function(names){return 'My One More Grab dream team of 5: '+names;} },
-      ja: { title:'ドリームチーム5', count:function(n){return n+' / 5 枠';}, stats:function(c,b,o,n){return c+'か国 · ボス'+b+' · 取れた人形 '+o+'/'+n;}, hint:'人形カードを押して詳細からチームに入れてみましょう。5枠そろうとシェアできます。', share:'チームをシェア', auto:'おすすめで埋める', clear:'チームを空にする', clearAsk:'本当に空にしますか？', empty:'空き枠', pick:function(i){return i+'番の空き枠 — 人形を選ぶ';}, open:function(i,n){return i+'番 '+n+'の詳細';}, remove:function(n){return n+'をチームから外す';}, added:function(n){return n+'をチームに入れました。';}, removed:function(n){return n+'をチームから外しました。';}, full:'5枠そろいました！チームをシェアしてみましょう。', autoDone:'おすすめ人形で空き枠を埋めました。', cleared:'チームを空にしました。', copied:'シェア文をコピーしました。', shareText:function(names){return 'もう一回！クレーンゲーム ドリームチーム5: '+names;} },
-      'zh-tw': { title:'我的夢幻隊伍5', count:function(n){return n+' / 5 格';}, stats:function(c,b,o,n){return c+' 個國家 · 魔王 '+b+' · 已抓到 '+o+'/'+n;}, hint:'點娃娃卡片，從詳情把牠加入隊伍。集滿五格就能分享隊伍。', share:'分享隊伍', auto:'用推薦填滿', clear:'清空隊伍', clearAsk:'真的要清空嗎？', empty:'空格', pick:function(i){return '第 '+i+' 格是空的 — 去選娃娃';}, open:function(i,n){return '第 '+i+' 格 '+n+' 詳情';}, remove:function(n){return '把 '+n+' 移出隊伍';}, added:function(n){return '已把 '+n+' 加入隊伍。';}, removed:function(n){return '已把 '+n+' 移出隊伍。';}, full:'五格都滿了！分享你的夢幻隊伍吧。', autoDone:'已用推薦娃娃填滿空格。', cleared:'隊伍已清空。', copied:'已複製分享文字。', shareText:function(names){return '再來一次！夾娃娃機 我的夢幻隊伍5: '+names;} },
-      es: { title:'Mi equipo soñado de 5', count:function(n){return n+' / 5 puestos';}, stats:function(c,b,o,n){return c+' países · '+b+' jefes · '+o+'/'+n+' conseguidos';}, hint:'Toca una tarjeta y añade el muñeco desde su ficha. Completa los cinco puestos para compartir tu equipo.', share:'Compartir equipo', auto:'Rellenar con sugerencias', clear:'Vaciar equipo', clearAsk:'¿Vaciar de verdad?', empty:'Vacío', pick:function(i){return 'Puesto '+i+' vacío — elige un muñeco';}, open:function(i,n){return 'Puesto '+i+': detalles de '+n;}, remove:function(n){return 'Quitar a '+n+' del equipo';}, added:function(n){return n+' se unió a tu equipo soñado.';}, removed:function(n){return n+' salió de tu equipo soñado.';}, full:'¡Los cinco puestos están completos! Comparte tu equipo.', autoDone:'Puestos vacíos rellenados con sugerencias.', cleared:'Equipo vaciado.', copied:'Texto para compartir copiado.', shareText:function(names){return 'Mi equipo soñado de 5 en ¡Una más!: '+names;} },
-      pt: { title:'Meu time dos sonhos de 5', count:function(n){return n+' / 5 vagas';}, stats:function(c,b,o,n){return c+' países · '+b+' chefões · '+o+'/'+n+' pegos';}, hint:'Toque em um cartão e adicione o boneco pela ficha dele. Complete as cinco vagas para compartilhar o time.', share:'Compartilhar time', auto:'Preencher com sugestões', clear:'Limpar time', clearAsk:'Limpar mesmo?', empty:'Vazia', pick:function(i){return 'Vaga '+i+' vazia — escolha um boneco';}, open:function(i,n){return 'Vaga '+i+': detalhes de '+n;}, remove:function(n){return 'Remover '+n+' do time';}, added:function(n){return n+' entrou no seu time dos sonhos.';}, removed:function(n){return n+' saiu do seu time dos sonhos.';}, full:'As cinco vagas estão completas! Compartilhe seu time.', autoDone:'Vagas vazias preenchidas com sugestões.', cleared:'Time limpo.', copied:'Texto de compartilhamento copiado.', shareText:function(names){return 'Meu time dos sonhos de 5 em Mais uma!: '+names;} },
-      ar: { title:'فريق أحلامي الخماسي', count:function(n){return n+' / 5 أماكن';}, stats:function(c,b,o,n){return c+' بلدان · '+b+' زعماء · '+o+'/'+n+' حصلت عليها';}, hint:'اضغط بطاقة دمية وأضفها من صفحتها. املأ الأماكن الخمسة لمشاركة فريقك.', share:'شارك الفريق', auto:'املأ بالاقتراحات', clear:'أفرغ الفريق', clearAsk:'هل تفرغه حقًا؟', empty:'فارغ', pick:function(i){return 'المكان '+i+' فارغ — اختر دمية';}, open:function(i,n){return 'المكان '+i+': تفاصيل '+n;}, remove:function(n){return 'أزل '+n+' من الفريق';}, added:function(n){return 'أُضيفت '+n+' إلى فريق أحلامك.';}, removed:function(n){return 'أُزيلت '+n+' من فريق أحلامك.';}, full:'اكتملت الأماكن الخمسة! شارك فريق أحلامك.', autoDone:'مُلئت الأماكن الفارغة باقتراحات لك.', cleared:'أُفرغ الفريق.', copied:'تم نسخ نص المشاركة.', shareText:function(names){return 'فريق أحلامي الخماسي في مرة أخرى!: '+names;} }
+      ko: { title:'내 드림팀 5', count:function(n){return n+' / 5 자리';}, stats:function(c,b,o,n){return c+'개국 · 보스 '+b+' · 뽑은 인형 '+o+'/'+n;}, hint:'인형 카드를 눌러 상세에서 드림팀에 넣어 보세요. 다섯 자리를 채우면 팀을 공유할 수 있어요.', share:'드림팀 공유', auto:'추천으로 채우기', clear:'팀 비우기', clearAsk:'정말 비울까요?', empty:'빈자리', pick:function(i){return i+'번 빈자리 — 인형 고르러 가기';}, open:function(i,n){return i+'번 자리 '+n+' 상세 보기';}, remove:function(n){return n+' 드림팀에서 빼기';}, added:function(n){return n+' 드림팀에 넣었어요.';}, removed:function(n){return n+' 드림팀에서 뺐어요.';}, full:'다섯 자리가 다 찼어요! 드림팀을 공유해 보세요.', autoDone:'추천 인형으로 빈자리를 채웠어요.', cleared:'드림팀을 비웠어요.', copied:'공유 문구를 복사했어요.', card:'팀 카드 이미지', cardTitle:'내 드림팀 카드', cardDl:'PNG 내려받기', cardShare:'이미지 공유', cardClose:'닫기', cardAlt:'드림팀 다섯 인형이 담긴 카드 이미지', cardFail:'카드 이미지를 만들지 못했어요. 다시 눌러 보세요.', cardShareFail:'이미지 공유가 안 됐어요. 내려받기로 저장해 보세요.', trophy:'⭐ 드림팀 감독 트로피 획득!', shelf:'트로피 선반 보기 →', shareText:function(names){return '한 판 더! 인형뽑기 내 드림팀 5: '+names;} },
+      en: { title:'My dream team of 5', count:function(n){return n+' / 5 slots';}, stats:function(c,b,o,n){return c+' countries · '+b+' bosses · '+o+'/'+n+' grabbed';}, hint:'Tap a doll card and add it from its detail sheet. Fill all five slots to share your team.', share:'Share team', auto:'Fill with picks', clear:'Clear team', clearAsk:'Clear for sure?', empty:'Empty', pick:function(i){return 'Slot '+i+' is empty — pick a doll';}, open:function(i,n){return 'Slot '+i+': '+n+' details';}, remove:function(n){return 'Remove '+n+' from dream team';}, added:function(n){return n+' added to your dream team.';}, removed:function(n){return n+' removed from your dream team.';}, full:'All five slots are full! Share your dream team.', autoDone:'Empty slots filled with picks for you.', cleared:'Dream team cleared.', copied:'Share text copied.', card:'Team card image', cardTitle:'My dream team card', cardDl:'Download PNG', cardShare:'Share image', cardClose:'Close', cardAlt:'Card image with my five dream team dolls', cardFail:'Could not make the card image. Try again.', cardShareFail:'Image sharing failed. Try downloading instead.', trophy:'⭐ Dream team coach trophy earned!', shelf:'See the trophy shelf →', shareText:function(names){return 'My One More Grab dream team of 5: '+names;} },
+      ja: { title:'ドリームチーム5', count:function(n){return n+' / 5 枠';}, stats:function(c,b,o,n){return c+'か国 · ボス'+b+' · 取れた人形 '+o+'/'+n;}, hint:'人形カードを押して詳細からチームに入れてみましょう。5枠そろうとシェアできます。', share:'チームをシェア', auto:'おすすめで埋める', clear:'チームを空にする', clearAsk:'本当に空にしますか？', empty:'空き枠', pick:function(i){return i+'番の空き枠 — 人形を選ぶ';}, open:function(i,n){return i+'番 '+n+'の詳細';}, remove:function(n){return n+'をチームから外す';}, added:function(n){return n+'をチームに入れました。';}, removed:function(n){return n+'をチームから外しました。';}, full:'5枠そろいました！チームをシェアしてみましょう。', autoDone:'おすすめ人形で空き枠を埋めました。', cleared:'チームを空にしました。', copied:'シェア文をコピーしました。', card:'チームカード画像', cardTitle:'ドリームチームカード', cardDl:'PNGをダウンロード', cardShare:'画像をシェア', cardClose:'閉じる', cardAlt:'ドリームチーム5体のカード画像', cardFail:'カード画像を作れませんでした。もう一度押してみてください。', cardShareFail:'画像のシェアに失敗しました。ダウンロードで保存してみてください。', trophy:'⭐ ドリームチーム監督トロフィー獲得！', shelf:'トロフィー棚を見る →', shareText:function(names){return 'もう一回！クレーンゲーム ドリームチーム5: '+names;} },
+      'zh-tw': { title:'我的夢幻隊伍5', count:function(n){return n+' / 5 格';}, stats:function(c,b,o,n){return c+' 個國家 · 魔王 '+b+' · 已抓到 '+o+'/'+n;}, hint:'點娃娃卡片，從詳情把牠加入隊伍。集滿五格就能分享隊伍。', share:'分享隊伍', auto:'用推薦填滿', clear:'清空隊伍', clearAsk:'真的要清空嗎？', empty:'空格', pick:function(i){return '第 '+i+' 格是空的 — 去選娃娃';}, open:function(i,n){return '第 '+i+' 格 '+n+' 詳情';}, remove:function(n){return '把 '+n+' 移出隊伍';}, added:function(n){return '已把 '+n+' 加入隊伍。';}, removed:function(n){return '已把 '+n+' 移出隊伍。';}, full:'五格都滿了！分享你的夢幻隊伍吧。', autoDone:'已用推薦娃娃填滿空格。', cleared:'隊伍已清空。', copied:'已複製分享文字。', card:'隊伍卡片圖片', cardTitle:'我的夢幻隊伍卡片', cardDl:'下載 PNG', cardShare:'分享圖片', cardClose:'關閉', cardAlt:'包含夢幻隊伍五隻娃娃的卡片圖片', cardFail:'無法製作卡片圖片，請再試一次。', cardShareFail:'圖片分享失敗，請改用下載保存。', trophy:'⭐ 已獲得夢幻隊伍教練獎盃！', shelf:'查看獎盃架 →', shareText:function(names){return '再來一次！夾娃娃機 我的夢幻隊伍5: '+names;} },
+      es: { title:'Mi equipo soñado de 5', count:function(n){return n+' / 5 puestos';}, stats:function(c,b,o,n){return c+' países · '+b+' jefes · '+o+'/'+n+' conseguidos';}, hint:'Toca una tarjeta y añade el muñeco desde su ficha. Completa los cinco puestos para compartir tu equipo.', share:'Compartir equipo', auto:'Rellenar con sugerencias', clear:'Vaciar equipo', clearAsk:'¿Vaciar de verdad?', empty:'Vacío', pick:function(i){return 'Puesto '+i+' vacío — elige un muñeco';}, open:function(i,n){return 'Puesto '+i+': detalles de '+n;}, remove:function(n){return 'Quitar a '+n+' del equipo';}, added:function(n){return n+' se unió a tu equipo soñado.';}, removed:function(n){return n+' salió de tu equipo soñado.';}, full:'¡Los cinco puestos están completos! Comparte tu equipo.', autoDone:'Puestos vacíos rellenados con sugerencias.', cleared:'Equipo vaciado.', copied:'Texto para compartir copiado.', card:'Imagen del equipo', cardTitle:'Tarjeta de mi equipo soñado', cardDl:'Descargar PNG', cardShare:'Compartir imagen', cardClose:'Cerrar', cardAlt:'Imagen con los cinco muñecos de mi equipo soñado', cardFail:'No se pudo crear la imagen. Inténtalo otra vez.', cardShareFail:'No se pudo compartir la imagen. Prueba a descargarla.', trophy:'⭐ ¡Trofeo de entrenador del equipo soñado ganado!', shelf:'Ver el estante de trofeos →', shareText:function(names){return 'Mi equipo soñado de 5 en ¡Una más!: '+names;} },
+      pt: { title:'Meu time dos sonhos de 5', count:function(n){return n+' / 5 vagas';}, stats:function(c,b,o,n){return c+' países · '+b+' chefões · '+o+'/'+n+' pegos';}, hint:'Toque em um cartão e adicione o boneco pela ficha dele. Complete as cinco vagas para compartilhar o time.', share:'Compartilhar time', auto:'Preencher com sugestões', clear:'Limpar time', clearAsk:'Limpar mesmo?', empty:'Vazia', pick:function(i){return 'Vaga '+i+' vazia — escolha um boneco';}, open:function(i,n){return 'Vaga '+i+': detalhes de '+n;}, remove:function(n){return 'Remover '+n+' do time';}, added:function(n){return n+' entrou no seu time dos sonhos.';}, removed:function(n){return n+' saiu do seu time dos sonhos.';}, full:'As cinco vagas estão completas! Compartilhe seu time.', autoDone:'Vagas vazias preenchidas com sugestões.', cleared:'Time limpo.', copied:'Texto de compartilhamento copiado.', card:'Imagem do time', cardTitle:'Cartão do meu time dos sonhos', cardDl:'Baixar PNG', cardShare:'Compartilhar imagem', cardClose:'Fechar', cardAlt:'Imagem com os cinco bonecos do meu time dos sonhos', cardFail:'Não foi possível criar a imagem. Tente de novo.', cardShareFail:'Não foi possível compartilhar a imagem. Tente baixar.', trophy:'⭐ Troféu de técnico do time dos sonhos ganho!', shelf:'Ver a prateleira de troféus →', shareText:function(names){return 'Meu time dos sonhos de 5 em Mais uma!: '+names;} },
+      ar: { title:'فريق أحلامي الخماسي', count:function(n){return n+' / 5 أماكن';}, stats:function(c,b,o,n){return c+' بلدان · '+b+' زعماء · '+o+'/'+n+' حصلت عليها';}, hint:'اضغط بطاقة دمية وأضفها من صفحتها. املأ الأماكن الخمسة لمشاركة فريقك.', share:'شارك الفريق', auto:'املأ بالاقتراحات', clear:'أفرغ الفريق', clearAsk:'هل تفرغه حقًا؟', empty:'فارغ', pick:function(i){return 'المكان '+i+' فارغ — اختر دمية';}, open:function(i,n){return 'المكان '+i+': تفاصيل '+n;}, remove:function(n){return 'أزل '+n+' من الفريق';}, added:function(n){return 'أُضيفت '+n+' إلى فريق أحلامك.';}, removed:function(n){return 'أُزيلت '+n+' من فريق أحلامك.';}, full:'اكتملت الأماكن الخمسة! شارك فريق أحلامك.', autoDone:'مُلئت الأماكن الفارغة باقتراحات لك.', cleared:'أُفرغ الفريق.', copied:'تم نسخ نص المشاركة.', card:'صورة بطاقة الفريق', cardTitle:'بطاقة فريق أحلامي', cardDl:'تنزيل PNG', cardShare:'شارك الصورة', cardClose:'إغلاق', cardAlt:'صورة بطاقة فيها دمى فريق أحلامي الخمس', cardFail:'تعذّر إنشاء صورة البطاقة. حاول مرة أخرى.', cardShareFail:'تعذّرت مشاركة الصورة. جرّب التنزيل بدلًا من ذلك.', trophy:'⭐ حصلت على كأس مدرب فريق الأحلام!', shelf:'شاهد رفّ الكؤوس ←', shareText:function(names){return 'فريق أحلامي الخماسي في مرة أخرى!: '+names;} }
     };
     function langKey() { var l = (document.documentElement.lang || 'ko').toLowerCase(); if (l === 'zh-hant' || l.indexOf('zh') === 0) return 'zh-tw'; return STR[l] ? l : 'ko'; }
     function T() { return STR[langKey()]; }
@@ -1580,6 +1601,12 @@
       document.getElementById('dex-team-count').textContent = t.count(team.length);
       document.getElementById('dex-team-hint').textContent = t.hint;
       document.getElementById('dex-team-share').textContent = t.share;
+      var cardBtn = document.getElementById('dex-team-card');
+      cardBtn.textContent = t.card; cardBtn.disabled = !team.length;
+      var trophyLink = document.getElementById('dex-team-trophy');
+      trophyLink.textContent = t.trophy + ' ' + t.shelf;
+      trophyLink.href = '/studio/?lang=' + langKey() + '#record';
+      trophyLink.hidden = team.length < MAX;
       document.getElementById('dex-team-auto').textContent = t.auto;
       var clearBtn = document.getElementById('dex-team-clear');
       clearBtn.textContent = clearArm ? t.clearAsk : t.clear;
@@ -1677,6 +1704,125 @@
       if (!team.length) { clearArm = false; render(); return; }
       if (!clearArm) { clearArm = true; render(); return; }
       clearArm = false; team = []; save(); render(); msg(T().cleared);
+    });
+
+    /* 46턴: 드림팀 카드 이미지 — 실렌더 5종을 1200x630 캔버스로 그려 PNG로 공유/저장.
+       스튜디오 기록 카드(35턴)와 같은 방식: 파일만 공유, 안 되면 내려받기. */
+    var cardFile = null, cardUrl = '';
+    var cardDlg = document.getElementById('dex-team-card-dlg');
+    document.getElementById('dex-team-card-close').addEventListener('click', function () { cardDlg.close(); });
+    cardDlg.addEventListener('click', function (e) { if (e.target === cardDlg) cardDlg.close(); });
+    document.getElementById('dex-team-card-share').addEventListener('click', function () {
+      if (!cardFile) return;
+      navigator.share({ files: [cardFile] }).catch(function (e) {
+        if (e && (e.name === 'AbortError' || e.name === 'InvalidStateError')) return;
+        document.getElementById('dex-team-card-msg').textContent = T().cardShareFail;
+      });
+    });
+    function drawTeamCard(imgs) {
+      var t = T(), W = 1200, H = 630, cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var x = cv.getContext('2d'), rtl = langKey() === 'ar';
+      function X(v) { return rtl ? W - v : v; }
+      var g = x.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#02030a'); g.addColorStop(.55, '#001a66'); g.addColorStop(1, '#0038ff');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.fillStyle = 'rgba(125,177,255,.28)';
+      for (var dx = 36; dx < W; dx += 36) for (var dy = 36; dy < H; dy += 36) { x.beginPath(); x.arc(dx, dy, 2, 0, 7); x.fill(); }
+      var F = '"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+      x.textBaseline = 'alphabetic';
+      x.textAlign = rtl ? 'right' : 'left';
+      try { x.letterSpacing = '6px'; } catch (e) {}
+      x.fillStyle = '#7db1ff'; x.font = '900 26px ' + F; x.fillText('NJ STUDIO', X(64), 68);
+      try { x.letterSpacing = '0px'; } catch (e) {}
+      x.fillStyle = '#ffffff'; x.font = '900 54px ' + F; x.fillText('★ ' + t.title, X(64), 132);
+      var countries = {}, bosses = 0, ownedN = 0;
+      team.forEach(function (id) {
+        var c = bySlug[id];
+        countries[c.getAttribute('data-country')] = true;
+        if (c.classList.contains('is-boss')) bosses++;
+        if (c.classList.contains('is-owned')) ownedN++;
+      });
+      x.fillStyle = '#aebfe0'; x.font = '800 27px ' + F;
+      x.fillText(t.count(team.length) + (team.length ? ' · ' + t.stats(Object.keys(countries).length, bosses, ownedN, team.length) : ''), X(64), 176);
+      var sw = 198, gap = 20, sy = 204, sh = 330;
+      function rr(px, py, w, h, r) {
+        x.beginPath();
+        x.moveTo(px + r, py); x.arcTo(px + w, py, px + w, py + h, r); x.arcTo(px + w, py + h, px, py + h, r);
+        x.arcTo(px, py + h, px, py, r); x.arcTo(px, py, px + w, py, r); x.closePath();
+      }
+      for (var i = 0; i < MAX; i++) {
+        var id = team[i], px = X(64 + i * (sw + gap) + (rtl ? sw : 0)), cx = px + sw / 2;
+        rr(px, sy, sw, sh, 20);
+        x.fillStyle = id ? 'rgba(59,130,246,.16)' : 'rgba(242,241,236,.04)'; x.fill();
+        x.strokeStyle = id ? 'rgba(122,162,255,.85)' : 'rgba(242,241,236,.35)';
+        x.lineWidth = 2; x.setLineDash(id ? [] : [8, 7]); x.stroke(); x.setLineDash([]);
+        x.textAlign = 'center';
+        x.fillStyle = '#7db1ff'; x.font = '900 19px ' + F;
+        x.fillText('No. ' + (i + 1), cx, sy + 34);
+        if (id) {
+          var card = bySlug[id];
+          if (imgs[i]) x.drawImage(imgs[i], cx - 82, sy + 46, 164, 164);
+          if (card.classList.contains('is-boss')) { x.fillStyle = '#ffd166'; x.font = '900 26px ' + F; x.textAlign = rtl ? 'left' : 'right'; x.fillText('★', px + (rtl ? 14 : sw - 14), sy + 36); x.textAlign = 'center'; }
+          if (card.classList.contains('is-owned')) { x.fillStyle = '#5eeaa0'; x.font = '900 24px ' + F; x.textAlign = rtl ? 'right' : 'left'; x.fillText('✓', px + (rtl ? sw - 14 : 14), sy + 36); x.textAlign = 'center'; }
+          var nm = nameOf(card), ns = 27; x.font = '900 ' + ns + 'px ' + F;
+          while (x.measureText(nm).width > sw - 18 && ns > 15) { ns -= 1; x.font = '900 ' + ns + 'px ' + F; }
+          if (x.measureText(nm).width > sw - 18) { while (nm.length > 1 && x.measureText(nm + '…').width > sw - 18) nm = nm.slice(0, -1); nm += '…'; }
+          x.fillStyle = '#ffffff'; x.fillText(nm, cx, sy + 252);
+          var mt = metaOf(card), ms = 21; x.font = '700 ' + ms + 'px ' + F;
+          while (x.measureText(mt).width > sw - 18 && ms > 13) { ms -= 1; x.font = '700 ' + ms + 'px ' + F; }
+          x.fillStyle = '#aebfe0'; x.fillText(mt, cx, sy + 286);
+        } else {
+          x.fillStyle = 'rgba(242,241,236,.55)'; x.font = '300 84px ' + F;
+          x.fillText('+', cx, sy + 168);
+          x.font = '800 23px ' + F; x.fillText(t.empty, cx, sy + 252);
+        }
+      }
+      x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = '#7db1ff'; x.font = '800 24px ' + F;
+      x.fillText('onemoregrab.com/game', X(64), 588);
+      var d = new Date(), ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      x.textAlign = rtl ? 'left' : 'right'; x.fillStyle = '#aebfe0'; x.font = '700 22px ' + F;
+      x.fillText(ds, X(1136), 588);
+      return cv;
+    }
+    document.getElementById('dex-team-card').addEventListener('click', function () {
+      var t = T(), btn = this;
+      if (!team.length) { msg(t.hint); return; }
+      btn.disabled = true;
+      var imgs = new Array(MAX), left = team.length;
+      function go() {
+        var done = function () {
+          try {
+            drawTeamCard(imgs).toBlob(function (blob) {
+              btn.disabled = false;
+              if (!blob) { msg(T().cardFail); return; }
+              cardFile = new File([blob], 'njstudio-dream-team.png', { type: 'image/png' });
+              if (cardUrl) URL.revokeObjectURL(cardUrl);
+              cardUrl = URL.createObjectURL(blob);
+              var tt = T();
+              document.getElementById('dex-team-card-title').textContent = tt.cardTitle;
+              var im = document.getElementById('dex-team-card-img');
+              im.src = cardUrl; im.alt = tt.cardAlt;
+              var dl = document.getElementById('dex-team-card-dl');
+              dl.href = cardUrl; dl.textContent = tt.cardDl;
+              var shBtn = document.getElementById('dex-team-card-share');
+              shBtn.textContent = tt.cardShare;
+              shBtn.hidden = !(navigator.share && navigator.canShare && navigator.canShare({ files: [cardFile] }));
+              document.getElementById('dex-team-card-close').textContent = tt.cardClose;
+              document.getElementById('dex-team-card-msg').textContent = '';
+              if (typeof cardDlg.showModal === 'function') cardDlg.showModal();
+              dl.focus();
+            }, 'image/png');
+          } catch (e) { btn.disabled = false; msg(T().cardFail); }
+        };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(done, done); else done();
+      }
+      team.forEach(function (id, i) {
+        var im = new Image();
+        im.onload = function () { imgs[i] = im; if (--left === 0) go(); };
+        im.onerror = function () { imgs[i] = null; if (--left === 0) go(); };
+        im.src = '/pv-site/assets/img/dolls/' + id + '.webp';
+      });
     });
     document.getElementById('dex-team-share').addEventListener('click', function () {
       var t = T();
