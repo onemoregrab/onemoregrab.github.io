@@ -132,3 +132,9 @@ html.gl-failed .spacer{display:none}
 .foot-legal{word-break:keep-all}
 .panel-menu nav>a{transition:color .2s,transform .2s}
 @media(hover:hover){.panel-menu nav>a:hover{color:#7db1ff;transform:translateX(6px)}[dir=rtl] .panel-menu nav>a:hover{transform:translateX(-6px)}}
+
+/* R16: 배지 클러스터(데스크톱에서 양끝으로 벌어지던 것) + 메뉴 밀도 */
+.btns{justify-content:center}
+.btn{flex:0 1 auto}
+@media(hover:hover){.btn{transition:transform .18s}.btn:hover{transform:translateY(-3px)}}
+@media(min-width:761px){.panel-menu nav>a{font-size:38px;padding:7px 0}.panel-menu h2{margin:22px 0 9px}}
