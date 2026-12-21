@@ -307,7 +307,7 @@
   @media (forced-colors: active) { .dex-team-trophy, .team-card-sheet, .team-card-actions a, .team-card-actions button { border: 1px solid ButtonText; } }
   @media print { .dex-team-trophy { display: none !important; } }
 
-  /* 32턴: 인형 상세 시트 — 카드 클릭·#doll- 딥링크·보유/오늘/월드컵 연동 */
+  /* 32턴: 인형 상세 시트 — 카드 클릭·#doll- 딥링크·보유 연동 */
   .dex-open { position: absolute; inset: 0; z-index: 1; border: 0; background: transparent; cursor: pointer; border-radius: inherit; font: inherit; }
   .dex-open::after { content: attr(data-hint); position: absolute; inset-inline: 0; bottom: 62px; margin: 0 auto; width: max-content; max-width: 92%; padding: 4px 11px; border-radius: 999px; background: rgba(10,11,13,.82); color: #fff; font-size: 11.5px; font-weight: 900; opacity: 0; transform: translateY(4px); transition: opacity .18s, transform .18s; pointer-events: none; }
   .dex-card:hover .dex-open::after, .dex-open:focus-visible::after { opacity: 1; transform: none; }
@@ -331,7 +331,6 @@
   .doll-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 13px; }
   .doll-chip { padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(242,241,236,.24); font-size: 12.5px; font-weight: 800; color: #D8DCE8; font-variant-numeric: tabular-nums; }
   .doll-chip.is-on { background: #3B82F6; border-color: #3B82F6; color: #fff; }
-  .doll-chip.is-gold { border-color: rgba(227,179,65,.7); color: #E3B341; }
   .doll-actions { display: flex; gap: 8px; margin-top: 15px; }
   .doll-act { flex: 1; font: inherit; font-size: 14px; font-weight: 900; min-height: 52px; padding: 10px 12px; border-radius: 999px; border: 1px solid rgba(242,241,236,.28); background: rgba(242,241,236,.06); color: #F2F1EC; cursor: pointer; transition: background .18s, border-color .18s; }
   .doll-act:hover { border-color: #3B82F6; }
@@ -347,126 +346,6 @@
   @media print { .doll-dlg, .dex-open { display: none !important; } }
 
   .dex-card.try-highlight { outline: 3px solid #3B82F6; outline-offset: 3px; }
-
-  @keyframes doll-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -9px; } }
-  /* 29턴: 인형 월드컵 — 실제 인형 렌더 16종 토너먼트 */
-  #worldcup { scroll-margin-top: 84px; }
-  .cup-box { margin-top: 26px; padding: 24px; border: 1px solid rgba(59,130,246,.5); border-radius: 20px; background: radial-gradient(90% 130% at 50% 0%, rgba(59,130,246,.22), rgba(59,130,246,.04) 60%), rgba(242,241,236,.04); }
-  .cup-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; }
-  .cup-round { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 900; letter-spacing: -.02em; line-height: 1.25; }
-  .cup-round:focus { outline: none; }
-  .cup-match { margin: 0; font-size: 13px; font-weight: 900; letter-spacing: .08em; color: #7AA2FF; font-variant-numeric: tabular-nums; }
-  .cup-track { height: 6px; margin-top: 14px; border-radius: 3px; background: rgba(242,241,236,.14); overflow: hidden; }
-  .cup-fill { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, #3B82F6, #B8860B); transition: width .45s cubic-bezier(.22,1,.36,1); }
-  .cup-vs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
-  .cup-vs-badge { position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%); z-index: 2; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #0A0B0D; border: 2px solid #B8860B; color: #E8C766; font-size: 15px; font-weight: 900; letter-spacing: .04em; direction: ltr; pointer-events: none; }
-  .cup-pick { position: relative; font: inherit; text-align: center; padding: 22px 14px 18px; border: 1px solid var(--cream-line); border-radius: 18px; background: radial-gradient(80% 70% at 50% 30%, rgba(122,162,255,.26), rgba(10,11,13,.10) 74%); color: var(--ink-dark); cursor: pointer; transition: transform .2s cubic-bezier(.22,1,.36,1), border-color .2s, background .2s; }
-  .cup-pick:hover { transform: translateY(-5px); border-color: #3B82F6; }
-  .cup-pick:active { transform: scale(.98); }
-  .cup-pick:focus-visible { outline: 3px solid #3B82F6; outline-offset: 3px; }
-  .cup-pick img { width: min(72%, 240px); height: auto; aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto; transform: scale(1.18); filter: drop-shadow(0 16px 20px rgba(0,0,0,.5)); pointer-events: none; }
-  .cup-pick-name { display: block; margin-top: 12px; font-size: clamp(18px, 2.6vw, 25px); font-weight: 900; line-height: 1.3; letter-spacing: -.02em; word-break: keep-all; }
-  .cup-pick-meta { display: block; margin-top: 4px; font-size: 13px; font-weight: 800; color: var(--ink-muted); }
-  .cup-tag { position: absolute; top: 12px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 900; line-height: 1.5; }
-  .cup-tag-boss { inset-inline-end: 12px; background: #B8860B; color: #fff; }
-  .cup-tag-owned { inset-inline-start: 12px; top: 44px; background: rgba(59,130,246,.22); color: #BFD6FF; border: 1px solid rgba(59,130,246,.6); }
-  .cup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-  .cup-main-btn { font: inherit; font-size: 15px; font-weight: 900; min-height: 52px; padding: 12px 24px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #4C8DFF, #2563EB); color: #fff; cursor: pointer; box-shadow: 0 10px 26px rgba(37,99,235,.35); transition: transform .15s, filter .15s; }
-  .cup-main-btn:hover { filter: brightness(1.1); }
-  .cup-main-btn:active { transform: scale(.97); }
-  .cup-btn { font: inherit; font-size: 13px; font-weight: 800; min-height: 44px; padding: 9px 15px; border: 1px solid var(--cream-line); background: rgba(242,241,236,.06); color: var(--ink-dark); border-radius: 999px; cursor: pointer; align-self: center; }
-  .cup-btn:hover:not(:disabled) { border-color: #3B82F6; }
-  .cup-btn:disabled { opacity: .45; cursor: default; }
-  .cup-main-btn:focus-visible, .cup-btn:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
-  .cup-last { margin: 16px 0 0; font-size: 14px; font-weight: 800; line-height: 1.65; color: var(--ink-muted); }
-  .cup-last b { color: var(--ink-dark); }
-  .cup-champ { text-align: center; padding: 8px 0 2px; }
-  .cup-champ-kicker { margin: 0; font-size: 12.5px; font-weight: 900; letter-spacing: .16em; color: #E8C766; text-transform: uppercase; }
-  .cup-champ-stage { position: relative; width: min(66vw, 320px); margin: 16px auto 0; border: 2px solid rgba(184,134,11,.75); border-radius: 24px; background: radial-gradient(80% 70% at 50% 30%, rgba(232,199,102,.30), rgba(10,11,13,.10) 74%); padding: 18px 10px 6px; }
-  .cup-champ-stage img { width: 86%; height: auto; aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto; transform: scale(1.16); filter: drop-shadow(0 18px 22px rgba(0,0,0,.5)); animation: doll-float 3.6s ease-in-out infinite; }
-  .cup-champ-name { margin: 16px 0 0; font-size: clamp(28px, 4.4vw, 42px); font-weight: 900; line-height: 1.2; letter-spacing: -.02em; word-break: keep-all; }
-  .cup-champ-meta { margin: 6px 0 0; font-size: 14px; font-weight: 800; color: var(--ink-muted); }
-  .cup-path { margin: 18px auto 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; max-width: 720px; }
-  .cup-path li { padding: 7px 12px; border: 1px solid var(--cream-line); border-radius: 999px; font-size: 12.5px; font-weight: 800; color: var(--ink-muted); }
-  .cup-path li b { color: #E8C766; }
-  .cup-champ .cup-actions { justify-content: center; }
-  .cup-msg { margin: 12px 0 0; font-size: 13px; font-weight: 800; color: #7AA2FF; min-height: 1.2em; text-align: center; }
-  .cup-msg:empty { margin: 0; min-height: 0; }
-  .cup-note { margin: 14px 0 0; font-size: 12px; line-height: 1.65; color: var(--ink-muted); }
-  @media (max-width: 640px) {
-    .cup-box { padding: 18px 14px; }
-    .cup-vs { gap: 10px; }
-    .cup-vs-badge { width: 42px; height: 42px; font-size: 12.5px; }
-    .cup-pick { padding: 16px 8px 14px; }
-    .cup-pick img { width: 88%; }
-    .cup-main-btn { flex: 1 1 100%; }
-    .cup-tag-owned { top: 42px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cup-fill, .cup-pick, .cup-main-btn { transition: none; }
-    .cup-pick:hover, .cup-pick:active, .cup-main-btn:active { transform: none; }
-    .cup-champ-stage img { animation: none; }
-  }
-  @media (forced-colors: active) {
-    .cup-box, .cup-pick, .cup-champ-stage, .cup-path li, .cup-btn, .cup-tag-owned { border: 1px solid ButtonText; }
-    .cup-vs-badge { border: 2px solid ButtonText; }
-    .cup-fill { background: Highlight; }
-    .cup-main-btn { border: 1px solid ButtonText; }
-  }
-  @media print { .cup-actions { display: none !important; } .cup-box { break-inside: avoid; } .cup-champ-stage img { animation: none; } }
-
-  /* 50턴: 실루엣 퀴즈 — 그림자만 보고 인형 맞히기 */
-  .sil-box { margin-top: 26px; padding: 24px; border: 1px solid rgba(59,130,246,.5); border-radius: 20px; background: radial-gradient(90% 130% at 50% 0%, rgba(59,130,246,.22), rgba(59,130,246,.04) 60%), rgba(242,241,236,.04); }
-  .sil-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; }
-  .sil-q { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 900; letter-spacing: -.02em; line-height: 1.25; }
-  .sil-q:focus { outline: none; }
-  .sil-score { margin: 0; font-size: 13px; font-weight: 900; letter-spacing: .04em; color: #7AA2FF; font-variant-numeric: tabular-nums; }
-  .sil-dots { display: flex; gap: 6px; margin-top: 14px; }
-  .sil-dots i { width: 22px; height: 6px; border-radius: 3px; background: rgba(242,241,236,.14); }
-  .sil-dots i.on { background: linear-gradient(90deg, #3B82F6, #B8860B); }
-  .sil-stage { position: relative; width: min(72vw, 300px); margin: 22px auto 0; border: 1px solid var(--cream-line); border-radius: 24px; background: radial-gradient(80% 70% at 50% 30%, rgba(122,162,255,.30), rgba(10,11,13,.10) 74%); padding: 18px 10px 6px; text-align: center; }
-  .sil-stage img { width: 86%; height: auto; aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto; transform: scale(1.16); pointer-events: none; transition: filter .45s ease; }
-  .sil-stage.is-hidden img { filter: brightness(0) opacity(.82) drop-shadow(0 14px 18px rgba(0,0,0,.55)); }
-  .sil-stage.is-revealed img { filter: drop-shadow(0 16px 20px rgba(0,0,0,.5)); animation: doll-float 3.6s ease-in-out infinite; }
-  .sil-stage.is-revealed { border-color: rgba(184,134,11,.75); }
-  .sil-answer { margin: 14px 0 4px; font-size: clamp(20px, 3vw, 27px); font-weight: 900; letter-spacing: -.02em; word-break: keep-all; min-height: 1.3em; }
-  .sil-answer-meta { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--ink-muted); min-height: 1.2em; }
-  .sil-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 640px; margin: 20px auto 0; }
-  .sil-choice { font: inherit; font-size: 16px; font-weight: 900; min-height: 56px; padding: 12px 14px; border: 1px solid var(--cream-line); border-radius: 14px; background: rgba(242,241,236,.06); color: var(--ink-dark); cursor: pointer; word-break: keep-all; transition: transform .15s, border-color .15s, background .15s; }
-  .sil-choice:hover:not(:disabled) { border-color: #3B82F6; transform: translateY(-2px); }
-  .sil-choice:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
-  .sil-choice:disabled { cursor: default; opacity: .55; }
-  .sil-choice.is-correct { opacity: 1; border-color: rgba(53,196,141,.9); background: rgba(53,196,141,.18); }
-  .sil-choice.is-wrong { opacity: 1; border-color: rgba(229,72,77,.9); background: rgba(229,72,77,.16); }
-  .sil-choice.is-cut { opacity: .35; text-decoration: line-through; }
-  .sil-key { display: inline-block; min-width: 20px; margin-inline-end: 7px; padding: 1px 5px; border: 1px solid var(--cream-line); border-radius: 6px; font-size: 11px; font-weight: 900; color: var(--ink-muted); vertical-align: 2px; }
-  .sil-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; justify-content: center; }
-  .sil-msg { margin: 12px 0 0; font-size: 13.5px; font-weight: 800; color: #7AA2FF; min-height: 1.2em; text-align: center; }
-  .sil-msg:empty { margin: 0; min-height: 0; }
-  .sil-trophy { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 900; color: #E8C766; }
-  .sil-note { margin: 14px 0 0; font-size: 12px; line-height: 1.65; color: var(--ink-muted); }
-  .sil-idle { text-align: center; padding: 6px 0 2px; }
-  .sil-idle .sil-stage img { animation: doll-float 3.6s ease-in-out infinite; }
-  @media (max-width: 640px) {
-    .sil-box { padding: 18px 14px; }
-    .sil-choices { grid-template-columns: 1fr; }
-    .sil-choice { min-height: 52px; }
-    .sil-key { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sil-choice, .sil-stage img { transition: none; }
-    .sil-choice:hover:not(:disabled) { transform: none; }
-    .sil-stage.is-revealed img, .sil-idle .sil-stage img { animation: none; }
-  }
-  @media (forced-colors: active) {
-    .sil-box, .sil-stage, .sil-choice, .sil-key { border: 1px solid ButtonText; }
-    .sil-dots i { border: 1px solid ButtonText; }
-    .sil-dots i.on { background: Highlight; }
-    .sil-choice.is-correct { outline: 3px solid Highlight; }
-    .sil-choice.is-wrong { outline: 3px dashed ButtonText; }
-    .sil-choice.is-cut { outline: 1px dashed ButtonText; }
-  }
-  @media print { .sil-actions, .sil-choices { display: none !important; } .sil-box { break-inside: avoid; } }
 
   /* 51턴: 인형 짝 맞추기 — 카드 12장(6쌍) 뒤집어 같은 인형 찾기 */
   .mem-box { margin-top: 26px; padding: 24px; border: 1px solid rgba(59,130,246,.5); border-radius: 20px; background: radial-gradient(90% 130% at 50% 0%, rgba(59,130,246,.22), rgba(59,130,246,.04) 60%), rgba(242,241,236,.04); }
@@ -497,6 +376,16 @@
   .mem-level-btn:hover { border-color: #3B82F6; }
   .mem-level-btn[aria-pressed="true"] { background: #3B82F6; border-color: #3B82F6; color: #fff; }
   .mem-level-btn:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
+  .mem-main-btn { font: inherit; font-size: 15px; font-weight: 900; min-height: 52px; padding: 12px 24px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #4C8DFF, #2563EB); color: #fff; cursor: pointer; box-shadow: 0 10px 26px rgba(37,99,235,.35); transition: transform .15s, filter .15s; }
+  .mem-main-btn:hover { filter: brightness(1.1); }
+  .mem-main-btn:active { transform: scale(.97); }
+  .mem-btn { font: inherit; font-size: 13px; font-weight: 800; min-height: 44px; padding: 9px 15px; border: 1px solid var(--cream-line); background: rgba(242,241,236,.06); color: var(--ink-dark); border-radius: 999px; cursor: pointer; align-self: center; }
+  .mem-btn:hover:not(:disabled) { border-color: #3B82F6; }
+  .mem-btn:disabled { opacity: .45; cursor: default; }
+  .mem-main-btn:focus-visible, .mem-btn:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
+  @media (max-width: 640px) { .mem-main-btn { flex: 1 1 100%; } }
+  @media (prefers-reduced-motion: reduce) { .mem-main-btn { transition: none; } .mem-main-btn:active { transform: none; } }
+  @media (forced-colors: active) { .mem-btn, .mem-main-btn { border: 1px solid ButtonText; } }
   .mem-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; justify-content: center; }
   .mem-msg { margin: 12px 0 0; font-size: 13.5px; font-weight: 800; color: #7AA2FF; min-height: 1.2em; text-align: center; }
   .mem-msg:empty { margin: 0; min-height: 0; }
@@ -572,10 +461,6 @@
   html:lang(ja) .dex-team-name, html:lang(zh) .dex-team-name,
   html:lang(ja) .doll-name, html:lang(zh) .doll-name,
   html:lang(ja) .try-result, html:lang(zh) .try-result,
-  html:lang(ja) .cup-pick-name, html:lang(zh) .cup-pick-name,
-  html:lang(ja) .cup-champ-name, html:lang(zh) .cup-champ-name,
-  html:lang(ja) .sil-answer, html:lang(zh) .sil-answer,
-  html:lang(ja) .sil-choice, html:lang(zh) .sil-choice,
   html:lang(ja) .mem-front b, html:lang(zh) .mem-front b { word-break: normal; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "한 판 더! 인형뽑기", "alternateName": "One More Grab", "url": "https://onemoregrab.com/game/", "image": "https://onemoregrab.com/pv-site/assets/img/product-onemoregrab-16x9.webp", "description": "확률 조작 없는 100% 실시간 3D 물리 인형뽑기. 11개국 190스테이지, 66종 인형.", "gamePlatform": ["iOS", "Android"], "applicationCategory": "GameApplication", "operatingSystem": "iOS, Android", "inLanguage": ["ko", "en", "ja", "zh-TW", "es", "pt", "ar"], "author": {"@type": "Organization", "name": "NJ Studio", "url": "https://onemoregrab.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "sameAs": ["https://apps.apple.com/app/id6832755431", "https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame"]}</script></head>
@@ -659,25 +544,6 @@
     </div>
   </section>
 
-
-  <section class="game-sec" id="worldcup" hidden>
-    <div class="wrap">
-      <h2 id="cup-title">인형 월드컵</h2>
-      <p class="lead" id="cup-lead">66종 중 16종이 출전해요. 마음에 드는 쪽을 눌러 우승 인형을 골라 보세요.</p>
-      <div class="cup-box" id="cup-box"></div>
-      <dialog class="team-card-dlg" id="cup-card-dlg" aria-labelledby="cup-card-title"><div class="team-card-sheet"><h4 id="cup-card-title"></h4><img id="cup-card-img" alt="" width="1200" height="630"><div class="team-card-actions"><a id="cup-card-dl" download="njstudio-worldcup-champion.png"></a><button type="button" id="cup-card-share" hidden></button><button type="button" id="cup-card-close"></button></div><p class="dex-mine-msg" id="cup-card-msg" role="status" aria-live="polite"></p></div></dialog>
-      <p class="cup-note" id="cup-note">우승 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
-    </div>
-  </section>
-
-  <section class="game-sec alt" id="silhouette" hidden>
-    <div class="wrap">
-      <h2 id="sil-title">실루엣 퀴즈</h2>
-      <p class="lead" id="sil-lead">그림자만 보고 어떤 인형인지 맞혀 보세요. 보스 인형은 보스끼리만 선택지에 나와요.</p>
-      <div class="sil-box" id="sil-box"></div>
-      <p class="sil-note" id="sil-note">퀴즈 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
-    </div>
-  </section>
 
   <section class="game-sec" id="memory" hidden>
     <div class="wrap">
@@ -890,7 +756,7 @@
 
 
 
-<script src="/assets/topbar.js?v=33bf7af9" defer></script><script src="/assets/i18n.js?v=695bd0fb" defer></script>
+<script src="/assets/topbar.js?v=bfbb5766" defer></script><script src="/assets/i18n.js?v=695bd0fb" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -1536,7 +1402,7 @@
 <script>
   /* 44턴: 내 드림팀 5.
      - 상세 시트에서 인형을 골라 다섯 자리를 채운다. 순서는 고른 순서 그대로 유지.
-     - 추천 채우기: 월드컵 우승 → 찜 → 뽑은 인형 → 도감 순으로 빈자리만 채운다.
+     - 추천 채우기: 찜 → 뽑은 인형 → 도감 순으로 빈자리만 채운다.
      - 기록은 이 기기에만(omg-team-v1), 백업 코드에도 합쳐진다. */
   (function () {
     var box = document.getElementById('dex-team');
@@ -1655,17 +1521,12 @@
       list: function () { return team.slice(); },
       toggle: toggle
     };
-    function cupWins() {
-      try { var raw = JSON.parse(localStorage.getItem('omg-cup-v1') || 'null'); return (raw && raw.champs) || {}; } catch (e) { return {}; }
-    }
     document.getElementById('dex-team-auto').addEventListener('click', function () {
       clearArm = false;
       if (team.length >= MAX) { render(); msg(T().full); return; }
-      var wins = cupWins();
-      var champs = slugs.filter(function (id) { return wins[id] > 0; }).sort(function (a, b) { return wins[b] - wins[a]; });
       var wished = cards.filter(function (c) { return c.classList.contains('is-wished'); }).map(slugOf);
       var owned = cards.filter(function (c) { return c.classList.contains('is-owned'); }).map(slugOf);
-      var pool = champs.concat(wished, owned, slugs);
+      var pool = wished.concat(owned, slugs);
       pool.forEach(function (id) { if (team.length < MAX && team.indexOf(id) < 0) team.push(id); });
       save(); render(); msg(T().autoDone);
     });
@@ -1816,8 +1677,7 @@
 <script>
   /* 32턴: 인형 상세 시트.
      - 도감 카드(사진·이름)를 누르면 네이티브 dialog로 큰 렌더와 상태를 보여준다:
-       뽑았는지(21턴 보유와 동기화),
-       월드컵 우승 횟수(29턴 기록), 나라 도감 진행(24턴 여권과 같은 계산).
+       뽑았는지(21턴 보유와 동기화), 나라 도감 진행(24턴 여권과 같은 계산).
      - #doll-<슬러그> 딥링크와 공유(Web Share/클립보드)로 특정 인형을 바로 보낼 수 있고,
        이전/다음·방향키로 지금 보이는 목록 안에서 넘겨 본다. 새 기록은 만들지 않는다. */
   (function () {
@@ -1827,13 +1687,13 @@
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.dex-card'));
     if (cards.length !== 66) return;
     var STR = {
-      ko: { hint: '상세 보기', open: function (n) { return n + ' 상세 보기'; }, close: '닫기', prev: '← 이전 인형', next: '다음 인형 →', share: '이 인형 공유', copied: '공유 문구를 복사했어요.', got: '✓ 뽑았어요', notYet: '뽑았어요로 표시', chipGot: '✓ 내 도감에 있어요', chipMissing: '아직 못 뽑았어요', wish: '♥ 찜하기', wished: '♥ 찜했어요', chipWish: '♥ 찜한 인형', chipFulfilled: '♥✓ 찜을 이뤘어요', champ: function (n) { return '월드컵 우승 ' + n + '회'; }, prog: function (c, n) { return c + ' 도감 ' + n + '/6'; }, teamAdd:'☆ 드림팀에 넣기', teamIn:'★ 드림팀에 있어요', chipTeam:'★ 드림팀', teamFull:'드림팀 다섯 자리가 다 찼어요. 한 자리를 비우고 넣어 보세요.', shareText: function (no, n, c) { return '한 판 더! 인형뽑기 ' + no + ' ' + n + ' (' + c + ')'; } },
-      en: { hint: 'View details', open: function (n) { return 'View ' + n + ' details'; }, close: 'Close', prev: '← Previous doll', next: 'Next doll →', share: 'Share this doll', copied: 'Share text copied.', got: '✓ Got it', notYet: 'Mark as got', chipGot: '✓ In my collection', chipMissing: 'Not grabbed yet', wish: '♥ Wishlist', wished: '♥ Wishlisted', chipWish: '♥ On your wishlist', chipFulfilled: '♥✓ Wish fulfilled', champ: function (n) { return 'World Cup champion ×' + n; }, prog: function (c, n) { return c + ' dex ' + n + '/6'; }, teamAdd:'☆ Add to dream team', teamIn:'★ On your dream team', chipTeam:'★ Dream team', teamFull:'Your dream team is full. Free a slot first.', shareText: function (no, n, c) { return 'One More Grab ' + no + ' ' + n + ' (' + c + ')'; } },
-      ja: { hint: '詳細を見る', open: function (n) { return n + 'の詳細を見る'; }, close: '閉じる', prev: '← 前の人形', next: '次の人形 →', share: 'この人形をシェア', copied: 'シェア文をコピーしました。', got: '✓ 取れた！', notYet: '取れたことに印', chipGot: '✓ マイ図鑑にあります', chipMissing: 'まだ取れていません', wish: '♥ ほしいもの', wished: '♥ ほしいもの済み', chipWish: '♥ ほしいもの', chipFulfilled: '♥✓ 願いがかないました', champ: function (n) { return 'ワールドカップ優勝 ' + n + '回'; }, prog: function (c, n) { return c + ' 図鑑 ' + n + '/6'; }, teamAdd:'☆ ドリームチームに入れる', teamIn:'★ ドリームチーム入り', chipTeam:'★ ドリームチーム', teamFull:'ドリームチームは満員です。1枠空けてください。', shareText: function (no, n, c) { return 'もう一回！クレーンゲーム ' + no + ' ' + n + '（' + c + '）'; } },
-      'zh-tw': { hint: '查看詳情', open: function (n) { return '查看' + n + '詳情'; }, close: '關閉', prev: '← 上一隻娃娃', next: '下一隻娃娃 →', share: '分享這隻娃娃', copied: '已複製分享文字。', got: '✓ 抓到了', notYet: '標記為已抓到', chipGot: '✓ 已在我的圖鑑', chipMissing: '還沒抓到', wish: '♥ 收藏', wished: '♥ 已收藏', chipWish: '♥ 已收藏', chipFulfilled: '♥✓ 心願達成', champ: function (n) { return '世界盃冠軍 ' + n + ' 次'; }, prog: function (c, n) { return c + ' 圖鑑 ' + n + '/6'; }, teamAdd:'☆ 加入夢幻隊伍', teamIn:'★ 已在夢幻隊伍', chipTeam:'★ 夢幻隊伍', teamFull:'夢幻隊伍已滿，請先空出一格。', shareText: function (no, n, c) { return '再來一次！夾娃娃機 ' + no + ' ' + n + '（' + c + '）'; } },
-      es: { hint: 'Ver detalles', open: function (n) { return 'Ver detalles de ' + n; }, close: 'Cerrar', prev: '← Muñeco anterior', next: 'Muñeco siguiente →', share: 'Compartir este muñeco', copied: 'Texto para compartir copiado.', got: '✓ ¡Lo tengo!', notYet: 'Marcar como conseguido', chipGot: '✓ En mi colección', chipMissing: 'Aún no lo agarraste', wish: '♥ Favorito', wished: '♥ En favoritos', chipWish: '♥ En tus favoritos', chipFulfilled: '♥✓ Deseo cumplido', champ: function (n) { return 'Campeón de la Copa ×' + n; }, prog: function (c, n) { return 'Colección ' + c + ' ' + n + '/6'; }, teamAdd:'☆ Añadir al equipo soñado', teamIn:'★ En tu equipo soñado', chipTeam:'★ Equipo soñado', teamFull:'Tu equipo soñado está completo. Libera un puesto primero.', shareText: function (no, n, c) { return '¡Una más! ' + no + ' ' + n + ' (' + c + ')'; } },
-      pt: { hint: 'Ver detalhes', open: function (n) { return 'Ver detalhes de ' + n; }, close: 'Fechar', prev: '← Boneco anterior', next: 'Próximo boneco →', share: 'Compartilhar este boneco', copied: 'Texto de compartilhamento copiado.', got: '✓ Peguei!', notYet: 'Marcar como pego', chipGot: '✓ Na minha coleção', chipMissing: 'Você ainda não pegou', wish: '♥ Favoritar', wished: '♥ Favoritado', chipWish: '♥ Nos favoritos', chipFulfilled: '♥✓ Desejo realizado', champ: function (n) { return 'Campeão da Copa ×' + n; }, prog: function (c, n) { return 'Coleção ' + c + ' ' + n + '/6'; }, teamAdd:'☆ Adicionar ao time dos sonhos', teamIn:'★ No seu time dos sonhos', chipTeam:'★ Time dos sonhos', teamFull:'Seu time dos sonhos está cheio. Libere uma vaga primeiro.', shareText: function (no, n, c) { return 'Mais uma! ' + no + ' ' + n + ' (' + c + ')'; } },
-      ar: { hint: 'عرض التفاصيل', open: function (n) { return 'عرض تفاصيل ' + n; }, close: 'إغلاق', prev: 'الدمية السابقة →', next: '← الدمية التالية', share: 'شارك هذه الدمية', copied: 'تم نسخ نص المشاركة.', got: '✓ حصلت عليها', notYet: 'وضع علامة كمُحصّلة', chipGot: '✓ في مجموعتي', chipMissing: 'لم تحصل عليها بعد', wish: '♥ المفضلة', wished: '♥ في المفضلة', chipWish: '♥ في المفضلة', chipFulfilled: '♥✓ تحقّقت الأمنية', champ: function (n) { return 'بطل كأس العالم ×' + n; }, prog: function (c, n) { return 'مجموعة ' + c + ' ' + n + '/6'; }, teamAdd:'☆ أضف إلى فريق الأحلام', teamIn:'★ في فريق أحلامك', chipTeam:'★ فريق الأحلام', teamFull:'فريق الأحلام ممتلئ. حرّر مكانًا أولًا.', shareText: function (no, n, c) { return 'مرة أخرى! ' + no + ' ' + n + ' (' + c + ')'; } }
+      ko: { hint: '상세 보기', open: function (n) { return n + ' 상세 보기'; }, close: '닫기', prev: '← 이전 인형', next: '다음 인형 →', share: '이 인형 공유', copied: '공유 문구를 복사했어요.', got: '✓ 뽑았어요', notYet: '뽑았어요로 표시', chipGot: '✓ 내 도감에 있어요', chipMissing: '아직 못 뽑았어요', wish: '♥ 찜하기', wished: '♥ 찜했어요', chipWish: '♥ 찜한 인형', chipFulfilled: '♥✓ 찜을 이뤘어요', prog: function (c, n) { return c + ' 도감 ' + n + '/6'; }, teamAdd:'☆ 드림팀에 넣기', teamIn:'★ 드림팀에 있어요', chipTeam:'★ 드림팀', teamFull:'드림팀 다섯 자리가 다 찼어요. 한 자리를 비우고 넣어 보세요.', shareText: function (no, n, c) { return '한 판 더! 인형뽑기 ' + no + ' ' + n + ' (' + c + ')'; } },
+      en: { hint: 'View details', open: function (n) { return 'View ' + n + ' details'; }, close: 'Close', prev: '← Previous doll', next: 'Next doll →', share: 'Share this doll', copied: 'Share text copied.', got: '✓ Got it', notYet: 'Mark as got', chipGot: '✓ In my collection', chipMissing: 'Not grabbed yet', wish: '♥ Wishlist', wished: '♥ Wishlisted', chipWish: '♥ On your wishlist', chipFulfilled: '♥✓ Wish fulfilled', prog: function (c, n) { return c + ' dex ' + n + '/6'; }, teamAdd:'☆ Add to dream team', teamIn:'★ On your dream team', chipTeam:'★ Dream team', teamFull:'Your dream team is full. Free a slot first.', shareText: function (no, n, c) { return 'One More Grab ' + no + ' ' + n + ' (' + c + ')'; } },
+      ja: { hint: '詳細を見る', open: function (n) { return n + 'の詳細を見る'; }, close: '閉じる', prev: '← 前の人形', next: '次の人形 →', share: 'この人形をシェア', copied: 'シェア文をコピーしました。', got: '✓ 取れた！', notYet: '取れたことに印', chipGot: '✓ マイ図鑑にあります', chipMissing: 'まだ取れていません', wish: '♥ ほしいもの', wished: '♥ ほしいもの済み', chipWish: '♥ ほしいもの', chipFulfilled: '♥✓ 願いがかないました', prog: function (c, n) { return c + ' 図鑑 ' + n + '/6'; }, teamAdd:'☆ ドリームチームに入れる', teamIn:'★ ドリームチーム入り', chipTeam:'★ ドリームチーム', teamFull:'ドリームチームは満員です。1枠空けてください。', shareText: function (no, n, c) { return 'もう一回！クレーンゲーム ' + no + ' ' + n + '（' + c + '）'; } },
+      'zh-tw': { hint: '查看詳情', open: function (n) { return '查看' + n + '詳情'; }, close: '關閉', prev: '← 上一隻娃娃', next: '下一隻娃娃 →', share: '分享這隻娃娃', copied: '已複製分享文字。', got: '✓ 抓到了', notYet: '標記為已抓到', chipGot: '✓ 已在我的圖鑑', chipMissing: '還沒抓到', wish: '♥ 收藏', wished: '♥ 已收藏', chipWish: '♥ 已收藏', chipFulfilled: '♥✓ 心願達成', prog: function (c, n) { return c + ' 圖鑑 ' + n + '/6'; }, teamAdd:'☆ 加入夢幻隊伍', teamIn:'★ 已在夢幻隊伍', chipTeam:'★ 夢幻隊伍', teamFull:'夢幻隊伍已滿，請先空出一格。', shareText: function (no, n, c) { return '再來一次！夾娃娃機 ' + no + ' ' + n + '（' + c + '）'; } },
+      es: { hint: 'Ver detalles', open: function (n) { return 'Ver detalles de ' + n; }, close: 'Cerrar', prev: '← Muñeco anterior', next: 'Muñeco siguiente →', share: 'Compartir este muñeco', copied: 'Texto para compartir copiado.', got: '✓ ¡Lo tengo!', notYet: 'Marcar como conseguido', chipGot: '✓ En mi colección', chipMissing: 'Aún no lo agarraste', wish: '♥ Favorito', wished: '♥ En favoritos', chipWish: '♥ En tus favoritos', chipFulfilled: '♥✓ Deseo cumplido', prog: function (c, n) { return 'Colección ' + c + ' ' + n + '/6'; }, teamAdd:'☆ Añadir al equipo soñado', teamIn:'★ En tu equipo soñado', chipTeam:'★ Equipo soñado', teamFull:'Tu equipo soñado está completo. Libera un puesto primero.', shareText: function (no, n, c) { return '¡Una más! ' + no + ' ' + n + ' (' + c + ')'; } },
+      pt: { hint: 'Ver detalhes', open: function (n) { return 'Ver detalhes de ' + n; }, close: 'Fechar', prev: '← Boneco anterior', next: 'Próximo boneco →', share: 'Compartilhar este boneco', copied: 'Texto de compartilhamento copiado.', got: '✓ Peguei!', notYet: 'Marcar como pego', chipGot: '✓ Na minha coleção', chipMissing: 'Você ainda não pegou', wish: '♥ Favoritar', wished: '♥ Favoritado', chipWish: '♥ Nos favoritos', chipFulfilled: '♥✓ Desejo realizado', prog: function (c, n) { return 'Coleção ' + c + ' ' + n + '/6'; }, teamAdd:'☆ Adicionar ao time dos sonhos', teamIn:'★ No seu time dos sonhos', chipTeam:'★ Time dos sonhos', teamFull:'Seu time dos sonhos está cheio. Libere uma vaga primeiro.', shareText: function (no, n, c) { return 'Mais uma! ' + no + ' ' + n + ' (' + c + ')'; } },
+      ar: { hint: 'عرض التفاصيل', open: function (n) { return 'عرض تفاصيل ' + n; }, close: 'إغلاق', prev: 'الدمية السابقة →', next: '← الدمية التالية', share: 'شارك هذه الدمية', copied: 'تم نسخ نص المشاركة.', got: '✓ حصلت عليها', notYet: 'وضع علامة كمُحصّلة', chipGot: '✓ في مجموعتي', chipMissing: 'لم تحصل عليها بعد', wish: '♥ المفضلة', wished: '♥ في المفضلة', chipWish: '♥ في المفضلة', chipFulfilled: '♥✓ تحقّقت الأمنية', prog: function (c, n) { return 'مجموعة ' + c + ' ' + n + '/6'; }, teamAdd:'☆ أضف إلى فريق الأحلام', teamIn:'★ في فريق أحلامك', chipTeam:'★ فريق الأحلام', teamFull:'فريق الأحلام ممتلئ. حرّر مكانًا أولًا.', shareText: function (no, n, c) { return 'مرة أخرى! ' + no + ' ' + n + ' (' + c + ')'; } }
     };
     function langKey() {
       var l = (document.documentElement.lang || 'ko').toLowerCase();
@@ -1848,14 +1708,6 @@
       return m ? m[1] : null;
     }
     function nameOf(card) { var n = card.querySelector('.dex-name'); return n ? n.textContent : ''; }
-    function cupWins(slug) {
-      try {
-        var raw = JSON.parse(localStorage.getItem('omg-cup-v1') || 'null');
-        var v = raw && raw.champs ? raw.champs[slug] : 0;
-        return (typeof v === 'number' && v > 0) ? Math.min(Math.floor(v), 100000) : 0;
-      } catch (e) { return 0; }
-    }
-
     var dlg = document.createElement('dialog');
     dlg.className = 'doll-dlg';
     dlg.setAttribute('aria-labelledby', 'doll-dlg-name');
@@ -1867,7 +1719,6 @@
       '<h3 class="doll-name" id="doll-dlg-name"></h3>' +
       '<p class="doll-meta" id="doll-meta"></p>' +
       '<div class="doll-chips"><span class="doll-chip" id="doll-chip-owned"></span>' +
-      '<span class="doll-chip is-gold" id="doll-chip-champ" hidden></span>' +
       '<span class="doll-chip is-pink" id="doll-chip-wish" hidden></span>' +
       '<span class="doll-chip is-team" id="doll-chip-team" hidden></span>' +
       '<span class="doll-chip" id="doll-chip-prog"></span></div>' +
@@ -1882,7 +1733,7 @@
       '</div>';
     document.body.appendChild(dlg);
     var el = {};
-    ['close', 'img', 'boss', 'no', 'meta', 'chip-owned', 'chip-champ', 'chip-wish', 'chip-team', 'chip-prog', 'toggle', 'wish', 'team', 'share', 'prev', 'next', 'pos', 'msg'].forEach(function (k) {
+    ['close', 'img', 'boss', 'no', 'meta', 'chip-owned', 'chip-wish', 'chip-team', 'chip-prog', 'toggle', 'wish', 'team', 'share', 'prev', 'next', 'pos', 'msg'].forEach(function (k) {
       el[k] = dlg.querySelector('#doll-' + k);
     });
     var nameEl = dlg.querySelector('#doll-dlg-name');
@@ -1907,9 +1758,6 @@
       el.meta.textContent = meta ? meta.textContent.trim() : '';
       el['chip-owned'].textContent = owned ? t.chipGot : t.chipMissing;
       el['chip-owned'].classList.toggle('is-on', owned);
-      var wins = slug ? cupWins(slug) : 0;
-      el['chip-champ'].hidden = wins === 0;
-      el['chip-champ'].textContent = t.champ(wins);
       var ctry = card.getAttribute('data-country');
       var inCountry = cards.filter(function (c) { return c.getAttribute('data-country') === ctry; });
       var gotN = inCountry.filter(function (c) { return c.classList.contains('is-owned'); }).length;
@@ -2102,569 +1950,6 @@
   })();
 </script>
 <script>
-  /* 29턴: 인형 월드컵.
-     - 66종 중 16종을 무작위 대진으로 뽑아 16강→결승까지
-       마음에 드는 쪽을 눌러 우승을 정한다. 이름·나라·보스·보유 표기는
-       도감 카드에서 읽어 언어 전환을 그대로 따라간다.
-     - 우승 기록(횟수·마지막 우승)은 이 기기에만 저장(omg-cup-v1)하고,
-       저장값은 실제 인형 슬러그만 통과시킨다. */
-  (function () {
-    'use strict';
-    var sec = document.getElementById('worldcup');
-    var box = document.getElementById('cup-box');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.dex-card'));
-    if (!sec || !box || cards.length !== 66) return;
-    var STR = {
-      ko: { title: '인형 월드컵', lead: '66종 중 16종이 출전해요. 마음에 드는 쪽을 눌러 우승 인형을 골라 보세요.', start: '16강 시작하기', again: '새 대진으로 다시 하기', restart: '처음부터 다시', undo: '한 경기 되돌리기', share: '우승 인형 공유', copied: '공유 문구를 복사했어요.', view: '도감에서 보기', champ: '우승', rounds: { 16: '16강', 8: '8강', 4: '4강', 2: '결승' }, match: function (x, y) { return x + ' / ' + y + ' 경기'; }, pick: function (name) { return name + ' 선택'; }, pathBeat: function (round, name) { return round + '에서 ' + name + ' 격파'; }, last: function (name, n) { return '지난 우승: <b>' + name + '</b> · 지금까지 ' + n + '번 우승을 정했어요.'; }, first: '아직 우승 인형이 없어요. 첫 우승을 정해 보세요.', owned: '뽑은 인형', note: '우승 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', shareText: function (name) { return '인형 월드컵 우승: ' + name + ' — 한 판 더! 인형뽑기'; }, progress: '월드컵 진행' },
-      en: { title: 'Doll World Cup', lead: 'Sixteen of the 66 dolls enter. Tap the one you like more and crown a champion.', start: 'Start the round of 16', again: 'Play again with a new bracket', restart: 'Restart', undo: 'Undo last match', share: 'Share the champion', copied: 'Share text copied.', view: 'See it in the dex', champ: 'Champion', rounds: { 16: 'Round of 16', 8: 'Quarterfinal', 4: 'Semifinal', 2: 'Final' }, match: function (x, y) { return 'Match ' + x + ' of ' + y; }, pick: function (name) { return 'Pick ' + name; }, pathBeat: function (round, name) { return 'Beat ' + name + ' in the ' + round; }, last: function (name, n) { return 'Last champion: <b>' + name + '</b> · ' + n + (n === 1 ? ' cup' : ' cups') + ' decided so far.'; }, first: 'No champion yet. Crown your first one.', owned: 'In my collection', note: 'Your champions stay on this device only and are not linked to your game account.', shareText: function (name) { return 'Doll World Cup champion: ' + name + ' — One More Grab'; }, progress: 'World Cup progress' },
-      ja: { title: '人形ワールドカップ', lead: '66種のうち16種が出場します。好きな方を押して優勝人形を決めましょう。', start: 'ベスト16を始める', again: '新しい組み合わせでもう一度', restart: '最初からやり直す', undo: '1試合戻る', share: '優勝人形をシェア', copied: 'シェア文をコピーしました。', view: '図鑑で見る', champ: '優勝', rounds: { 16: 'ベスト16', 8: '準々決勝', 4: '準決勝', 2: '決勝' }, match: function (x, y) { return x + ' / ' + y + ' 試合目'; }, pick: function (name) { return name + 'を選ぶ'; }, pathBeat: function (round, name) { return round + 'で' + name + 'に勝利'; }, last: function (name, n) { return '前回の優勝: <b>' + name + '</b> · これまで' + n + '回優勝を決めました。'; }, first: 'まだ優勝人形がいません。最初の優勝を決めましょう。', owned: '取れた人形', note: '優勝記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', shareText: function (name) { return '人形ワールドカップ優勝: ' + name + ' — もう一回！クレーンゲーム'; }, progress: 'ワールドカップ進行' },
-      'zh-tw': { title: '娃娃世界盃', lead: '66 種娃娃中派出 16 種。點選你更喜歡的一邊，選出冠軍娃娃。', start: '開始 16 強賽', again: '換新對戰組合再玩一次', restart: '重新開始', undo: '退回上一場', share: '分享冠軍娃娃', copied: '已複製分享文字。', view: '在圖鑑中查看', champ: '冠軍', rounds: { 16: '16 強', 8: '8 強', 4: '4 強', 2: '決賽' }, match: function (x, y) { return '第 ' + x + ' / ' + y + ' 場'; }, pick: function (name) { return '選擇' + name; }, pathBeat: function (round, name) { return round + '擊敗' + name; }, last: function (name, n) { return '上一屆冠軍：<b>' + name + '</b> · 至今已選出 ' + n + ' 次冠軍。'; }, first: '還沒有冠軍娃娃，來選出第一隻吧。', owned: '已抓到的娃娃', note: '冠軍紀錄只保存在這台裝置上，不會與遊戲帳號連動。', shareText: function (name) { return '娃娃世界盃冠軍：' + name + ' — 再來一次！夾娃娃機'; }, progress: '世界盃進度' },
-      es: { title: 'Copa Mundial de Muñecos', lead: 'Compiten 16 de los 66 muñecos. Toca el que más te guste y corona a un campeón.', start: 'Empezar los octavos', again: 'Jugar otra vez con otro cuadro', restart: 'Reiniciar', undo: 'Deshacer el último duelo', share: 'Compartir el campeón', copied: 'Texto para compartir copiado.', view: 'Verlo en la colección', champ: 'Campeón', rounds: { 16: 'Octavos de final', 8: 'Cuartos de final', 4: 'Semifinal', 2: 'Final' }, match: function (x, y) { return 'Duelo ' + x + ' de ' + y; }, pick: function (name) { return 'Elegir ' + name; }, pathBeat: function (round, name) { return 'Venció a ' + name + ' en ' + round; }, last: function (name, n) { return 'Último campeón: <b>' + name + '</b> · ' + n + (n === 1 ? ' copa decidida' : ' copas decididas') + ' hasta ahora.'; }, first: 'Aún no hay campeón. Corona al primero.', owned: 'Ya lo tengo', note: 'Tus campeones se guardan solo en este dispositivo y no se vinculan con tu cuenta del juego.', shareText: function (name) { return 'Campeón de la Copa Mundial de Muñecos: ' + name + ' — ¡Una más!'; }, progress: 'Progreso de la copa' },
-      pt: { title: 'Copa do Mundo de Bonecos', lead: 'Dezesseis dos 66 bonecos entram em campo. Toque no que você gosta mais e coroe um campeão.', start: 'Começar as oitavas', again: 'Jogar de novo com outra chave', restart: 'Recomeçar', undo: 'Desfazer o último duelo', share: 'Compartilhar o campeão', copied: 'Texto de compartilhamento copiado.', view: 'Ver na coleção', champ: 'Campeão', rounds: { 16: 'Oitavas de final', 8: 'Quartas de final', 4: 'Semifinal', 2: 'Final' }, match: function (x, y) { return 'Duelo ' + x + ' de ' + y; }, pick: function (name) { return 'Escolher ' + name; }, pathBeat: function (round, name) { return 'Venceu ' + name + ' em ' + round; }, last: function (name, n) { return 'Último campeão: <b>' + name + '</b> · ' + n + (n === 1 ? ' copa decidida' : ' copas decididas') + ' até agora.'; }, first: 'Ainda não há campeão. Coroe o primeiro.', owned: 'Já peguei', note: 'Seus campeões ficam só neste aparelho e não se conectam à sua conta do jogo.', shareText: function (name) { return 'Campeão da Copa do Mundo de Bonecos: ' + name + ' — Mais uma!'; }, progress: 'Progresso da copa' },
-      ar: { title: 'كأس العالم للدمى', lead: 'تتنافس 16 دمية من أصل 66. اضغط على التي تعجبك أكثر وتوّج بطلة.', start: 'ابدأ دور الـ16', again: 'العب مجددًا بجدول جديد', restart: 'إعادة البدء', undo: 'تراجع عن آخر مباراة', share: 'شارك البطلة', copied: 'تم نسخ نص المشاركة.', view: 'شاهدها في المجموعة', champ: 'البطلة', rounds: { 16: 'دور الـ16', 8: 'ربع النهائي', 4: 'نصف النهائي', 2: 'النهائي' }, match: function (x, y) { return 'المباراة ' + x + ' من ' + y; }, pick: function (name) { return 'اختر ' + name; }, pathBeat: function (round, name) { return 'هزمت ' + name + ' في ' + round; }, last: function (name, n) { return 'آخر بطلة: <b>' + name + '</b> · حسمت ' + n + ' كؤوس حتى الآن.'; }, first: 'لا توجد بطلة بعد. توّج أول بطلة.', owned: 'في مجموعتي', note: 'تُحفظ بطلاتك على هذا الجهاز فقط ولا ترتبط بحساب اللعبة.', shareText: function (name) { return 'بطلة كأس العالم للدمى: ' + name + ' — مرة أخرى!'; }, progress: 'تقدم الكأس' }
-    };
-    function langKey() {
-      var l = (document.documentElement.lang || 'ko').toLowerCase();
-      if (l === 'zh-hant' || l.indexOf('zh') === 0) return 'zh-tw';
-      return STR[l] ? l : 'ko';
-    }
-    function T() { return STR[langKey()]; }
-    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-    function slugOf(card) {
-      var img = card.querySelector('img');
-      var m = img ? /\/([^\/]+)\.webp/.exec(img.getAttribute('src') || '') : null;
-      return m ? m[1] : '';
-    }
-    var slugs = cards.map(slugOf);
-    var slugSet = {}; slugs.forEach(function (s) { if (s) slugSet[s] = true; });
-    function nameOf(i) { var n = cards[i].querySelector('.dex-name'); return n ? n.textContent : ''; }
-    function metaOf(i) {
-      var no = cards[i].querySelector('.dex-no'), meta = cards[i].querySelector('.dex-meta');
-      return (no ? no.textContent + ' · ' : '') + (meta ? meta.textContent.trim() : '');
-    }
-    var KEY = 'omg-cup-v1';
-    var record = { plays: 0, last: '', champs: {} };
-    try {
-      var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (raw && typeof raw === 'object') {
-        if (typeof raw.plays === 'number' && raw.plays > 0) record.plays = Math.min(Math.floor(raw.plays), 100000);
-        if (typeof raw.last === 'string' && slugSet[raw.last]) record.last = raw.last;
-        if (raw.champs && typeof raw.champs === 'object') {
-          Object.keys(raw.champs).forEach(function (k) {
-            var v = raw.champs[k];
-            if (slugSet[k] && typeof v === 'number' && v > 0) record.champs[k] = Math.min(Math.floor(v), 100000);
-          });
-        }
-      }
-    } catch (e) {}
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(record)); } catch (e) {} }
-
-    var mode = 'idle'; /* idle | match | champ */
-    var entrants = [], winners = [], matchIdx = 0, path = [], history = [], champion = -1;
-    function shuffle(a) {
-      for (var i = a.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var t = a[i]; a[i] = a[j]; a[j] = t;
-      }
-      return a;
-    }
-    function start() {
-      var pool = [];
-      for (var i = 0; i < 66; i++) pool.push(i);
-      entrants = shuffle(shuffle(pool).slice(0, 16));
-      winners = []; matchIdx = 0; path = []; history = []; champion = -1;
-      mode = 'match';
-      render(true);
-    }
-    function pick(side) {
-      if (mode !== 'match') return;
-      var a = entrants[matchIdx * 2], b = entrants[matchIdx * 2 + 1];
-      var win = side === 0 ? a : b, lose = side === 0 ? b : a;
-      history.push({ entrants: entrants.slice(), winners: winners.slice(), matchIdx: matchIdx, path: path.slice() });
-      path.push({ round: entrants.length, win: win, lose: lose });
-      winners.push(win);
-      matchIdx++;
-      if (matchIdx * 2 >= entrants.length) {
-        if (winners.length === 1) {
-          champion = winners[0];
-          mode = 'champ';
-          record.plays++;
-          record.last = slugs[champion];
-          record.champs[slugs[champion]] = (record.champs[slugs[champion]] || 0) + 1;
-          save();
-        } else {
-          entrants = winners; winners = []; matchIdx = 0;
-        }
-      }
-      render(false, side);
-    }
-    function undo() {
-      if (mode !== 'match' || !history.length) return;
-      var h = history.pop();
-      entrants = h.entrants; winners = h.winners; matchIdx = h.matchIdx; path = h.path;
-      render(false);
-    }
-    function tags(i) {
-      var t = T(), out = '';
-      var badge = cards[i].querySelector('.dex-badge');
-      if (badge) out += '<span class="cup-tag cup-tag-boss">' + esc(badge.textContent) + '</span>';
-      if (cards[i].classList.contains('is-owned')) out += '<span class="cup-tag cup-tag-owned">' + esc(t.owned) + '</span>';
-      return out;
-    }
-    function pickCard(i, side) {
-      var img = cards[i].querySelector('img');
-      return '<button class="cup-pick" type="button" data-cup-pick="' + side + '" data-slug="' + esc(slugs[i]) + '" aria-label="' + esc(T().pick(nameOf(i))) + '">' +
-        tags(i) +
-        '<img src="' + esc(img ? img.getAttribute('src') : '') + '" alt="" width="448" height="448" decoding="async">' +
-        '<span class="cup-pick-name">' + esc(nameOf(i)) + '</span>' +
-        '<span class="cup-pick-meta">' + esc(metaOf(i)) + '</span></button>';
-    }
-    function render(focusHead, focusSide) {
-      var t = T();
-      document.getElementById('cup-title').textContent = t.title;
-      document.getElementById('cup-lead').textContent = t.lead;
-      document.getElementById('cup-note').textContent = t.note;
-      var html = '';
-      if (mode === 'idle') {
-        html = '<p class="cup-round" tabindex="-1" id="cup-head">' + esc(t.rounds[16]) + ' · 16</p>' +
-          '<div class="cup-actions"><button class="cup-main-btn" type="button" id="cup-start">' + esc(t.start) + '</button></div>' +
-          '<p class="cup-last">' + (record.last && slugs.indexOf(record.last) >= 0
-            ? t.last(esc(nameOf(slugs.indexOf(record.last))), record.plays)
-            : esc(t.first)) + '</p>' +
-          (record.last && slugs.indexOf(record.last) >= 0
-            ? '<div class="cup-actions"><button class="cup-btn" type="button" id="cup-card-last">' + esc(CT().card) + '</button></div>' : '');
-      } else if (mode === 'match') {
-        var total = entrants.length / 2;
-        html = '<div class="cup-head"><p class="cup-round" tabindex="-1" id="cup-head">' + esc(t.rounds[entrants.length]) + '</p>' +
-          '<p class="cup-match" role="status" aria-live="polite">' + esc(t.match(matchIdx + 1, total)) + '</p></div>' +
-          '<div class="cup-track"><span class="cup-fill" role="progressbar" aria-label="' + esc(t.progress) + '" aria-valuemin="0" aria-valuemax="15" aria-valuenow="' + path.length + '" style="width:' + (path.length / 15 * 100) + '%"></span></div>' +
-          '<div class="cup-vs">' + pickCard(entrants[matchIdx * 2], 0) +
-          '<span class="cup-vs-badge" aria-hidden="true">VS</span>' +
-          pickCard(entrants[matchIdx * 2 + 1], 1) + '</div>' +
-          '<div class="cup-actions"><button class="cup-btn" type="button" id="cup-undo"' + (history.length ? '' : ' disabled') + '>' + esc(t.undo) + '</button>' +
-          '<button class="cup-btn" type="button" id="cup-restart">' + esc(t.restart) + '</button></div>';
-      } else {
-        var img = cards[champion].querySelector('img');
-        var pathHtml = path.filter(function (p) { return p.win === champion; }).map(function (p) {
-          return '<li><b>' + esc(t.rounds[p.round]) + '</b> · ' + esc(nameOf(p.lose)) + '</li>';
-        }).join('');
-        html = '<div class="cup-champ"><p class="cup-champ-kicker">' + esc(t.champ) + '</p>' +
-          '<div class="cup-champ-stage">' + tags(champion) +
-          '<img src="' + esc(img ? img.getAttribute('src') : '') + '" alt="' + esc(nameOf(champion)) + '" width="448" height="448" decoding="async"></div>' +
-          '<p class="cup-champ-name" tabindex="-1" id="cup-head">' + esc(nameOf(champion)) + '</p>' +
-          '<p class="cup-champ-meta">' + esc(metaOf(champion)) + '</p>' +
-          '<ul class="cup-path">' + pathHtml + '</ul>' +
-          '<div class="cup-actions"><button class="cup-main-btn" type="button" id="cup-again">' + esc(t.again) + '</button>' +
-          '<button class="cup-btn" type="button" id="cup-share">' + esc(t.share) + '</button>' +
-          '<button class="cup-btn" type="button" id="cup-card">' + esc(CT().card) + '</button>' +
-          '<button class="cup-btn" type="button" id="cup-view">' + esc(t.view) + '</button></div>' +
-          '<p class="cup-msg" id="cup-msg" role="status" aria-live="polite"></p></div>';
-      }
-      box.innerHTML = html;
-      var startBtn = document.getElementById('cup-start');
-      if (startBtn) startBtn.addEventListener('click', start);
-      var againBtn = document.getElementById('cup-again');
-      if (againBtn) againBtn.addEventListener('click', start);
-      var restartBtn = document.getElementById('cup-restart');
-      if (restartBtn) restartBtn.addEventListener('click', start);
-      var undoBtn = document.getElementById('cup-undo');
-      if (undoBtn) undoBtn.addEventListener('click', undo);
-      Array.prototype.forEach.call(box.querySelectorAll('[data-cup-pick]'), function (btn) {
-        btn.addEventListener('click', function () { pick(+btn.getAttribute('data-cup-pick')); });
-      });
-      var shareBtn = document.getElementById('cup-share');
-      if (shareBtn) shareBtn.addEventListener('click', function () {
-        var text = T().shareText(nameOf(champion));
-        var url = 'https://onemoregrab.com/game/#worldcup';
-        var msgEl = document.getElementById('cup-msg');
-        if (navigator.share) {
-          navigator.share({ title: T().title, text: text, url: url }).catch(function () {});
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text + ' ' + url).then(
-            function () { if (msgEl) msgEl.textContent = T().copied; },
-            function () { if (msgEl) msgEl.textContent = text; });
-        } else if (msgEl) msgEl.textContent = text + ' ' + url;
-      });
-      var cardBtn = document.getElementById('cup-card');
-      if (cardBtn) cardBtn.addEventListener('click', function () { makeCupCard(champion, path.filter(function (p) { return p.win === champion; }), cardBtn); });
-      var lastCardBtn = document.getElementById('cup-card-last');
-      if (lastCardBtn) lastCardBtn.addEventListener('click', function () { makeCupCard(slugs.indexOf(record.last), [], lastCardBtn); });
-      var viewBtn = document.getElementById('cup-view');
-      if (viewBtn) viewBtn.addEventListener('click', function () {
-        var card = cards[champion];
-        var all = document.querySelector('[data-dex-country="all"]');
-        if (all && all.getAttribute('aria-pressed') !== 'true') all.click();
-        var bossBtn = document.querySelector('[data-dex-boss]');
-        if (bossBtn && bossBtn.getAttribute('aria-pressed') === 'true') bossBtn.click();
-        ['dex-owned-only', 'dex-missing-only'].forEach(function (id) {
-          var b = document.getElementById(id);
-          if (b && b.getAttribute('aria-pressed') === 'true') b.click();
-        });
-        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        card.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
-        card.classList.add('try-highlight');
-        setTimeout(function () { card.classList.remove('try-highlight'); }, 2600);
-        var got = card.querySelector('.dex-got');
-        if (got) setTimeout(function () { got.focus({ preventScroll: true }); }, reduced ? 0 : 450);
-      });
-      if (focusHead) {
-        var head = document.getElementById('cup-head');
-        if (head) head.focus({ preventScroll: true });
-      } else if (typeof focusSide === 'number' && mode === 'match') {
-        var next = box.querySelector('[data-cup-pick="' + focusSide + '"]');
-        if (next) next.focus({ preventScroll: true });
-      } else if (mode === 'champ') {
-        var chead = document.getElementById('cup-head');
-        if (chead) chead.focus({ preventScroll: true });
-      }
-    }
-
-    /* 49턴: 우승 카드 이미지 — 챔피언 실렌더+격파 경로를 1200x630 PNG로 공유/저장.
-       우승 3번이면 우승 심판 트로피 동선도 우승 화면에 노출한다. */
-    var CARD_STR = {
-      ko: { card:'우승 카드 이미지', title:'인형 월드컵 우승 카드', dl:'PNG 내려받기', share:'이미지 공유', close:'닫기', alt:function(n){return '월드컵 우승 인형 '+n+' 카드 이미지';}, fail:'카드 이미지를 만들지 못했어요. 다시 눌러 보세요.', shareFail:'이미지 공유가 안 됐어요. 내려받기로 저장해 보세요.', trophy:'⚖️ 우승 심판 트로피 획득!', shelf:'트로피 선반 보기 →', stats:function(p,w){return '지금까지 우승 '+p+'번 결정 · 이 인형 우승 '+w+'번';} },
-      en: { card:'Champion card image', title:'Doll World Cup champion card', dl:'Download PNG', share:'Share image', close:'Close', alt:function(n){return 'Card image of World Cup champion '+n;}, fail:'Could not make the card image. Try again.', shareFail:'Image sharing failed. Try downloading instead.', trophy:'⚖️ Champion judge trophy earned!', shelf:'See the trophy shelf →', stats:function(p,w){return p+(p===1?' cup':' cups')+' decided · this doll won '+w+(w===1?' time':' times');} },
-      ja: { card:'優勝カード画像', title:'人形ワールドカップ優勝カード', dl:'PNGをダウンロード', share:'画像をシェア', close:'閉じる', alt:function(n){return 'ワールドカップ優勝人形'+n+'のカード画像';}, fail:'カード画像を作れませんでした。もう一度押してみてください。', shareFail:'画像のシェアに失敗しました。ダウンロードで保存してみてください。', trophy:'⚖️ 優勝審判トロフィー獲得！', shelf:'トロフィー棚を見る →', stats:function(p,w){return 'これまで優勝'+p+'回決定 · この人形の優勝'+w+'回';} },
-      'zh-tw': { card:'冠軍卡片圖片', title:'娃娃世界盃冠軍卡片', dl:'下載 PNG', share:'分享圖片', close:'關閉', alt:function(n){return '世界盃冠軍娃娃'+n+'的卡片圖片';}, fail:'無法製作卡片圖片，請再試一次。', shareFail:'圖片分享失敗，請改用下載保存。', trophy:'⚖️ 已獲得冠軍裁判獎盃！', shelf:'查看獎盃架 →', stats:function(p,w){return '至今選出 '+p+' 次冠軍 · 這隻娃娃奪冠 '+w+' 次';} },
-      es: { card:'Imagen del campeón', title:'Tarjeta del campeón de la Copa', dl:'Descargar PNG', share:'Compartir imagen', close:'Cerrar', alt:function(n){return 'Imagen del campeón de la Copa '+n;}, fail:'No se pudo crear la imagen. Inténtalo otra vez.', shareFail:'No se pudo compartir la imagen. Prueba a descargarla.', trophy:'⚖️ ¡Trofeo de juez de campeones ganado!', shelf:'Ver el estante de trofeos →', stats:function(p,w){return p+(p===1?' copa decidida':' copas decididas')+' · este muñeco ganó '+w+(w===1?' vez':' veces');} },
-      pt: { card:'Imagem do campeão', title:'Cartão do campeão da Copa', dl:'Baixar PNG', share:'Compartilhar imagem', close:'Fechar', alt:function(n){return 'Imagem do campeão da Copa '+n;}, fail:'Não foi possível criar a imagem. Tente de novo.', shareFail:'Não foi possível compartilhar a imagem. Tente baixar.', trophy:'⚖️ Troféu de juiz de campeões ganho!', shelf:'Ver a prateleira de troféus →', stats:function(p,w){return p+(p===1?' copa decidida':' copas decididas')+' · este boneco venceu '+w+(w===1?' vez':' vezes');} },
-      ar: { card:'صورة بطاقة البطلة', title:'بطاقة بطلة كأس العالم للدمى', dl:'تنزيل PNG', share:'شارك الصورة', close:'إغلاق', alt:function(n){return 'صورة بطاقة بطلة كأس العالم '+n;}, fail:'تعذّر إنشاء صورة البطاقة. حاول مرة أخرى.', shareFail:'تعذّرت مشاركة الصورة. جرّب التنزيل بدلًا من ذلك.', trophy:'⚖️ حصلت على كأس حكم البطلات!', shelf:'شاهد رفّ الكؤوس ←', stats:function(p,w){return 'حسمت '+p+' كؤوس · فازت هذه الدمية '+w+' مرات';} }
-    };
-    function CT() { return CARD_STR[langKey()]; }
-    var cupCardFile = null, cupCardUrl = '';
-    var cupCardDlg = document.getElementById('cup-card-dlg');
-    if (cupCardDlg) {
-      document.getElementById('cup-card-close').addEventListener('click', function () { cupCardDlg.close(); });
-      cupCardDlg.addEventListener('click', function (e) { if (e.target === cupCardDlg) cupCardDlg.close(); });
-      document.getElementById('cup-card-share').addEventListener('click', function () {
-        if (!cupCardFile) return;
-        navigator.share({ files: [cupCardFile] }).catch(function (e) {
-          if (e && (e.name === 'AbortError' || e.name === 'InvalidStateError')) return;
-          document.getElementById('cup-card-msg').textContent = CT().shareFail;
-        });
-      });
-    }
-    function drawCupCard(idx, beats, imgs) {
-      var t = T(), ct = CT(), W = 1200, H = 630, cv = document.createElement('canvas');
-      cv.width = W; cv.height = H;
-      var x = cv.getContext('2d'), rtl = langKey() === 'ar';
-      var g = x.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, '#02030a'); g.addColorStop(.55, '#001a66'); g.addColorStop(1, '#0038ff');
-      x.fillStyle = g; x.fillRect(0, 0, W, H);
-      x.fillStyle = 'rgba(125,177,255,.28)';
-      for (var dx = 36; dx < W; dx += 36) for (var dy = 36; dy < H; dy += 36) { x.beginPath(); x.arc(dx, dy, 2, 0, 7); x.fill(); }
-      var F = '"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
-      function rr(px, py, w, h, r) {
-        x.beginPath();
-        x.moveTo(px + r, py); x.arcTo(px + w, py, px + w, py + h, r); x.arcTo(px + w, py + h, px, py + h, r);
-        x.arcTo(px, py + h, px, py, r); x.arcTo(px, py, px + w, py, r); x.closePath();
-      }
-      /* 챔피언 무대: LTR 왼쪽, RTL 오른쪽 */
-      var stageX = rtl ? W - 56 - 400 : 56, stageY = 96, stageW = 400, stageH = 400;
-      var sg = x.createRadialGradient(stageX + 200, stageY + 150, 40, stageX + 200, stageY + 200, 300);
-      sg.addColorStop(0, 'rgba(232,199,102,.42)'); sg.addColorStop(1, 'rgba(10,11,13,.12)');
-      rr(stageX, stageY, stageW, stageH, 28); x.fillStyle = sg; x.fill();
-      x.strokeStyle = 'rgba(232,199,102,.9)'; x.lineWidth = 3; x.stroke();
-      if (imgs.champ) x.drawImage(imgs.champ, stageX + 20, stageY + 20, 360, 360);
-      x.textAlign = 'center'; x.fillStyle = '#ffd166'; x.font = '900 30px ' + F;
-      x.fillText('★ ' + t.champ + ' ★', stageX + 200, stageY + stageH + 52);
-      /* 텍스트 열 */
-      var tx = rtl ? W - 512 : 512, tw = W - 512 - 56;
-      x.textAlign = rtl ? 'right' : 'left';
-      try { x.letterSpacing = '6px'; } catch (e) {}
-      x.fillStyle = '#7db1ff'; x.font = '900 24px ' + F; x.fillText('NJ STUDIO', tx, 66);
-      try { x.letterSpacing = '0px'; } catch (e) {}
-      x.fillStyle = '#ffffff';
-      var titleSize = 44; x.font = '900 ' + titleSize + 'px ' + F;
-      while (x.measureText(ct.title).width > tw && titleSize > 26) { titleSize -= 2; x.font = '900 ' + titleSize + 'px ' + F; }
-      x.fillText(ct.title, tx, 122);
-      var name = nameOf(idx), nameSize = 72; x.font = '900 ' + nameSize + 'px ' + F;
-      while (x.measureText(name).width > tw && nameSize > 34) { nameSize -= 3; x.font = '900 ' + nameSize + 'px ' + F; }
-      x.fillStyle = '#ffd166'; x.fillText(name, tx, 122 + nameSize + 14);
-      var y = 122 + nameSize + 58;
-      x.fillStyle = '#dbe7ff'; x.font = '800 27px ' + F; x.fillText(metaOf(idx), tx, y); y += 42;
-      x.fillStyle = '#aebfe0'; x.font = '800 25px ' + F;
-      x.fillText(ct.stats(record.plays, record.champs[slugs[idx]] || 0), tx, y); y += 30;
-      beats.forEach(function (p) {
-        y += 62;
-        var thumbX = rtl ? tx - 52 : tx;
-        rr(thumbX, y - 44, 52, 52, 12);
-        x.fillStyle = 'rgba(242,241,236,.07)'; x.fill();
-        x.strokeStyle = 'rgba(242,241,236,.3)'; x.lineWidth = 1.5; x.stroke();
-        var im = imgs['b' + p.lose];
-        if (im) { x.save(); x.globalAlpha = .55; try { x.filter = 'grayscale(.6)'; } catch (e) {} x.drawImage(im, thumbX + 3, y - 41, 46, 46); x.restore(); }
-        x.textAlign = rtl ? 'right' : 'left';
-        x.fillStyle = '#aebfe0'; x.font = '800 25px ' + F;
-        x.fillText(t.pathBeat(t.rounds[p.round], nameOf(p.lose)), rtl ? tx - 68 : tx + 68, y - 8);
-      });
-      x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = '#7db1ff'; x.font = '800 23px ' + F;
-      x.fillText('onemoregrab.com/game', rtl ? W - 56 : 56, 592);
-      var d = new Date(), ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-      x.textAlign = rtl ? 'left' : 'right'; x.fillStyle = '#aebfe0'; x.font = '700 21px ' + F;
-      x.fillText(ds, rtl ? 56 : W - 56, 592);
-      return cv;
-    }
-    function makeCupCard(idx, beats, btn) {
-      if (idx < 0 || !slugs[idx]) return;
-      btn.disabled = true;
-      var imgs = {}, jobs = [{ key: 'champ', slug: slugs[idx] }];
-      beats.forEach(function (p) { jobs.push({ key: 'b' + p.lose, slug: slugs[p.lose] }); });
-      var left = jobs.length;
-      function go() {
-        var done = function () {
-          try {
-            drawCupCard(idx, beats, imgs).toBlob(function (blob) {
-              btn.disabled = false;
-              if (!blob) { var m = document.getElementById('cup-msg'); if (m) m.textContent = CT().fail; return; }
-              cupCardFile = new File([blob], 'njstudio-worldcup-champion.png', { type: 'image/png' });
-              if (cupCardUrl) URL.revokeObjectURL(cupCardUrl);
-              cupCardUrl = URL.createObjectURL(blob);
-              var ct = CT();
-              document.getElementById('cup-card-title').textContent = ct.title;
-              var im = document.getElementById('cup-card-img');
-              im.src = cupCardUrl; im.alt = ct.alt(nameOf(idx));
-              var dl = document.getElementById('cup-card-dl');
-              dl.href = cupCardUrl; dl.textContent = ct.dl;
-              var shBtn = document.getElementById('cup-card-share');
-              shBtn.textContent = ct.share;
-              shBtn.hidden = !(navigator.share && navigator.canShare && navigator.canShare({ files: [cupCardFile] }));
-              document.getElementById('cup-card-close').textContent = ct.close;
-              document.getElementById('cup-card-msg').textContent = '';
-              if (cupCardDlg && typeof cupCardDlg.showModal === 'function') cupCardDlg.showModal();
-              dl.focus();
-            }, 'image/png');
-          } catch (e) { btn.disabled = false; var m2 = document.getElementById('cup-msg'); if (m2) m2.textContent = CT().fail; }
-        };
-        if (document.fonts && document.fonts.ready) document.fonts.ready.then(done, done); else done();
-      }
-      jobs.forEach(function (job) {
-        var im = new Image();
-        im.onload = function () { imgs[job.key] = im; if (--left === 0) go(); };
-        im.onerror = function () { imgs[job.key] = null; if (--left === 0) go(); };
-        im.src = '/pv-site/assets/img/dolls/' + job.slug + '.webp';
-      });
-    }
-    sec.addEventListener('keydown', function (e) {
-      if (mode !== 'match' || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === '1') { e.preventDefault(); pick(0); }
-      else if (e.key === '2') { e.preventDefault(); pick(1); }
-    });
-    document.addEventListener('omg:langchange', function () { render(false); });
-    sec.hidden = false;
-    render(false);
-  })();
-</script>
-
-
-<script>
-/* 50턴: 실루엣 퀴즈 — 실렌더를 그림자로 가리고 이름 4개 중 고르기.
-   - 정답 인형은 직전 문제와 겹치지 않게, 오답은 같은 나라 2종+다른 나라 1종으로
-     섞어 나라만 알아서는 못 맞히게 한다. 힌트는 나라 공개(1회).
-   - 53턴: 선택지는 같은 등급끼리만 — 보스가 정답이면 오답도 보스 3종,
-     일반 인형이면 오답에 보스를 넣지 않는다. 전에는 보스 이름(대왕 등)이
-     선택지에 하나뿐이라 그림자를 안 봐도 맞힐 수 있었다. 보스 문제의 힌트는
-     나라 공개(나라당 보스 1종이라 정답 공개) 대신 오답 하나 지우기.
-   - 기록(omg-silhouette-v1: plays/correct/best)은 이 기기에만 저장.
-     최고 연속 10이면 스튜디오 14번째 트로피 '실루엣 탐정'과 연결된다.
-   - 가린 동안 img alt는 정답 이름이 아닌 질문 문구라 스크린리더에도 스포일러가 없다. */
-(function () {
-  'use strict';
-  var sec = document.getElementById('silhouette');
-  var box = document.getElementById('sil-box');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.dex-card'));
-  if (!sec || !box || cards.length !== 66) return;
-  var STR = {
-    ko: { title: '실루엣 퀴즈', lead: '그림자만 보고 어떤 인형인지 맞혀 보세요. 보스 인형은 보스끼리만 선택지에 나와요.', start: '퀴즈 시작하기', q: '누구게요?', hint: '힌트: 나라 보기', hintCountry: function (c) { return c + ' 인형이에요'; }, correct: function (n) { return '정답! ' + n; }, wrong: function (n) { return '아쉬워요. 정답은 ' + n; }, next: '다음 인형', share: '기록 공유', copied: '공유 문구를 복사했어요.', view: '도감에서 보기', streak: function (n) { return '연속 ' + n; }, best: function (n) { return '최고 연속 ' + n; }, total: function (c, p) { return p + '문제 중 ' + c + '개 정답'; }, first: '아직 기록이 없어요. 첫 실루엣을 맞혀 보세요.', trophy: '🔎 실루엣 탐정 트로피 획득! 트로피 선반 보기 →', trophyProg: function (n) { return '트로피까지 연속 ' + n + '/10'; }, newBest: '최고 기록 경신!', note: '퀴즈 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', shareText: function (b, c, p) { return '실루엣 퀴즈 최고 연속 ' + b + ' · ' + p + '문제 중 ' + c + '개 정답 — 한 판 더! 인형뽑기'; }, hintCut: '힌트: 오답 하나 지우기', cutLabel: '지운 오답', pick: function (n) { return n + ' 선택'; } },
-    en: { title: 'Silhouette quiz', lead: 'Guess the doll from its shadow alone. Boss dolls only compete with other bosses.', start: 'Start the quiz', q: 'Who is it?', hint: 'Hint: show country', hintCountry: function (c) { return 'A doll from ' + c; }, correct: function (n) { return 'Correct! ' + n; }, wrong: function (n) { return 'Not quite. It was ' + n; }, next: 'Next doll', share: 'Share my record', copied: 'Share text copied.', view: 'See it in the dex', streak: function (n) { return 'Streak ' + n; }, best: function (n) { return 'Best streak ' + n; }, total: function (c, p) { return c + ' of ' + p + ' correct'; }, first: 'No record yet. Guess your first silhouette.', trophy: '🔎 Silhouette detective trophy earned! See the trophy shelf →', trophyProg: function (n) { return 'Trophy at streak ' + n + '/10'; }, newBest: 'New best streak!', note: 'Your quiz record stays on this device only and is not linked to your game account.', shareText: function (b, c, p) { return 'Silhouette quiz best streak ' + b + ' · ' + c + ' of ' + p + ' correct — One More Grab'; }, hintCut: 'Hint: remove one wrong answer', cutLabel: 'removed wrong answer', pick: function (n) { return 'Pick ' + n; } },
-    ja: { title: 'シルエットクイズ', lead: '影だけを見て、どの人形か当ててみましょう。ボス人形の選択肢はボス同士だけです。', start: 'クイズを始める', q: '誰でしょう？', hint: 'ヒント：国を見る', hintCountry: function (c) { return c + 'の人形です'; }, correct: function (n) { return '正解！' + n; }, wrong: function (n) { return '惜しい。正解は' + n; }, next: '次の人形', share: '記録をシェア', copied: 'シェア文をコピーしました。', view: '図鑑で見る', streak: function (n) { return '連続' + n; }, best: function (n) { return '最高連続' + n; }, total: function (c, p) { return p + '問中' + c + '問正解'; }, first: 'まだ記録がありません。最初のシルエットを当ててみましょう。', trophy: '🔎 シルエット探偵トロフィー獲得！トロフィー棚を見る →', trophyProg: function (n) { return 'トロフィーまで連続' + n + '/10'; }, newBest: '最高記録更新！', note: 'クイズ記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', shareText: function (b, c, p) { return 'シルエットクイズ最高連続' + b + ' · ' + p + '問中' + c + '問正解 — もう一回！クレーンゲーム'; }, hintCut: 'ヒント：不正解を1つ消す', cutLabel: '消した不正解', pick: function (n) { return n + 'を選ぶ'; } },
-    'zh-tw': { title: '剪影猜猜看', lead: '只看影子，猜猜這是哪隻娃娃。Boss 娃娃的選項只會出現其他 Boss。', start: '開始猜猜看', q: '這是誰？', hint: '提示：看國家', hintCountry: function (c) { return '這是' + c + '的娃娃'; }, correct: function (n) { return '答對了！' + n; }, wrong: function (n) { return '可惜，正確答案是' + n; }, next: '下一隻娃娃', share: '分享我的紀錄', copied: '已複製分享文字。', view: '在圖鑑中查看', streak: function (n) { return '連續 ' + n; }, best: function (n) { return '最高連續 ' + n; }, total: function (c, p) { return p + ' 題答對 ' + c + ' 題'; }, first: '還沒有紀錄，來猜第一個剪影吧。', trophy: '🔎 剪影偵探獎盃到手！查看獎盃架 →', trophyProg: function (n) { return '獎盃進度：連續 ' + n + '/10'; }, newBest: '刷新最高紀錄！', note: '猜猜看紀錄只保存在這台裝置上，不會與遊戲帳號連動。', shareText: function (b, c, p) { return '剪影猜猜看最高連續 ' + b + ' · ' + p + ' 題答對 ' + c + ' 題 — 再來一次！夾娃娃機'; }, hintCut: '提示：去掉一個錯誤選項', cutLabel: '已去掉的錯誤選項', pick: function (n) { return '選擇' + n; } },
-    es: { title: 'Quiz de siluetas', lead: 'Adivina el muñeco solo por su sombra. Los jefes solo compiten con otros jefes.', start: 'Empezar el quiz', q: '¿Quién es?', hint: 'Pista: ver el país', hintCountry: function (c) { return 'Un muñeco de ' + c; }, correct: function (n) { return '¡Correcto! ' + n; }, wrong: function (n) { return 'Casi. Era ' + n; }, next: 'Siguiente muñeco', share: 'Compartir mi registro', copied: 'Texto para compartir copiado.', view: 'Verlo en la colección', streak: function (n) { return 'Racha ' + n; }, best: function (n) { return 'Mejor racha ' + n; }, total: function (c, p) { return c + ' de ' + p + ' correctas'; }, first: 'Aún no hay registro. Adivina tu primera silueta.', trophy: '🔎 ¡Trofeo de detective de siluetas! Ver el estante →', trophyProg: function (n) { return 'Trofeo con racha ' + n + '/10'; }, newBest: '¡Nueva mejor racha!', note: 'Tu registro del quiz se guarda solo en este dispositivo y no se vincula con tu cuenta del juego.', shareText: function (b, c, p) { return 'Quiz de siluetas: mejor racha ' + b + ' · ' + c + ' de ' + p + ' correctas — ¡Una más!'; }, hintCut: 'Pista: quitar una respuesta incorrecta', cutLabel: 'respuesta incorrecta quitada', pick: function (n) { return 'Elegir ' + n; } },
-    pt: { title: 'Quiz de silhuetas', lead: 'Adivinhe o boneco só pela sombra. Chefões só competem com outros chefões.', start: 'Começar o quiz', q: 'Quem é?', hint: 'Dica: ver o país', hintCountry: function (c) { return 'Um boneco de ' + c; }, correct: function (n) { return 'Correto! ' + n; }, wrong: function (n) { return 'Quase. Era ' + n; }, next: 'Próximo boneco', share: 'Compartilhar meu registro', copied: 'Texto de compartilhamento copiado.', view: 'Ver na coleção', streak: function (n) { return 'Sequência ' + n; }, best: function (n) { return 'Melhor sequência ' + n; }, total: function (c, p) { return c + ' de ' + p + ' corretas'; }, first: 'Ainda sem registro. Adivinhe sua primeira silhueta.', trophy: '🔎 Troféu de detetive de silhuetas! Ver a prateleira →', trophyProg: function (n) { return 'Troféu com sequência ' + n + '/10'; }, newBest: 'Nova melhor sequência!', note: 'Seu registro do quiz fica só neste aparelho e não se conecta à sua conta do jogo.', shareText: function (b, c, p) { return 'Quiz de silhuetas: melhor sequência ' + b + ' · ' + c + ' de ' + p + ' corretas — Mais uma!'; }, hintCut: 'Dica: tirar uma resposta errada', cutLabel: 'resposta errada tirada', pick: function (n) { return 'Escolher ' + n; } },
-    ar: { title: 'اختبار الظل', lead: 'خمّن الدمية من ظلّها فقط. الزعماء يتنافسون مع زعماء آخرين فقط.', start: 'ابدأ الاختبار', q: 'من هذه؟', hint: 'تلميح: إظهار الدولة', hintCountry: function (c) { return 'دمية من ' + c; }, correct: function (n) { return 'صحيح! ' + n; }, wrong: function (n) { return 'قريب. كانت ' + n; }, next: 'الدمية التالية', share: 'مشاركة سجلّي', copied: 'تم نسخ نص المشاركة.', view: 'شاهدها في المجموعة', streak: function (n) { return 'سلسلة ' + n; }, best: function (n) { return 'أفضل سلسلة ' + n; }, total: function (c, p) { return c + ' من ' + p + ' صحيحة'; }, first: 'لا سجلّ بعد. خمّن أول ظل.', trophy: '🔎 حصلت على كأس محقق الظل! شاهد رفّ الكؤوس →', trophyProg: function (n) { return 'الكأس عند سلسلة ' + n + '/10'; }, newBest: 'أفضل سلسلة جديدة!', note: 'يُحفظ سجلّ الاختبار على هذا الجهاز فقط ولا يرتبط بحساب اللعبة.', shareText: function (b, c, p) { return 'اختبار الظل: أفضل سلسلة ' + b + ' · ' + c + ' من ' + p + ' صحيحة — مرة أخرى!'; }, hintCut: 'تلميح: إزالة إجابة خاطئة واحدة', cutLabel: 'إجابة خاطئة أُزيلت', pick: function (n) { return 'اختر ' + n; } }
-  };
-  function langKey() {
-    var l = (document.documentElement.lang || 'ko').toLowerCase();
-    if (l === 'zh-hant' || l.indexOf('zh') === 0) return 'zh-tw';
-    return STR[l] ? l : 'ko';
-  }
-  function T() { return STR[langKey()]; }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function slugOf(card) {
-    var img = card.querySelector('img');
-    var m = img ? /\/([^\/]+)\.webp/.exec(img.getAttribute('src') || '') : null;
-    return m ? m[1] : '';
-  }
-  var slugs = cards.map(slugOf);
-  function nameOf(i) { var n = cards[i].querySelector('.dex-name'); return n ? n.textContent : ''; }
-  function metaOf(i) {
-    var no = cards[i].querySelector('.dex-no'), meta = cards[i].querySelector('.dex-meta');
-    return (no ? no.textContent + ' · ' : '') + (meta ? meta.textContent.trim() : '');
-  }
-  function countryOf(i) { var meta = cards[i].querySelector('.dex-meta'); return meta ? meta.textContent.trim() : ''; }
-  function isBoss(i) { return cards[i].hasAttribute('data-boss'); }
-  function srcOf(i) { var img = cards[i].querySelector('img'); return img ? img.getAttribute('src') : ''; }
-
-  var KEY = 'omg-silhouette-v1';
-  var record = { plays: 0, correct: 0, best: 0 };
-  function load() {
-    record = { plays: 0, correct: 0, best: 0 };
-    try {
-      var raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (raw && typeof raw === 'object') {
-        ['plays', 'correct', 'best'].forEach(function (k) {
-          if (typeof raw[k] === 'number' && isFinite(raw[k]) && raw[k] > 0) record[k] = Math.min(Math.floor(raw[k]), 100000);
-        });
-        if (record.correct > record.plays) record.plays = record.correct;
-        if (record.best > record.correct) record.best = record.correct;
-      }
-    } catch (e) {}
-  }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(record)); } catch (e) {} }
-  load();
-
-  var mode = 'idle'; /* idle | ask | reveal */
-  var answer = -1, prevAnswer = -1, choices = [], picked = -1, hintUsed = false, cutChoice = -1, streak = 0, beatBest = false;
-  function shuffle(a) {
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  }
-  function newQuestion() {
-    do { answer = Math.floor(Math.random() * 66); } while (answer === prevAnswer);
-    prevAnswer = answer;
-    if (isBoss(answer)) {
-      var bosses = [];
-      for (var b = 0; b < 66; b++) if (b !== answer && isBoss(b)) bosses.push(b);
-      choices = shuffle([answer].concat(shuffle(bosses).slice(0, 3)));
-    } else {
-      var same = [], other = [];
-      for (var i = 0; i < 66; i++) {
-        if (i === answer || isBoss(i)) continue;
-        (cards[i].getAttribute('data-country') === cards[answer].getAttribute('data-country') ? same : other).push(i);
-      }
-      choices = shuffle([answer].concat(shuffle(same).slice(0, 2), shuffle(other).slice(0, 1)));
-    }
-    picked = -1; hintUsed = false; cutChoice = -1; beatBest = false;
-    mode = 'ask';
-    render(true);
-  }
-  function choose(i) {
-    if (mode !== 'ask' || i === cutChoice) return;
-    picked = i;
-    record.plays++;
-    if (i === answer) {
-      record.correct++;
-      streak++;
-      if (streak > record.best) { record.best = streak; beatBest = streak > 1; }
-    } else {
-      streak = 0;
-    }
-    save();
-    mode = 'reveal';
-    render(false);
-    var next = box.querySelector('[data-sil-next]');
-    if (next) next.focus();
-  }
-  function scoreLine(t) {
-    var parts = [];
-    if (mode !== 'idle' || streak > 0) parts.push(t.streak(streak));
-    parts.push(t.best(record.best));
-    if (record.plays > 0) parts.push(t.total(record.correct, record.plays));
-    return parts.join(' · ');
-  }
-  function dots() {
-    var out = '<div class="sil-dots" aria-hidden="true">';
-    for (var i = 0; i < 10; i++) out += '<i' + (i < Math.min(streak, 10) ? ' class="on"' : '') + '></i>';
-    return out + '</div>';
-  }
-  function trophyHtml(t) {
-    if (record.best >= 10) return '<a class="sil-trophy" href="/studio/?lang=' + langKey() + '#record">' + esc(t.trophy) + '</a>';
-    return '';
-  }
-  function render(focusQ) {
-    var t = T();
-    document.getElementById('sil-title').textContent = t.title;
-    document.getElementById('sil-lead').textContent = t.lead;
-    document.getElementById('sil-note').textContent = t.note;
-    var html = '';
-    if (mode === 'idle') {
-      var demo = prevAnswer >= 0 ? prevAnswer : 0;
-      html = '<div class="sil-idle">' +
-        '<div class="sil-stage is-hidden"><img src="' + esc(srcOf(demo)) + '" alt="' + esc(t.q) + '" width="448" height="448" decoding="async">' +
-        '<p class="sil-answer">' + esc(t.q) + '</p><p class="sil-answer-meta"></p></div>' +
-        '<p class="sil-msg" role="status">' + esc(record.plays > 0 ? scoreLine(t) : t.first) + '</p>' +
-        '<div class="sil-actions"><button class="cup-main-btn" type="button" data-sil-start>' + esc(t.start) + '</button>' +
-        (record.plays > 0 ? '<button class="cup-btn" type="button" data-sil-share>' + esc(t.share) + '</button>' : '') + '</div>' +
-        trophyHtml(t) + '</div>';
-    } else {
-      var revealed = mode === 'reveal';
-      var head = revealed ? (picked === answer ? t.correct(nameOf(answer)) : t.wrong(nameOf(answer))) : t.q;
-      html = '<div class="sil-head"><p class="sil-q" tabindex="-1" data-sil-q>' + esc(head) + '</p>' +
-        '<p class="sil-score">' + esc(scoreLine(t)) + '</p></div>' + dots() +
-        '<div class="sil-stage ' + (revealed ? 'is-revealed' : 'is-hidden') + '">' +
-        '<img src="' + esc(srcOf(answer)) + '" alt="' + esc(revealed ? nameOf(answer) : t.q) + '" width="448" height="448" decoding="async">' +
-        '<p class="sil-answer">' + esc(revealed ? nameOf(answer) : (hintUsed && !isBoss(answer) ? t.hintCountry(countryOf(answer)) : t.q)) + '</p>' +
-        '<p class="sil-answer-meta">' + esc(revealed ? metaOf(answer) : (record.best < 10 ? t.trophyProg(Math.min(streak, 10)) : '')) + '</p></div>' +
-        '<div class="sil-choices" role="group" aria-label="' + esc(t.q) + '">' +
-        choices.map(function (ci, k) {
-          var cut = ci === cutChoice;
-          var cls = 'sil-choice' + (revealed && ci === answer ? ' is-correct' : '') + (revealed && ci === picked && ci !== answer ? ' is-wrong' : '') + (cut ? ' is-cut' : '');
-          var mark = revealed && ci === answer ? '✓ ' : ((revealed && ci === picked) || cut ? '✕ ' : '');
-          return '<button class="' + cls + '" type="button" data-sil-choice="' + ci + '" aria-label="' + esc(cut ? nameOf(ci) + ' — ' + t.cutLabel : t.pick(nameOf(ci))) + '"' + (revealed || cut ? ' disabled' : '') + '>' +
-            '<span class="sil-key" aria-hidden="true">' + (k + 1) + '</span>' + esc(mark + nameOf(ci)) + '</button>';
-        }).join('') + '</div>' +
-        '<div class="sil-actions">' +
-        (revealed
-          ? '<button class="cup-main-btn" type="button" data-sil-next>' + esc(t.next) + '</button>' +
-            '<a class="cup-btn" href="#doll-' + esc(slugs[answer]) + '" style="text-decoration:none">' + esc(t.view) + '</a>' +
-            '<button class="cup-btn" type="button" data-sil-share>' + esc(t.share) + '</button>'
-          : '<button class="cup-btn" type="button" data-sil-hint' + (hintUsed ? ' disabled' : '') + '>' + esc(isBoss(answer) ? t.hintCut : t.hint) + '</button>') +
-        '</div>' +
-        '<p class="sil-msg" role="status" aria-live="polite">' + esc(revealed && beatBest ? t.newBest : '') + '</p>' +
-        (revealed ? trophyHtml(t) : '');
-    }
-    box.innerHTML = html;
-    sec.hidden = false;
-    if (focusQ) { var q = box.querySelector('[data-sil-q]'); if (q) q.focus({ preventScroll: true }); }
-  }
-  box.addEventListener('click', function (e) {
-    var el = e.target.closest ? e.target.closest('[data-sil-start],[data-sil-choice],[data-sil-next],[data-sil-hint],[data-sil-share]') : null;
-    if (!el) return;
-    if (el.hasAttribute('data-sil-start') || el.hasAttribute('data-sil-next')) newQuestion();
-    else if (el.hasAttribute('data-sil-choice')) choose(parseInt(el.getAttribute('data-sil-choice'), 10));
-    else if (el.hasAttribute('data-sil-hint')) {
-      hintUsed = true;
-      if (isBoss(answer) && cutChoice < 0) {
-        var wrong = choices.filter(function (ci) { return ci !== answer; });
-        cutChoice = wrong[Math.floor(Math.random() * wrong.length)];
-      }
-      render(false);
-      var c = box.querySelector('[data-sil-choice]:not(:disabled)'); if (c) c.focus();
-    }
-    else if (el.hasAttribute('data-sil-share')) {
-      var t = T(), text = t.shareText(record.best, record.correct, record.plays), url = 'https://onemoregrab.com/game/#silhouette';
-      var msg = box.querySelector('.sil-msg');
-      if (navigator.share) { navigator.share({ title: t.title, text: text, url: url }).catch(function () {}); }
-      else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text + ' ' + url).then(function () { if (msg) msg.textContent = t.copied; }, function () { if (msg) msg.textContent = text + ' ' + url; });
-      } else if (msg) msg.textContent = text + ' ' + url;
-    }
-  });
-  document.addEventListener('keydown', function (e) {
-    if (mode !== 'ask' || e.metaKey || e.ctrlKey || e.altKey) return;
-    var tag = e.target && e.target.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-    var k = parseInt(e.key, 10);
-    if (k >= 1 && k <= 4 && choices[k - 1] !== undefined) choose(choices[k - 1]);
-  });
-  document.addEventListener('omg:langchange', function () { setTimeout(function () { render(false); }, 0); });
-  window.addEventListener('storage', function (e) { if (e.key === KEY) { load(); render(false); } });
-  render(false);
-})();
-</script>
-<script>
 /* 51턴: 인형 짝 맞추기 — 카드를 뒤집어 같은 인형 찾기.
    52턴: 난이도 3단계(쉬움 4쌍·보통 6쌍·어려움 8쌍). 미리보기는 단계별
      2.0/2.5/3.0초, 기록은 단계별로 따로 쌓는다(omg-memory-v1 levels).
@@ -2811,8 +2096,8 @@
         '<div class="mem-idle-cards" aria-hidden="true">' + cardHtml(0, t, 0) + cardHtml(1, t, 1) + cardHtml(2, t, 2) + '</div>' +
         levelsHtml(t) +
         '<p class="mem-msg" role="status">' + esc(selLv.games > 0 ? t.levels[selPairs] + ' · ' + scoreLine(t) : t.first(t.levels[selPairs])) + '</p>' +
-        '<div class="mem-actions"><button class="cup-main-btn" type="button" data-mem-start>' + esc(t.start) + '</button>' +
-        (selLv.games > 0 ? '<button class="cup-btn" type="button" data-mem-share>' + esc(t.share) + '</button>' : '') + '</div>' +
+        '<div class="mem-actions"><button class="mem-main-btn" type="button" data-mem-start>' + esc(t.start) + '</button>' +
+        (selLv.games > 0 ? '<button class="mem-btn" type="button" data-mem-share>' + esc(t.share) + '</button>' : '') + '</div>' +
         trophyHtml(t) + '</div>';
       box.innerHTML = html;
       Array.prototype.forEach.call(box.querySelectorAll('[data-mem-card]'), function (el) {
@@ -2826,9 +2111,9 @@
         (mode === 'done' ? levelsHtml(t) : '') +
         '<div class="mem-actions">' +
         (mode === 'done'
-          ? '<button class="cup-main-btn" type="button" data-mem-start>' + esc(t.again) + '</button>' +
-            '<button class="cup-btn" type="button" data-mem-share>' + esc(t.share) + '</button>'
-          : '<button class="cup-btn" type="button" data-mem-start>' + esc(t.again) + '</button>') +
+          ? '<button class="mem-main-btn" type="button" data-mem-start>' + esc(t.again) + '</button>' +
+            '<button class="mem-btn" type="button" data-mem-share>' + esc(t.share) + '</button>'
+          : '<button class="mem-btn" type="button" data-mem-start>' + esc(t.again) + '</button>') +
         '</div>' +
         '<p class="mem-msg" role="status" aria-live="polite" data-mem-msg></p>' +
         '<div data-mem-trophy>' + (mode === 'done' ? trophyHtml(t) : '') + '</div>';
@@ -2909,8 +2194,8 @@
       lvBox.innerHTML = levelsHtml(t);
       actions.parentNode.insertBefore(lvBox.firstChild, actions);
       actions.innerHTML =
-        '<button class="cup-main-btn" type="button" data-mem-start>' + esc(t.again) + '</button>' +
-        '<button class="cup-btn" type="button" data-mem-share>' + esc(t.share) + '</button>';
+        '<button class="mem-main-btn" type="button" data-mem-start>' + esc(t.again) + '</button>' +
+        '<button class="mem-btn" type="button" data-mem-share>' + esc(t.share) + '</button>';
     }
     var trophyBox = box.querySelector('[data-mem-trophy]');
     if (trophyBox) trophyBox.innerHTML = trophyHtml(t);
