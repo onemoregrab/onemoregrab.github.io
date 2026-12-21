@@ -589,6 +589,7 @@
   .sil-choice:disabled { cursor: default; opacity: .55; }
   .sil-choice.is-correct { opacity: 1; border-color: rgba(53,196,141,.9); background: rgba(53,196,141,.18); }
   .sil-choice.is-wrong { opacity: 1; border-color: rgba(229,72,77,.9); background: rgba(229,72,77,.16); }
+  .sil-choice.is-cut { opacity: .35; text-decoration: line-through; }
   .sil-key { display: inline-block; min-width: 20px; margin-inline-end: 7px; padding: 1px 5px; border: 1px solid var(--cream-line); border-radius: 6px; font-size: 11px; font-weight: 900; color: var(--ink-muted); vertical-align: 2px; }
   .sil-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; justify-content: center; }
   .sil-msg { margin: 12px 0 0; font-size: 13.5px; font-weight: 800; color: #7AA2FF; min-height: 1.2em; text-align: center; }
@@ -614,6 +615,7 @@
     .sil-dots i.on { background: Highlight; }
     .sil-choice.is-correct { outline: 3px solid Highlight; }
     .sil-choice.is-wrong { outline: 3px dashed ButtonText; }
+    .sil-choice.is-cut { outline: 1px dashed ButtonText; }
   }
   @media print { .sil-actions, .sil-choices { display: none !important; } .sil-box { break-inside: avoid; } }
 
@@ -972,7 +974,7 @@
   <section class="game-sec" id="silhouette" hidden>
     <div class="wrap">
       <h2 id="sil-title">실루엣 퀴즈</h2>
-      <p class="lead" id="sil-lead">그림자만 보고 어떤 인형인지 맞혀 보세요. 연속으로 맞힐수록 기록이 쌓여요.</p>
+      <p class="lead" id="sil-lead">그림자만 보고 어떤 인형인지 맞혀 보세요. 보스 인형은 보스끼리만 선택지에 나와요.</p>
       <div class="sil-box" id="sil-box"></div>
       <p class="sil-note" id="sil-note">퀴즈 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
     </div>
@@ -1191,7 +1193,7 @@
 
 
 
-<script src="/assets/topbar.js?v=58816b58" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
+<script src="/assets/topbar.js?v=bbb96271" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -3519,6 +3521,10 @@
 /* 50턴: 실루엣 퀴즈 — 실렌더를 그림자로 가리고 이름 4개 중 고르기.
    - 정답 인형은 직전 문제와 겹치지 않게, 오답은 같은 나라 2종+다른 나라 1종으로
      섞어 나라만 알아서는 못 맞히게 한다. 힌트는 나라 공개(1회).
+   - 53턴: 선택지는 같은 등급끼리만 — 보스가 정답이면 오답도 보스 3종,
+     일반 인형이면 오답에 보스를 넣지 않는다. 전에는 보스 이름(대왕 등)이
+     선택지에 하나뿐이라 그림자를 안 봐도 맞힐 수 있었다. 보스 문제의 힌트는
+     나라 공개(나라당 보스 1종이라 정답 공개) 대신 오답 하나 지우기.
    - 기록(omg-silhouette-v1: plays/correct/best)은 이 기기에만 저장.
      최고 연속 10이면 스튜디오 14번째 트로피 '실루엣 탐정'과 연결된다.
    - 가린 동안 img alt는 정답 이름이 아닌 질문 문구라 스크린리더에도 스포일러가 없다. */
@@ -3529,13 +3535,13 @@
   var cards = Array.prototype.slice.call(document.querySelectorAll('.dex-card'));
   if (!sec || !box || cards.length !== 66) return;
   var STR = {
-    ko: { title: '실루엣 퀴즈', lead: '그림자만 보고 어떤 인형인지 맞혀 보세요. 연속으로 맞힐수록 기록이 쌓여요.', start: '퀴즈 시작하기', q: '누구게요?', hint: '힌트: 나라 보기', hintCountry: function (c) { return c + ' 인형이에요'; }, correct: function (n) { return '정답! ' + n; }, wrong: function (n) { return '아쉬워요. 정답은 ' + n; }, next: '다음 인형', share: '기록 공유', copied: '공유 문구를 복사했어요.', view: '도감에서 보기', streak: function (n) { return '연속 ' + n; }, best: function (n) { return '최고 연속 ' + n; }, total: function (c, p) { return p + '문제 중 ' + c + '개 정답'; }, first: '아직 기록이 없어요. 첫 실루엣을 맞혀 보세요.', trophy: '🔎 실루엣 탐정 트로피 획득! 트로피 선반 보기 →', trophyProg: function (n) { return '트로피까지 연속 ' + n + '/10'; }, newBest: '최고 기록 경신!', note: '퀴즈 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', shareText: function (b, c, p) { return '실루엣 퀴즈 최고 연속 ' + b + ' · ' + p + '문제 중 ' + c + '개 정답 — 한 판 더! 인형뽑기'; }, pick: function (n) { return n + ' 선택'; } },
-    en: { title: 'Silhouette quiz', lead: 'Guess the doll from its shadow alone. Keep the streak going to build your record.', start: 'Start the quiz', q: 'Who is it?', hint: 'Hint: show country', hintCountry: function (c) { return 'A doll from ' + c; }, correct: function (n) { return 'Correct! ' + n; }, wrong: function (n) { return 'Not quite. It was ' + n; }, next: 'Next doll', share: 'Share my record', copied: 'Share text copied.', view: 'See it in the dex', streak: function (n) { return 'Streak ' + n; }, best: function (n) { return 'Best streak ' + n; }, total: function (c, p) { return c + ' of ' + p + ' correct'; }, first: 'No record yet. Guess your first silhouette.', trophy: '🔎 Silhouette detective trophy earned! See the trophy shelf →', trophyProg: function (n) { return 'Trophy at streak ' + n + '/10'; }, newBest: 'New best streak!', note: 'Your quiz record stays on this device only and is not linked to your game account.', shareText: function (b, c, p) { return 'Silhouette quiz best streak ' + b + ' · ' + c + ' of ' + p + ' correct — One More Grab'; }, pick: function (n) { return 'Pick ' + n; } },
-    ja: { title: 'シルエットクイズ', lead: '影だけを見て、どの人形か当ててみましょう。連続で当てるほど記録が伸びます。', start: 'クイズを始める', q: '誰でしょう？', hint: 'ヒント：国を見る', hintCountry: function (c) { return c + 'の人形です'; }, correct: function (n) { return '正解！' + n; }, wrong: function (n) { return '惜しい。正解は' + n; }, next: '次の人形', share: '記録をシェア', copied: 'シェア文をコピーしました。', view: '図鑑で見る', streak: function (n) { return '連続' + n; }, best: function (n) { return '最高連続' + n; }, total: function (c, p) { return p + '問中' + c + '問正解'; }, first: 'まだ記録がありません。最初のシルエットを当ててみましょう。', trophy: '🔎 シルエット探偵トロフィー獲得！トロフィー棚を見る →', trophyProg: function (n) { return 'トロフィーまで連続' + n + '/10'; }, newBest: '最高記録更新！', note: 'クイズ記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', shareText: function (b, c, p) { return 'シルエットクイズ最高連続' + b + ' · ' + p + '問中' + c + '問正解 — もう一回！クレーンゲーム'; }, pick: function (n) { return n + 'を選ぶ'; } },
-    'zh-tw': { title: '剪影猜猜看', lead: '只看影子，猜猜這是哪隻娃娃。連續答對越多，紀錄越好。', start: '開始猜猜看', q: '這是誰？', hint: '提示：看國家', hintCountry: function (c) { return '這是' + c + '的娃娃'; }, correct: function (n) { return '答對了！' + n; }, wrong: function (n) { return '可惜，正確答案是' + n; }, next: '下一隻娃娃', share: '分享我的紀錄', copied: '已複製分享文字。', view: '在圖鑑中查看', streak: function (n) { return '連續 ' + n; }, best: function (n) { return '最高連續 ' + n; }, total: function (c, p) { return p + ' 題答對 ' + c + ' 題'; }, first: '還沒有紀錄，來猜第一個剪影吧。', trophy: '🔎 剪影偵探獎盃到手！查看獎盃架 →', trophyProg: function (n) { return '獎盃進度：連續 ' + n + '/10'; }, newBest: '刷新最高紀錄！', note: '猜猜看紀錄只保存在這台裝置上，不會與遊戲帳號連動。', shareText: function (b, c, p) { return '剪影猜猜看最高連續 ' + b + ' · ' + p + ' 題答對 ' + c + ' 題 — 再來一次！夾娃娃機'; }, pick: function (n) { return '選擇' + n; } },
-    es: { title: 'Quiz de siluetas', lead: 'Adivina el muñeco solo por su sombra. Mantén la racha para mejorar tu registro.', start: 'Empezar el quiz', q: '¿Quién es?', hint: 'Pista: ver el país', hintCountry: function (c) { return 'Un muñeco de ' + c; }, correct: function (n) { return '¡Correcto! ' + n; }, wrong: function (n) { return 'Casi. Era ' + n; }, next: 'Siguiente muñeco', share: 'Compartir mi registro', copied: 'Texto para compartir copiado.', view: 'Verlo en la colección', streak: function (n) { return 'Racha ' + n; }, best: function (n) { return 'Mejor racha ' + n; }, total: function (c, p) { return c + ' de ' + p + ' correctas'; }, first: 'Aún no hay registro. Adivina tu primera silueta.', trophy: '🔎 ¡Trofeo de detective de siluetas! Ver el estante →', trophyProg: function (n) { return 'Trofeo con racha ' + n + '/10'; }, newBest: '¡Nueva mejor racha!', note: 'Tu registro del quiz se guarda solo en este dispositivo y no se vincula con tu cuenta del juego.', shareText: function (b, c, p) { return 'Quiz de siluetas: mejor racha ' + b + ' · ' + c + ' de ' + p + ' correctas — ¡Una más!'; }, pick: function (n) { return 'Elegir ' + n; } },
-    pt: { title: 'Quiz de silhuetas', lead: 'Adivinhe o boneco só pela sombra. Mantenha a sequência para melhorar seu registro.', start: 'Começar o quiz', q: 'Quem é?', hint: 'Dica: ver o país', hintCountry: function (c) { return 'Um boneco de ' + c; }, correct: function (n) { return 'Correto! ' + n; }, wrong: function (n) { return 'Quase. Era ' + n; }, next: 'Próximo boneco', share: 'Compartilhar meu registro', copied: 'Texto de compartilhamento copiado.', view: 'Ver na coleção', streak: function (n) { return 'Sequência ' + n; }, best: function (n) { return 'Melhor sequência ' + n; }, total: function (c, p) { return c + ' de ' + p + ' corretas'; }, first: 'Ainda sem registro. Adivinhe sua primeira silhueta.', trophy: '🔎 Troféu de detetive de silhuetas! Ver a prateleira →', trophyProg: function (n) { return 'Troféu com sequência ' + n + '/10'; }, newBest: 'Nova melhor sequência!', note: 'Seu registro do quiz fica só neste aparelho e não se conecta à sua conta do jogo.', shareText: function (b, c, p) { return 'Quiz de silhuetas: melhor sequência ' + b + ' · ' + c + ' de ' + p + ' corretas — Mais uma!'; }, pick: function (n) { return 'Escolher ' + n; } },
-    ar: { title: 'اختبار الظل', lead: 'خمّن الدمية من ظلّها فقط. حافظ على السلسلة لتحسين سجلّك.', start: 'ابدأ الاختبار', q: 'من هذه؟', hint: 'تلميح: إظهار الدولة', hintCountry: function (c) { return 'دمية من ' + c; }, correct: function (n) { return 'صحيح! ' + n; }, wrong: function (n) { return 'قريب. كانت ' + n; }, next: 'الدمية التالية', share: 'مشاركة سجلّي', copied: 'تم نسخ نص المشاركة.', view: 'شاهدها في المجموعة', streak: function (n) { return 'سلسلة ' + n; }, best: function (n) { return 'أفضل سلسلة ' + n; }, total: function (c, p) { return c + ' من ' + p + ' صحيحة'; }, first: 'لا سجلّ بعد. خمّن أول ظل.', trophy: '🔎 حصلت على كأس محقق الظل! شاهد رفّ الكؤوس →', trophyProg: function (n) { return 'الكأس عند سلسلة ' + n + '/10'; }, newBest: 'أفضل سلسلة جديدة!', note: 'يُحفظ سجلّ الاختبار على هذا الجهاز فقط ولا يرتبط بحساب اللعبة.', shareText: function (b, c, p) { return 'اختبار الظل: أفضل سلسلة ' + b + ' · ' + c + ' من ' + p + ' صحيحة — مرة أخرى!'; }, pick: function (n) { return 'اختر ' + n; } }
+    ko: { title: '실루엣 퀴즈', lead: '그림자만 보고 어떤 인형인지 맞혀 보세요. 보스 인형은 보스끼리만 선택지에 나와요.', start: '퀴즈 시작하기', q: '누구게요?', hint: '힌트: 나라 보기', hintCountry: function (c) { return c + ' 인형이에요'; }, correct: function (n) { return '정답! ' + n; }, wrong: function (n) { return '아쉬워요. 정답은 ' + n; }, next: '다음 인형', share: '기록 공유', copied: '공유 문구를 복사했어요.', view: '도감에서 보기', streak: function (n) { return '연속 ' + n; }, best: function (n) { return '최고 연속 ' + n; }, total: function (c, p) { return p + '문제 중 ' + c + '개 정답'; }, first: '아직 기록이 없어요. 첫 실루엣을 맞혀 보세요.', trophy: '🔎 실루엣 탐정 트로피 획득! 트로피 선반 보기 →', trophyProg: function (n) { return '트로피까지 연속 ' + n + '/10'; }, newBest: '최고 기록 경신!', note: '퀴즈 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', shareText: function (b, c, p) { return '실루엣 퀴즈 최고 연속 ' + b + ' · ' + p + '문제 중 ' + c + '개 정답 — 한 판 더! 인형뽑기'; }, hintCut: '힌트: 오답 하나 지우기', cutLabel: '지운 오답', pick: function (n) { return n + ' 선택'; } },
+    en: { title: 'Silhouette quiz', lead: 'Guess the doll from its shadow alone. Boss dolls only compete with other bosses.', start: 'Start the quiz', q: 'Who is it?', hint: 'Hint: show country', hintCountry: function (c) { return 'A doll from ' + c; }, correct: function (n) { return 'Correct! ' + n; }, wrong: function (n) { return 'Not quite. It was ' + n; }, next: 'Next doll', share: 'Share my record', copied: 'Share text copied.', view: 'See it in the dex', streak: function (n) { return 'Streak ' + n; }, best: function (n) { return 'Best streak ' + n; }, total: function (c, p) { return c + ' of ' + p + ' correct'; }, first: 'No record yet. Guess your first silhouette.', trophy: '🔎 Silhouette detective trophy earned! See the trophy shelf →', trophyProg: function (n) { return 'Trophy at streak ' + n + '/10'; }, newBest: 'New best streak!', note: 'Your quiz record stays on this device only and is not linked to your game account.', shareText: function (b, c, p) { return 'Silhouette quiz best streak ' + b + ' · ' + c + ' of ' + p + ' correct — One More Grab'; }, hintCut: 'Hint: remove one wrong answer', cutLabel: 'removed wrong answer', pick: function (n) { return 'Pick ' + n; } },
+    ja: { title: 'シルエットクイズ', lead: '影だけを見て、どの人形か当ててみましょう。ボス人形の選択肢はボス同士だけです。', start: 'クイズを始める', q: '誰でしょう？', hint: 'ヒント：国を見る', hintCountry: function (c) { return c + 'の人形です'; }, correct: function (n) { return '正解！' + n; }, wrong: function (n) { return '惜しい。正解は' + n; }, next: '次の人形', share: '記録をシェア', copied: 'シェア文をコピーしました。', view: '図鑑で見る', streak: function (n) { return '連続' + n; }, best: function (n) { return '最高連続' + n; }, total: function (c, p) { return p + '問中' + c + '問正解'; }, first: 'まだ記録がありません。最初のシルエットを当ててみましょう。', trophy: '🔎 シルエット探偵トロフィー獲得！トロフィー棚を見る →', trophyProg: function (n) { return 'トロフィーまで連続' + n + '/10'; }, newBest: '最高記録更新！', note: 'クイズ記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', shareText: function (b, c, p) { return 'シルエットクイズ最高連続' + b + ' · ' + p + '問中' + c + '問正解 — もう一回！クレーンゲーム'; }, hintCut: 'ヒント：不正解を1つ消す', cutLabel: '消した不正解', pick: function (n) { return n + 'を選ぶ'; } },
+    'zh-tw': { title: '剪影猜猜看', lead: '只看影子，猜猜這是哪隻娃娃。Boss 娃娃的選項只會出現其他 Boss。', start: '開始猜猜看', q: '這是誰？', hint: '提示：看國家', hintCountry: function (c) { return '這是' + c + '的娃娃'; }, correct: function (n) { return '答對了！' + n; }, wrong: function (n) { return '可惜，正確答案是' + n; }, next: '下一隻娃娃', share: '分享我的紀錄', copied: '已複製分享文字。', view: '在圖鑑中查看', streak: function (n) { return '連續 ' + n; }, best: function (n) { return '最高連續 ' + n; }, total: function (c, p) { return p + ' 題答對 ' + c + ' 題'; }, first: '還沒有紀錄，來猜第一個剪影吧。', trophy: '🔎 剪影偵探獎盃到手！查看獎盃架 →', trophyProg: function (n) { return '獎盃進度：連續 ' + n + '/10'; }, newBest: '刷新最高紀錄！', note: '猜猜看紀錄只保存在這台裝置上，不會與遊戲帳號連動。', shareText: function (b, c, p) { return '剪影猜猜看最高連續 ' + b + ' · ' + p + ' 題答對 ' + c + ' 題 — 再來一次！夾娃娃機'; }, hintCut: '提示：去掉一個錯誤選項', cutLabel: '已去掉的錯誤選項', pick: function (n) { return '選擇' + n; } },
+    es: { title: 'Quiz de siluetas', lead: 'Adivina el muñeco solo por su sombra. Los jefes solo compiten con otros jefes.', start: 'Empezar el quiz', q: '¿Quién es?', hint: 'Pista: ver el país', hintCountry: function (c) { return 'Un muñeco de ' + c; }, correct: function (n) { return '¡Correcto! ' + n; }, wrong: function (n) { return 'Casi. Era ' + n; }, next: 'Siguiente muñeco', share: 'Compartir mi registro', copied: 'Texto para compartir copiado.', view: 'Verlo en la colección', streak: function (n) { return 'Racha ' + n; }, best: function (n) { return 'Mejor racha ' + n; }, total: function (c, p) { return c + ' de ' + p + ' correctas'; }, first: 'Aún no hay registro. Adivina tu primera silueta.', trophy: '🔎 ¡Trofeo de detective de siluetas! Ver el estante →', trophyProg: function (n) { return 'Trofeo con racha ' + n + '/10'; }, newBest: '¡Nueva mejor racha!', note: 'Tu registro del quiz se guarda solo en este dispositivo y no se vincula con tu cuenta del juego.', shareText: function (b, c, p) { return 'Quiz de siluetas: mejor racha ' + b + ' · ' + c + ' de ' + p + ' correctas — ¡Una más!'; }, hintCut: 'Pista: quitar una respuesta incorrecta', cutLabel: 'respuesta incorrecta quitada', pick: function (n) { return 'Elegir ' + n; } },
+    pt: { title: 'Quiz de silhuetas', lead: 'Adivinhe o boneco só pela sombra. Chefões só competem com outros chefões.', start: 'Começar o quiz', q: 'Quem é?', hint: 'Dica: ver o país', hintCountry: function (c) { return 'Um boneco de ' + c; }, correct: function (n) { return 'Correto! ' + n; }, wrong: function (n) { return 'Quase. Era ' + n; }, next: 'Próximo boneco', share: 'Compartilhar meu registro', copied: 'Texto de compartilhamento copiado.', view: 'Ver na coleção', streak: function (n) { return 'Sequência ' + n; }, best: function (n) { return 'Melhor sequência ' + n; }, total: function (c, p) { return c + ' de ' + p + ' corretas'; }, first: 'Ainda sem registro. Adivinhe sua primeira silhueta.', trophy: '🔎 Troféu de detetive de silhuetas! Ver a prateleira →', trophyProg: function (n) { return 'Troféu com sequência ' + n + '/10'; }, newBest: 'Nova melhor sequência!', note: 'Seu registro do quiz fica só neste aparelho e não se conecta à sua conta do jogo.', shareText: function (b, c, p) { return 'Quiz de silhuetas: melhor sequência ' + b + ' · ' + c + ' de ' + p + ' corretas — Mais uma!'; }, hintCut: 'Dica: tirar uma resposta errada', cutLabel: 'resposta errada tirada', pick: function (n) { return 'Escolher ' + n; } },
+    ar: { title: 'اختبار الظل', lead: 'خمّن الدمية من ظلّها فقط. الزعماء يتنافسون مع زعماء آخرين فقط.', start: 'ابدأ الاختبار', q: 'من هذه؟', hint: 'تلميح: إظهار الدولة', hintCountry: function (c) { return 'دمية من ' + c; }, correct: function (n) { return 'صحيح! ' + n; }, wrong: function (n) { return 'قريب. كانت ' + n; }, next: 'الدمية التالية', share: 'مشاركة سجلّي', copied: 'تم نسخ نص المشاركة.', view: 'شاهدها في المجموعة', streak: function (n) { return 'سلسلة ' + n; }, best: function (n) { return 'أفضل سلسلة ' + n; }, total: function (c, p) { return c + ' من ' + p + ' صحيحة'; }, first: 'لا سجلّ بعد. خمّن أول ظل.', trophy: '🔎 حصلت على كأس محقق الظل! شاهد رفّ الكؤوس →', trophyProg: function (n) { return 'الكأس عند سلسلة ' + n + '/10'; }, newBest: 'أفضل سلسلة جديدة!', note: 'يُحفظ سجلّ الاختبار على هذا الجهاز فقط ولا يرتبط بحساب اللعبة.', shareText: function (b, c, p) { return 'اختبار الظل: أفضل سلسلة ' + b + ' · ' + c + ' من ' + p + ' صحيحة — مرة أخرى!'; }, hintCut: 'تلميح: إزالة إجابة خاطئة واحدة', cutLabel: 'إجابة خاطئة أُزيلت', pick: function (n) { return 'اختر ' + n; } }
   };
   function langKey() {
     var l = (document.documentElement.lang || 'ko').toLowerCase();
@@ -3556,6 +3562,7 @@
     return (no ? no.textContent + ' · ' : '') + (meta ? meta.textContent.trim() : '');
   }
   function countryOf(i) { var meta = cards[i].querySelector('.dex-meta'); return meta ? meta.textContent.trim() : ''; }
+  function isBoss(i) { return cards[i].hasAttribute('data-boss'); }
   function srcOf(i) { var img = cards[i].querySelector('img'); return img ? img.getAttribute('src') : ''; }
 
   var KEY = 'omg-silhouette-v1';
@@ -3577,7 +3584,7 @@
   load();
 
   var mode = 'idle'; /* idle | ask | reveal */
-  var answer = -1, prevAnswer = -1, choices = [], picked = -1, hintUsed = false, streak = 0, beatBest = false;
+  var answer = -1, prevAnswer = -1, choices = [], picked = -1, hintUsed = false, cutChoice = -1, streak = 0, beatBest = false;
   function shuffle(a) {
     for (var i = a.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
@@ -3588,18 +3595,24 @@
   function newQuestion() {
     do { answer = Math.floor(Math.random() * 66); } while (answer === prevAnswer);
     prevAnswer = answer;
-    var same = [], other = [];
-    for (var i = 0; i < 66; i++) {
-      if (i === answer) continue;
-      (cards[i].getAttribute('data-country') === cards[answer].getAttribute('data-country') ? same : other).push(i);
+    if (isBoss(answer)) {
+      var bosses = [];
+      for (var b = 0; b < 66; b++) if (b !== answer && isBoss(b)) bosses.push(b);
+      choices = shuffle([answer].concat(shuffle(bosses).slice(0, 3)));
+    } else {
+      var same = [], other = [];
+      for (var i = 0; i < 66; i++) {
+        if (i === answer || isBoss(i)) continue;
+        (cards[i].getAttribute('data-country') === cards[answer].getAttribute('data-country') ? same : other).push(i);
+      }
+      choices = shuffle([answer].concat(shuffle(same).slice(0, 2), shuffle(other).slice(0, 1)));
     }
-    choices = shuffle([answer].concat(shuffle(same).slice(0, 2), shuffle(other).slice(0, 1)));
-    picked = -1; hintUsed = false; beatBest = false;
+    picked = -1; hintUsed = false; cutChoice = -1; beatBest = false;
     mode = 'ask';
     render(true);
   }
   function choose(i) {
-    if (mode !== 'ask') return;
+    if (mode !== 'ask' || i === cutChoice) return;
     picked = i;
     record.plays++;
     if (i === answer) {
@@ -3653,13 +3666,14 @@
         '<p class="sil-score">' + esc(scoreLine(t)) + '</p></div>' + dots() +
         '<div class="sil-stage ' + (revealed ? 'is-revealed' : 'is-hidden') + '">' +
         '<img src="' + esc(srcOf(answer)) + '" alt="' + esc(revealed ? nameOf(answer) : t.q) + '" width="448" height="448" decoding="async">' +
-        '<p class="sil-answer">' + esc(revealed ? nameOf(answer) : (hintUsed ? t.hintCountry(countryOf(answer)) : t.q)) + '</p>' +
+        '<p class="sil-answer">' + esc(revealed ? nameOf(answer) : (hintUsed && !isBoss(answer) ? t.hintCountry(countryOf(answer)) : t.q)) + '</p>' +
         '<p class="sil-answer-meta">' + esc(revealed ? metaOf(answer) : (record.best < 10 ? t.trophyProg(Math.min(streak, 10)) : '')) + '</p></div>' +
         '<div class="sil-choices" role="group" aria-label="' + esc(t.q) + '">' +
         choices.map(function (ci, k) {
-          var cls = 'sil-choice' + (revealed && ci === answer ? ' is-correct' : '') + (revealed && ci === picked && ci !== answer ? ' is-wrong' : '');
-          var mark = revealed && ci === answer ? '✓ ' : (revealed && ci === picked ? '✕ ' : '');
-          return '<button class="' + cls + '" type="button" data-sil-choice="' + ci + '" aria-label="' + esc(t.pick(nameOf(ci))) + '"' + (revealed ? ' disabled' : '') + '>' +
+          var cut = ci === cutChoice;
+          var cls = 'sil-choice' + (revealed && ci === answer ? ' is-correct' : '') + (revealed && ci === picked && ci !== answer ? ' is-wrong' : '') + (cut ? ' is-cut' : '');
+          var mark = revealed && ci === answer ? '✓ ' : ((revealed && ci === picked) || cut ? '✕ ' : '');
+          return '<button class="' + cls + '" type="button" data-sil-choice="' + ci + '" aria-label="' + esc(cut ? nameOf(ci) + ' — ' + t.cutLabel : t.pick(nameOf(ci))) + '"' + (revealed || cut ? ' disabled' : '') + '>' +
             '<span class="sil-key" aria-hidden="true">' + (k + 1) + '</span>' + esc(mark + nameOf(ci)) + '</button>';
         }).join('') + '</div>' +
         '<div class="sil-actions">' +
@@ -3667,7 +3681,7 @@
           ? '<button class="cup-main-btn" type="button" data-sil-next>' + esc(t.next) + '</button>' +
             '<a class="cup-btn" href="#doll-' + esc(slugs[answer]) + '" style="text-decoration:none">' + esc(t.view) + '</a>' +
             '<button class="cup-btn" type="button" data-sil-share>' + esc(t.share) + '</button>'
-          : '<button class="cup-btn" type="button" data-sil-hint' + (hintUsed ? ' disabled' : '') + '>' + esc(t.hint) + '</button>') +
+          : '<button class="cup-btn" type="button" data-sil-hint' + (hintUsed ? ' disabled' : '') + '>' + esc(isBoss(answer) ? t.hintCut : t.hint) + '</button>') +
         '</div>' +
         '<p class="sil-msg" role="status" aria-live="polite">' + esc(revealed && beatBest ? t.newBest : '') + '</p>' +
         (revealed ? trophyHtml(t) : '');
@@ -3681,7 +3695,15 @@
     if (!el) return;
     if (el.hasAttribute('data-sil-start') || el.hasAttribute('data-sil-next')) newQuestion();
     else if (el.hasAttribute('data-sil-choice')) choose(parseInt(el.getAttribute('data-sil-choice'), 10));
-    else if (el.hasAttribute('data-sil-hint')) { hintUsed = true; render(false); var c = box.querySelector('[data-sil-choice]'); if (c) c.focus(); }
+    else if (el.hasAttribute('data-sil-hint')) {
+      hintUsed = true;
+      if (isBoss(answer) && cutChoice < 0) {
+        var wrong = choices.filter(function (ci) { return ci !== answer; });
+        cutChoice = wrong[Math.floor(Math.random() * wrong.length)];
+      }
+      render(false);
+      var c = box.querySelector('[data-sil-choice]:not(:disabled)'); if (c) c.focus();
+    }
     else if (el.hasAttribute('data-sil-share')) {
       var t = T(), text = t.shareText(record.best, record.correct, record.plays), url = 'https://onemoregrab.com/game/#silhouette';
       var msg = box.querySelector('.sil-msg');

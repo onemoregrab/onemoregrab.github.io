@@ -565,7 +565,7 @@ requestAnimationFrame(frame);
 })();
 
 /* 7시간 개선 20턴: 전역 퀵 서치 지연 로드(상단바 버튼+Ctrl/Cmd+K) */
-;(function(){var s=document.createElement('script');s.src='/assets/search.js?v=63d8edfa';s.defer=true;document.head.appendChild(s)})()
+;(function(){var s=document.createElement('script');s.src='/assets/search.js?v=4c5c307e';s.defer=true;document.head.appendChild(s)})()
 /* 33턴: 새 공지 배지 지연 로드 */
 ;(function(){var s=document.createElement('script');s.src='/assets/notice-badge.js?v=3c53bb96';s.defer=true;document.head.appendChild(s)})()
 
