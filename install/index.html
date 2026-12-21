@@ -24,69 +24,213 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"></noscript>
 <style>
-  :root { --cobalt:#3B82F6; --cobalt-hi:#3B82F6; --gold:#3B82F6; --navy:#0A0B0D; --line:rgba(255,255,255,.16); }
+  :root { --cobalt:#3B82F6; --gold:#3B82F6; --navy:#0A0B0D; --line:rgba(255,255,255,.16); }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  body { margin:0; min-height:100vh; min-height:100dvh; display:flex; align-items:center; justify-content:center;
     padding: calc(28px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
     background: radial-gradient(circle at 50% 0%, #111318 0%, var(--navy) 58%, #080B12 100%);
-    color: #F7F7F5;
-    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    text-align: center;
-    -webkit-font-smoothing: antialiased;
-  }
-  .card { width: 100%; max-width: 380px; }
-  .kicker { margin: 0 0 10px; font-size: 11px; font-weight: 800; letter-spacing: .18em; color: var(--gold); }
-  h1 { margin: 0; font-size: 27px; font-weight: 900; letter-spacing: -.02em; line-height: 1.25; }
-  .sub { margin: 12px auto 0; max-width: 24em; font-size: 14px; line-height: 1.6; color: #B9C0D0; }
-  .stores { display: grid; gap: 10px; margin-top: 26px; }
-  .store {
-    display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
-    min-height: 56px; padding: 0 18px; border-radius: 8px;
-    background: var(--cobalt); border: 1px solid rgba(255,255,255,.42); text-align: left;
-  }
-  .store:hover { background: var(--cobalt-hi); border-color: var(--gold); }
-  .store .top { font-size: 9.5px; font-weight: 700; letter-spacing: .1em; color: rgba(255,255,255,.82); text-transform: uppercase; }
-  .store .name { font-size: 16px; font-weight: 800; }
-  .home { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; font-size: 12.5px; font-weight: 700; color: #9CA3B5; border-bottom: 1px solid rgba(255,255,255,.2); padding-bottom: 2px; }
-  .home:hover { color: #fff; }
-  a { color: inherit; text-decoration: none; }
-  a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-  @media (forced-colors: active) { .store { border: 1px solid ButtonText; } }
+    color:#F7F7F5; font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    text-align:center; -webkit-font-smoothing:antialiased; }
+  html[lang="ja"] body { font-family:"Pretendard","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif; }
+  html[lang="zh-TW"] body { font-family:"Pretendard","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; }
+  html[lang="ar"] body { font-family:"Geeza Pro","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif; }
+  .card { width:100%; max-width:400px; }
+  .kicker { margin:0 0 10px; font-size:11px; font-weight:800; letter-spacing:.18em; color:var(--gold); direction:ltr; }
+  h1 { margin:0; font-size:27px; font-weight:900; letter-spacing:-.02em; line-height:1.25; word-break:keep-all; overflow-wrap:break-word; }
+  html[lang="ar"] h1 { letter-spacing:0; line-height:1.5; }
+  .sub { margin:12px auto 0; max-width:26em; font-size:14px; line-height:1.6; color:#B9C0D0; word-break:keep-all; }
+  html[lang="ar"] .sub { line-height:1.9; }
+  .games { display:flex; gap:8px; justify-content:center; margin-top:22px; flex-wrap:wrap; }
+  .games[hidden], .qr[hidden], .tools[hidden] { display:none; }
+  .games button { min-height:44px; padding:0 16px; border-radius:999px; cursor:pointer; background:transparent;
+    border:1px solid var(--line); color:#B9C0D0; font:inherit; font-size:13.5px; font-weight:800; }
+  .games button[aria-pressed="true"] { background:#F7F7F5; border-color:#F7F7F5; color:#0A0B0D; }
+  .stores { display:grid; gap:10px; margin-top:18px; }
+  .store { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; min-height:56px;
+    padding:0 18px; border-radius:8px; background:var(--cobalt); border:1px solid rgba(255,255,255,.42); text-align:start; }
+  .store:hover { border-color:var(--gold); }
+  .store .top { font-size:9.5px; font-weight:700; letter-spacing:.1em; color:rgba(255,255,255,.82); text-transform:uppercase; direction:ltr; }
+  .store .name { font-size:16px; font-weight:800; direction:ltr; }
+  .qr { margin-top:24px; }
+  .qr-row { display:flex; gap:14px; justify-content:center; }
+  .qr figure { margin:0; }
+  .qr img { display:block; width:148px; height:148px; padding:10px; background:#fff; border-radius:12px; }
+  .qr figcaption { margin-top:7px; font-size:12px; font-weight:800; color:#B9C0D0; direction:ltr; }
+  .qr p { margin:12px auto 0; max-width:24em; font-size:13px; line-height:1.6; color:#B9C0D0; word-break:keep-all; }
+  .tools { display:flex; gap:8px; justify-content:center; margin-top:18px; flex-wrap:wrap; }
+  .tools button { min-height:44px; padding:0 18px; border-radius:8px; cursor:pointer; background:transparent;
+    border:1px solid var(--line); color:#F7F7F5; font:inherit; font-size:13.5px; font-weight:800; }
+  .tools button:hover { border-color:rgba(255,255,255,.5); }
+  .note { min-height:20px; margin:10px 0 0; font-size:12.5px; font-weight:700; color:#7AA2FF; }
+  .home { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; font-size:12.5px; font-weight:700;
+    color:#9CA3B5; border-bottom:1px solid rgba(255,255,255,.2); padding-bottom:2px; }
+  .home:hover { color:#fff; }
+  a { color:inherit; text-decoration:none; }
+  a:focus-visible, button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+  @media (max-width:340px) { .qr img { width:124px; height:124px; } h1 { font-size:24px; } }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+  @media (forced-colors: active) {
+    .store, .games button, .tools button { border:1px solid ButtonText; }
+    .games button[aria-pressed="true"] { background:Highlight; color:HighlightText; }
+    .qr img { border:1px solid CanvasText; } }
+  @media print { .tools, .games { display:none; } body { background:#fff; color:#000; } .sub, .qr p, .qr figcaption { color:#333; } }
 </style>
 <script src="/assets/config.js?v=20261221r29" defer></script><script src="/assets/analytics.js?v=20261221r29" defer></script></head>
 <body>
 <main class="card">
-  <p class="kicker">ONE MORE GRAB</p>
-  <h1>한 판 더! 인형뽑기<br>내려받기</h1>
-  <p class="sub" id="sub">휴대폰에 맞는 스토어로 이동하고 있어요. 잠시만 기다려 주세요.</p>
+  <p class="kicker" id="kicker">ONE MORE GRAB</p>
+  <h1 id="title">한 판 더! 인형뽑기<br>내려받기</h1>
+  <p class="sub" id="sub" role="status">휴대폰에 맞는 스토어로 이동하고 있어요. 잠시만 기다려 주세요.</p>
+  <div class="games" id="games" role="group" aria-label="게임 선택" hidden>
+    <button type="button" id="g-omg" aria-pressed="true">한 판 더!</button>
+    <button type="button" id="g-bh" aria-pressed="false">붐힐마을</button>
+  </div>
   <div class="stores">
     <a class="store" id="ios" href="https://apps.apple.com/app/id6832755431"><span class="top">Download on the</span><span class="name">App Store</span></a>
     <a class="store" id="aos" href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame"><span class="top">Get it on</span><span class="name">Google Play</span></a>
   </div>
-  <a class="home" href="/">게임 소개 페이지로</a>
+  <section class="qr" id="qr" hidden aria-label="QR">
+    <div class="qr-row" id="qrRow"></div>
+    <p id="qrDesc">휴대폰 카메라로 QR 코드를 비추면 기기에 맞는 스토어로 바로 이동해요.</p>
+  </section>
+  <div class="tools" id="tools" hidden>
+    <button type="button" id="copyBtn">링크 복사</button>
+    <button type="button" id="shareBtn" hidden>공유하기</button>
+  </div>
+  <p class="note" id="note" role="status" aria-live="polite"></p>
+  <a class="home" id="home" href="/">게임 소개 페이지로</a>
+  <noscript><p class="sub">붐힐마을은 <a href="/boomhill/" style="text-decoration:underline">소개 페이지</a>에서 내려받을 수 있어요.</p></noscript>
 </main>
 <script>
   (function () {
+    'use strict'
+    var LANGS = ['ko', 'en', 'ja', 'zh-tw', 'es', 'pt', 'ar']
+    var T = {
+      ko: { name: ['한 판 더! 인형뽑기', '붐힐마을 인형뽑기'], short: ['한 판 더!', '붐힐마을'], get: '내려받기', toIos: 'App Store로 이동하고 있어요.', toAos: 'Google Play로 이동하고 있어요.', desktop: 'PC에서는 아래 QR 코드를 휴대폰 카메라로 비추거나, 스토어를 직접 고르세요.', inapp: '앱 안 브라우저에서는 스토어가 열리지 않을 수 있어요. 아래 버튼을 누르거나, 메뉴에서 브라우저로 열어 주세요.', qr: '휴대폰 카메라로 QR 코드를 비추면 기기에 맞는 스토어로 바로 이동해요.', qrBh: '휴대폰 기기에 맞는 QR 코드를 카메라로 비추세요.', copy: '링크 복사', copied: '링크가 복사됐어요.', copyFail: '복사에 실패했어요. 주소창의 주소를 복사해 주세요.', share: '공유하기', home: '게임 소개 페이지로', pick: '게임 선택', bhNote: '' },
+      en: { name: ['One More Grab', 'Boomhill Village'], short: ['One More Grab', 'Boomhill'], get: 'Get the game', toIos: 'Taking you to the App Store…', toAos: 'Taking you to Google Play…', desktop: 'On a computer? Point your phone camera at the QR code, or pick a store below.', inapp: 'The store may not open inside this app. Tap a button below, or open this page in your browser.', qr: 'Point your phone camera at the QR code to go straight to the right store.', qrBh: 'Point your phone camera at the QR code for your device.', copy: 'Copy link', copied: 'Link copied.', copyFail: 'Copy failed — please copy the address from the address bar.', share: 'Share', home: 'About the game', pick: 'Choose a game', bhNote: 'Boomhill Village is in Korean.' },
+      ja: { name: ['もう一回！クレーンゲーム', 'Boomhill Village'], short: ['もう一回！', 'Boomhill'], get: 'ダウンロード', toIos: 'App Storeへ移動しています…', toAos: 'Google Playへ移動しています…', desktop: 'PCの場合は、下のQRコードをスマホのカメラで読み取るか、ストアを選んでください。', inapp: 'アプリ内ブラウザではストアが開けない場合があります。下のボタンを押すか、ブラウザで開いてください。', qr: 'スマホのカメラでQRコードを読み取ると、合ったストアへすぐ移動します。', qrBh: 'お使いの機種のQRコードをカメラで読み取ってください。', copy: 'リンクをコピー', copied: 'リンクをコピーしました。', copyFail: 'コピーに失敗しました。アドレスバーのURLをコピーしてください。', share: '共有', home: 'ゲーム紹介へ', pick: 'ゲームを選ぶ', bhNote: 'Boomhill Villageは韓国語です。' },
+      'zh-tw': { name: ['再來一次！夾娃娃機', 'Boomhill Village'], short: ['再來一次！', 'Boomhill'], get: '下載遊戲', toIos: '正在前往 App Store…', toAos: '正在前往 Google Play…', desktop: '使用電腦嗎？用手機相機掃描下方 QR code，或直接選擇商店。', inapp: '在 App 內瀏覽器可能無法開啟商店。請點下方按鈕，或改用瀏覽器開啟本頁。', qr: '用手機相機掃描 QR code，就會直接前往適合的商店。', qrBh: '用手機相機掃描適合你裝置的 QR code。', copy: '複製連結', copied: '連結已複製。', copyFail: '複製失敗，請複製網址列的網址。', share: '分享', home: '遊戲介紹', pick: '選擇遊戲', bhNote: 'Boomhill Village 為韓文。' },
+      es: { name: ['¡Una más! Garra', 'Boomhill Village'], short: ['¡Una más!', 'Boomhill'], get: 'Descargar', toIos: 'Te llevamos a la App Store…', toAos: 'Te llevamos a Google Play…', desktop: '¿Estás en un ordenador? Apunta la cámara del móvil al código QR o elige una tienda.', inapp: 'Puede que la tienda no se abra dentro de esta app. Toca un botón o abre la página en tu navegador.', qr: 'Apunta la cámara del móvil al código QR para ir directo a la tienda.', qrBh: 'Apunta la cámara al código QR de tu dispositivo.', copy: 'Copiar enlace', copied: 'Enlace copiado.', copyFail: 'No se pudo copiar; copia la dirección de la barra.', share: 'Compartir', home: 'Sobre el juego', pick: 'Elige un juego', bhNote: 'Boomhill Village está en coreano.' },
+      pt: { name: ['Mais uma! Garra', 'Boomhill Village'], short: ['Mais uma!', 'Boomhill'], get: 'Baixar', toIos: 'Levando você à App Store…', toAos: 'Levando você ao Google Play…', desktop: 'Está no computador? Aponte a câmera do celular para o QR code ou escolha uma loja.', inapp: 'A loja pode não abrir dentro deste app. Toque em um botão ou abra a página no navegador.', qr: 'Aponte a câmera do celular para o QR code e vá direto à loja certa.', qrBh: 'Aponte a câmera para o QR code do seu aparelho.', copy: 'Copiar link', copied: 'Link copiado.', copyFail: 'Não foi possível copiar; copie o endereço da barra.', share: 'Compartilhar', home: 'Sobre o jogo', pick: 'Escolha um jogo', bhNote: 'Boomhill Village é em coreano.' },
+      ar: { name: ['مرة أخرى! آلة المخلب', 'Boomhill Village'], short: ['مرة أخرى!', 'Boomhill'], get: 'حمّل اللعبة', toIos: 'جارٍ نقلك إلى App Store…', toAos: 'جارٍ نقلك إلى Google Play…', desktop: 'هل تستخدم كمبيوترًا؟ وجّه كاميرا هاتفك إلى رمز QR أو اختر متجرًا بالأسفل.', inapp: 'قد لا يفتح المتجر داخل هذا التطبيق. اضغط زرًا بالأسفل أو افتح الصفحة في المتصفح.', qr: 'وجّه كاميرا هاتفك إلى رمز QR للانتقال مباشرة إلى المتجر المناسب.', qrBh: 'وجّه الكاميرا إلى رمز QR الخاص بجهازك.', copy: 'نسخ الرابط', copied: 'تم نسخ الرابط.', copyFail: 'فشل النسخ؛ انسخ العنوان من شريط العنوان.', share: 'مشاركة', home: 'عن اللعبة', pick: 'اختر لعبة', bhNote: 'Boomhill Village باللغة الكورية.' }
+    }
+    var GAMES = [
+      { key: 'omg', kicker: 'ONE MORE GRAB', ios: 'https://apps.apple.com/app/id6832755431', aos: 'https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame', qr: [{ src: '/pv-site/assets/img/qr-download.png', cap: '' }], home: '/game/' },
+      { key: 'boomhill', kicker: 'BOOMHILL VILLAGE', ios: 'https://apps.apple.com/kr/app/id6843220475', aos: 'https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill', qr: [{ src: '/pv-site/assets/img/qr-boomhill-appstore.png', cap: 'App Store' }, { src: '/pv-site/assets/img/qr-boomhill-googleplay.png', cap: 'Google Play' }], home: '/boomhill/' }
+    ]
+    var params = new URLSearchParams(location.search)
+    function pickLang() {
+      var q = (params.get('lang') || '').toLowerCase()
+      if (LANGS.indexOf(q) >= 0) return q
+      var nav = navigator.languages || [navigator.language || 'ko']
+      for (var i = 0; i < nav.length; i++) {
+        var l = String(nav[i]).toLowerCase()
+        if (l.indexOf('zh') === 0) return 'zh-tw'
+        var base = l.split('-')[0]
+        if (LANGS.indexOf(base) >= 0) return base
+      }
+      return 'ko'
+    }
+    var lang = pickLang()
+    var t = T[lang]
+    var game = params.get('game') === 'boomhill' ? 1 : 0
+    var stay = params.get('stay') === '1'
     var ua = navigator.userAgent || ''
     var uaData = navigator.userAgentData
     var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
     var android = /Android/i.test(ua) || !!(uaData && uaData.platform === 'Android')
-    var sub = document.getElementById('sub')
-    var url = iOS ? 'https://apps.apple.com/app/id6832755431'
-      : android ? 'https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame'
-      : ''
-    if (url) {
-      if (sub) sub.textContent = iOS ? 'App Store로 이동하고 있어요.' : 'Google Play로 이동하고 있어요.'
-      window.location.replace(url)
-    } else if (sub) {
-      sub.textContent = 'PC에서는 아래에서 스토어를 고르거나, 휴대폰 카메라로 다시 스캔해 주세요.'
+    var inApp = /KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER|DaumApps|; wv\)/i.test(ua)
+    var $ = function (id) { return document.getElementById(id) }
+    var sub = $('sub'), note = $('note')
+    function storeUrl(g, store) {
+      var base = GAMES[g][store]
+      if (store === 'ios') return base + '?mt=8&ct=omgweb_install_' + GAMES[g].key + '_' + lang
+      var ref = 'utm_source=onemoregrab_web&utm_medium=install&utm_campaign=' + lang + '&utm_content=' + GAMES[g].key
+      return base + '&referrer=' + encodeURIComponent(ref)
     }
+    function shareUrl() {
+      var u = 'https://onemoregrab.com/install/?lang=' + lang
+      return game === 1 ? u + '&game=boomhill' : u
+    }
+    function render() {
+      document.documentElement.lang = lang === 'zh-tw' ? 'zh-TW' : lang
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
+      document.title = t.name[game] + ' — ' + t.get + ' | NJ Studio'
+      $('kicker').textContent = GAMES[game].kicker
+      var title = $('title')
+      title.innerHTML = ''
+      title.appendChild(document.createTextNode(t.name[game]))
+      title.appendChild(document.createElement('br'))
+      title.appendChild(document.createTextNode(t.get))
+      $('g-omg').textContent = t.short[0]
+      $('g-bh').textContent = t.short[1]
+      $('g-omg').setAttribute('aria-pressed', String(game === 0))
+      $('g-bh').setAttribute('aria-pressed', String(game === 1))
+      $('games').setAttribute('aria-label', t.pick)
+      $('ios').href = storeUrl(game, 'ios')
+      $('aos').href = storeUrl(game, 'aos')
+      $('home').href = GAMES[game].home + '?lang=' + lang
+      $('home').textContent = t.home
+      $('copyBtn').textContent = t.copy
+      $('shareBtn').textContent = t.share
+      var row = $('qrRow')
+      row.innerHTML = ''
+      GAMES[game].qr.forEach(function (q) {
+        var fig = document.createElement('figure')
+        var img = document.createElement('img')
+        img.src = q.src
+        img.width = 148; img.height = 148
+        img.alt = 'QR — ' + t.name[game] + (q.cap ? ' ' + q.cap : '')
+        fig.appendChild(img)
+        if (q.cap) { var cap = document.createElement('figcaption'); cap.textContent = q.cap; fig.appendChild(cap) }
+        row.appendChild(fig)
+      })
+      $('qrDesc').textContent = game === 1 ? t.qrBh : t.qr
+    }
+    function setGame(g, push) {
+      game = g
+      render()
+      updateSub()
+      if (push && history.replaceState) {
+        history.replaceState(null, '', location.pathname + '?lang=' + lang + (game === 1 ? '&game=boomhill' : '') + (stay ? '&stay=1' : ''))
+      }
+    }
+    var mobile = iOS || android
+    function updateSub() {
+      sub.textContent = inApp && mobile ? t.inapp : (mobile ? (game === 1 ? t.qrBh : t.qr) : t.desktop)
+      if (game === 1 && t.bhNote && !(inApp && mobile)) sub.textContent += ' ' + t.bhNote
+    }
+    $('g-omg').addEventListener('click', function () { setGame(0, true) })
+    $('g-bh').addEventListener('click', function () { setGame(1, true) })
+    $('copyBtn').addEventListener('click', function () {
+      var done = function (ok) { note.textContent = ok ? t.copied : t.copyFail }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl()).then(function () { done(true) }, function () { done(false) })
+      } else {
+        var ta = document.createElement('textarea')
+        ta.value = shareUrl(); ta.style.position = 'fixed'; ta.style.opacity = '0'
+        document.body.appendChild(ta); ta.select()
+        var ok = false
+        try { ok = document.execCommand('copy') } catch (e) { ok = false }
+        ta.remove(); done(ok)
+      }
+    })
+    if (navigator.share) {
+      $('shareBtn').hidden = false
+      $('shareBtn').addEventListener('click', function () {
+        navigator.share({ title: t.name[game], text: t.name[game] + ' — ' + t.get, url: shareUrl() }).catch(function () {})
+      })
+    }
+    render()
+    if (mobile && !stay && !inApp) {
+      sub.textContent = iOS ? t.toIos : t.toAos
+      window.location.replace(storeUrl(game, iOS ? 'ios' : 'aos'))
+      return
+    }
+    $('games').hidden = false
+    $('qr').hidden = false
+    $('tools').hidden = false
+    updateSub()
   })()
 </script>
 </body>
