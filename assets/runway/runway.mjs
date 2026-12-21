@@ -394,6 +394,100 @@ for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  scene.add(g);gates.push(g);
 }
 
+
+// 시그니처: 방문자는 인형뽑기 기계 안에 있고, 천장에서 내려온 집게가 포인터를 따라다닌다.
+// 호버하면 패널 위로 내려와 벌어지고, 클릭하면 움켜쥐어 들어올리며 돌진 전환과 이어진다.
+// 입력이 없으면 옆에 주차해 흔들리다가, 오래 비우면 시범 하강(어트랙트)으로 존재를 알린다.
+const claw=new THREE.Group();
+const clawMetal=new THREE.MeshPhysicalMaterial({color:0xd9e1ec,metalness:.92,roughness:.26,envMapIntensity:1.5});
+const clawDark=new THREE.MeshPhysicalMaterial({color:0x2a3342,metalness:.85,roughness:.38,envMapIntensity:1.1});
+const clawAccent=new THREE.MeshBasicMaterial({color:0x2f7bff});
+const cable=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1,8),new THREE.MeshBasicMaterial({color:0x8fa8c4,transparent:true,opacity:.8}));
+claw.add(cable);
+const hub=new THREE.Group();claw.add(hub);
+const hubBody=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,.42,24),clawMetal);hub.add(hubBody);
+const hubCap=new THREE.Mesh(new THREE.CylinderGeometry(.16,.24,.3,18),clawDark);hubCap.position.y=.34;hub.add(hubCap);
+const hubRing=new THREE.Mesh(new THREE.TorusGeometry(.4,.045,12,36),clawAccent);
+hubRing.rotation.x=Math.PI/2;hubRing.position.y=-.16;hub.add(hubRing);
+const hubLight=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.05,16),clawAccent);
+hubLight.position.y=-.24;hub.add(hubLight);
+const prongs=[];
+for(let i=0;i<3;i++){
+ const a=i/3*Math.PI*2+Math.PI/6;
+ const pr=new THREE.Group();pr.rotation.order="YXZ";pr.rotation.y=-a;
+ pr.position.set(Math.cos(a)*.3,-.18,Math.sin(a)*.3);
+ const upper=new THREE.Mesh(new THREE.CylinderGeometry(.05,.042,.82,10),clawMetal);
+ upper.position.set(.17,-.36,0);upper.rotation.z=.46;pr.add(upper);
+ const joint=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.13,14),clawDark);
+ joint.rotation.x=Math.PI/2;joint.position.set(.35,-.72,0);pr.add(joint);
+ const lower=new THREE.Mesh(new THREE.CylinderGeometry(.04,.016,.78,10),clawMetal);
+ lower.position.set(.24,-1.06,0);lower.rotation.z=-.34;pr.add(lower);
+ const tip=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.07,10),clawAccent);
+ tip.position.set(.11,-1.42,0);pr.add(tip);
+ hub.add(pr);prongs.push(pr);
+}
+scene.add(claw);
+const clawSt={x:innerWidth<innerHeight?-1.55:3.6,entered:false,vx:0,drop:0,grip:0,swing:0,parked:true,dipping:false,down:false,lastInput:performance.now()};
+window.__claw=clawSt;
+window.__clawForceIdle=()=>{clawSt.lastInput=performance.now()-13000;};
+function clawInput(){clawSt.lastInput=performance.now();}
+addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){clawSt.parked=false;clawInput();}},{passive:true});
+addEventListener("pointerdown",clawInput,{passive:true});
+addEventListener("touchstart",clawInput,{passive:true});
+addEventListener("wheel",clawInput,{passive:true});
+addEventListener("keydown",clawInput);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)clawInput();});
+function updateClaw(dt,t,camZ,nearest,dist,phaseVel){
+ const now=performance.now();
+ if(enterE>=1&&!clawSt.entered){clawSt.entered=true;clawSt.lastInput=now;} // 진입이 끝난 뒤부터 유휴 시간을 셈(느린 로딩에서 바로 시범 하강 방지)
+ const menuOpen=panelMenuEl&&panelMenuEl.classList.contains("open");
+ const idleMs=now-clawSt.lastInput;
+ // 어트랙트: 12초 무입력 + 패널 안착 + 메뉴 닫힘일 때만 9초 주기로 한 번 시범 하강
+ let dipK=0;clawSt.dipping=false;
+ if(idleMs>12000&&dist<.12&&!menuOpen&&!trans&&enterE>=1){
+  const cyc=(idleMs-12000)%9000;
+  if(cyc<3400){dipK=Math.sin(cyc/3400*Math.PI);clawSt.dipping=true;}
+ }
+ const curPanel=panels.find(p=>p.userData.gi===nearest&&Math.abs((camZ-p.position.z)-9.6)<3.4);
+ const hoverCur=hovered&&camZ-hovered.position.z<=13.5;
+ const hoverFar=hovered&&camZ-hovered.position.z>13.5;
+ let targetX;
+ if(trans)targetX=trans.panel.position.x;
+ else if(clawSt.dipping&&curPanel)targetX=curPanel.position.x+1.15;
+ else if(clawSt.parked)targetX=camera.aspect<0.8?-1.55:(curPanel&&curPanel.position.x>0?-1:1)*3.6; // 모바일은 우상단 HUD와 겹치지 않게 왼쪽 주차
+ else if(hoverFar)targetX=Math.sign(hovered.position.x||1)*(camera.aspect<0.8?1.5:3.4);
+ else{const lim=camera.aspect<0.8?1.7:3.8;targetX=Math.max(-lim,Math.min(lim,mx*6.4));}
+ // 진자 스프링: 목표를 늦게 따라가며 살짝 넘치는 물리감, 스크롤 속도가 흔들림을 키움
+ const stiff=16,damp=6.4,steps=Math.max(1,Math.ceil(dt/(1/60))),sdt=dt/steps;
+ for(let i=0;i<steps;i++){clawSt.vx+=((targetX-clawSt.x)*stiff-clawSt.vx*damp)*sdt;clawSt.x+=clawSt.vx*sdt;} // 저프레임에서도 진자가 튀지 않게 서브스텝
+ const swingTarget=Math.max(-.34,Math.min(.34,-clawSt.vx*.055-phaseVel*.16))+Math.sin(t*1.15)*.028;
+ clawSt.swing+=(swingTarget-clawSt.swing)*Math.min(1,dt*5);
+ let dropT=0,gripT=.25; // 기본은 살짝 벌어진 상태
+ if(hoverCur){dropT=.62;gripT=0;}
+ if(clawSt.down&&hoverCur){dropT=.85;gripT=1;}
+ if(trans){dropT=.18;gripT=1;}
+ if(clawSt.dipping){dropT=Math.max(dropT,dipK*.72);gripT=dipK>.72?1:0;}
+ const k=1-Math.exp(-dt*(clawSt.down||trans?11:5.2));
+ clawSt.drop+=(dropT-clawSt.drop)*k;
+ clawSt.grip+=(gripT-clawSt.grip)*Math.min(1,dt*9);
+ const mobScale=camera.aspect<0.8?.78:1;
+ const hubY=(5.18-clawSt.drop*.78+(1-enterE)*2.6)* (camera.aspect<0.8?1.04:1);
+ claw.scale.setScalar(mobScale);
+ claw.position.set(clawSt.x,0,camZ-8.55);
+ hub.position.y=hubY;
+ hub.rotation.z=clawSt.swing;
+ hub.rotation.y=Math.sin(t*.4)*.14+clawSt.vx*.03;
+ const open=.3-clawSt.grip*.46; // 벌어짐(+.3) → 움켜쥠(-.16)
+ prongs.forEach(pr=>{pr.rotation.z=open;});
+ const topY=7.6,len=Math.max(.1,topY-hubY);
+ cable.scale.y=len;cable.position.y=hubY+len/2;
+ cable.rotation.z=clawSt.swing*.55;
+ cable.position.x=-Math.sin(clawSt.swing)*len*.28;
+ clawAccent.color.copy(edgeMat.color);
+ claw.visible=enterE>.02&&!menuOpen;
+ clawSt.hubY=+hubY.toFixed(3);clawSt.targetX=+targetX.toFixed(3);
+}
+
 let mx=0,my=0;
 addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
 
@@ -422,7 +516,9 @@ canvas.addEventListener("pointerleave",clearHover,{passive:true});
 addEventListener("wheel",clearHover,{passive:true});
 addEventListener("touchstart",clearHover,{passive:true});
 addEventListener("blur",clearHover);
-canvas.addEventListener("pointerdown",e=>{downAt={x:e.clientX,y:e.clientY,t:e.timeStamp};hovered=pick(e.clientX,e.clientY);},{passive:true}); // t는 이벤트 시각(핸들러 지연과 무관하게 탭 판정)
+canvas.addEventListener("pointerdown",e=>{downAt={x:e.clientX,y:e.clientY,t:e.timeStamp};hovered=pick(e.clientX,e.clientY);clawSt.down=!!hovered&&camera.position.z-hovered.position.z<=13.5;},{passive:true}); // t는 이벤트 시각(핸들러 지연과 무관하게 탭 판정)
+addEventListener("pointerup",()=>{clawSt.down=false;},{passive:true});
+addEventListener("pointercancel",()=>{clawSt.down=false;},{passive:true});
 const fadeEl=document.getElementById("fade");
 canvas.addEventListener("pointerup",e=>{
  if(!downAt||trans)return;
@@ -496,7 +592,7 @@ window.__resetTransition=function(){
 };
 addEventListener("pageshow",e=>{if(e.persisted)window.__resetTransition();});
 let lastRenderAt=0,pendingDt=0,lastPhase=null,lastMx=0,lastMy=0,idleSince=performance.now();
-let prevCamZ=null,camVel=0,enterE=window.__enterPending?0:1;
+let prevCamZ=null,camVel=0,enterE=window.__enterPending?0:1,prevPhaseForClaw=null,phaseVel=0;
 function focusDot(i){const b=dotBtns[i];if(b)b.focus({preventScroll:true});}
 function frame(){
  requestAnimationFrame(frame);
@@ -539,6 +635,7 @@ function frame(){
   p.scale.setScalar(p.userData.baseScale*(1+e*.18));
   if(fadeEl)fadeEl.style.opacity=String(Math.max(0,(k-.45)/.55));
   if(k>=1)completeTransition();
+  updateClaw(dt,t,curZ,trans.panel.userData.gi,0,0);
   renderer.render(scene,camera);
   return;
  }
@@ -633,6 +730,9 @@ function frame(){
  particles.position.z=camZ-6-((camZ%1)+1)%1;
  const nearest=((Math.round(phase)%3)+3)%3;
  const dist=Math.abs(phase-Math.round(phase));
+ if(prevPhaseForClaw!==null&&dt>0){let dp=phase-prevPhaseForClaw;if(dp>1.5)dp-=3;else if(dp<-1.5)dp+=3;phaseVel+=(dp/dt-phaseVel)*Math.min(1,dt*7);}
+ prevPhaseForClaw=phase;
+ updateClaw(dt,t,camZ,nearest,dist,phaseVel);
  const btnKey=dist<.45?nearest:-1;
  if(btnKey!==lastBtnKey){lastBtnKey=btnKey;
   const ae=document.activeElement,aeGroup=ae&&ae.closest?ae.closest("[data-gamebtn]"):null;
