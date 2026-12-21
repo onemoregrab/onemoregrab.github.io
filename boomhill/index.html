@@ -220,6 +220,22 @@
     .doll-bar { border: 1px solid ButtonText; } .doll-bar i { background: Highlight; }
   }
   @media print { .doll-actions, .doll-hint { display: none !important; } }
+  /* 47턴: 붐힐 수집 카드 이미지 + 12/12 트로피 동선 */
+  .doll-actions .doll-trophy { border-color: rgba(255,209,102,.65); color: #FFD166; }
+  .doll-actions .doll-trophy[hidden] { display: none; }
+  .bh-card-dlg { border: 0; padding: 0; background: transparent; width: min(680px, calc(100vw - 24px)); max-height: 92dvh; margin: auto; color: #F2F1EC; overflow: visible; }
+  .bh-card-dlg::backdrop { background: rgba(2,3,10,.74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .bh-card-sheet { background: #10131c; border: 1px solid rgba(74,222,128,.4); border-radius: 18px; padding: 18px; }
+  .bh-card-sheet h4 { margin: 0 0 12px; font-size: 16px; font-weight: 900; }
+  .bh-card-sheet img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 12px; }
+  .bh-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .bh-card-actions a, .bh-card-actions button { font: inherit; font-size: 13px; font-weight: 800; min-height: 44px; padding: 9px 16px; border: 1px solid rgba(242,241,236,.35); background: rgba(242,241,236,.06); color: #F2F1EC; border-radius: 999px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+  .bh-card-actions a:hover, .bh-card-actions button:hover { border-color: #4ADE80; }
+  .bh-card-actions a:focus-visible, .bh-card-actions button:focus-visible { outline: 3px solid #4ADE80; outline-offset: 2px; }
+  .bh-card-actions [hidden] { display: none; }
+  .bh-card-msg { margin: 10px 0 0; font-size: 13px; font-weight: 700; color: #FFD166; }
+  @media (forced-colors: active) { .bh-card-sheet, .bh-card-actions a, .bh-card-actions button { border: 1px solid ButtonText; } }
+  @media print { .bh-card-dlg { display: none !important; } }
 </style>
 <script src="/assets/config.js?v=20261221r29" defer></script><script src="/assets/analytics.js?v=20261221r29" defer></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "한 판 더! 붐힐마을 인형뽑기", "alternateName": "Boomhill Village", "url": "https://onemoregrab.com/boomhill/", "image": "https://onemoregrab.com/pv-site/assets/img/boomhill-feature-1024x500.jpg", "description": "넥슨 리플레이 Lab Track 참여작. 다섯 지역 10개 스테이지, 인형 12종. 광고 없음, 인앱결제 있음.", "gamePlatform": ["iOS", "Android"], "applicationCategory": "GameApplication", "operatingSystem": "iOS, Android", "inLanguage": "ko", "author": {"@type": "Organization", "name": "NJ Studio", "url": "https://onemoregrab.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "sameAs": ["https://apps.apple.com/kr/app/id6843220475", "https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill"]}</script></head>
 <body data-page="boomhill">
@@ -399,7 +415,7 @@
 
 
 
-<script src="/assets/topbar.js?v=ba1e4acb" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
+<script src="/assets/topbar.js?v=3b8563b4" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -671,7 +687,19 @@
     function dollSave() { try { localStorage.setItem(DOLL_KEY, JSON.stringify(Object.keys(dollOwned).map(Number).sort(function (a, b) { return a - b; }))); } catch (e) {} }
     function dollCount() { return Object.keys(dollOwned).length; }
     var dollBtns = [], dollHint = null, dollPanel = null, dollBar = null, dollFill = null,
-        dollProg = null, dollMsg = null, dollShareBtn = null, dollResetBtn = null, dollStudioLink = null;
+        dollProg = null, dollMsg = null, dollShareBtn = null, dollResetBtn = null, dollStudioLink = null,
+        dollCardBtn = null, dollTrophyLink = null, bhCardDlg = null, bhCardFile = null, bhCardUrl = '';
+    /* 47턴: 수집 카드 문구(7개 언어) */
+    var CARD = {
+      ko: { btn:'수집 카드 이미지', title:'붐힐마을 수집 카드', dl:'PNG 내려받기', share:'이미지 공유', close:'닫기', alt:'붐힐마을 인형 12종 수집 현황 카드 이미지', fail:'카드 이미지를 만들지 못했어요. 다시 눌러 보세요.', shareFail:'이미지 공유가 안 됐어요. 내려받기로 저장해 보세요.', trophy:'⭐ 붐힐 수집가 트로피 획득!', shelf:'트로피 선반 보기 →' },
+      en: { btn:'Collection card image', title:'Boomhill collection card', dl:'Download PNG', share:'Share image', close:'Close', alt:'Card image of my 12 Boomhill Village dolls collection', fail:'Could not make the card image. Try again.', shareFail:'Image sharing failed. Try downloading instead.', trophy:'⭐ Boomhill collector trophy earned!', shelf:'See the trophy shelf →' },
+      ja: { btn:'コレクションカード画像', title:'Boomhillコレクションカード', dl:'PNGをダウンロード', share:'画像をシェア', close:'閉じる', alt:'Boomhill村の人形12種コレクションカード画像', fail:'カード画像を作れませんでした。もう一度押してみてください。', shareFail:'画像のシェアに失敗しました。ダウンロードで保存してみてください。', trophy:'⭐ Boomhillコレクター トロフィー獲得！', shelf:'トロフィー棚を見る →' },
+      'zh-TW': { btn:'收集卡片圖片', title:'Boomhill 收集卡片', dl:'下載 PNG', share:'分享圖片', close:'關閉', alt:'Boomhill 村12種娃娃收集卡片圖片', fail:'無法製作卡片圖片，請再試一次。', shareFail:'圖片分享失敗，請改用下載保存。', trophy:'⭐ 已獲得 Boomhill 收集家獎盃！', shelf:'查看獎盃架 →' },
+      es: { btn:'Imagen de la colección', title:'Tarjeta de colección Boomhill', dl:'Descargar PNG', share:'Compartir imagen', close:'Cerrar', alt:'Imagen de mi colección de 12 muñecos de Boomhill Village', fail:'No se pudo crear la imagen. Inténtalo otra vez.', shareFail:'No se pudo compartir la imagen. Prueba a descargarla.', trophy:'⭐ ¡Trofeo de coleccionista Boomhill ganado!', shelf:'Ver el estante de trofeos →' },
+      pt: { btn:'Imagem da coleção', title:'Cartão de coleção Boomhill', dl:'Baixar PNG', share:'Compartilhar imagem', close:'Fechar', alt:'Imagem da minha coleção de 12 bonecos de Boomhill Village', fail:'Não foi possível criar a imagem. Tente de novo.', shareFail:'Não foi possível compartilhar a imagem. Tente baixar.', trophy:'⭐ Troféu de colecionador Boomhill ganho!', shelf:'Ver a prateleira de troféus →' },
+      ar: { btn:'صورة بطاقة المجموعة', title:'بطاقة مجموعة Boomhill', dl:'تنزيل PNG', share:'شارك الصورة', close:'إغلاق', alt:'صورة بطاقة مجموعة دمى قرية Boomhill الـ12', fail:'تعذّر إنشاء صورة البطاقة. حاول مرة أخرى.', shareFail:'تعذّرت مشاركة الصورة. جرّب التنزيل بدلًا من ذلك.', trophy:'⭐ حصلت على كأس جامع Boomhill!', shelf:'شاهد رفّ الكؤوس ←' }
+    };
+    function cardT() { return CARD[lang()] || CARD.ko; }
     if (chips) {
       dollBtns = Array.prototype.slice.call(chips.children).map(function (el, i) {
         var b = document.createElement('button');
@@ -700,6 +728,8 @@
         '<div class="doll-meta"><span class="doll-progress"></span><span class="doll-msg" role="status"></span></div>' +
         '<div class="doll-actions">' +
         '<button type="button" class="doll-share"></button>' +
+        '<button type="button" class="doll-card"></button>' +
+        '<a class="doll-trophy" href="/studio/#record" hidden></a>' +
         '<a class="doll-studio" href="/studio/#record"></a>' +
         '<button type="button" class="doll-reset"></button></div>';
       chips.parentNode.insertBefore(dollPanel, secretNote ? secretNote.nextSibling : chips.nextSibling);
@@ -710,6 +740,56 @@
       dollShareBtn = dollPanel.querySelector('.doll-share');
       dollResetBtn = dollPanel.querySelector('.doll-reset');
       dollStudioLink = dollPanel.querySelector('.doll-studio');
+      dollCardBtn = dollPanel.querySelector('.doll-card');
+      dollTrophyLink = dollPanel.querySelector('.doll-trophy');
+      bhCardDlg = document.createElement('dialog');
+      bhCardDlg.className = 'bh-card-dlg'; bhCardDlg.id = 'bh-card-dlg';
+      bhCardDlg.setAttribute('aria-labelledby', 'bh-card-title');
+      bhCardDlg.innerHTML = '<div class="bh-card-sheet"><h4 id="bh-card-title"></h4>' +
+        '<img id="bh-card-img" alt="" width="1200" height="630">' +
+        '<div class="bh-card-actions"><a id="bh-card-dl" download="njstudio-boomhill-collection.png"></a>' +
+        '<button type="button" id="bh-card-share" hidden></button>' +
+        '<button type="button" id="bh-card-close"></button></div>' +
+        '<p class="bh-card-msg" id="bh-card-msg" role="status" aria-live="polite"></p></div>';
+      dollPanel.appendChild(bhCardDlg);
+      bhCardDlg.querySelector('#bh-card-close').addEventListener('click', function () { bhCardDlg.close(); });
+      bhCardDlg.addEventListener('click', function (e) { if (e.target === bhCardDlg) bhCardDlg.close(); });
+      bhCardDlg.querySelector('#bh-card-share').addEventListener('click', function () {
+        if (!bhCardFile) return;
+        navigator.share({ files: [bhCardFile] }).catch(function (e) {
+          if (e && (e.name === 'AbortError' || e.name === 'InvalidStateError')) return;
+          bhCardDlg.querySelector('#bh-card-msg').textContent = cardT().shareFail;
+        });
+      });
+      dollCardBtn.addEventListener('click', function () {
+        if (!dollCount()) return;
+        var btn = this; btn.disabled = true;
+        function done() {
+          try {
+            drawBhCard().toBlob(function (blob) {
+              btn.disabled = dollCount() === 0;
+              if (!blob) { dollMsg.textContent = cardT().fail; return; }
+              bhCardFile = new File([blob], 'njstudio-boomhill-collection.png', { type: 'image/png' });
+              if (bhCardUrl) URL.revokeObjectURL(bhCardUrl);
+              bhCardUrl = URL.createObjectURL(blob);
+              var ct = cardT();
+              bhCardDlg.querySelector('#bh-card-title').textContent = ct.title;
+              var im = bhCardDlg.querySelector('#bh-card-img');
+              im.src = bhCardUrl; im.alt = ct.alt;
+              var dl = bhCardDlg.querySelector('#bh-card-dl');
+              dl.href = bhCardUrl; dl.textContent = ct.dl;
+              var sh = bhCardDlg.querySelector('#bh-card-share');
+              sh.textContent = ct.share;
+              sh.hidden = !(navigator.share && navigator.canShare && navigator.canShare({ files: [bhCardFile] }));
+              bhCardDlg.querySelector('#bh-card-close').textContent = ct.close;
+              bhCardDlg.querySelector('#bh-card-msg').textContent = '';
+              if (typeof bhCardDlg.showModal === 'function') bhCardDlg.showModal();
+              dl.focus();
+            }, 'image/png');
+          } catch (e) { btn.disabled = dollCount() === 0; dollMsg.textContent = cardT().fail; }
+        }
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(done, done); else done();
+      });
       dollShareBtn.addEventListener('click', function () {
         var x = t(), text = x.dollShareText(dollCount());
         var url = location.origin + location.pathname + (location.search || '') + '#dolls';
@@ -734,6 +814,57 @@
       if (i < 7) { var s = dollBtns[i] ? dollBtns[i].querySelector('span:last-child') : null; return s ? s.textContent.trim() : ''; }
       return x.secret + ' ' + (i - 6);
     }
+    /* 47턴: 1200x630 수집 카드 — 인형 12칸(뽑음 ✓/비밀 ?)+여정 도장 현황 */
+    function drawBhCard() {
+      var x0 = t(), ct = cardT(), W = 1200, H = 630, cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var x = cv.getContext('2d'), rtl = lang() === 'ar';
+      function X(v) { return rtl ? W - v : v; }
+      var g = x.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#02030a'); g.addColorStop(.55, '#06231a'); g.addColorStop(1, '#0b5c3f');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.fillStyle = 'rgba(94,234,160,.25)';
+      for (var dx = 36; dx < W; dx += 36) for (var dy = 36; dy < H; dy += 36) { x.beginPath(); x.arc(dx, dy, 2, 0, 7); x.fill(); }
+      var F = '"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+      x.textBaseline = 'alphabetic'; x.textAlign = rtl ? 'right' : 'left';
+      try { x.letterSpacing = '6px'; } catch (e) {}
+      x.fillStyle = '#5eeaa0'; x.font = '900 26px ' + F; x.fillText('NJ STUDIO', X(64), 64);
+      try { x.letterSpacing = '0px'; } catch (e) {}
+      x.fillStyle = '#ffffff'; x.font = '900 50px ' + F; x.fillText('✓ ' + ct.title, X(64), 126);
+      x.fillStyle = '#bfe9d4'; x.font = '800 27px ' + F;
+      x.fillText(x0.dollProgress(dollCount()) + ' · ' + x0.progress(count()), X(64), 170);
+      function rr(px, py, w, h, r) {
+        x.beginPath();
+        x.moveTo(px + r, py); x.arcTo(px + w, py, px + w, py + h, r); x.arcTo(px + w, py + h, px, py + h, r);
+        x.arcTo(px, py + h, px, py, r); x.arcTo(px, py, px + w, py, r); x.closePath();
+      }
+      var sw = 168, gap = 12.8, sy = 200, sh = 150;
+      for (var i = 0; i < 12; i++) {
+        var col = i % 6, row = Math.floor(i / 6);
+        var px = X(64 + col * (sw + gap) + (rtl ? sw : 0)), py = sy + row * (sh + 16), cx = px + sw / 2;
+        var on = !!dollOwned[i], secret = i >= 7;
+        rr(px, py, sw, sh, 18);
+        x.fillStyle = on ? 'rgba(74,222,128,.18)' : 'rgba(242,241,236,.04)'; x.fill();
+        x.strokeStyle = on ? 'rgba(94,234,160,.9)' : 'rgba(242,241,236,.32)';
+        x.lineWidth = 2; x.setLineDash(secret && !on ? [8, 7] : []); x.stroke(); x.setLineDash([]);
+        x.textAlign = 'center';
+        x.fillStyle = on ? '#5eeaa0' : 'rgba(242,241,236,.45)';
+        x.font = '900 44px ' + F;
+        x.fillText(on ? '✓' : (secret ? '?' : '·'), cx, py + 62);
+        var nm = secret ? ('? ' + (i - 6)) : dollName(i), ns = 26;
+        x.font = '900 ' + ns + 'px ' + F;
+        while (x.measureText(nm).width > sw - 16 && ns > 14) { ns -= 1; x.font = '900 ' + ns + 'px ' + F; }
+        if (x.measureText(nm).width > sw - 16) { while (nm.length > 1 && x.measureText(nm + '…').width > sw - 16) nm = nm.slice(0, -1); nm += '…'; }
+        x.fillStyle = on ? '#ffffff' : 'rgba(242,241,236,.62)';
+        x.fillText(nm, cx, py + 112);
+      }
+      x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = '#5eeaa0'; x.font = '800 24px ' + F;
+      x.fillText('onemoregrab.com/boomhill', X(64), 588);
+      var d = new Date(), ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      x.textAlign = rtl ? 'left' : 'right'; x.fillStyle = '#bfe9d4'; x.font = '700 22px ' + F;
+      x.fillText(ds, X(1136), 588);
+      return cv;
+    }
     function renderDolls() {
       if (!chips) return;
       var x = t(), n = dollCount();
@@ -754,6 +885,12 @@
       dollResetBtn.disabled = n === 0;
       dollStudioLink.textContent = x.dollStudio + ' →';
       dollStudioLink.href = '/studio/?lang=' + lang() + '#record';
+      var ct = cardT();
+      dollCardBtn.textContent = ct.btn;
+      dollCardBtn.disabled = n === 0;
+      dollTrophyLink.textContent = ct.trophy + ' ' + ct.shelf;
+      dollTrophyLink.href = '/studio/?lang=' + lang() + '#record';
+      dollTrophyLink.hidden = n < 12;
     }
 
     var cur = 0;
