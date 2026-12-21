@@ -122,7 +122,7 @@ function resize(){
  renderer.setSize(w,h);camera.aspect=w/h;
  camera.fov=w<h?62:52;camera.updateProjectionMatrix();
  const visW=2*Math.tan(camera.fov*Math.PI/360)*9.6*camera.aspect;
- const s=Math.min(1,visW/10.1);
+ const s=Math.min(1,visW/(10.1)); // R17: 세로 화면에서 패널 확대(빈 상하 공간 축소)
  const xs=Math.min(1.85,Math.max(.3,camera.aspect/1.25));
  panels.forEach(p=>{p.userData.baseScale=s;p.position.x=p.userData.baseX*xs;p.scale.setScalar(s*(1+p.userData.hs*.045));});
 }
@@ -177,7 +177,7 @@ function frame(){
  camera.position.z=camZ;
  camera.position.x+=((mx*1.5)-camera.position.x)*(1-Math.exp(-dt*3));
  camera.position.y+=((1.75-my*.7)-camera.position.y)*(1-Math.exp(-dt*3));
- camera.lookAt(mx*2,1.2,camZ-14);
+ camera.lookAt(mx*2,camera.aspect<0.8?1.62:1.2,camZ-14); // R17: 세로 화면에서 패널을 아래로 내려 빈 공간 축소
  floor.position.z=camZ-42;
  floorMat.uniforms.uCam.value=camZ;
  panels.forEach((p,i)=>{
