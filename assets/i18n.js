@@ -24,7 +24,7 @@
     if (dictLoading[lang]) { dictLoading[lang].push(done); return }
     dictLoading[lang] = done ? [done] : []
     var sc = document.createElement('script')
-    sc.src = '/assets/i18n-dict-' + DICT_SLUG[lang] + '.js?v=20261221r27'
+    sc.src = '/assets/i18n-dict-' + DICT_SLUG[lang] + '.js?v=20261221r33'
     sc.onload = sc.onerror = function () {
       var cbs = dictLoading[lang] || []
       delete dictLoading[lang]
@@ -128,19 +128,19 @@
 
   // 3. 언어 전환 단추(상단 바)와 모바일 메뉴 안의 언어 목록
   function closeMenu() {
-    var wrap = document.getElementById('lang-switch')
+    var wrap = document.getElementById('langSwitch') || document.getElementById('lang-switch')
     if (!wrap) return
     wrap.classList.remove('is-open')
-    var btn = document.getElementById('lang-btn')
+    var btn = document.getElementById('langBtn') || document.getElementById('lang-btn')
     if (btn) btn.setAttribute('aria-expanded', 'false')
   }
 
   function updateSwitcher() {
     var code = document.getElementById('lang-code')
     if (code) code.textContent = CODES[current] || 'KO'
-    var btn = document.getElementById('lang-btn')
+    var btn = document.getElementById('langBtn') || document.getElementById('lang-btn')
     if (btn) btn.setAttribute('aria-label', t('lang.label', '언어'))
-    Array.prototype.forEach.call(document.querySelectorAll('.lang-menu a, .mob-lang-links button'), function (a) {
+    Array.prototype.forEach.call(document.querySelectorAll('.lang-menu a, .mob-lang-links button, .panel-menu .row a[data-lang]'), function (a) {
       var on = a.getAttribute('data-lang') === current
       a.setAttribute('aria-selected', on ? 'true' : 'false')
       a.classList.toggle('is-active', on)
@@ -185,6 +185,14 @@
   }
 
   function mount() {
+    // 전 페이지 공용 상단바(assets/topbar.js)가 이미 있으면 그 언어 링크에 전환만 연결한다.
+    var existing = document.getElementById('langSwitch')
+    if (existing) {
+      Array.prototype.forEach.call(document.querySelectorAll('#langSwitch .lang-menu a[data-lang], .panel-menu .row a[data-lang]'), function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); choose(a.getAttribute('data-lang')) })
+      })
+      return
+    }
     var bar = document.querySelector('.riot-bar-inner .bar-right')
     if (bar && !document.getElementById('lang-switch')) {
       var wrap = document.createElement('div')

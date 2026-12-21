@@ -1,0 +1,71 @@
+/* 전 페이지 공용 상단바 — 홈(assets/runway/home.css)과 같은 모양.
+   로고(모바일 심볼/웹 락업) · 언어 드롭다운(지구본+코드+▾) · 메뉴 버튼(테두리 없음 ☰)
+   + 풀스크린 패널 메뉴. 하위 페이지는 sticky, 스튜디오는 .topbar--fixed. */
+.topbar{position:sticky;left:0;right:0;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 18px calc(28px + env(safe-area-inset-left));background:linear-gradient(180deg,rgba(0,0,5,.97),rgba(0,0,5,.9) 62%,rgba(0,0,5,.82));color:#f4f6ff;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.topbar--fixed{position:fixed;background:linear-gradient(180deg,rgba(0,0,5,.97),rgba(0,0,5,.9) 62%,transparent)}
+.topbar img{height:28px;width:auto;display:block}
+.topbar>a{display:flex;align-items:center;min-height:44px}
+.topbar nav{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;white-space:nowrap}
+.topbar a{color:inherit;text-decoration:none}
+.topbar a:focus-visible,.topbar button:focus-visible,.panel-menu a:focus-visible,.panel-menu button:focus-visible,.panel-menu summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:761px){.topbar{padding-left:calc(34px + env(safe-area-inset-left));padding-right:calc(26px + env(safe-area-inset-right))}.topbar img{height:24px}}
+@media(max-width:760px){.topbar{padding-left:calc(20px + env(safe-area-inset-left));padding-right:calc(12px + env(safe-area-inset-right))}}
+.menu-btn{min-width:44px;min-height:44px;border:0;background:transparent;color:#f4f6ff;border-radius:4px;font-size:22px;cursor:pointer;line-height:1;font-family:inherit}
+.lang-switch{position:relative;display:inline-flex;align-items:center}
+.lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;background:rgba(0,0,10,.35);border:1px solid rgba(255,255,255,.24);font:inherit;font-size:12px;font-weight:800;letter-spacing:.1em;color:#fff;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
+.lang-btn:hover,.lang-switch.is-open .lang-btn{border-color:#3B82F6;background:rgba(0,0,10,.55)}
+.lang-btn .globe{width:15px;height:15px;flex:none;color:#C9CEDA}
+.lang-btn .caret{font-size:9px;line-height:1;color:rgba(244,246,255,.6);transition:transform .2s}
+.lang-switch.is-open .lang-btn .caret{transform:rotate(180deg)}
+.lang-menu{display:none;position:absolute;top:calc(100% + 10px);inset-inline-end:0;min-width:176px;max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));max-height:min(70vh,calc(100dvh - 96px));overflow-y:auto;overscroll-behavior:contain;padding:6px;background:rgba(14,17,28,.97);border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 24px 48px rgba(0,0,12,.65);z-index:120;flex-direction:column;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lang-switch.is-open .lang-menu{display:flex;animation:njLangIn .18s ease-out}
+@keyframes njLangIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:9px 12px;border-radius:9px;font-size:14px;font-weight:600;letter-spacing:-.01em;color:#D8DCE8;text-decoration:none}
+.lang-menu a:hover{background:#2563EB;color:#fff}
+.lang-menu a .code{font-size:10px;font-weight:800;letter-spacing:.12em;color:rgba(216,220,232,.55)}
+.lang-menu a:hover .code{color:rgba(255,255,255,.8)}
+.lang-menu a[aria-current="page"]{background:rgba(37,99,235,.28);color:#fff}
+.lang-menu a[aria-current="page"] .code{color:#7db1ff}
+.lang-menu a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+@media(hover:none){
+ .lang-btn:hover{border-color:rgba(255,255,255,.24);background:rgba(0,0,10,.35)}
+ .lang-menu a:hover{background:transparent;color:#D8DCE8}
+ .lang-menu a:hover .code{color:rgba(216,220,232,.55)}
+ .lang-menu a[aria-current="page"]:hover{background:rgba(37,99,235,.28);color:#fff}
+ .lang-menu a[aria-current="page"]:hover .code{color:#7db1ff}
+}
+.panel-menu{position:fixed;inset:0;z-index:300;background:#02030a;color:#f4f6ff;overflow-y:auto;overscroll-behavior:contain;padding:calc(76px + env(safe-area-inset-top)) calc(26px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(26px + env(safe-area-inset-left));opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-feature-settings:"ss01" on}
+.panel-menu.open{opacity:1;visibility:visible;transition:opacity .35s}
+.panel-menu a{color:inherit;text-decoration:none}
+.panel-menu .close{position:fixed;z-index:2;background:#02030a;top:calc(14px + env(safe-area-inset-top));inset-inline-end:calc(20px + env(safe-area-inset-right));min-width:44px;min-height:44px;border:1px solid rgba(220,235,255,.35);color:#f4f6ff;border-radius:4px;font-size:18px;cursor:pointer;font-family:inherit}
+[dir=rtl] .panel-menu .close{inset-inline-end:calc(20px + env(safe-area-inset-left))}
+.panel-menu nav{display:flex;flex-direction:column;gap:2px;max-width:600px;margin:0 auto;counter-reset:menuitem}
+.panel-menu nav>a{display:flex;align-items:baseline;gap:16px;font-size:clamp(27px,6.2vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.18;padding:11px 0;min-height:44px;transition:color .2s,transform .2s}
+.panel-menu nav>a::before{counter-increment:menuitem;content:counter(menuitem,decimal-leading-zero);font-size:12px;font-weight:800;letter-spacing:.14em;color:#3B82F6;flex:none;transform:translateY(-2px)}
+.panel-menu nav>a.active{color:#7db1ff}
+@media(hover:hover){.panel-menu nav>a:hover{color:#7db1ff;transform:translateX(6px)}[dir=rtl] .panel-menu nav>a:hover{transform:translateX(-6px)}}
+@media(min-width:761px){.panel-menu nav>a{font-size:42px;padding:10px 0}}
+.panel-menu .sub-menu{margin-inline-start:44px}
+.panel-menu .sub-menu a.sub{display:flex;align-items:center;min-height:44px;padding:6px 0 6px 16px;border-inline-start:1px solid rgba(220,235,255,.22);font-size:clamp(19px,4.6vw,24px);font-weight:700;letter-spacing:-.015em;color:rgba(196,210,240,.85);transition:color .2s}
+[dir=rtl] .panel-menu .sub-menu a.sub{padding:6px 16px 6px 0}
+@media(hover:hover){.panel-menu .sub-menu a.sub:hover{color:#7db1ff}}
+.panel-menu h2{font-size:11px;font-weight:800;letter-spacing:.24em;color:rgba(157,180,216,.75);margin:38px 0 14px;padding-top:26px;border-top:1px solid rgba(220,235,255,.12);text-transform:uppercase}
+.panel-menu .row{display:flex;flex-wrap:wrap;gap:10px}
+.panel-menu .row a{border:1px solid rgba(220,235,255,.22);border-radius:999px;padding:11px 17px;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:600;letter-spacing:-.01em;transition:border-color .2s,background .2s}
+.panel-menu .row a[aria-current]{background:#2563EB;border-color:#2563EB}
+@media(hover:hover){.panel-menu .row a:hover{border-color:#3B82F6;background:rgba(37,99,235,.18)}}
+.panel-menu .foot-legal{max-width:600px;margin:34px auto 0;font-size:13.5px;line-height:1.9;letter-spacing:-.005em;color:rgba(210,224,250,.82);word-break:keep-all}
+.panel-menu .foot-copy{margin-top:16px;opacity:.7}
+.panel-menu .biz-details{margin-top:14px}
+.panel-menu .biz-details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:800;letter-spacing:.08em;color:rgba(220,235,255,.85);list-style:none}
+.panel-menu .biz-details summary::-webkit-details-marker{display:none}
+.panel-menu .biz-details summary::after{content:'▾';margin-inline-start:8px;opacity:.6;transition:transform .25s}
+.panel-menu .biz-details[open] summary::after{transform:rotate(180deg)}
+[dir=rtl] .panel-menu nav>a,[dir=rtl] .panel-menu h2{letter-spacing:0}
+@media(prefers-reduced-motion:reduce){.panel-menu{transition:none}.lang-switch.is-open .lang-menu{animation:none}.lang-btn .caret{transition:none}.panel-menu nav>a{transition:none}}
+@media(forced-colors:active){
+ .menu-btn,.lang-btn,.lang-menu,.panel-menu .close,.panel-menu .row a{border:1px solid ButtonText}
+ .lang-menu a[aria-current="page"],.panel-menu .row a[aria-current]{background:Highlight;color:HighlightText}
+ .topbar a:focus-visible,.topbar button:focus-visible,.panel-menu a:focus-visible,.panel-menu button:focus-visible{outline:3px solid Highlight;outline-offset:2px}
+}
+@media print{.topbar,.panel-menu{display:none!important}}

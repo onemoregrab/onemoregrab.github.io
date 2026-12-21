@@ -11,6 +11,9 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
 
     'a11y.skip': 'Ir al contenido',
     'a11y.menu': 'Menú',
+    'a11y.close': 'Cerrar',
+    'a11y.home': 'Inicio de NJ Studio',
+    'nav.minigame': 'Minijuegos',
     'brand.game': 'Una más!',
     'nav.mainAria': 'Menú principal',
     'nav.news': 'Novedades',
@@ -473,6 +476,9 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
 
     'a11y.skip': 'Ir para o conteúdo',
     'a11y.menu': 'Menu',
+    'a11y.close': 'Fechar',
+    'a11y.home': 'Início NJ Studio',
+    'nav.minigame': 'Minijogos',
     'brand.game': 'Mais uma!',
     'nav.mainAria': 'Menu principal',
     'nav.news': 'Novidades',
@@ -935,6 +941,9 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
 
     'a11y.skip': 'انتقل إلى المحتوى',
     'a11y.menu': 'القائمة',
+    'a11y.close': 'إغلاق',
+    'a11y.home': 'الصفحة الرئيسية NJ Studio',
+    'nav.minigame': 'ألعاب مصغرة',
     'brand.game': 'مرة أخرى!',
     'nav.mainAria': 'القائمة الرئيسية',
     'nav.news': 'الأخبار',

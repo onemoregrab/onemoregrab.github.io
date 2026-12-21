@@ -12,6 +12,9 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
 
     'a11y.skip': 'Skip to content',
     'a11y.menu': 'Menu',
+    'a11y.close': 'Close',
+    'a11y.home': 'NJ Studio home',
+    'nav.minigame': 'One More Mini Game',
     'brand.game': 'One More Grab',
     'nav.mainAria': 'Main menu',
     'nav.news': 'News',
@@ -474,6 +477,9 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
 
     'a11y.skip': '本文へ移動',
     'a11y.menu': 'メニュー',
+    'a11y.close': '閉じる',
+    'a11y.home': 'NJ Studio ホーム',
+    'nav.minigame': 'ミニゲーム',
     'brand.game': 'もう一回！',
     'nav.mainAria': 'メインメニュー',
     'nav.news': 'お知らせ',
@@ -936,6 +942,9 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
 
     'a11y.skip': '跳到主要內容',
     'a11y.menu': '選單',
+    'a11y.close': '關閉',
+    'a11y.home': 'NJ Studio 首頁',
+    'nav.minigame': '小遊戲',
     'brand.game': '再來一次！夾娃娃機',
     'nav.mainAria': '主選單',
     'nav.news': '最新消息',
