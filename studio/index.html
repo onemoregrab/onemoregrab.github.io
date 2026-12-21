@@ -38,7 +38,7 @@ html{scroll-behavior:smooth}
 body{background:#05060a;color:#f4f6ff;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.65;overflow-x:hidden;-webkit-text-size-adjust:100%}
 [dir=rtl] body{letter-spacing:0}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 .topbar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 22px 16px;background:linear-gradient(180deg,rgba(3,4,10,.96),rgba(3,4,10,.82) 65%,transparent)}
 .topbar .logo{display:flex;align-items:center;min-height:44px}
@@ -72,7 +72,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .scrollhint::after{content:"";position:absolute;left:50%;top:8px;width:5px;height:9px;margin-left:-2.5px;border-radius:3px;background:#7db1ff;animation:wheel 1.7s ease-in-out infinite}
 @keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(15px);opacity:0}100%{opacity:0}}
 .marquee{overflow:hidden;border-block:1px solid rgba(220,235,255,.14);background:#02030a;padding:16px 0}
-.marquee .track{display:flex;gap:48px;width:max-content;white-space:nowrap;font-weight:900;font-size:20px;letter-spacing:.04em;color:rgba(244,246,255,.88);animation:mq 26s linear infinite}
+.marquee .track{display:flex;gap:48px;padding-inline-end:48px;width:max-content;white-space:nowrap;font-weight:900;font-size:20px;letter-spacing:.04em;color:rgba(244,246,255,.88);animation:mq 26s linear infinite}
 .marquee .track span b{color:#3B82F6;font-weight:900}
 @keyframes mq{to{transform:translateX(-50%)}}
 [dir=rtl] .marquee .track{animation-direction:reverse}
@@ -120,8 +120,30 @@ footer{background:rgba(2,3,10,.55);backdrop-filter:blur(6px)}
 .biz summary::after{content:"▾";margin-inline-start:8px;opacity:.6;transition:transform .25s}
 .biz[open] summary::after{transform:rotate(180deg)}
 @media(prefers-reduced-motion:reduce){body::before,body::after,.timeline::before{animation:none}}
-@media print{body::before,body::after{display:none}.biz summary{display:none}}
-@media print{.topbar,.marquee,.scrollhint,#fx{display:none}body{background:#fff;color:#111}.hero,section,.contact,footer{background:#fff;padding:24px 0}.lead,.tl p,.biz{color:#333}}
+/* RTL: 라틴 브랜드 타이포는 역순 방지, 아랍어 자간 해제(연결자 분리 방지) */
+[dir=rtl] .hero h1{direction:ltr;justify-content:flex-end}
+[dir=rtl] .sec-head h2,[dir=rtl] .tl h3,[dir=rtl] .biz summary,[dir=rtl] .topnav>a{letter-spacing:0}
+@media(forced-colors:active){body::before,body::after,#fx{display:none}.hero h1 .thin .ch{color:CanvasText;-webkit-text-stroke:0}.sns a{border-color:ButtonText}summary:focus-visible,a:focus-visible{outline:3px solid Highlight}}
+@media print{
+ @page{margin:14mm}
+ body::before,body::after,.topbar,.marquee,.scrollhint,#fx{display:none!important}
+ body{background:#fff;color:#111}
+ .hero{min-height:auto;background:#fff;padding:0}
+ .hero .wrap{padding:24px 22px 8px}
+ .hero .mark{filter:none;width:150px}
+ .hero h1{font-size:64px;color:#111}
+ .hero h1 .thin .ch{color:transparent;-webkit-text-stroke:2px #0057ff}
+ section,.contact,footer{background:#fff;padding:24px 0;backdrop-filter:none}
+ .reveal{opacity:1!important;transform:none!important}
+ .sec-head h2,.tl h3,.contact .mail{color:#111}
+ .lead,.tl p,.biz,.copy{color:#333}
+ .tl time{color:#0057ff}
+ .timeline::before{display:none}
+ .tl{border-bottom-color:#ccc}
+ .sns a{border-color:#666;color:#111}
+ .biz summary{color:#111;min-height:0}
+ .biz::details-content{content-visibility:visible!important;height:auto!important}
+}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -201,6 +223,9 @@ function apply(lang){
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.title=d.title;
  document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k])el.textContent=d[k];});
+ document.querySelector(".topbar .logo").href=lang==="ko"?"/":"/"+lang+"/";
+ document.querySelector('[data-i18n="navNotice"]').href="/notice/?lang="+lang;
+ document.querySelector('[data-i18n="navSupport"]').href="/support/?lang="+lang;
  var bm=d.biz.match(/<h2>([\s\S]*?)<\/h2>/);if(bm)document.getElementById("bizSummary").textContent=bm[1];document.getElementById("biz").innerHTML=d.biz.replace(/<h2>[\s\S]*?<\/h2>/,"");
  var lg=document.getElementById("langs");lg.innerHTML="";
  LANGS.forEach(function(L){var a=document.createElement("a");a.href="?lang="+L[0];a.textContent=L[1];a.lang=L[0];if(L[0]===lang)a.setAttribute("aria-current","page");a.addEventListener("click",function(){try{localStorage.setItem("omg-lang",L[0]);}catch(e){}});lg.appendChild(a);});
@@ -219,14 +244,16 @@ apply(curLang());
 (function(){
  var cv=document.getElementById("fx");if(!cv)return;
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- var ctx=cv.getContext("2d"),W,H,pts=[],mx=.5,my=.5,run=true,scrollV=0,lastY=scrollY;
+ var ctx=cv.getContext("2d"),W,H,pts=[],mx=.5,my=.5,run=true,raf=0,scrollV=0,lastY=scrollY;
  function size(){var d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
   var n=Math.min(190,Math.round(W*H/8500));pts=[];
   for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,z:.25+Math.random()*.75,r:.8+Math.random()*2.1,s:.12+Math.random()*.5,hue:Math.random()});}
  size();addEventListener("resize",size);
  addEventListener("pointermove",function(e){mx=e.clientX/innerWidth;my=e.clientY/innerHeight;},{passive:true});
- addEventListener('scroll',function(){scrollV=scrollY-lastY;lastY=scrollY;},{passive:true});document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)requestAnimationFrame(tick);});
+ addEventListener('scroll',function(){scrollV=scrollY-lastY;lastY=scrollY;},{passive:true});document.addEventListener('visibilitychange',function(){run=!document.hidden;if(run)start();});
+ function start(){if(run&&!raf)raf=requestAnimationFrame(tick);}
  function tick(){
+  raf=0;
   if(!run)return;
   ctx.clearRect(0,0,W,H);
   var ox=(mx-.5)*36,oy=(my-.5)*24;
@@ -246,9 +273,9 @@ apply(curLang());
    ctx.fillStyle="rgba("+c+","+(.8*p.z)+")";
    ctx.shadowColor="rgb("+c+")";ctx.shadowBlur=10*p.z;ctx.fill();}
   ctx.shadowBlur=0;scrollV*=.9;
-  requestAnimationFrame(tick);
+  start();
  }
- requestAnimationFrame(tick);
+ start();
 })();
 </script>
 <script src="/assets/config.js?v=20261115i" defer></script><script src="/assets/analytics.js?v=20261221r29" defer></script>
