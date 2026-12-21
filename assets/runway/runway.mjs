@@ -204,7 +204,7 @@ function frame(){
   dotBtns.forEach((b,i)=>{b.classList.toggle("on",i===nearest);if(i===nearest)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");});
   if(dist<.2)try{history.replaceState(null,"","#game-"+nearest);}catch(e){}
  }
- const legalOn=nearest===1&&dist<.55;
+ const legalOn=nearest===1&&dist<.38;
  if(legalEl){legalEl.style.opacity=legalOn?"1":"0";legalEl.setAttribute("aria-hidden",legalOn?"false":"true");}
  if(hintEl)hintEl.classList.toggle("off",!!(loop&&loop.scrolled)||legalOn);
  renderer.render(scene,camera);

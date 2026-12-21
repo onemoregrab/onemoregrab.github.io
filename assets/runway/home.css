@@ -127,3 +127,5 @@ html.gl-failed .spacer{display:none}
  .dots button::before{background:ButtonText}
  .dots button.on::before{background:Highlight}
 }
+
+.fallback img{height:auto;display:block}
