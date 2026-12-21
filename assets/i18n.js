@@ -24,7 +24,7 @@
     if (dictLoading[lang]) { dictLoading[lang].push(done); return }
     dictLoading[lang] = done ? [done] : []
     var sc = document.createElement('script')
-    sc.src = '/assets/i18n-dict-' + DICT_SLUG[lang] + '.js?v=20261221r33'
+    sc.src = '/assets/i18n-dict-' + DICT_SLUG[lang] + '.js?v=20261222t16'
     sc.onload = sc.onerror = function () {
       var cbs = dictLoading[lang] || []
       delete dictLoading[lang]
