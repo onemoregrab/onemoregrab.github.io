@@ -56,14 +56,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-46%;height:72%;background:linear-gradient(rgba(125,177,255,.34) 1px,transparent 1px),linear-gradient(90deg,rgba(125,177,255,.34) 1px,transparent 1px);background-size:56px 56px;transform:perspective(520px) rotateX(64deg);transform-origin:top;mask-image:linear-gradient(180deg,transparent,#000 34%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);pointer-events:none;animation:gridmove 1.6s linear infinite}
 @keyframes gridmove{to{background-position:0 56px,0 0}}
-.hero .wrap{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:110px}
-.hero .mark{width:clamp(150px,30vw,260px);height:auto;display:block;filter:drop-shadow(0 18px 44px rgba(0,87,255,.55))}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-top:100px;padding-bottom:90px}
+.hero .mark{width:clamp(96px,18vw,160px);height:auto;display:block;filter:drop-shadow(0 18px 44px rgba(0,87,255,.55))}
 .hero .mark path{transform-box:fill-box;transform-origin:center}
 .hero .mark .p1{animation:fly1 1.15s cubic-bezier(.16,1,.3,1) both}
 .hero .mark .p2{animation:fly2 1.15s cubic-bezier(.16,1,.3,1) .08s both}
 @keyframes fly1{from{transform:translate(-46vw,-30vh) rotate(-14deg) scale(1.6);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
 @keyframes fly2{from{transform:translate(46vw,30vh) rotate(14deg) scale(1.6);opacity:0}60%{opacity:1}to{transform:none;opacity:1}}
-.hero h1{margin-top:30px;font-size:clamp(56px,15vw,168px);font-weight:900;letter-spacing:-.035em;line-height:.95;display:flex;flex-wrap:wrap;column-gap:.28em}
+.hero h1{margin-top:22px;font-size:clamp(38px,9vw,104px);font-weight:900;letter-spacing:-.035em;line-height:.95;display:flex;flex-wrap:wrap;column-gap:.28em}
 .hero h1 .word{display:inline-flex;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
 .hero h1 .ch{display:inline-block;animation:rise .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.55s + var(--i)*.055s)}
 .hero h1 .thin .ch{color:transparent;-webkit-text-stroke:2px #7db1ff}
@@ -131,8 +131,8 @@ footer{background:rgba(2,3,10,.55);backdrop-filter:blur(6px)}
  body{background:#fff;color:#111}
  .hero{min-height:auto;background:#fff;padding:0}
  .hero .wrap{padding:24px 22px 8px}
- .hero .mark{filter:none;width:150px}
- .hero h1{font-size:64px;color:#111}
+ .hero .mark{filter:none;width:96px}
+ .hero h1{font-size:44px;color:#111}
  .hero h1 .thin .ch{color:transparent;-webkit-text-stroke:2px #0057ff}
  section,.contact,footer{background:#fff;padding:24px 0;backdrop-filter:none}
  .reveal{opacity:1!important;transform:none!important}
@@ -146,11 +146,7 @@ footer{background:rgba(2,3,10,.55);backdrop-filter:blur(6px)}
  .biz::details-content{content-visibility:visible!important;height:auto!important}
 }
 
-/* hero cta + stats */
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.hero-cta a{min-height:48px;display:inline-flex;align-items:center;padding:12px 22px;border-radius:999px;font-weight:800;font-size:15px;border:1px solid rgba(220,235,255,.45);transition:background .2s,border-color .2s,transform .2s}
-.hero-cta a.primary{background:#3B82F6;border-color:#3B82F6;color:#fff}
-.hero-cta a:hover{border-color:#7db1ff;transform:translateY(-2px)}
+/* stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:52px;background:rgba(220,235,255,.16);border:1px solid rgba(220,235,255,.16);border-radius:18px;overflow:hidden}
 .stats div{background:rgba(2,6,20,.62);backdrop-filter:blur(8px);padding:20px 18px}
 .stats b{display:block;font-size:clamp(30px,5vw,48px);font-weight:900;letter-spacing:-.03em;line-height:1;color:#fff}
@@ -158,9 +154,8 @@ footer{background:rgba(2,3,10,.55);backdrop-filter:blur(6px)}
 @media(max-width:620px){.stats{grid-template-columns:1fr 1fr}}
 .tl a.more{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px;font-weight:800;color:#7db1ff}
 .tl a.more:hover{text-decoration:underline}
-@media(prefers-reduced-motion:reduce){.hero-cta a{transition:none}}
-@media(forced-colors:active){.stats{border-color:ButtonText}.hero-cta a{border-color:ButtonText}}
-@media print{.hero-cta{display:none}.stats div{background:#fff}.stats b{color:#111}.stats span{color:#333}.stats{border-color:#ccc}}
+@media(forced-colors:active){.stats{border-color:ButtonText}}
+@media print{.stats div{background:#fff}.stats b{color:#111}.stats span{color:#333}.stats{border-color:#ccc}}
 
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
@@ -195,7 +190,6 @@ footer{background:rgba(2,3,10,.55);backdrop-filter:blur(6px)}
  <div class="wrap">
   <svg class="mark" viewBox="0 0 790 514" aria-hidden="true"><path class="p1" fill="#3B82F6" d="M781.16 10.88 C315.53 159.49 37.09 464.79 9.18 501 C166.16 384.34 412.05 291.02 602.7 270.5 C644.19 156.65 759.78 36.79 781.16 10.88 Z"/><path class="p2" fill="#3B82F6" d="M595.04 294.85 C447.95 315.76 297.67 374.43 225.82 415.19 C369.31 402.17 488.81 462.88 626.74 503.12 C611.71 473.23 568.35 401.36 595.04 294.85 Z"/></svg>
   <h1 aria-label="NJ STUDIO"><span class="word" aria-hidden="true"><span class="ch" style="--i:0">N</span><span class="ch" style="--i:1">J</span></span><span class="word thin" aria-hidden="true"><span class="ch" style="--i:2">S</span><span class="ch" style="--i:3">T</span><span class="ch" style="--i:4">U</span><span class="ch" style="--i:5">D</span><span class="ch" style="--i:6">I</span><span class="ch" style="--i:7">O</span></span></h1>
-  <div class="hero-cta"><a class="primary" href="#contact" data-i18n="ctH">문의</a></div>
   <div class="stats reveal">
    <div><b data-count="146">146</b><span data-i18n="st1">출시 국가</span></div>
    <div><b data-count="190">190</b><span data-i18n="st2">스테이지</span></div>
