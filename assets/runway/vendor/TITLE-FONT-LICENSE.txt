@@ -1,20 +1,19 @@
 Game title font subsets
 ========================
 
-Unbounded Black (title-unbounded.woff2)
-Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+NeoDunggeunmo (title-neodgm.woff2)
+Copyright (c) 2017-2024, Eunbin Jeong (Dalgona.) project-neodgm@dalgona.dev
+with Reserved Font Name "NeoDunggeunmo". Original font was released under the
+public domain by Jungtae Kim in the 1990s. (https://github.com/neodgm/neodgm)
 
-Black Han Sans (title-black-han.woff2)
-Copyright 2015 The Black Han Sans Project Authors (https://github.com/zesstype/Black-Han-Sans)
+DotGothic16 (title-dotgothic.woff2)
+Copyright 2020 The DotGothic16 Project Authors (https://github.com/fontworks-fonts/DotGothic16)
 
-Dela Gothic One (title-dela-gothic.woff2)
-Copyright 2020 The Dela Gothic One Project Authors (https://github.com/syakuzen/DelaGothic)
+Fusion Pixel Font 12px Proportional zh-TW (title-fusion-tc.woff2)
+Copyright (c) 2022, TakWolf (https://takwolf.com). (https://github.com/TakWolf/fusion-pixel-font)
 
-Noto Sans TC Black (title-noto-tc.woff2)
-Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
-
-Cairo Black (title-cairo.woff2)
-Copyright 2015 The Cairo Project Authors (https://github.com/Gue3bara/Cairo)
+Handjet (title-handjet.woff2)
+Copyright 2021 The Handjet Project Authors (https://github.com/djuretic/Handjet)
 
 These Font Software files are licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
