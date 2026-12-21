@@ -1,15 +1,15 @@
 /* NJ Studio 공식 포털 공용 스타일 — 홈(index.html)과 /notice/, /support/ 가 같은 상단 바와 푸터를 쓴다.
-   색: #0A0D14 바 · #0D1321 네이비 · #1D4ED8 코발트 · #F4F5F7 쿨 오프화이트 · #E5B842 골드, 모서리 2px 각진 형태. */
+   색: #0A0B0D 바 · #0A0B0D 네이비 · #3B82F6 코발트 · #F4F5F7 쿨 오프화이트 · #3B82F6 골드, 모서리 2px 각진 형태. */
 
 :root {
-  --bar-bg: #0A0D14;
-  --navy-bg: #0D1321;
+  --bar-bg: #0A0B0D;
+  --navy-bg: #0A0B0D;
   --navy-card: #131B2E;
-  --accent-main: #1D4ED8; /* 코발트 블루 */
-  --accent-hi: #2563EB;
+  --accent-main: #3B82F6; /* 코발트 블루 */
+  --accent-hi: #3B82F6;
   --red-main: var(--accent-main); /* 옛 이름 호환 */
   --red-hi: var(--accent-hi);
-  --gold: #E5B842;
+  --gold: #3B82F6;
   --cream-bg: #F4F5F7;
   --cream-card: #FFFFFF;
   --cream-line: #DDE2EA;
@@ -109,7 +109,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .game-mark img {
   width: 28px;
   height: 28px;
-  border-radius: 2px;
+  border-radius: 8px;
 }
 
 .nav-list {
@@ -149,7 +149,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   padding: 6px;
   background: #121726;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
 }
 .nav-item:hover .nav-dropdown, .nav-item:focus-within .nav-dropdown { display: flex; flex-direction: column; }
 .nav-dropdown a {
@@ -188,7 +187,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
 .mob-sns-links a {
   padding: 7px 11px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 2px;
+  border-radius: 8px;
   font-size: 12px;
   font-weight: 700;
   color: #D1D5DB;
@@ -207,7 +206,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
   justify-content: center;
   height: 36px;
   padding: 0 14px;
-  border-radius: 2px;
+  border-radius: 8px;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.24);
   font-size: 12.5px;
@@ -223,7 +222,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
   justify-content: center;
   height: 36px;
   padding: 0 18px;
-  border-radius: 2px;
+  border-radius: 8px;
   background: var(--accent-main);
   font-size: 12.5px;
   font-weight: 800;
@@ -240,7 +239,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
   color: #fff;
   width: 38px;
   height: 36px;
-  border-radius: 2px;
+  border-radius: 8px;
   font-size: 17px;
   cursor: pointer;
 }
@@ -309,7 +308,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
   background: var(--cream-card);
   border: 1px solid var(--cream-line);
   border-left: 3px solid var(--accent-main);
-  border-radius: 2px;
+  border-radius: 8px;
   padding: 18px 20px;
 }
 .notices > li h3 {
@@ -340,7 +339,6 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
 /* 홈의 소식 카드나 상단 메뉴에서 #launch 처럼 바로 걸어 왔을 때 그 공지를 표시 */
 .notices > li[id]:target {
   border-left-color: var(--gold);
-  box-shadow: 0 0 0 2px rgba(229, 184, 66, 0.45);
 }
 .notices > li .n-badge {
   display: inline-block;
@@ -359,7 +357,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
 .tg {
   background: var(--cream-card);
   border: 1px solid var(--cream-line);
-  border-radius: 2px;
+  border-radius: 8px;
   margin-top: 14px;
 }
 .tg:first-child { margin-top: 0; }
@@ -399,7 +397,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
 .qa {
   background: #FCFCFA;
   border: 1px solid var(--cream-line);
-  border-radius: 2px;
+  border-radius: 8px;
   margin-top: 10px;
 }
 .qa:first-child { margin-top: 0; }
@@ -440,7 +438,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
 .prose code, .tg-body code, .qa code {
   background: #F1EFE9;
   border: 1px solid var(--cream-line);
-  border-radius: 2px;
+  border-radius: 8px;
   padding: 1px 6px;
   font-size: 13px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -452,7 +450,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
   justify-content: center;
   min-height: 44px;
   padding: 0 20px;
-  border-radius: 2px;
+  border-radius: 8px;
   background: var(--accent-main);
   color: #FFFFFF !important;
   font-size: 14px;
@@ -597,7 +595,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
   gap: 5px;
   height: 36px;
   padding: 0 9px;
-  border-radius: 2px;
+  border-radius: 8px;
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.24);
   font-family: var(--font-ui);
@@ -621,7 +619,6 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
   padding: 6px;
   background: #121726;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
   z-index: 220;
   flex-direction: column;
 }
@@ -648,7 +645,7 @@ button.nav-link:hover { border-bottom-color: var(--accent-main); }
 .mob-lang-links button {
   padding: 7px 11px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 2px;
+  border-radius: 8px;
   background: transparent;
   font-family: var(--font-ui);
   font-size: 12px;
