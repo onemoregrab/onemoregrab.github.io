@@ -7,7 +7,9 @@
 html{scrollbar-width:none}::-webkit-scrollbar{display:none}
 body{background:#000;color:#f4f6ff;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-#gl{position:fixed;inset:0;z-index:0;display:block}
+#gl{position:fixed;inset:0;z-index:0;display:block;cursor:grab}
+html.dragging,html.dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.btn img{-webkit-user-drag:none}
 .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(115% 88% at 50% 44%,transparent 55%,rgba(0,0,0,.6))}
 .topbar{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 20px 18px 28px;background:linear-gradient(180deg,rgba(0,0,5,.97),rgba(0,0,5,.9) 62%,transparent)}
 .topbar img{height:28px;width:auto;display:block}.topbar>a{display:flex;align-items:center;min-height:44px}

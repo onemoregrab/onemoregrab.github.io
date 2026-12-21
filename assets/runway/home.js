@@ -40,7 +40,7 @@ else if(intro){
  addEventListener("touchmove",function(){if(window.__introActive)skipIntro();},{passive:true});
  addEventListener("keydown",function(e){
   if(!window.__introActive)return;
-  if(["Escape","Enter"," ","ArrowDown","ArrowUp","PageDown","PageUp","Home","End"].indexOf(e.key)===-1)return; // Tab·수식키는 스킵 아님
+  if(["Escape","Enter"," ","ArrowDown","ArrowUp","ArrowLeft","ArrowRight","PageDown","PageUp","Home","End"].indexOf(e.key)===-1)return; // Tab·수식키는 스킵 아님
   e.preventDefault();skipIntro();
  });
  document.addEventListener("visibilitychange",function(){if(document.hidden&&window.__introActive)endIntro(true);}); // 안 본 인트로는 재생하지 않음
@@ -200,36 +200,73 @@ addEventListener("wheel",function(e){
  }
 },{passive:false});
 // 터치 스와이프 한 번 = 태블릿 한 칸
-var touchY=null,touchSwiped=false,touchLastY=null,suppressClickUntil=0;
+var touchY=null,touchX=null,touchSwiped=false,touchLastY=null,touchLastX=null,suppressClickUntil=0;
+var rtlDir=document.documentElement.dir==="rtl"?-1:1; // 가로 제스처 방향은 읽기 방향 기준(RTL 반전)
 // 스와이프로 페이징한 뒤 따라오는 click(배지·버튼 위에서 시작한 스와이프)이 스토어/버튼을 실행하지 않게 차단
 document.addEventListener("click",function(e){
  if(performance.now()<suppressClickUntil){e.preventDefault();e.stopPropagation();}
 },true);
 addEventListener("touchstart",function(e){
- if(e.touches.length>1){touchY=null;touchLastY=null;return;} // 두 손가락 핀치: 스와이프 취소
- if(performance.now()<window.__skipGuardUntil||staticMode()||menuOpen()||(e.target&&e.target.closest&&e.target.closest("#langSwitch"))){touchY=null;return;} // 배지·버튼 위에서 시작한 스와이프도 페이징(클릭은 suppressClickUntil로 차단)
- touchY=touchLastY=e.touches[0].clientY;touchSwiped=false;
+ if(e.touches.length>1){touchY=null;touchX=null;touchLastY=null;touchLastX=null;return;} // 두 손가락 핀치: 스와이프 취소
+ if(performance.now()<window.__skipGuardUntil||staticMode()||menuOpen()||(e.target&&e.target.closest&&e.target.closest("#langSwitch"))){touchY=null;touchX=null;return;} // 배지·버튼 위에서 시작한 스와이프도 페이징(클릭은 suppressClickUntil로 차단)
+ touchY=touchLastY=e.touches[0].clientY;touchX=touchLastX=e.touches[0].clientX;touchSwiped=false;
 },{passive:true});
 addEventListener("touchmove",function(e){
- if(e.touches.length>1){touchY=null;touchLastY=null;return;} // 핀치 시작 시 진행 중 스와이프 취소
+ if(e.touches.length>1){touchY=null;touchX=null;touchLastY=null;touchLastX=null;return;} // 핀치 시작 시 진행 중 스와이프 취소
  if(performance.now()<window.__skipGuardUntil){e.preventDefault();return;}
  if(staticMode()||touchY===null||menuOpen()||window.__transitioning)return;
  e.preventDefault();loop.scrolled=true;
- touchLastY=e.touches[0].clientY;
+ touchLastY=e.touches[0].clientY;touchLastX=e.touches[0].clientX;
  if(touchSwiped)return;
- var dy=touchY-touchLastY;
- if(Math.abs(dy)>=42){touchSwiped=true;suppressClickUntil=performance.now()+600;loop.step(dy>0?1:-1);} // 이동 중 두 번째 스와이프는 한 칸 큐잉
+ var dy=touchY-touchLastY,dx=touchLastX-touchX;
+ // 우세 축만 인정: 세로 스와이프와 가로 스와이프(왼쪽으로 밀면 다음, RTL 반전) 모두 한 칸
+ if(Math.abs(dy)>=42&&Math.abs(dy)>=Math.abs(dx)){touchSwiped=true;suppressClickUntil=performance.now()+600;loop.step(dy>0?1:-1);} // 이동 중 두 번째 스와이프는 한 칸 큐잉
+ else if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)){touchSwiped=true;suppressClickUntil=performance.now()+600;loop.step((dx<0?1:-1)*rtlDir);}
 },{passive:false});
 function touchDone(){
  if(touchSwiped)suppressClickUntil=performance.now()+600; // 손가락을 오래 붙이고 있어도 뗄 때 click 차단
  if(touchY!==null&&!touchSwiped&&touchLastY!==null&&!staticMode()){
-  var dy=touchY-touchLastY;
-  if(Math.abs(dy)>=26){suppressClickUntil=performance.now()+600;loop.step(dy>0?1:-1);} // 짧은 플릭도 한 칸, 이동 중이면 큐잉
+  var dy=touchY-touchLastY,dx=touchLastX-touchX;
+  if(Math.abs(dy)>=26&&Math.abs(dy)>=Math.abs(dx)){suppressClickUntil=performance.now()+600;loop.step(dy>0?1:-1);} // 짧은 플릭도 한 칸, 이동 중이면 큐잉
+  else if(Math.abs(dx)>=26&&Math.abs(dx)>Math.abs(dy)){suppressClickUntil=performance.now()+600;loop.step((dx<0?1:-1)*rtlDir);}
  }
- touchY=null;touchLastY=null;armSnap();
+ touchY=null;touchX=null;touchLastY=null;touchLastX=null;armSnap();
 }
 addEventListener("touchend",touchDone,{passive:true});
-addEventListener("touchcancel",function(){touchY=null;touchLastY=null;},{passive:true});
+addEventListener("touchcancel",function(){touchY=null;touchX=null;touchLastY=null;touchLastX=null;},{passive:true});
+// 마우스/펜 드래그도 한 칸 페이징: 3D 공간은 끌어보고 싶은 화면이라 휠만으로는 부족함.
+// 데드존(42px 확정, 26px 플릭) 전에는 클릭 그대로 두고, 확정되면 뒤따르는 click을 억제해
+// 패널 돌진·배지 실행과 겹치지 않게 함(터치 스와이프와 동일 규칙).
+var dragPt=null,dragMoved=false;
+function dragEnd(){dragPt=null;dragMoved=false;document.documentElement.classList.remove("dragging");}
+addEventListener("pointerdown",function(e){
+ if(e.pointerType==="touch"||e.button!==0||!e.isPrimary)return;
+ if(performance.now()<window.__skipGuardUntil||staticMode()||menuOpen()||window.__transitioning)return;
+ if(e.target&&e.target.closest&&e.target.closest("#langSwitch,#panelMenu,.topbar,#dots,#hint"))return; // 조작 요소 위 드래그는 그 요소 몫
+ dragPt={x:e.clientX,y:e.clientY,id:e.pointerId,t:performance.now()};dragMoved=false;
+},{passive:true});
+addEventListener("pointermove",function(e){
+ if(!dragPt||e.pointerId!==dragPt.id)return;
+ if(e.buttons===0){dragEnd();return;} // 창 밖에서 놓친 pointerup 정리
+ if(dragMoved)return;
+ var dx=e.clientX-dragPt.x,dy=dragPt.y-e.clientY;
+ if(Math.abs(dy)>=42&&Math.abs(dy)>=Math.abs(dx)){dragMoved=true;suppressClickUntil=performance.now()+600;document.documentElement.classList.add("dragging");loop.step(dy>0?1:-1);}
+ else if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)){dragMoved=true;suppressClickUntil=performance.now()+600;document.documentElement.classList.add("dragging");loop.step((dx<0?1:-1)*rtlDir);}
+},{passive:true});
+function dragUp(e){
+ if(!dragPt||e.pointerId!==dragPt.id)return;
+ if(!dragMoved&&!staticMode()&&performance.now()-dragPt.t<350){
+  var dx=e.clientX-dragPt.x,dy=dragPt.y-e.clientY;
+  if(Math.abs(dy)>=26&&Math.abs(dy)>=Math.abs(dx)){suppressClickUntil=performance.now()+600;loop.step(dy>0?1:-1);} // 짧은 플릭
+  else if(Math.abs(dx)>=26&&Math.abs(dx)>Math.abs(dy)){suppressClickUntil=performance.now()+600;loop.step((dx<0?1:-1)*rtlDir);}
+ }
+ if(dragMoved)suppressClickUntil=performance.now()+600;
+ dragEnd();armSnap();
+}
+addEventListener("pointerup",dragUp,{passive:true});
+addEventListener("pointercancel",dragEnd,{passive:true});
+addEventListener("blur",dragEnd);
+document.addEventListener("dragstart",function(e){if(dragPt)e.preventDefault();}); // 배지 이미지 고스트 드래그 방지
 // 스크롤바 드래그·PageDown·Space 등 휠/터치 아닌 스크롤도 멈추면 스냅
 // (이동 중에는 check가 scrollY 변화를 보고 재검사하므로 goGame/스냅 애니메이션과 충돌 없음)
 addEventListener("scroll",armSnap,{passive:true});
@@ -294,9 +331,14 @@ document.addEventListener("keydown",function(e){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.contains("gl-failed"))return;
  var ls=document.getElementById("langSwitch");if(ls&&ls.classList.contains("is-open"))return;
  var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName||"")))return;
- if((e.key==="ArrowDown"||e.key==="PageDown"||(e.key===" "&&!/^(BUTTON|A)$/.test(tg.tagName||"")))&&window.__loop){e.preventDefault();window.__loop.next();}
- if((e.key==="ArrowUp"||e.key==="PageUp")&&window.__loop){e.preventDefault();window.__loop.step(-1);}
- if(e.key==="Home"&&window.__loop){e.preventDefault();window.__loop.goGame(0);}
+ var dotFocus=tg&&tg.closest&&tg.closest("#dots")?tg:null;
+ function followDot(i){if(dotFocus){var b=document.querySelector('#dots button[data-dot="'+i+'"]');if(b)b.focus();}}
+ if((e.key==="ArrowDown"||e.key==="PageDown"||(e.key===" "&&!e.shiftKey&&!/^(BUTTON|A)$/.test(tg.tagName||"")))&&window.__loop){e.preventDefault();followDot(((Math.round(window.__loop.phase())+1)%3+3)%3);window.__loop.next();}
+ if((e.key==="ArrowUp"||e.key==="PageUp"||(e.key===" "&&e.shiftKey&&!/^(BUTTON|A)$/.test(tg.tagName||"")))&&window.__loop){e.preventDefault();followDot(((Math.round(window.__loop.phase())-1)%3+3)%3);window.__loop.step(-1);}
+ // 좌우 화살표도 한 칸(APG 캐러셀 관례, RTL에서는 방향 반전)
+ if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&window.__loop){e.preventDefault();var dir=(e.key==="ArrowRight"?1:-1)*(document.documentElement.dir==="rtl"?-1:1);followDot(((Math.round(window.__loop.phase())+dir)%3+3)%3);window.__loop.step(dir);}
+ if(e.key==="Home"&&window.__loop){e.preventDefault();followDot(0);window.__loop.goGame(0);}
+ if(e.key==="End"&&window.__loop){e.preventDefault();followDot(2);window.__loop.goGame(2);}
 });
 if(panel)panel.addEventListener("click",function(e){
  var a=e.target.closest?e.target.closest("a"):null;if(!a)return;
@@ -393,7 +435,16 @@ document.addEventListener("click",function(e){
  var href=a.getAttribute("href")||"";
  if(href&&href.indexOf("#")===-1)a.setAttribute("href",href+location.hash);
 });
-if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+// 도착 알림(스크린리더): HUD는 aria-hidden 장식이라 게임이 바뀌어도 알림이 없었음.
+// 도트 aria-label(언어별 게임 이름+N/3)을 그대로 읽어 7개 언어가 자동 동기화됨.
+var live=document.createElement("div");
+live.className="sr-only";live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
+document.body.appendChild(live);
+var fullNames=dotBtns.map(function(b){return b.getAttribute("aria-label")||"";});
+// 브라우저 크롬 색도 구간을 따라감(runway ZONE_TINT와 동일 계열의 어두운 틴트)
+var themeMeta=document.querySelector('meta[name="theme-color"]');
+var THEME=["#000A24","#001A0E","#1C0016"];
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return; // 정적 목록에선 HUD·프레임 루프 없음(위 등록은 유지)
 var ZONE=["#2F7BFF","#2FE07A","#FF3FC4"]; // runway 구간 색과 동일
 var hud=document.createElement("div");
 hud.className="hud";hud.setAttribute("aria-hidden","true");
@@ -412,6 +463,8 @@ var ALIAS={"#collection":0,"#start":0,"#games":0,"#physics":0,"#products":0,"#tr
 var hashArmed=/^#game-[0-2]$/.test(location.hash)||(location.hash in ALIAS);
 // 해시를 직접 바꾸거나 뒤로/앞으로 오면 해당 게임으로 이동
 addEventListener("hashchange",function(){
+ // 정적 폴백(reduced-motion·GL 실패)에서는 해시를 바꿔도 게임 페이지로 끌려가지 않게 함
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.contains("gl-failed"))return;
  var m=location.hash.match(/^#game-([0-2])$/);
  var target=m?parseInt(m[1],10):(location.hash in ALIAS?ALIAS[location.hash]:null);
  if(target===null)return;
@@ -421,10 +474,10 @@ addEventListener("hashchange",function(){
  window.__loop.goGame(nearest,true);
  if(target!==nearest)window.__loop.goGame(target);
 });
-var lastNearest=-1,lastNextKey="",prevPhase=null,dir=1,dirUntil=0,lastFill=[-1,-1,-1],wasArrived=null;
+var lastNearest=-1,lastNextKey="",prevPhase=null,dir=1,dirUntil=0,lastFill=[-1,-1,-1],wasArrived=null,lastAnnounced=-1;
 function pad(n){return "0"+(n+1);}
 function frame(){
- if(document.documentElement.classList.contains("gl-failed")){hud.remove();return;} // 정적 폴백에선 HUD·해시 동기화 중단
+ if(document.documentElement.classList.contains("gl-failed")){hud.remove();if(themeMeta)themeMeta.setAttribute("content","#0A0B0D");return;} // 정적 폴백에선 HUD·해시 동기화 중단, 크롬 색 복원
  requestAnimationFrame(frame);
  var loop=window.__loop,phase=loop.phase(),now=performance.now();
  if(prevPhase!==null){
@@ -439,6 +492,7 @@ function frame(){
  if(nearest!==lastNearest){
   var travel=lastNearest===-1?1:(((nearest-lastNearest)%3)+3)%3; // 1=전진, 2=후진
   lastNearest=nearest;
+  if(themeMeta)themeMeta.setAttribute("content",THEME[nearest]);
   hud.style.setProperty("--hud-accent",ZONE[nearest]);
   numEl.textContent=pad(nearest);
   nameEl.textContent=names[nearest];
@@ -465,6 +519,11 @@ function frame(){
  }
  var arrived=dist<0.02;
  if(arrived!==wasArrived){wasArrived=arrived;hud.classList.toggle("hud-arrived",arrived);}
+ // 안착한 게임만 한 번 알림(지나가는 중간 게임·첫 화면은 알리지 않음, 사용자가 움직인 뒤에만)
+ if(arrived&&nearest!==lastAnnounced){
+  if(lastAnnounced!==-1&&(loop.scrolled||hashArmed))live.textContent=fullNames[nearest];
+  lastAnnounced=nearest;
+ }
  // 해시 동기화: 패널에 안착했을 때만, 메뉴/전환 중에는 건드리지 않음
  if(dist<0.2&&(hashArmed||loop.scrolled)&&!window.__transitioning&&!(loop.isPaging&&loop.isPaging())){
   var pm=document.getElementById("panelMenu");
