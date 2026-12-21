@@ -384,6 +384,48 @@
     .daily-stamp-btn { border: 1px solid ButtonText; }
   }
   @media print { .daily-actions { display: none !important; } .daily-card { break-inside: avoid; } .daily-stage img { animation: none; } }
+  /* 36턴: 도장 달력 — 월별 달력에 그날의 인형과 도장 표시 */
+  .daily-cal { margin-top: 16px; padding: 20px; border: 1px solid var(--cream-line); border-radius: 20px; background: rgba(242,241,236,.04); }
+  .daily-cal[hidden] { display: none; }
+  .cal-head { display: flex; align-items: center; gap: 10px; }
+  .cal-title { flex: 1; margin: 0; text-align: center; font-size: 19px; font-weight: 900; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .cal-nav { font: inherit; min-width: 44px; min-height: 44px; border: 1px solid var(--cream-line); border-radius: 12px; background: rgba(242,241,236,.06); color: var(--ink-dark); font-size: 17px; font-weight: 900; cursor: pointer; }
+  .cal-nav:hover:not(:disabled) { border-color: #3B82F6; }
+  .cal-nav:disabled { opacity: .35; cursor: default; }
+  .cal-nav:focus-visible, .cal-day:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
+  [dir="rtl"] .cal-nav span { display: inline-block; transform: scaleX(-1); }
+  .cal-sum { margin: 8px 0 0; text-align: center; font-size: 13px; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 16px; }
+  .cal-wd { padding: 2px 0; text-align: center; font-size: 11.5px; font-weight: 900; color: var(--ink-muted); }
+  .cal-blank { min-height: 44px; }
+  .cal-day { position: relative; font: inherit; display: grid; justify-items: center; gap: 1px; min-height: 64px; padding: 5px 2px 4px; border: 1px solid rgba(242,241,236,.13); border-radius: 12px; background: rgba(242,241,236,.035); color: var(--ink-dark); cursor: pointer; transition: border-color .15s, transform .15s; }
+  .cal-day:hover { border-color: rgba(59,130,246,.7); transform: translateY(-2px); }
+  .cal-day .cal-num { font-size: 11.5px; font-weight: 900; color: var(--ink-muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .cal-day img { width: 38px; height: 38px; object-fit: contain; transform: scale(1.18); }
+  .cal-day.is-future { cursor: default; color: var(--ink-muted); }
+  .cal-day.is-future:hover { border-color: rgba(242,241,236,.13); transform: none; }
+  .cal-day .cal-q { display: grid; place-items: center; width: 38px; height: 38px; font-size: 19px; font-weight: 900; color: rgba(242,241,236,.38); }
+  .cal-day.is-seen { border-color: #3B82F6; background: rgba(59,130,246,.16); }
+  .cal-day .cal-check { position: absolute; top: 3px; inset-inline-end: 3px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #3B82F6; color: #fff; font-size: 10.5px; font-weight: 900; }
+  .cal-day.is-today { border-color: #7AA2FF; box-shadow: 0 0 0 2px rgba(59,130,246,.55) inset; }
+  .cal-day.is-today .cal-num { color: #7AA2FF; }
+  .cal-day .cal-own { position: absolute; bottom: 5px; inset-inline-start: 5px; width: 7px; height: 7px; border-radius: 50%; background: #34C759; }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font-size: 12px; font-weight: 800; color: var(--ink-muted); }
+  .cal-legend .lg-check { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-inline-end: 5px; border-radius: 50%; background: #3B82F6; color: #fff; font-size: 9.5px; vertical-align: -2px; }
+  .cal-legend .lg-own { display: inline-block; width: 7px; height: 7px; margin-inline-end: 6px; border-radius: 50%; background: #34C759; vertical-align: 1px; }
+  @media (max-width: 760px) {
+    .daily-cal { padding: 14px 10px; }
+    .cal-grid { gap: 4px; }
+    .cal-day { min-height: 56px; border-radius: 10px; }
+    .cal-day img, .cal-day .cal-q { width: 30px; height: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cal-day { transition: none; } .cal-day:hover { transform: none; } }
+  @media (forced-colors: active) {
+    .daily-cal, .cal-nav, .cal-day { border: 1px solid ButtonText; }
+    .cal-day .cal-check, .cal-legend .lg-check { background: Highlight; color: HighlightText; }
+    .cal-day.is-today { outline: 2px solid Highlight; outline-offset: -2px; }
+  }
+  @media print { .daily-cal { break-inside: avoid; } .cal-nav { display: none !important; } }
   /* 29턴: 인형 월드컵 — 실제 인형 렌더 16종 토너먼트 */
   #worldcup { scroll-margin-top: 84px; }
   .cup-box { margin-top: 26px; padding: 24px; border: 1px solid rgba(59,130,246,.5); border-radius: 20px; background: radial-gradient(90% 130% at 50% 0%, rgba(59,130,246,.22), rgba(59,130,246,.04) 60%), rgba(242,241,236,.04); }
@@ -601,11 +643,22 @@
             <button class="daily-stamp-btn" type="button" id="daily-stamp">오늘 도장 찍기</button>
             <button class="daily-btn" type="button" id="daily-view">도감에서 보기</button>
             <button class="daily-btn" type="button" id="daily-share">오늘의 인형 공유</button>
+            <button class="daily-btn" type="button" id="daily-cal-btn" aria-expanded="false" aria-controls="daily-cal">도장 달력</button>
           </div>
           <p class="daily-next" id="daily-next"></p>
           <p class="daily-msg" id="daily-msg" role="status" aria-live="polite"></p>
           <p class="daily-note" id="daily-note">오늘의 인형은 날짜만으로 정해져요. 도장 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
         </div>
+      </div>
+      <div class="daily-cal" id="daily-cal" hidden>
+        <div class="cal-head">
+          <button class="cal-nav" type="button" id="cal-prev"><span aria-hidden="true">‹</span></button>
+          <h3 class="cal-title" id="cal-title"></h3>
+          <button class="cal-nav" type="button" id="cal-next"><span aria-hidden="true">›</span></button>
+        </div>
+        <p class="cal-sum" id="cal-sum" role="status"></p>
+        <div class="cal-grid" id="cal-grid"></div>
+        <p class="cal-legend" id="cal-legend"></p>
       </div>
     </div>
   </section>
@@ -801,7 +854,7 @@
 
 
 
-<script src="/assets/topbar.js?v=2438c1a4" defer></script><script src="/assets/i18n.js?v=688dc9c0" defer></script>
+<script src="/assets/topbar.js?v=d89b0ec9" defer></script><script src="/assets/i18n.js?v=688dc9c0" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -1740,13 +1793,13 @@
     var cards = Array.prototype.slice.call(document.querySelectorAll('.dex-card'));
     if (!sec || cards.length !== 66) return;
     var STR = {
-      ko: { title: '오늘의 인형', lead: '매일 자정에 바뀌는, 오늘 하루의 인형이에요. 만나서 도장을 찍고 내일 또 와 보세요.', stamp: '오늘 도장 찍기', stamped: '✓ 오늘 도장 완료', view: '도감에서 보기', share: '오늘의 인형 공유', copied: '공유 문구를 복사했어요.', owned: '이미 뽑은 인형이에요. 오늘의 인형까지 수집 완료!', missing: '아직 못 뽑은 인형이에요. 오늘은 이 인형을 노려 보세요!', streak: '연속 도장', best: '최고 기록', total: '모은 도장', days: function (n) { return n + '일'; }, week: '최근 7일', next: function (t) { return '다음 인형까지 ' + t; }, note: '오늘의 인형은 날짜만으로 정해져요. 도장 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', shareText: function (d, name, streak) { return '오늘의 인형 (' + d + '): ' + name + ' · 연속 도장 ' + streak + '일 — 한 판 더! 인형뽑기'; }, justStamped: function (n) { return n > 1 ? '도장 완료! ' + n + '일 연속이에요.' : '도장 완료! 내일 또 만나요.'; } },
-      en: { title: "Today's doll", lead: "One doll for today, changing at midnight. Meet it, stamp your visit, and come back tomorrow.", stamp: "Stamp today's visit", stamped: '✓ Stamped today', view: 'See it in the dex', share: "Share today's doll", copied: 'Share text copied.', owned: "You already grabbed this one — today's doll, collected!", missing: "You haven't grabbed this one yet. Make it today's target!", streak: 'Day streak', best: 'Best streak', total: 'Total stamps', days: function (n) { return n + (n === 1 ? ' day' : ' days'); }, week: 'Last 7 days', next: function (t) { return 'Next doll in ' + t; }, note: "Today's doll is picked by the date alone. Your stamps stay on this device only and are not linked to your game account.", shareText: function (d, name, streak) { return "Today's doll (" + d + '): ' + name + ' · ' + streak + '-day streak — One More Grab'; }, justStamped: function (n) { return n > 1 ? 'Stamped — ' + n + ' days in a row!' : 'Stamped! See you tomorrow.'; } },
-      ja: { title: '今日の人形', lead: '毎日0時に変わる、今日だけの人形です。会ってスタンプを押して、明日また来てみてください。', stamp: '今日のスタンプを押す', stamped: '✓ 今日は押しました', view: '図鑑で見る', share: '今日の人形をシェア', copied: 'シェア文をコピーしました。', owned: 'もう取れた人形です。今日の人形までコンプリート！', missing: 'まだ取れていない人形です。今日はこの人形を狙いましょう！', streak: '連続スタンプ', best: '最高記録', total: '集めたスタンプ', days: function (n) { return n + '日'; }, week: '最近7日', next: function (t) { return '次の人形まで ' + t; }, note: '今日の人形は日付だけで決まります。スタンプ記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', shareText: function (d, name, streak) { return '今日の人形（' + d + '）: ' + name + ' · 連続スタンプ ' + streak + '日 — もう一回！クレーンゲーム'; }, justStamped: function (n) { return n > 1 ? 'スタンプ完了！' + n + '日連続です。' : 'スタンプ完了！明日また会いましょう。'; } },
-      'zh-tw': { title: '今日娃娃', lead: '每天午夜更換，只屬於今天的娃娃。來見見它、蓋個章，明天再來吧。', stamp: '蓋今天的章', stamped: '✓ 今天已蓋章', view: '在圖鑑中查看', share: '分享今日娃娃', copied: '已複製分享文字。', owned: '這隻你已經抓到了，今日娃娃收集完成！', missing: '這隻你還沒抓到，今天就以它為目標吧！', streak: '連續蓋章', best: '最高紀錄', total: '累積印章', days: function (n) { return n + ' 天'; }, week: '最近 7 天', next: function (t) { return '下一隻娃娃還有 ' + t; }, note: '今日娃娃只由日期決定。蓋章紀錄只保存在這台裝置上，不會與遊戲帳號連動。', shareText: function (d, name, streak) { return '今日娃娃（' + d + '）：' + name + ' · 連續蓋章 ' + streak + ' 天 — 再來一次！夾娃娃機'; }, justStamped: function (n) { return n > 1 ? '蓋章完成！連續 ' + n + ' 天。' : '蓋章完成！明天見。'; } },
-      es: { title: 'Muñeco de hoy', lead: 'Un muñeco para hoy, que cambia a medianoche. Conócelo, sella tu visita y vuelve mañana.', stamp: 'Sellar la visita de hoy', stamped: '✓ Sellado hoy', view: 'Verlo en la colección', share: 'Compartir el muñeco de hoy', copied: 'Texto para compartir copiado.', owned: '¡Ya agarraste este! El muñeco de hoy, coleccionado.', missing: 'Aún no agarraste este. ¡Que sea tu meta de hoy!', streak: 'Racha de días', best: 'Mejor racha', total: 'Sellos totales', days: function (n) { return n + (n === 1 ? ' día' : ' días'); }, week: 'Últimos 7 días', next: function (t) { return 'Siguiente muñeco en ' + t; }, note: 'El muñeco de hoy se elige solo por la fecha. Tus sellos se guardan solo en este dispositivo y no se vinculan con tu cuenta del juego.', shareText: function (d, name, streak) { return 'Muñeco de hoy (' + d + '): ' + name + ' · racha de ' + streak + ' días — ¡Una más!'; }, justStamped: function (n) { return n > 1 ? '¡Sellado! ' + n + ' días seguidos.' : '¡Sellado! Hasta mañana.'; } },
-      pt: { title: 'Boneco de hoje', lead: 'Um boneco para hoje, que muda à meia-noite. Conheça, carimbe a visita e volte amanhã.', stamp: 'Carimbar a visita de hoje', stamped: '✓ Carimbado hoje', view: 'Ver na coleção', share: 'Compartilhar o boneco de hoje', copied: 'Texto de compartilhamento copiado.', owned: 'Você já pegou este! Boneco de hoje colecionado.', missing: 'Você ainda não pegou este. Que seja a meta de hoje!', streak: 'Sequência de dias', best: 'Melhor sequência', total: 'Carimbos totais', days: function (n) { return n + (n === 1 ? ' dia' : ' dias'); }, week: 'Últimos 7 dias', next: function (t) { return 'Próximo boneco em ' + t; }, note: 'O boneco de hoje é escolhido só pela data. Seus carimbos ficam só neste aparelho e não se conectam à sua conta do jogo.', shareText: function (d, name, streak) { return 'Boneco de hoje (' + d + '): ' + name + ' · sequência de ' + streak + ' dias — Mais uma!'; }, justStamped: function (n) { return n > 1 ? 'Carimbado! ' + n + ' dias seguidos.' : 'Carimbado! Até amanhã.'; } },
-      ar: { title: 'دمية اليوم', lead: 'دمية واحدة لليوم، تتغير عند منتصف الليل. قابلها واختم زيارتك وعد غدًا.', stamp: 'اختم زيارة اليوم', stamped: '✓ خُتم اليوم', view: 'شاهدها في المجموعة', share: 'شارك دمية اليوم', copied: 'تم نسخ نص المشاركة.', owned: 'لقد حصلت على هذه من قبل — دمية اليوم في مجموعتك!', missing: 'لم تحصل على هذه بعد. اجعلها هدفك اليوم!', streak: 'أيام متتالية', best: 'أفضل سلسلة', total: 'مجموع الأختام', days: function (n) { return n + ' يوم'; }, week: 'آخر 7 أيام', next: function (t) { return 'الدمية التالية بعد ' + t; }, note: 'تُختار دمية اليوم بالتاريخ فقط. تُحفظ أختامك على هذا الجهاز فقط ولا ترتبط بحساب اللعبة.', shareText: function (d, name, streak) { return 'دمية اليوم (' + d + '): ' + name + ' · سلسلة ' + streak + ' يوم — مرة أخرى!'; }, justStamped: function (n) { return n > 1 ? 'تم الختم! ' + n + ' أيام متتالية.' : 'تم الختم! أراك غدًا.'; } }
+      ko: { title: '오늘의 인형', lead: '매일 자정에 바뀌는, 오늘 하루의 인형이에요. 만나서 도장을 찍고 내일 또 와 보세요.', stamp: '오늘 도장 찍기', stamped: '✓ 오늘 도장 완료', view: '도감에서 보기', share: '오늘의 인형 공유', copied: '공유 문구를 복사했어요.', owned: '이미 뽑은 인형이에요. 오늘의 인형까지 수집 완료!', missing: '아직 못 뽑은 인형이에요. 오늘은 이 인형을 노려 보세요!', streak: '연속 도장', best: '최고 기록', total: '모은 도장', days: function (n) { return n + '일'; }, week: '최근 7일', next: function (t) { return '다음 인형까지 ' + t; }, note: '오늘의 인형은 날짜만으로 정해져요. 도장 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', shareText: function (d, name, streak) { return '오늘의 인형 (' + d + '): ' + name + ' · 연속 도장 ' + streak + '일 — 한 판 더! 인형뽑기'; }, justStamped: function (n) { return n > 1 ? '도장 완료! ' + n + '일 연속이에요.' : '도장 완료! 내일 또 만나요.'; }, cal: '도장 달력', calHide: '달력 접기', prevM: '지난달', nextM: '다음 달', calSum: function (a, b) { return '이번 달 도장 ' + a + '개 · 만난 인형 ' + b + '종'; }, calFuture: '아직 비밀인 인형', calStamped: '도장 찍음', calToday: '오늘', calOwned: '뽑은 인형', calLegendSeen: '도장 찍은 날', calLegendOwn: '뽑은 인형이 나온 날', calHint: '지난 날짜를 누르면 그날의 인형이 열려요.' },
+      en: { title: "Today's doll", lead: "One doll for today, changing at midnight. Meet it, stamp your visit, and come back tomorrow.", stamp: "Stamp today's visit", stamped: '✓ Stamped today', view: 'See it in the dex', share: "Share today's doll", copied: 'Share text copied.', owned: "You already grabbed this one — today's doll, collected!", missing: "You haven't grabbed this one yet. Make it today's target!", streak: 'Day streak', best: 'Best streak', total: 'Total stamps', days: function (n) { return n + (n === 1 ? ' day' : ' days'); }, week: 'Last 7 days', next: function (t) { return 'Next doll in ' + t; }, note: "Today's doll is picked by the date alone. Your stamps stay on this device only and are not linked to your game account.", shareText: function (d, name, streak) { return "Today's doll (" + d + '): ' + name + ' · ' + streak + '-day streak — One More Grab'; }, justStamped: function (n) { return n > 1 ? 'Stamped — ' + n + ' days in a row!' : 'Stamped! See you tomorrow.'; }, cal: 'Stamp calendar', calHide: 'Hide calendar', prevM: 'Previous month', nextM: 'Next month', calSum: function (a, b) { return a + (a === 1 ? ' stamp' : ' stamps') + ' this month · ' + b + (b === 1 ? ' doll' : ' dolls') + ' met'; }, calFuture: 'Still a secret doll', calStamped: 'stamped', calToday: 'today', calOwned: 'already grabbed', calLegendSeen: 'Stamped day', calLegendOwn: 'Doll you already grabbed', calHint: 'Tap a past day to open that day\'s doll.' },
+      ja: { title: '今日の人形', lead: '毎日0時に変わる、今日だけの人形です。会ってスタンプを押して、明日また来てみてください。', stamp: '今日のスタンプを押す', stamped: '✓ 今日は押しました', view: '図鑑で見る', share: '今日の人形をシェア', copied: 'シェア文をコピーしました。', owned: 'もう取れた人形です。今日の人形までコンプリート！', missing: 'まだ取れていない人形です。今日はこの人形を狙いましょう！', streak: '連続スタンプ', best: '最高記録', total: '集めたスタンプ', days: function (n) { return n + '日'; }, week: '最近7日', next: function (t) { return '次の人形まで ' + t; }, note: '今日の人形は日付だけで決まります。スタンプ記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', shareText: function (d, name, streak) { return '今日の人形（' + d + '）: ' + name + ' · 連続スタンプ ' + streak + '日 — もう一回！クレーンゲーム'; }, justStamped: function (n) { return n > 1 ? 'スタンプ完了！' + n + '日連続です。' : 'スタンプ完了！明日また会いましょう。'; }, cal: 'スタンプカレンダー', calHide: 'カレンダーを閉じる', prevM: '先月', nextM: '来月', calSum: function (a, b) { return '今月のスタンプ ' + a + '個 · 会えた人形 ' + b + '種'; }, calFuture: 'まだ秘密の人形', calStamped: 'スタンプ済み', calToday: '今日', calOwned: '取れた人形', calLegendSeen: 'スタンプを押した日', calLegendOwn: '取れた人形が出た日', calHint: '過去の日を押すと、その日の人形が開きます。' },
+      'zh-tw': { title: '今日娃娃', lead: '每天午夜更換，只屬於今天的娃娃。來見見它、蓋個章，明天再來吧。', stamp: '蓋今天的章', stamped: '✓ 今天已蓋章', view: '在圖鑑中查看', share: '分享今日娃娃', copied: '已複製分享文字。', owned: '這隻你已經抓到了，今日娃娃收集完成！', missing: '這隻你還沒抓到，今天就以它為目標吧！', streak: '連續蓋章', best: '最高紀錄', total: '累積印章', days: function (n) { return n + ' 天'; }, week: '最近 7 天', next: function (t) { return '下一隻娃娃還有 ' + t; }, note: '今日娃娃只由日期決定。蓋章紀錄只保存在這台裝置上，不會與遊戲帳號連動。', shareText: function (d, name, streak) { return '今日娃娃（' + d + '）：' + name + ' · 連續蓋章 ' + streak + ' 天 — 再來一次！夾娃娃機'; }, justStamped: function (n) { return n > 1 ? '蓋章完成！連續 ' + n + ' 天。' : '蓋章完成！明天見。'; }, cal: '蓋章月曆', calHide: '收起月曆', prevM: '上個月', nextM: '下個月', calSum: function (a, b) { return '本月印章 ' + a + ' 個 · 遇見的娃娃 ' + b + ' 種'; }, calFuture: '還是秘密的娃娃', calStamped: '已蓋章', calToday: '今天', calOwned: '已抓到', calLegendSeen: '蓋章的日子', calLegendOwn: '出現已抓到娃娃的日子', calHint: '點過去的日期，就會打開那天的娃娃。' },
+      es: { title: 'Muñeco de hoy', lead: 'Un muñeco para hoy, que cambia a medianoche. Conócelo, sella tu visita y vuelve mañana.', stamp: 'Sellar la visita de hoy', stamped: '✓ Sellado hoy', view: 'Verlo en la colección', share: 'Compartir el muñeco de hoy', copied: 'Texto para compartir copiado.', owned: '¡Ya agarraste este! El muñeco de hoy, coleccionado.', missing: 'Aún no agarraste este. ¡Que sea tu meta de hoy!', streak: 'Racha de días', best: 'Mejor racha', total: 'Sellos totales', days: function (n) { return n + (n === 1 ? ' día' : ' días'); }, week: 'Últimos 7 días', next: function (t) { return 'Siguiente muñeco en ' + t; }, note: 'El muñeco de hoy se elige solo por la fecha. Tus sellos se guardan solo en este dispositivo y no se vinculan con tu cuenta del juego.', shareText: function (d, name, streak) { return 'Muñeco de hoy (' + d + '): ' + name + ' · racha de ' + streak + ' días — ¡Una más!'; }, justStamped: function (n) { return n > 1 ? '¡Sellado! ' + n + ' días seguidos.' : '¡Sellado! Hasta mañana.'; }, cal: 'Calendario de sellos', calHide: 'Ocultar calendario', prevM: 'Mes anterior', nextM: 'Mes siguiente', calSum: function (a, b) { return a + (a === 1 ? ' sello' : ' sellos') + ' este mes · ' + b + (b === 1 ? ' muñeco' : ' muñecos') + ' conocidos'; }, calFuture: 'Muñeco aún secreto', calStamped: 'sellado', calToday: 'hoy', calOwned: 'ya agarrado', calLegendSeen: 'Día sellado', calLegendOwn: 'Muñeco que ya agarraste', calHint: 'Toca un día pasado para abrir el muñeco de ese día.' },
+      pt: { title: 'Boneco de hoje', lead: 'Um boneco para hoje, que muda à meia-noite. Conheça, carimbe a visita e volte amanhã.', stamp: 'Carimbar a visita de hoje', stamped: '✓ Carimbado hoje', view: 'Ver na coleção', share: 'Compartilhar o boneco de hoje', copied: 'Texto de compartilhamento copiado.', owned: 'Você já pegou este! Boneco de hoje colecionado.', missing: 'Você ainda não pegou este. Que seja a meta de hoje!', streak: 'Sequência de dias', best: 'Melhor sequência', total: 'Carimbos totais', days: function (n) { return n + (n === 1 ? ' dia' : ' dias'); }, week: 'Últimos 7 dias', next: function (t) { return 'Próximo boneco em ' + t; }, note: 'O boneco de hoje é escolhido só pela data. Seus carimbos ficam só neste aparelho e não se conectam à sua conta do jogo.', shareText: function (d, name, streak) { return 'Boneco de hoje (' + d + '): ' + name + ' · sequência de ' + streak + ' dias — Mais uma!'; }, justStamped: function (n) { return n > 1 ? 'Carimbado! ' + n + ' dias seguidos.' : 'Carimbado! Até amanhã.'; }, cal: 'Calendário de carimbos', calHide: 'Ocultar calendário', prevM: 'Mês anterior', nextM: 'Próximo mês', calSum: function (a, b) { return a + (a === 1 ? ' carimbo' : ' carimbos') + ' neste mês · ' + b + (b === 1 ? ' boneco' : ' bonecos') + ' conhecidos'; }, calFuture: 'Boneco ainda secreto', calStamped: 'carimbado', calToday: 'hoje', calOwned: 'já pegou', calLegendSeen: 'Dia carimbado', calLegendOwn: 'Boneco que você já pegou', calHint: 'Toque num dia passado para abrir o boneco daquele dia.' },
+      ar: { title: 'دمية اليوم', lead: 'دمية واحدة لليوم، تتغير عند منتصف الليل. قابلها واختم زيارتك وعد غدًا.', stamp: 'اختم زيارة اليوم', stamped: '✓ خُتم اليوم', view: 'شاهدها في المجموعة', share: 'شارك دمية اليوم', copied: 'تم نسخ نص المشاركة.', owned: 'لقد حصلت على هذه من قبل — دمية اليوم في مجموعتك!', missing: 'لم تحصل على هذه بعد. اجعلها هدفك اليوم!', streak: 'أيام متتالية', best: 'أفضل سلسلة', total: 'مجموع الأختام', days: function (n) { return n + ' يوم'; }, week: 'آخر 7 أيام', next: function (t) { return 'الدمية التالية بعد ' + t; }, note: 'تُختار دمية اليوم بالتاريخ فقط. تُحفظ أختامك على هذا الجهاز فقط ولا ترتبط بحساب اللعبة.', shareText: function (d, name, streak) { return 'دمية اليوم (' + d + '): ' + name + ' · سلسلة ' + streak + ' يوم — مرة أخرى!'; }, justStamped: function (n) { return n > 1 ? 'تم الختم! ' + n + ' أيام متتالية.' : 'تم الختم! أراك غدًا.'; }, cal: 'تقويم الأختام', calHide: 'إخفاء التقويم', prevM: 'الشهر السابق', nextM: 'الشهر التالي', calSum: function (a, b) { return a + ' ختم هذا الشهر · قابلت ' + b + ' دمية'; }, calFuture: 'دمية ما زالت سرية', calStamped: 'مختوم', calToday: 'اليوم', calOwned: 'حصلت عليها', calLegendSeen: 'يوم مختوم', calLegendOwn: 'دمية حصلت عليها من قبل', calHint: 'اضغط يومًا ماضيًا لفتح دمية ذلك اليوم.' }
     };
     function langKey() {
       var l = (document.documentElement.lang || 'ko').toLowerCase();
@@ -1837,6 +1890,7 @@
       btn.textContent = done ? t.stamped : t.stamp;
       document.getElementById('daily-view').textContent = t.view;
       document.getElementById('daily-share').textContent = t.share;
+      if (typeof renderCal === 'function') renderCal();
       tick();
     }
     function tick() {
@@ -1890,6 +1944,109 @@
             card.classList.contains('is-owned') ? T().owned : T().missing;
         }, 0);
       }
+    });
+    /* 36턴: 도장 달력 — 그날의 인형은 날짜로 고정이라 과거 달도 그대로 재현된다.
+       미래 날짜는 스포일러를 막아 '?'로만 보여주고, 지난 날짜를 누르면 상세 시트(#doll-)가 열린다. */
+    var calBox = document.getElementById('daily-cal');
+    var calBtn = document.getElementById('daily-cal-btn');
+    var calView = null; /* {y, m} 보고 있는 달 */
+    function slugOfCard(c) {
+      var img = c.querySelector('img');
+      var m = img ? /\/([a-z0-9_]+)\.webp/.exec(img.getAttribute('src') || '') : null;
+      return m ? m[1] : '';
+    }
+    function renderCal() {
+      var t = T();
+      calBtn.textContent = calBox.hidden ? t.cal : t.calHide;
+      calBtn.setAttribute('aria-expanded', calBox.hidden ? 'false' : 'true');
+      if (calBox.hidden) return;
+      var now = new Date();
+      if (!calView) calView = { y: now.getFullYear(), m: now.getMonth() };
+      var y = calView.y, m = calView.m;
+      var first = new Date(y, m, 1);
+      var lastDay = new Date(y, m + 1, 0).getDate();
+      try {
+        document.getElementById('cal-title').textContent =
+          new Intl.DateTimeFormat(locale(), { year: 'numeric', month: 'long' }).format(first);
+      } catch (e) { document.getElementById('cal-title').textContent = y + '-' + pad(m + 1); }
+      var prevBtn = document.getElementById('cal-prev'), nextBtn = document.getElementById('cal-next');
+      prevBtn.setAttribute('aria-label', t.prevM);
+      nextBtn.setAttribute('aria-label', t.nextM);
+      var monthsFromNow = (y - now.getFullYear()) * 12 + (m - now.getMonth());
+      prevBtn.disabled = monthsFromNow <= -12;
+      nextBtn.disabled = monthsFromNow >= 1;
+      var grid = document.getElementById('cal-grid');
+      grid.innerHTML = '';
+      for (var w = 0; w < 7; w++) {
+        var wd = document.createElement('span');
+        wd.className = 'cal-wd';
+        try { wd.textContent = new Intl.DateTimeFormat(locale(), { weekday: 'narrow' }).format(new Date(2026, 11, 20 + w)); }
+        catch (e) { wd.textContent = ''; }
+        grid.appendChild(wd);
+      }
+      for (var b = 0; b < first.getDay(); b++) {
+        var blank = document.createElement('span');
+        blank.className = 'cal-blank';
+        blank.setAttribute('aria-hidden', 'true');
+        grid.appendChild(blank);
+      }
+      var stamps = 0, met = {};
+      for (var d = 1; d <= lastDay; d++) {
+        var date = new Date(y, m, d);
+        var k = keyOf(date);
+        var future = k > todayKey;
+        var doll = cards[dollIndex(date)];
+        var nameEl = doll.querySelector('.dex-name');
+        var name = nameEl ? nameEl.textContent : '';
+        if (seen[k]) stamps++;
+        if (!future) met[dollIndex(date)] = true;
+        var cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'cal-day' + (future ? ' is-future' : '') + (seen[k] ? ' is-seen' : '') + (k === todayKey ? ' is-today' : '');
+        var dateLabel = k;
+        try { dateLabel = new Intl.DateTimeFormat(locale(), { month: 'long', day: 'numeric', weekday: 'short' }).format(date); } catch (e) {}
+        if (future) {
+          cell.disabled = true;
+          cell.setAttribute('aria-label', dateLabel + ' · ' + t.calFuture);
+          cell.innerHTML = '<span class="cal-num">' + d + '</span><span class="cal-q" aria-hidden="true">?</span>';
+        } else {
+          var owned = doll.classList.contains('is-owned');
+          cell.setAttribute('aria-label', dateLabel + ' · ' + name +
+            (k === todayKey ? ' · ' + t.calToday : '') +
+            (seen[k] ? ' · ' + t.calStamped : '') +
+            (owned ? ' · ' + t.calOwned : ''));
+          var src = doll.querySelector('img');
+          cell.innerHTML = '<span class="cal-num">' + d + '</span>' +
+            '<img src="' + (src ? src.getAttribute('src') : '') + '" alt="" width="448" height="448" loading="lazy" decoding="async">' +
+            (seen[k] ? '<span class="cal-check" aria-hidden="true">✓</span>' : '') +
+            (owned ? '<span class="cal-own" aria-hidden="true"></span>' : '');
+          (function (slug) {
+            cell.addEventListener('click', function () {
+              if (slug) location.hash = 'doll-' + slug;
+            });
+          })(slugOfCard(doll));
+        }
+        grid.appendChild(cell);
+      }
+      document.getElementById('cal-sum').textContent = t.calSum(stamps, Object.keys(met).length);
+      document.getElementById('cal-legend').innerHTML =
+        '<span><span class="lg-check" aria-hidden="true">✓</span>' + t.calLegendSeen + '</span>' +
+        '<span><span class="lg-own" aria-hidden="true"></span>' + t.calLegendOwn + '</span>' +
+        '<span>' + t.calHint + '</span>';
+    }
+    calBtn.addEventListener('click', function () {
+      calBox.hidden = !calBox.hidden;
+      renderCal();
+    });
+    document.getElementById('cal-prev').addEventListener('click', function () {
+      if (!calView) return;
+      calView.m--; if (calView.m < 0) { calView.m = 11; calView.y--; }
+      renderCal();
+    });
+    document.getElementById('cal-next').addEventListener('click', function () {
+      if (!calView) return;
+      calView.m++; if (calView.m > 11) { calView.m = 0; calView.y++; }
+      renderCal();
     });
     document.addEventListener('omg:langchange', render);
     sec.hidden = false;
