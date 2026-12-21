@@ -426,13 +426,34 @@ for(let i=0;i<3;i++){
  tip.position.set(.11,-1.42,0);pr.add(tip);
  hub.add(pr);prongs.push(pr);
 }
+// 허브 램프 빛기둥 + 바닥 빛웅덩이: 집게가 공간에 박혀 보이게(하강할수록 진해짐)
+const clawConeMat=new THREE.MeshBasicMaterial({color:0x2f7bff,transparent:true,opacity:.05,depthWrite:false,blending:2,side:2});
+const clawCone=new THREE.Mesh(new THREE.CylinderGeometry(.1,1.05,1,24,1,true),clawConeMat);
+hub.add(clawCone);
+const clawPoolMat=new THREE.MeshBasicMaterial({map:glowTex(),color:0x2f7bff,transparent:true,opacity:.16,depthWrite:false,blending:2});
+const clawPool=new THREE.Mesh(new THREE.PlaneGeometry(3.4,3.4),clawPoolMat);
+clawPool.rotation.x=-Math.PI/2;clawPool.position.y=-1.82;scene.add(clawPool);
 scene.add(claw);
-const clawSt={x:innerWidth<innerHeight?-1.55:3.6,entered:false,vx:0,drop:0,grip:0,swing:0,parked:true,dipping:false,down:false,lastInput:performance.now()};
+const clawSt={x:innerWidth<innerHeight?-1.55:3.6,entered:false,vx:0,drop:0,grip:0,swing:0,parked:true,dipping:false,down:false,pressBtn:false,touchUntil:0,focusX:null,kbd:false,lastInput:performance.now()};
 window.__claw=clawSt;
 window.__clawForceIdle=()=>{clawSt.lastInput=performance.now()-13000;};
 function clawInput(){clawSt.lastInput=performance.now();}
-addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){clawSt.parked=false;clawInput();}},{passive:true});
-addEventListener("pointerdown",clawInput,{passive:true});
+addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){clawSt.parked=false;clawSt.kbd=false;clawInput();}
+ else{clawSt.touchUntil=performance.now()+2600;clawInput();}},{passive:true});
+addEventListener("pointerdown",e=>{clawInput();
+ if(e.pointerType!=="mouse")clawSt.touchUntil=performance.now()+2600;
+ if(e.target.closest&&e.target.closest(".btns a"))clawSt.pressBtn=true;},{passive:true});
+addEventListener("pointerup",()=>{clawSt.pressBtn=false;},{passive:true});
+addEventListener("pointercancel",()=>{clawSt.pressBtn=false;},{passive:true});
+// 키보드 동등성: Tab/화살표로 이동 중이면 집게가 포커스된 선택지 위로 와서 벌어진다(마우스를 움직이면 해제)
+addEventListener("keydown",e=>{if(e.key==="Tab"||e.key.indexOf("Arrow")===0)clawSt.kbd=true;});
+document.addEventListener("focusin",e=>{
+ const el=e.target;
+ if(!el.closest||!el.closest(".btns a,#dots button,#hint,.topbar a,.topbar button")){clawSt.focusX=null;return;}
+ const r=el.getBoundingClientRect();
+ clawSt.focusX=r.width?r.left+r.width/2:null;clawInput();
+});
+document.addEventListener("focusout",()=>{clawSt.focusX=null;});
 addEventListener("touchstart",clawInput,{passive:true});
 addEventListener("wheel",clawInput,{passive:true});
 addEventListener("keydown",clawInput);
@@ -454,15 +475,20 @@ function updateClaw(dt,t,camZ,nearest,dist,phaseVel){
  let targetX;
  if(trans)targetX=trans.panel.position.x;
  else if(clawSt.dipping&&curPanel)targetX=curPanel.position.x+1.15;
+ else if(clawSt.kbd&&clawSt.focusX!=null&&!menuOpen){const lim=camera.aspect<0.8?1.7:3.8;targetX=Math.max(-lim,Math.min(lim,(clawSt.focusX/innerWidth-.5)*7.6));}
+ else if(now<clawSt.touchUntil){const lim=camera.aspect<0.8?1.7:3.8;targetX=Math.max(-lim,Math.min(lim,mx*6.4));} // 터치/펜 드래그 중 손가락 x 추종, 놓은 뒤 2.6초 뒤 주차 복귀
  else if(clawSt.parked)targetX=camera.aspect<0.8?-1.55:(curPanel&&curPanel.position.x>0?-1:1)*3.6; // 모바일은 우상단 HUD와 겹치지 않게 왼쪽 주차
  else if(hoverFar)targetX=Math.sign(hovered.position.x||1)*(camera.aspect<0.8?1.5:3.4);
- else{const lim=camera.aspect<0.8?1.7:3.8;targetX=Math.max(-lim,Math.min(lim,mx*6.4));}
+ else{const lim=camera.aspect<0.8?1.7:3.8;targetX=Math.max(-lim,Math.min(lim,mx*6.4));
+  if(hoverCur)targetX=hovered.position.x*.72+targetX*.28;} // 패널 호버 시 패널 중심 쪽으로 모여 내려옴
  // 진자 스프링: 목표를 늦게 따라가며 살짝 넘치는 물리감, 스크롤 속도가 흔들림을 키움
  const stiff=16,damp=6.4,steps=Math.max(1,Math.ceil(dt/(1/60))),sdt=dt/steps;
  for(let i=0;i<steps;i++){clawSt.vx+=((targetX-clawSt.x)*stiff-clawSt.vx*damp)*sdt;clawSt.x+=clawSt.vx*sdt;} // 저프레임에서도 진자가 튀지 않게 서브스텝
  const swingTarget=Math.max(-.34,Math.min(.34,-clawSt.vx*.055-phaseVel*.16))+Math.sin(t*1.15)*.028;
  clawSt.swing+=(swingTarget-clawSt.swing)*Math.min(1,dt*5);
  let dropT=0,gripT=.25; // 기본은 살짝 벌어진 상태
+ if(clawSt.kbd&&clawSt.focusX!=null&&!menuOpen){dropT=.4;gripT=0;}
+ if(clawSt.pressBtn){dropT=.55;gripT=1;}
  if(hoverCur){dropT=.62;gripT=0;}
  if(clawSt.down&&hoverCur){dropT=.85;gripT=1;}
  if(trans){dropT=.18;gripT=1;}
@@ -484,12 +510,21 @@ function updateClaw(dt,t,camZ,nearest,dist,phaseVel){
  cable.rotation.z=clawSt.swing*.55;
  cable.position.x=-Math.sin(clawSt.swing)*len*.28;
  clawAccent.color.copy(edgeMat.color);
+ clawConeMat.color.copy(edgeMat.color);clawPoolMat.color.copy(edgeMat.color);
+ const coneLen=2.5+clawSt.drop*1.1;
+ clawCone.scale.y=coneLen;clawCone.position.y=-.26-coneLen/2;
+ clawConeMat.opacity=(.035+clawSt.drop*.075)*(enterE>.02?1:0);
+ clawPool.position.x=clawSt.x;clawPool.position.z=camZ-8.55;
+ const poolS=(camera.aspect<0.8?.8:1)*(1-clawSt.drop*.22);
+ clawPool.scale.set(poolS,poolS,1);
+ clawPoolMat.opacity=(.13+clawSt.drop*.2)*(enterE>.02&&!menuOpen?1:0);
  claw.visible=enterE>.02&&!menuOpen;
  clawSt.hubY=+hubY.toFixed(3);clawSt.targetX=+targetX.toFixed(3);
 }
 
 let mx=0,my=0;
-addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;if(e.pointerType==="mouse")my=e.clientY/innerHeight-.5;},{passive:true});
+addEventListener("pointerdown",e=>{mx=e.clientX/innerWidth-.5;},{passive:true});
 
 // 패널 클릭: 레이캐스트, 드래그/스크롤과 구분
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
