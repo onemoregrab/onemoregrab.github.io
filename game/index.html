@@ -878,7 +878,6 @@
         <div class="course-actions">
           <button class="course-main" type="button" id="course-next"></button>
           <button class="course-share" type="button" id="course-share" hidden></button>
-          <a class="course-trophy" id="course-trophy" href="/studio/#record" hidden></a>
         </div>
         <p class="course-msg" id="course-msg" role="status" aria-live="polite"></p>
         <p class="course-note" id="course-note">코스 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
@@ -1026,7 +1025,6 @@
             <button class="dex-mine-btn" type="button" id="dex-reset">초기화</button>
           </div>
           <p class="dex-mine-msg" id="dex-mine-msg" role="status" aria-live="polite"></p>
-          <a class="dex-team-trophy" id="dex-trophy" href="/studio/#record" hidden></a>
           <dialog class="team-card-dlg" id="dex-card-dlg" aria-labelledby="dex-card-title"><div class="team-card-sheet"><h4 id="dex-card-title"></h4><img id="dex-card-img" alt="" width="1200" height="630"><div class="team-card-actions"><a id="dex-card-dl" download="njstudio-dex-collection.png"></a><button type="button" id="dex-card-share" hidden></button><button type="button" id="dex-card-close"></button></div><p class="dex-mine-msg" id="dex-card-msg" role="status" aria-live="polite"></p></div></dialog>
           <div class="dex-pass" id="dex-pass" hidden><div class="dex-pass-head"><span class="dex-pass-title" id="dex-pass-title">월드투어 여권</span><span class="dex-pass-stamps" id="dex-pass-stamps"></span><span class="dex-pass-next" id="dex-pass-next" role="status"></span></div><div class="dex-pass-grid" id="dex-pass-grid" role="group" aria-label="월드투어 여권"></div></div>
           <div class="dex-team" id="dex-team" hidden>
@@ -1039,7 +1037,6 @@
               <button class="dex-mine-btn" type="button" id="dex-team-auto">추천으로 채우기</button>
               <button class="dex-mine-btn" type="button" id="dex-team-clear">팀 비우기</button>
             </div>
-            <a class="dex-team-trophy" id="dex-team-trophy" href="/studio/#record" hidden></a>
             <p class="dex-mine-msg" id="dex-team-msg" role="status" aria-live="polite"></p>
             <dialog class="team-card-dlg" id="dex-team-card-dlg" aria-labelledby="dex-team-card-title"><div class="team-card-sheet"><h4 id="dex-team-card-title"></h4><img id="dex-team-card-img" alt="" width="1200" height="630"><div class="team-card-actions"><a id="dex-team-card-dl" download="njstudio-dream-team.png"></a><button type="button" id="dex-team-card-share" hidden></button><button type="button" id="dex-team-card-close"></button></div><p class="dex-mine-msg" id="dex-team-card-msg" role="status" aria-live="polite"></p></div></dialog>
           </div>
@@ -1193,7 +1190,7 @@
 
 
 
-<script src="/assets/topbar.js?v=bbb96271" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
+<script src="/assets/topbar.js?v=fefa2aed" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -1476,8 +1473,6 @@
     if (sh) sh.textContent = t.share;
     var cb = document.getElementById('dex-card');
     if (cb) { cb.textContent = t.card; cb.disabled = !st.n; }
-    var tr = document.getElementById('dex-trophy');
-    if (tr) { tr.textContent = t.trophy + ' ' + t.shelf; tr.href = '/studio/?lang=' + langKey() + '#record'; tr.hidden = st.n < 66; }
     if (rs && !rs.classList.contains('is-danger')) rs.textContent = t.reset;
     renderPass();
     var note = document.getElementById('dex-mine-note');
@@ -1883,10 +1878,6 @@
       document.getElementById('dex-team-share').textContent = t.share;
       var cardBtn = document.getElementById('dex-team-card');
       cardBtn.textContent = t.card; cardBtn.disabled = !team.length;
-      var trophyLink = document.getElementById('dex-team-trophy');
-      trophyLink.textContent = t.trophy + ' ' + t.shelf;
-      trophyLink.href = '/studio/?lang=' + langKey() + '#record';
-      trophyLink.hidden = team.length < MAX;
       document.getElementById('dex-team-auto').textContent = t.auto;
       var clearBtn = document.getElementById('dex-team-clear');
       clearBtn.textContent = clearArm ? t.clearAsk : t.clear;
@@ -3143,7 +3134,6 @@
           '<button class="cup-btn" type="button" id="cup-share">' + esc(t.share) + '</button>' +
           '<button class="cup-btn" type="button" id="cup-card">' + esc(CT().card) + '</button>' +
           '<button class="cup-btn" type="button" id="cup-view">' + esc(t.view) + '</button></div>' +
-          (record.plays >= 3 ? '<a class="dex-team-trophy" href="/studio/?lang=' + langKey() + '#record">' + esc(CT().trophy + ' ' + CT().shelf) + '</a>' : '') +
           '<p class="cup-msg" id="cup-msg" role="status" aria-live="polite"></p></div>';
       }
       box.innerHTML = html;
@@ -3491,9 +3481,6 @@
     share.textContent=t.share; share.hidden=doneCount!==3; share.classList.toggle('is-primary',doneCount===3);
     main.onclick=function(){ goStop(nextIndex); };
     share.onclick=function(){ shareCourse(streakN,total); };
-    var trophy=document.getElementById('course-trophy');
-    trophy.textContent=t.trophyGo; trophy.hidden=doneCount!==3;
-    trophy.href='/studio/?lang='+langKey()+'#record';
     var msg=document.getElementById('course-msg');
     if(announce&&prevDone>=0&&doneCount>prevDone)msg.textContent=doneCount===3?t.allDone:t.oneDone;
     else if(!announce)msg.textContent=doneCount===3?t.allDone:'';

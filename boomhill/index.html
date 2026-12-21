@@ -415,7 +415,7 @@
 
 
 
-<script src="/assets/topbar.js?v=bbb96271" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
+<script src="/assets/topbar.js?v=fefa2aed" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -729,8 +729,6 @@
         '<div class="doll-actions">' +
         '<button type="button" class="doll-share"></button>' +
         '<button type="button" class="doll-card"></button>' +
-        '<a class="doll-trophy" href="/studio/#record" hidden></a>' +
-        '<a class="doll-studio" href="/studio/#record"></a>' +
         '<button type="button" class="doll-reset"></button></div>';
       chips.parentNode.insertBefore(dollPanel, secretNote ? secretNote.nextSibling : chips.nextSibling);
       dollBar = dollPanel.querySelector('.doll-bar');
@@ -739,9 +737,7 @@
       dollMsg = dollPanel.querySelector('.doll-msg');
       dollShareBtn = dollPanel.querySelector('.doll-share');
       dollResetBtn = dollPanel.querySelector('.doll-reset');
-      dollStudioLink = dollPanel.querySelector('.doll-studio');
       dollCardBtn = dollPanel.querySelector('.doll-card');
-      dollTrophyLink = dollPanel.querySelector('.doll-trophy');
       bhCardDlg = document.createElement('dialog');
       bhCardDlg.className = 'bh-card-dlg'; bhCardDlg.id = 'bh-card-dlg';
       bhCardDlg.setAttribute('aria-labelledby', 'bh-card-title');
@@ -883,14 +879,9 @@
       dollShareBtn.textContent = x.dollShare;
       dollResetBtn.textContent = x.dollReset;
       dollResetBtn.disabled = n === 0;
-      dollStudioLink.textContent = x.dollStudio + ' →';
-      dollStudioLink.href = '/studio/?lang=' + lang() + '#record';
       var ct = cardT();
       dollCardBtn.textContent = ct.btn;
       dollCardBtn.disabled = n === 0;
-      dollTrophyLink.textContent = ct.trophy + ' ' + ct.shelf;
-      dollTrophyLink.href = '/studio/?lang=' + lang() + '#record';
-      dollTrophyLink.hidden = n < 12;
     }
 
     var cur = 0;
