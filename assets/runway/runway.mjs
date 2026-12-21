@@ -1,5 +1,5 @@
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(!reduced){const THREE=await import("three");
+if(!reduced){try{const THREE=await import("three");
 const canvas=document.getElementById("gl");
 let glLost=false,trans=null,transTimer=null;
 canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();glLost=true;trans=null;window.__transitioning=false;canvas.style.display="none";if(window.__activateGlFailed)window.__activateGlFailed();else{document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});}});
@@ -147,7 +147,7 @@ function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
  const C=TABLET_COLORS[ci%3];
  const g=new THREE.Group();
  const initGi=(location.hash.match(/^#game-([0-2])$/)||[])[1];
- const tex=panelTexture(src,g,ci===+(initGi||0)?0:ci===1?700:1500);
+ const tex=panelTexture(src,g,ci===+(initGi||0)?0:ci===1?450:900);
  const h=w/ar,bz=Math.max(.17,w*.038),depth=.24,mats=[];
  const reg=(m,base=1)=>{m.transparent=true;m.userData.base=base;mats.push(m);return m;};
  const BW=w+bz*2,BH=h+bz*2;
@@ -241,6 +241,7 @@ function gateLabelTex(gi,label){
  x.fillText(txt,512,66,760);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
 }
+const gateLabelTexes=[0,1,2].map(gi=>gateLabelTex(gi,GAMES[gi][6])); // 사이클 2벌이 같은 라벨 텍스처 공유
 for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const g=new THREE.Group();
  const mat=new THREE.LineBasicMaterial({color:GATE_COLORS[gi],transparent:true,opacity:.5});
@@ -251,7 +252,7 @@ for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const geo=new THREE.BufferGeometry();
  geo.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));
  g.add(new THREE.LineSegments(geo,mat));
- const labMat=new THREE.MeshBasicMaterial({map:gateLabelTex(gi,GAMES[gi][6]),transparent:true,opacity:.92,depthWrite:false});
+ const labMat=new THREE.MeshBasicMaterial({map:gateLabelTexes[gi],transparent:true,opacity:.92,depthWrite:false});
  const lab=new THREE.Mesh(new THREE.PlaneGeometry(6.4,.8),labMat);
  lab.position.set(0,6.02,.2);g.add(lab);
  g.position.set(0,0,-5.4-(cyc*3+gi)*10.5);
@@ -319,7 +320,7 @@ function resize(){
  camera.fov=w<h?62:52;camera.updateProjectionMatrix();
  const visW=2*Math.tan(camera.fov*Math.PI/360)*9.6*camera.aspect;
  const s=Math.min(1,visW/(10.1)); // R17: 세로 화면에서 패널 확대(빈 상하 공간 축소)
- const xs=Math.min(1.85,Math.max(.3,camera.aspect/1.25));
+ const xs=camera.aspect<0.8?.16:Math.min(1.85,Math.max(.3,camera.aspect/1.25)); // 세로 화면은 패널을 중앙에 가깝게(프레임 가장자리 잘림 방지)
  panels.forEach(p=>{p.userData.baseScale=s;p.position.x=p.userData.baseX*xs;p.scale.setScalar(s*(1+p.userData.hs*.045));});
  const gs=Math.min(1,Math.max(.6,camera.aspect/1.4));
  gates.forEach(g=>g.scale.set(gs,1,1));
@@ -390,18 +391,18 @@ function frame(){
  const targetZ=6-phase*10.5;
  // 사이클 경계에서 카메라가 31.5 점프해도 패턴이 주기적이라 화면은 연속
  if(Math.abs(targetZ-curZ)>15.75)curZ=targetZ;
- curZ+=(targetZ-curZ)*(1-Math.exp(-dt*4.6));
+ curZ+=(targetZ-curZ)*(1-Math.exp(-dt*5.2));
  const camZ=curZ;
  if(trans){
-  const k=Math.min(1,(performance.now()-trans.t0)/900);
-  const e=k*k*k; // easeInCubic 돌진
+  const k=Math.min(1,(performance.now()-trans.t0)/820);
+  const e=Math.pow(k,1.7); // 초반 반응을 살린 가속 돌진(기존 easeInCubic은 첫 1/3이 거의 안 움직였음)
   const p=trans.panel;
   const dest=new THREE.Vector3(p.position.x*.85,p.position.y+.1,p.position.z+3.1);
   camera.position.lerpVectors(trans.fromPos,dest,e);
   camera.lookAt(p.position.x,p.position.y,p.position.z);
   camera.fov=trans.fromFov+(46-trans.fromFov)*e;camera.updateProjectionMatrix();
   p.scale.setScalar(p.userData.baseScale*(1+e*.18));
-  if(fadeEl)fadeEl.style.opacity=String(Math.max(0,(k-.55)/.45));
+  if(fadeEl)fadeEl.style.opacity=String(Math.max(0,(k-.45)/.55));
   if(k>=1)completeTransition();
   renderer.render(scene,camera);
   return;
@@ -413,11 +414,12 @@ function frame(){
  floor.position.z=camZ-42;
  floorMat.uniforms.uCam.value=camZ;
  if(hovered){const hd=camZ-hovered.position.z;if(!hovered.visible||hd<=2||hd>=26)clearHover();}
+ const xsF=camera.aspect<0.8?.16:Math.min(1.85,Math.max(.3,camera.aspect/1.25));
  panels.forEach((p,i)=>{
    wrapZ(p,camZ);
    const d=camZ-p.position.z;
    const farK=THREE.MathUtils.clamp((d-10)/10,0,1);
-   p.position.x=p.userData.baseX*Math.min(1.85,Math.max(.3,camera.aspect/1.25))+Math.sign(p.userData.baseX)*farK*.3; // 다음 패널을 바깥으로 벌려 미리보기·클릭 영역 확보
+   p.position.x=p.userData.baseX*xsF+Math.sign(p.userData.baseX)*farK*.3; // 다음 패널을 바깥으로 벌려 미리보기·클릭 영역 확보
    p.position.y=p.userData.baseY+Math.sin(t*.8+i*1.7)*.035;
    p.rotation.x=p.userData.tilt+THREE.MathUtils.clamp((d-11)*.006,-.1,.14);
    p.rotation.y=(i%2?-1:1)*.15+mx*.1*(i%2?-1:1);
@@ -462,4 +464,7 @@ function frame(){
  renderer.render(scene,camera);
 }
 frame();window.__glReady=true;
-}
+}catch(e){ // three 로드/WebGL 초기화 실패 시 3.5초 기다리지 않고 즉시 정적 폴백
+ if(window.__activateGlFailed)window.__activateGlFailed();
+ else{document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});}
+}}
