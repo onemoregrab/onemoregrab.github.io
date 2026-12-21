@@ -69,3 +69,35 @@
  .topbar a:focus-visible,.topbar button:focus-visible,.panel-menu a:focus-visible,.panel-menu button:focus-visible{outline:3px solid Highlight;outline-offset:2px}
 }
 @media print{.topbar,.panel-menu{display:none!important}}
+/* 패널 메뉴 공간 이동감 — 홈(home.css 4턴)과 통일: 메뉴 버튼 쪽 원점에서 열리고
+   같은 곳으로 더 빠르게 접힘, 항목 스태거, 뒤 페이지가 옅게 비쳐 공간 연속성 유지.
+   닫힘 중에는 pointer-events를 꺼서 페이드 너머 페이지가 바로 눌림. */
+/* 홈(.93)보다 진하게: 하위 페이지는 뒤에 본문 글자가 있어 옅으면 메뉴와 겹쳐 읽힘 */
+.panel-menu{background:linear-gradient(180deg,rgba(2,3,10,.97),rgba(2,3,10,.985));transform-origin:calc(100% - 44px) 36px;transform:scale(.992) translateY(-8px);transition:opacity .38s ease,transform .38s cubic-bezier(.22,1,.36,1),visibility .38s}
+[dir=rtl] .panel-menu{transform-origin:44px 36px}
+.panel-menu.open{transform:none;transition:opacity .38s ease,transform .38s cubic-bezier(.22,1,.36,1),visibility .38s}
+.panel-menu.closing{transition-duration:.26s;pointer-events:none}
+.panel-menu .close{background:rgba(2,3,10,.55)}
+/* 항목 스태거: 열릴 때만 순차로 떠오르고 닫힐 때는 함께 짧게 사라짐.
+   translate 독립 속성을 써서 호버 transform(translateX)과 충돌하지 않음.
+   nav>a의 기존 transition(특이도 우위)을 여기서 덮어 opacity/translate 전이 유지 */
+.panel-menu nav>*,.panel-menu .foot-legal{opacity:0;translate:0 18px;transition:opacity .2s ease,translate .2s ease,color .2s,transform .2s}
+.panel-menu.open nav>*,.panel-menu.open .foot-legal{opacity:1;translate:0 0;transition:opacity .5s cubic-bezier(.22,1,.36,1),translate .5s cubic-bezier(.22,1,.36,1),color .2s,transform .2s}
+.panel-menu.open nav>*:nth-child(1){transition-delay:.03s,.03s,0s,0s}
+.panel-menu.open nav>*:nth-child(2){transition-delay:.065s,.065s,0s,0s}
+.panel-menu.open nav>*:nth-child(3){transition-delay:.1s,.1s,0s,0s}
+.panel-menu.open nav>*:nth-child(4){transition-delay:.135s,.135s,0s,0s}
+.panel-menu.open nav>*:nth-child(5){transition-delay:.17s,.17s,0s,0s}
+.panel-menu.open nav>*:nth-child(6){transition-delay:.205s,.205s,0s,0s}
+.panel-menu.open nav>*:nth-child(7){transition-delay:.24s,.24s,0s,0s}
+.panel-menu.open nav>*:nth-child(8){transition-delay:.275s,.275s,0s,0s}
+.panel-menu.open nav>*:nth-child(9){transition-delay:.31s,.31s,0s,0s}
+.panel-menu.open .foot-legal{transition-delay:.345s,.345s,0s,0s}
+/* 지금 있는 페이지 표시(홈과 같은 점, 게임 구간 색) */
+.panel-menu nav>a.active::after{content:"●";font-size:10px;margin-inline-start:auto;color:#3B82F6}
+.panel-menu nav>a.active[href="/boomhill/"]::after{color:#2FE07A}
+@media(prefers-reduced-motion:reduce){
+ .panel-menu{transform:none;transition:none;background:#02030a}
+ .panel-menu nav>*,.panel-menu .foot-legal{opacity:1;translate:none;transition:none}
+}
+@media(forced-colors:active){.panel-menu{background:Canvas;color:CanvasText}}

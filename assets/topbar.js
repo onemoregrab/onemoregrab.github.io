@@ -94,32 +94,63 @@
     if (menuBtn) menuBtn.addEventListener('click', function () { setOpen(false) })
   }
 
-  // 패널 메뉴: 모달 다이얼로그(배경 inert, 포커스 트랩, Esc, 스크롤 잠금)
+  // 패널 메뉴: 모달 다이얼로그(배경 inert, 포커스 트랩, Esc, 스크롤 잠금).
+  // 닫힘도 홈과 같은 공간 이동: 즉시 숨기지 않고 버튼 쪽으로 접히며(.26s) 뒤 페이지가
+  // 돌아온다. 포커스·inert·스크롤 잠금은 즉시 풀고, hidden은 페이드 뒤에 건다.
   if (menuBtn && panel) {
     var prevOverflow = ''
+    var menuGen = 0
+    var menuTimer = null
+    var reduced = function () {
+      return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches
+    }
     var setMenu = function (open) {
+      var gen = ++menuGen
+      clearTimeout(menuTimer)
       Array.prototype.forEach.call(document.body.children, function (el) {
         if (el !== panel && el.tagName !== 'SCRIPT' && 'inert' in el) el.inert = open
       })
-      panel.hidden = !open
       if (open) {
         prevOverflow = document.documentElement.style.overflow
         document.documentElement.style.overflow = 'hidden'
+        panel.hidden = false
+        panel.classList.remove('closing')
         panel.scrollTop = 0
+        void panel.offsetWidth // 닫힘 도중 재열기에도 진입 전이 재시작
+        panel.classList.add('open')
+        // 클릭한 메뉴 버튼이 inert가 되며 브라우저가 포커스를 body로 되돌리므로,
+        // 그 정리가 끝난 뒤에 닫기 버튼으로 포커스를 옮긴다(즉시/rAF면 떨어짐 실측)
+        if (closeBtn) setTimeout(function () {
+          if (gen === menuGen && panel.classList.contains('open')) closeBtn.focus()
+        }, 60)
       } else {
         document.documentElement.style.overflow = prevOverflow
+        panel.classList.remove('open')
+        panel.classList.add('closing')
+        menuTimer = setTimeout(function () {
+          if (gen === menuGen) { panel.hidden = true; panel.classList.remove('closing') }
+        }, reduced() ? 0 : 300)
+        menuBtn.focus()
       }
-      requestAnimationFrame(function () {
-        panel.classList.toggle('open', open)
-        if (open && closeBtn) closeBtn.focus()
-      })
       menuBtn.setAttribute('aria-expanded', String(open))
-      if (!open) menuBtn.focus()
     }
-    menuBtn.addEventListener('click', function () { setMenu(panel.hidden) })
+    // 토글 기준은 hidden이 아니라 open 클래스(닫힘 페이드 중 눌러도 다시 열린다)
+    menuBtn.addEventListener('click', function () { setMenu(!panel.classList.contains('open')) })
     if (closeBtn) closeBtn.addEventListener('click', function () { setMenu(false) })
+    // bfcache 복귀: 닫힘 페이드 중 떠났으면 반투명 패널이 남지 않게 즉시 정리
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return
+      if (panel.classList.contains('closing')) {
+        menuGen++
+        clearTimeout(menuTimer)
+        panel.hidden = true
+        panel.classList.remove('closing')
+        document.documentElement.style.overflow = prevOverflow
+      }
+      menuBtn.setAttribute('aria-expanded', String(panel.classList.contains('open')))
+    })
     document.addEventListener('keydown', function (e) {
-      if (panel.hidden) return
+      if (!panel.classList.contains('open')) return
       if (e.key === 'Escape') { setMenu(false); return }
       if (e.key !== 'Tab') return
       var els = panel.querySelectorAll("a[href],button:not([disabled]),summary,[tabindex]:not([tabindex='-1'])")
