@@ -104,9 +104,11 @@
 
 /* ===== 7시간 개선 12턴: 페이지 간 공간 연속성 (뷰 트랜지션) =====
    home.css와 동일 블록 — 양쪽 문서가 옵트인해야 동작한다. 상단바(nj-topbar)는
-   제자리에 남고 본문만 줌 페이드. reduced-motion은 옵트인 없이 즉시 이동. */
+   본문만 줌 페이드. 옵트인은 @media 밖에 둬야 도착 문서가 인식한다(54턴 실측 —
+   안에 두면 전환 중단+콘솔 오류). reduced-motion은 애니메이션만 꺼서 즉시 교체. */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media(prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
  .topbar{view-transition-name:nj-topbar}
  ::view-transition-group(root),::view-transition-group(nj-topbar){animation-duration:.24s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
  ::view-transition-old(root){animation:nj-vt-out .2s ease-in both}

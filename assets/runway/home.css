@@ -385,10 +385,13 @@ html.gl-failed .panel-menu{background:#02030a}
    홈↔하위 페이지 이동이 순간이동이라 런웨이에서 들어간 공간이 끊겼음.
    양쪽 문서가 같은 규칙으로 옵트인해야 동작하므로 home.css/topbar.css에 동일 블록.
    상단바는 이름(nj-topbar)을 공유해 제자리에 남고, 본문만 공간으로 밀려 들어가는
-   줌 페이드(돌진 전환과 같은 방향감). reduced-motion에서는 옵트인 자체를 하지 않아
-   즉시 이동. 미지원 브라우저는 기존 이동 그대로. */
+   줌 페이드(돌진 전환과 같은 방향감). 옵트인(@view-transition)은 @media 밖에 둬야
+   한다 — 안에 두면 도착 문서가 옵트인을 인식 못 해 전환이 중단되고 콘솔 오류가
+   난다(54턴 실측). reduced-motion에서는 애니메이션만 꺼서 즉시 교체와 같게 한다.
+   미지원 브라우저는 기존 이동 그대로. */
+@view-transition{navigation:auto}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media(prefers-reduced-motion:no-preference){
- @view-transition{navigation:auto}
  .topbar{view-transition-name:nj-topbar}
  ::view-transition-group(root),::view-transition-group(nj-topbar){animation-duration:.24s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
  ::view-transition-old(root){animation:nj-vt-out .2s ease-in both}
