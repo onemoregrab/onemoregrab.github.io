@@ -205,15 +205,20 @@ function pick(cx,cy){
  return hits.length?hits[0].object.userData.panel:null;
 }
 let pickQueued=false,pickX=0,pickY=0;
+function clearHover(){hovered=null;canvas.style.cursor="";}
 canvas.addEventListener("pointermove",e=>{
  if(e.pointerType!=="mouse")return;
  pickX=e.clientX;pickY=e.clientY;
  if(pickQueued)return;pickQueued=true;
  requestAnimationFrame(()=>{pickQueued=false;
   hovered=pick(pickX,pickY);
-  canvas.style.cursor=hovered?"pointer":"";
-  canvas.title=hovered?hovered.userData.label:"";});
+  canvas.style.cursor=hovered?"pointer":"";});
 },{passive:true});
+// 호버 잔류 방지: 캔버스를 떠나거나 스크롤/터치/창 포커스 상실 시 해제(title 툴팁은 쓰지 않음)
+canvas.addEventListener("pointerleave",clearHover,{passive:true});
+addEventListener("wheel",clearHover,{passive:true});
+addEventListener("touchstart",clearHover,{passive:true});
+addEventListener("blur",clearHover);
 canvas.addEventListener("pointerdown",e=>{downAt={x:e.clientX,y:e.clientY,t:performance.now()};hovered=pick(e.clientX,e.clientY);},{passive:true});
 const fadeEl=document.getElementById("fade");
 canvas.addEventListener("pointerup",e=>{
@@ -250,7 +255,8 @@ const btnGroups=[...document.querySelectorAll("[data-gamebtn]")];
 const legalEl=document.getElementById("legal");
 const hintEl=document.getElementById("hint");
 const navGames=[...document.querySelectorAll(".panel-menu nav a[data-game]")];
-let curZ=6;const clock=new THREE.Clock();const dotBtns=[...document.querySelectorAll("#dots button")];let lastNearest=-1;let slowFrames=0,dprLevel=Math.min(devicePixelRatio,isMobile?1.75:2);
+let curZ=6;const clock=new THREE.Clock();const dotBtns=[...document.querySelectorAll("#dots button")];let lastNearest=-1;const maxDpr=Math.min(devicePixelRatio,isMobile?1.75:2);let slowFrames=0,fastFrames=0,dprLevel=maxDpr,lastDprChangeAt=performance.now();
+const frameStats={renders:0,capped:0};window.__frameStats=frameStats;
 const panelMenuEl=document.getElementById("panelMenu");
 let lastBtnKey="",lastLegal=null,lastHintOff=null,lastHash="";
 function wrapZ(obj,camZ){
@@ -279,14 +285,33 @@ window.__resetTransition=function(){
  trans=null;clearTimeout(transTimer);window.__transitioning=false;resetCamera();
 };
 addEventListener("pageshow",e=>{if(e.persisted)window.__resetTransition();});
+let lastRenderAt=0,pendingDt=0,lastPhase=null,lastMx=0,lastMy=0,idleSince=performance.now();
+function focusDot(i){const b=dotBtns[i];if(b)b.focus({preventScroll:true});}
 function frame(){
  requestAnimationFrame(frame);
  if(glLost)return;
- if(panelMenuEl&&!panelMenuEl.hidden&&!trans){clock.getDelta();return;}
- const rawDt=clock.getDelta();const dt=Math.min(rawDt,.1),t=clock.elapsedTime;
- if(rawDt>.034&&dprLevel>1){if(++slowFrames>90){dprLevel=Math.max(1,dprLevel-.25);renderer.setPixelRatio(dprLevel);slowFrames=0;}}else if(slowFrames>0)slowFrames--;
+ if(panelMenuEl&&!panelMenuEl.hidden&&!trans){clock.getDelta();pendingDt=0;return;}
+ const rawDt=clock.getDelta();pendingDt+=rawDt;
+ const now=performance.now();
  const loop=window.__loop;
  const phase=loop?loop.phase():0;
+ // 유휴 판정: 스크롤/전환/마우스/카메라 정착/호버 애니메이션이 없을 때만 30fps로 캡
+ const active=!!trans||lastPhase===null||Math.abs(phase-lastPhase)>0.0004||
+  Math.abs(mx-lastMx)+Math.abs(my-lastMy)>0.0004||
+  Math.abs((6-phase*10.5)-curZ)>0.02||Math.abs(mx*1.5-camera.position.x)>0.01||
+  panels.some(p=>Math.abs(((hovered===p)?1:0)-p.userData.hs)>0.01);
+ if(active)idleSince=now;
+ else if(now-lastRenderAt<33){frameStats.capped++;return;} // 캡된 프레임은 DPR 표본에서 제외
+ lastPhase=phase;lastMx=mx;lastMy=my;lastRenderAt=now;frameStats.renders++;
+ const dt=Math.min(pendingDt,.1),t=clock.elapsedTime;pendingDt=0;
+ if(active){
+  if(rawDt>.034&&dprLevel>1){fastFrames=0;if(++slowFrames>90){dprLevel=Math.max(1,dprLevel-.25);renderer.setPixelRatio(dprLevel);slowFrames=0;lastDprChangeAt=now;}}
+  else if(rawDt<.019&&dprLevel<maxDpr){slowFrames=0;if(++fastFrames>300&&now-lastDprChangeAt>5000){dprLevel=Math.min(maxDpr,dprLevel+.25);renderer.setPixelRatio(dprLevel);fastFrames=0;lastDprChangeAt=now;}}
+  else{if(slowFrames>0)slowFrames--;if(fastFrames>0)fastFrames--;}
+ }else if(dprLevel<maxDpr&&now-idleSince>8000&&now-lastDprChangeAt>8000){
+  // 유휴가 길면 한 단계 회복 시도(느려지면 active 표본에서 다시 내림)
+  dprLevel=Math.min(maxDpr,dprLevel+.25);renderer.setPixelRatio(dprLevel);lastDprChangeAt=now;idleSince=now;
+ }
  const targetZ=6-phase*10.5;
  // 사이클 경계에서 카메라가 31.5 점프해도 패턴이 주기적이라 화면은 연속
  if(Math.abs(targetZ-curZ)>15.75)curZ=targetZ;
@@ -312,6 +337,7 @@ function frame(){
  camera.lookAt(mx*2,camera.aspect<0.8?1.88:1.2,camZ-14); // R17: 세로 화면에서 패널을 아래로 내려 빈 공간 축소
  floor.position.z=camZ-42;
  floorMat.uniforms.uCam.value=camZ;
+ if(hovered){const hd=camZ-hovered.position.z;if(!hovered.visible||hd<=2||hd>=17)clearHover();}
  panels.forEach((p,i)=>{
    wrapZ(p,camZ);
    const d=camZ-p.position.z;
@@ -335,7 +361,10 @@ function frame(){
  const dist=Math.abs(phase-Math.round(phase));
  const btnKey=dist<.45?nearest:-1;
  if(btnKey!==lastBtnKey){lastBtnKey=btnKey;
-  btnGroups.forEach((b,i)=>b.classList.toggle("on",i===btnKey));}
+  const ae=document.activeElement,aeGroup=ae&&ae.closest?ae.closest("[data-gamebtn]"):null;
+  btnGroups.forEach((b,i)=>b.classList.toggle("on",i===btnKey));
+  // 숨는 배지에 포커스가 있으면 도트로 옮겨 포커스 소실 방지
+  if(aeGroup&&parseInt(aeGroup.getAttribute("data-gamebtn"),10)!==btnKey)focusDot(nearest);}
  if(nearest!==lastNearest){lastNearest=nearest;
   navGames.forEach((a,i)=>a.classList.toggle("active",i===nearest));
   dotBtns.forEach((b,i)=>{b.classList.toggle("on",i===nearest);if(i===nearest)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");});
@@ -347,7 +376,8 @@ function frame(){
  if(legalEl&&legalOn!==lastLegal){lastLegal=legalOn;
   legalEl.style.opacity=legalOn?"1":"0";legalEl.setAttribute("aria-hidden",legalOn?"false":"true");}
  const hintOff=!!(loop&&loop.scrolled)||legalOn;
- if(hintEl&&hintOff!==lastHintOff){lastHintOff=hintOff;hintEl.classList.toggle("off",hintOff);}
+ if(hintEl&&hintOff!==lastHintOff){lastHintOff=hintOff;hintEl.classList.toggle("off",hintOff);
+  if(hintOff&&document.activeElement===hintEl)focusDot(nearest);}
  renderer.render(scene,camera);
 }
 frame();window.__glReady=true;

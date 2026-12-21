@@ -160,6 +160,7 @@ addEventListener("touchcancel",function(){touchY=null;touchLastY=null;},{passive
 addEventListener("scroll",armSnap,{passive:true});
 document.addEventListener("click",function(e){
  var a=e.target.closest?e.target.closest("a[data-game]"):null;if(!a)return;
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return; // 수정키 클릭은 새 탭 등 기본 동작 허용
  e.preventDefault();loop.goGame(parseInt(a.getAttribute("data-game"),10));
 });
 var hint=document.getElementById("hint");
@@ -195,6 +196,7 @@ document.addEventListener("keydown",function(e){
 });
 if(panel)panel.addEventListener("click",function(e){
  var a=e.target.closest?e.target.closest("a"):null;if(!a)return;
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
  if(a.hasAttribute("data-game"))setMenu(false);
 });
 // 언어 선택 저장: 메뉴 안 링크와 왼쪽 언어 레일 모두 (하위 페이지 i18n이 omg-lang을 읽음)
@@ -248,6 +250,8 @@ window.__activateGlFailed=function(){
  var fd=document.getElementById("fade");if(fd)fd.style.opacity="0";
  var introEl=document.getElementById("intro");if(introEl)introEl.remove();
  document.querySelectorAll(".fallback").forEach(function(el){el.style.display="block";el.hidden=false;});
+ var ae=document.activeElement;
+ if(ae&&(ae.id==="hint"||(ae.closest&&ae.closest("#dots")))){var fl=document.querySelector(".fallback a");if(fl)fl.focus({preventScroll:true});}
  var sp=document.getElementById("spacer");if(sp)sp.style.display="none";
  document.querySelectorAll(".btns").forEach(function(el){el.classList.add("on");el.removeAttribute("style");});
  if(window.__lenis){window.__lenis.destroy();window.__lenis=null;} // stop은 휠을 계속 막으므로 폴백 스크롤을 위해 해제
