@@ -1,8 +1,6 @@
 <!doctype html>
-<html lang="en" data-lang-set="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" dir="ltr" data-lang-set="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NJ Studio — One More Grab · Boomhill Village</title>
 <meta name="description" content="NJ Studio makes 100% real-time 3D physics claw machine games. Meet One More Grab (11 countries, 190 stages, 66 dolls) and Boomhill Village (a Nexon Replay derivative).">
 <link rel="canonical" href="https://onemoregrab.com/en/">
@@ -27,1472 +25,502 @@
 <meta property="og:title" content="NJ Studio — One More Grab · Boomhill Village">
 <meta property="og:description" content="NJ Studio makes 100% real-time 3D physics claw machine games. Meet One More Grab (11 countries, 190 stages, 66 dolls) and Boomhill Village (a Nexon Replay derivative).">
 <meta property="og:url" content="https://onemoregrab.com/en/">
-<meta property="og:image" content="https://onemoregrab.com//pv-site/assets/img/og-njstudio.jpg">
+<meta property="og:image" content="https://onemoregrab.com/pv-site/assets/img/og-njstudio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NJ Studio — One More Grab · Boomhill Village">
 <meta name="twitter:description" content="NJ Studio makes 100% real-time 3D physics claw machine games. Meet One More Grab (11 countries, 190 stages, 66 dolls) and Boomhill Village (a Nexon Replay derivative).">
-<meta name="twitter:image" content="https://onemoregrab.com//pv-site/assets/img/og-njstudio.jpg">
-<link rel="icon" type="image/png" href="/pv-site/assets/img/njstudio-mark-192.png">
-<link rel="apple-touch-icon" href="/pv-site/assets/img/njstudio-mark-512.png">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/pv-site/assets/portal.css?v=20261221c">
-<script src="/pv-site/assets/config.js?v=20261211a"></script>
-<script src="/assets/analytics.js?v=20261211a" defer></script>
+<meta name="twitter:image" content="https://onemoregrab.com/pv-site/assets/img/og-njstudio.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  /* 2. 풀스크린 중앙 정렬 히어로 — Pretendard 900 각진 타이포 */
-  .hero {
-    position: relative;
-    min-height: 580px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 68px 0 60px;
-    overflow: hidden;
-    background: var(--navy-bg);
-  }
-  .hero-bg {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(180deg, rgba(10, 11, 13, 0.78) 0%, rgba(10, 11, 13, 0.72) 55%, rgba(10, 11, 13, 0.96) 100%),
-      url("/pv-site/assets/img/play-korea.webp") center/cover no-repeat;
-    filter: grayscale(20%) contrast(1.08);
-    z-index: 0;
-  }
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0 var(--pad);
-  }
-  .hero-kicker {
-    display: inline-block;
-    margin-bottom: 14px;
-    padding: 4px 12px;
-    border: 1px solid rgba(59, 130, 246, 0.5);
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 0.16em;
-    color: var(--gold);
-  }
-  .hero-logo-title {
-    margin: 0;
-    font-family: var(--font-ui);
-    font-weight: 900;
-    font-size: clamp(44px, 6.8vw, 76px);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-    word-break: keep-all;
-    color: #F2F1EC;
-    text-transform: uppercase;
-  }
-  .hero-logo-title span {
-    display: block;
-    font-size: 0.44em;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    background: #3B82F6;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    margin-top: 8px;
-  }
-  .hero-desc {
-    margin: 22px auto 0;
-    max-width: 34em;
-    font-size: clamp(15.5px, 1.8vw, 18px);
-    font-weight: 500;
-    line-height: 1.6;
-    color: #B9BCC4;
-  }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scrollbar-width:none}::-webkit-scrollbar{display:none}
+body{background:#000;color:#f4f6ff;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+#gl{position:fixed;inset:0;z-index:0;display:block}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(115% 88% at 50% 44%,transparent 55%,rgba(0,0,0,.6))}
+.topbar{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 20px 18px 28px;background:linear-gradient(180deg,rgba(0,0,5,.97),rgba(0,0,5,.9) 62%,transparent)}
+.topbar img{height:28px;width:auto;display:block}
+.topbar nav{display:flex;gap:14px;font-size:13px;font-weight:700;white-space:nowrap}
+.topbar nav a{padding:10px 2px;min-height:44px;display:flex;align-items:center;opacity:.55;transition:opacity .3s}
+.topbar nav a.active{opacity:1;box-shadow:inset 0 -2px 0 #3B82F6}
+a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.intro{position:fixed;inset:0;z-index:100;background:#0A0B0D;display:flex;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s}
+.intro.done{opacity:0;visibility:hidden;pointer-events:none}
+.intro .lockup{width:min(82vw,920px)}
+.intro .logo-lockup{display:block;width:100%;height:auto;overflow:visible}
+.intro .symbol-group{transform-box:fill-box;transform-origin:center;animation:symbolSettle 1.42s cubic-bezier(.19,1,.22,1) both}
+.intro .piece{fill:#3B82F6;transform-box:fill-box;transform-origin:center}
+.intro .piece.top{animation:pieceT 1.02s cubic-bezier(.19,1,.22,1) .04s both}
+.intro .piece.bot{animation:pieceB 1.02s cubic-bezier(.19,1,.22,1) .11s both}
+@keyframes symbolSettle{0%,52%{transform:translate(546px,-132px) scale(3.05)}100%{transform:none}}
+@keyframes pieceT{from{transform:translate(-72px,-24px);opacity:0}42%{opacity:1}to{transform:none;opacity:1}}
+@keyframes pieceB{from{transform:translate(72px,24px);opacity:0}42%{opacity:1}to{transform:none;opacity:1}}
+.intro .letter{fill:#F2F1EC;transform-box:fill-box;transform-origin:center;animation:letterIn .72s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(1.02s + var(--i)*55ms)}
+@keyframes letterIn{from{transform:translateY(58px);opacity:0}to{transform:none;opacity:1}}
+main{position:relative;z-index:2;pointer-events:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.spacer{height:400svh}
+.btns{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,18px);z-index:40;display:flex;gap:10px;width:min(560px,calc(100% - 44px));opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,18px);transition:opacity .45s,transform .45s,visibility .45s}
+.btns.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.btn{flex:1;text-align:center;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn{display:flex;align-items:center;justify-content:center}
+.btn img{height:52px;width:auto;max-width:100%;display:block;filter:drop-shadow(0 14px 22px rgba(0,0,12,.8))}
+.chip{color:#f4f6ff;justify-content:center;text-align:center;cursor:pointer;padding:15px 18px;min-height:52px;border:1px dashed rgba(220,235,255,.6);border-radius:4px;font-size:14px;font-weight:800;background:rgba(0,0,10,.45)}
+.legal{pointer-events:none;opacity:0;background:rgba(0,0,12,.62);padding:10px 14px;border-radius:4px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .45s;position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:calc(100% - 44px);max-width:560px;font-size:11px;line-height:1.7;color:rgba(210,224,250,.75);text-align:center;word-break:keep-all}
+.fallback{display:none}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:90}
+.hint{position:fixed;left:50%;bottom:calc(102px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:52px;height:52px;border:0;background:transparent;cursor:pointer;opacity:.9;transition:opacity .4s}
+.hint::before{content:"";position:absolute;left:50%;top:14px;width:16px;height:16px;border-right:3px solid #f4f6ff;border-bottom:3px solid #f4f6ff;transform:translateX(-50%) rotate(45deg);animation:hintBob 1.8s ease-in-out infinite}
+@keyframes hintBob{0%,100%{margin-top:0;opacity:.55}50%{margin-top:9px;opacity:1}}
+.hint.off{opacity:0;pointer-events:none}
+.sr-links{position:fixed;left:12px;top:-80px;z-index:200;display:flex;gap:8px;transition:top .2s}
+.sr-links:focus-within{top:12px}
+.sr-links a{background:#f7f9ff;color:#0a0e24;padding:12px 14px;border-radius:4px;font-weight:800;font-size:14px}
+@media(prefers-reduced-motion:reduce){.hint{display:none}}
+@media(min-width:761px){.topbar img{height:24px}}
+@media(max-width:460px){.topbar{padding-left:28px;padding-right:14px}.topbar nav{gap:9px;font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){
+ .intro,#gl,.vignette{display:none}
+ .spacer{display:none}
+ .btns{margin:0 auto 14px}
+ .legal{position:static;opacity:1;transform:none;margin:0 auto 30px}
+ .btns{position:static;opacity:1;visibility:visible;pointer-events:auto;transform:none;width:min(560px,100%)}
+ .fallback{display:block;padding:90px 22px 0;max-width:640px;margin:0 auto}
+ .fallback img{width:100%;margin-bottom:22px;border-radius:4px}
+.fallback a{display:block}
+}
 
-  /* B 스타일 그라데이션 알약 버튼 */
-  .tft-btn-wrap {
-    display: inline-block;
-    margin-top: 32px;
-    padding: 0;
-    border: 0;
-  }
-
-  .hero-platforms {
-    margin-top: 34px;
-  }
-  .hero-platforms p {
-    margin: 0 0 12px;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--muted-light);
-  }
-  .store-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-  }
-
-  /* 3. 딥 바이올렛 핵심 시스템 섹션 (B안) */
-  .sec-accent {
-    background: linear-gradient(135deg, #111318 0%, #0A0B0D 55%, #0E1013 100%);
-    color: #F2F1EC;
-    padding: 72px 0;
-    border-top: 1px solid rgba(242, 241, 236, 0.13);
-  }
-  .red-grid {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: clamp(28px, 5vw, 64px);
-    align-items: center;
-  }
-  .red-kicker {
-    margin: 0 0 8px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    color: #3B82F6;
-  }
-  .red-title {
-    margin: 0;
-    font-size: clamp(30px, 4.2vw, 44px);
-    font-weight: 900;
-    line-height: 1.16;
-    letter-spacing: -0.025em;
-    color: #F2F1EC;
-  }
-  .red-lead {
-    margin: 18px 0 0;
-    font-size: 15.5px;
-    font-weight: 400;
-    line-height: 1.65;
-    color: rgba(242, 241, 236, 0.9);
-  }
-  .red-note {
-    margin: 12px 0 0;
-    padding: 10px 12px;
-    border-left: 3px solid var(--gold);
-    background: rgba(242, 241, 236, 0.055);
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1.6;
-    color: rgba(242, 241, 236, 0.88);
-  }
-  .red-specs {
-    margin-top: 28px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border: 1px solid rgba(242, 241, 236, 0.13);
-    background: rgba(242, 241, 236, 0.055);
-    backdrop-filter: blur(8px);
-  }
-  .spec-cell {
-    padding: 16px;
-    border-right: 1px solid rgba(242, 241, 236, 0.13);
-  }
-  .spec-cell:last-child { border-right: 0; }
-  .spec-cell strong {
-    display: block;
-    font-size: 15.5px;
-    font-weight: 800;
-    color: #F2F1EC;
-    margin-bottom: 4px;
-  }
-  .spec-cell span {
-    display: block;
-    font-size: 12.5px;
-    color: #B9BCC4;
-    line-height: 1.45;
-  }
-  .red-visual {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 16px;
-  }
-  .frame-sharp {
-    width: min(235px, 46%);
-    padding: 6px;
-    border-radius: 4px;
-    background: #111318;
-    border: 1px solid rgba(242, 241, 236, 0.2);
-  }
-  .frame-sharp img {
-    width: 100%;
-    border-radius: 8px;
-    aspect-ratio: 9 / 16;
-    object-fit: cover;
-  }
-  .frame-sharp.shift { margin-top: 28px; }
-
-  /* 4. 최신 소식 섹션 (B안 다크) */
-  .sec-cream {
-    background: var(--cream-bg);
-    color: var(--ink-dark);
-    padding: 72px 0;
-  }
-  .cream-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 28px;
-    padding-bottom: 14px;
-    border-bottom: 2px solid var(--ink-dark);
-  }
-  .cream-kicker {
-    margin: 0 0 4px;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    color: var(--accent-main);
-  }
-  .cream-title {
-    margin: 0;
-    font-size: clamp(26px, 3.6vw, 38px);
-    font-weight: 900;
-    letter-spacing: -0.025em;
-    color: var(--ink-dark);
-  }
-  .cream-more {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--accent-main);
-    white-space: nowrap;
-  }
-  .cream-more:hover { text-decoration: underline; }
-  .news-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-  }
-  .news-card {
-    background: var(--cream-card);
-    border: 1px solid var(--cream-line);
-    border-radius: 8px;
-    backdrop-filter: blur(8px);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.18s, transform 0.18s;
-  }
-  .news-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-3px);
-  }
-  .news-thumb {
-    aspect-ratio: 16 / 9;
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(135deg, #111318 0%, #0E1013 55%, #0A0B0D 100%);
-  }
-  .news-thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .news-badge {
-    position: absolute;
-    left: 0;
-    top: 12px;
-    padding: 4px 12px;
-    background: var(--accent-main);
-    color: #FFFFFF;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-  }
-  .news-badge.gold { background: var(--gold); color: #FFFFFF; }
-  .news-body { padding: 20px; }
-  .news-meta { font-size: 12px; font-weight: 700; color: #8A8E98; }
-  .news-head {
-    margin: 6px 0 8px;
-    font-size: 17.5px;
-    font-weight: 800;
-    line-height: 1.35;
-    color: var(--ink-dark);
-  }
-  .news-txt {
-    margin: 0;
-    font-size: 13.5px;
-    color: var(--ink-muted);
-    line-height: 1.55;
-  }
-
-  /* 5. 딥 바이올렛 인형 도감 섹션 (B안) */
-  .sec-dark {
-    background: var(--navy-bg);
-    color: var(--text-light);
-    padding: 72px 0;
-    border-top: 1px solid var(--line-dark);
-  }
-  .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 22px 0;
-  }
-  .tab-btn {
-    height: 36px;
-    padding: 0 16px;
-    border-radius: 8px;
-    background: var(--navy-card);
-    border: 1px solid var(--line-dark);
-    color: var(--muted-light);
-    font-family: var(--font-ui);
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .tab-btn.is-active {
-    background: #3B82F6;
-    border-color: transparent;
-    color: #FFFFFF;
-  }
-  .tab-btn[data-pusher]::after {
-    content: "푸셔";
-    margin-left: 6px;
-    padding: 1px 6px;
-    border: 1px solid rgba(59, 130, 246, 0.55);
-    border-radius: 8px;
-    color: var(--gold);
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    vertical-align: 1px;
-  }
-  .tab-btn.is-active[data-pusher]::after { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.5); }
-  html[lang="en"] .tab-btn[data-pusher]::after { content: "Pusher"; }
-  html[lang="ja"] .tab-btn[data-pusher]::after { content: "プッシャー"; }
-  html[lang="zh-Hant"] .tab-btn[data-pusher]::after { content: "推幣機"; }
-  html[lang="es"] .tab-btn[data-pusher]::after { content: "Pusher"; }
-  html[lang="pt"] .tab-btn[data-pusher]::after { content: "Pusher"; }
-  html[lang="ar"] .tab-btn[data-pusher]::after { content: "بوشر"; }
-  .doll-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 12px;
-  }
-  .doll-card {
-    background: var(--navy-card);
-    border: 1px solid var(--line-dark);
-    border-radius: 8px;
-    backdrop-filter: blur(8px);
-    padding: 16px 12px;
-    text-align: center;
-  }
-  .doll-card img { width: 84px; height: 84px; object-fit: contain; margin: 0 auto 10px; background: radial-gradient(circle at 50% 42%, #F2F1EC, #D7D9DE); }
-  .doll-grade { font-size: 11px; font-weight: 800; color: var(--gold); }
-  .doll-name { margin: 4px 0 2px; font-size: 14.5px; font-weight: 700; color: #F2F1EC; }
-  .doll-stage { font-size: 12px; color: var(--muted-light); }
-
-  /* 6. 하단 시작하기 */
-  .sec-start {
-    background: #0A0B0D;
-    padding: 72px 0;
-    text-align: center;
-    border-top: 1px solid var(--line-dark);
-  }
-  .start-kicker { margin: 0 0 6px; font-size: 12.5px; font-weight: 800; color: var(--gold); letter-spacing: 0.14em; }
-  .start-title { margin: 0; font-size: clamp(32px, 4.8vw, 50px); font-weight: 900; letter-spacing: -0.02em; color: #F2F1EC; }
-  .start-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 880px; margin: 36px auto 0; }
-  .start-col { display: flex; flex-direction: column; align-items: center; padding: 32px 24px 28px; background: rgba(17, 19, 24, 0.66); border: 1px solid rgba(242, 241, 236, 0.13); border-radius: 8px; backdrop-filter: blur(8px); }
-  .start-mark { width: 76px; height: 76px; border-radius: 18px; object-fit: cover; }
-  .start-game { margin: 16px 0 0; font-size: 19px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.3; color: #F2F1EC; }
-  .start-line { margin: 8px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--muted-light); }
-  .start-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 20px; }
-  .start-badges a { display: inline-block; line-height: 0; }
-  .start-badges a img { display: block; height: 48px; width: auto; }
-
-
-  @media (max-width: 1100px) {
-    .news-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 960px) {
-    .red-grid { grid-template-columns: 1fr; }
-    .red-specs { grid-template-columns: 1fr; }
-    .spec-cell { border-right: 0; border-bottom: 1px solid rgba(242, 241, 236, 0.13); }
-    .spec-cell:last-child { border-bottom: 0; }
-    .doll-grid { grid-template-columns: repeat(3, 1fr); }
-    .hero { min-height: 480px; padding: 48px 0; }
-    .cream-header { flex-direction: column; align-items: flex-start; }
-  }
-
-  /* 모바일: 섹션 여백과 타이포 압축 */
-  @media (max-width: 600px) {
-    .hero { min-height: 0; padding: 44px 0 52px; }
-    .hero-logo-title { font-size: clamp(38px, 10.4vw, 52px); }
-    .hero-desc { margin-top: 18px; font-size: 15px; }
-    .sec-accent, .sec-cream, .sec-dark, .sec-start { padding: 52px 0; }
-    .red-specs { margin-top: 22px; }
-    .red-visual { gap: 10px; }
-    .frame-sharp.shift { margin-top: 22px; }
-    .news-grid { grid-template-columns: 1fr; }
-    .doll-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-
-  /* 320px 안전장치 */
-  @media (max-width: 360px) {
-    .hero-logo-title { font-size: 34px; }
-  }
-
-  /* ==== 기기별 CTA · 스토어 버튼 · QR ==== */
-  .hero-os-hint {
-    margin: 10px 0 0;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    color: rgba(185, 176, 214, 0.8);
-  }
-
-  .store-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-  }
-
-
-  /* 나라별 스포트라이트 배너 */
-  .country-banner {
-    margin: 0 0 20px;
-    padding: 18px 20px;
-    background: var(--navy-card);
-    border: 1px solid var(--line-dark);
-    backdrop-filter: blur(8px);
-    border-left: 3px solid var(--gold);
-  }
-  .cb-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 4px 12px;
-  }
-  .cb-name {
-    font-size: 19px;
-    font-weight: 900;
-    letter-spacing: -0.01em;
-    color: #F2F1EC;
-  }
-  .cb-pusher {
-    display: inline-flex;
-    align-items: center;
-    height: 24px;
-    padding: 0 10px;
-    border: 1px solid rgba(59, 130, 246, 0.55);
-    background: rgba(59, 130, 246, 0.12);
-    border-radius: 8px;
-    color: var(--gold);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-  }
-  .cb-pusher[hidden] { display: none; }
-  .cb-desc {
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--muted-light);
-  }
-  .cb-facts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin: 14px 0 0;
-    padding-top: 14px;
-    border-top: 1px solid var(--line-dark);
-  }
-  .cb-facts > div { min-width: 0; }
-  .cb-facts dt {
-    margin: 0 0 3px;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.1em;
-    color: var(--gold);
-  }
-  .cb-facts dd {
-    margin: 0;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #F2F1EC;
-    word-break: keep-all;
-  }
-
-  .doll-card {
-    position: relative;
-    transition: border-color 0.18s, opacity 0.18s, filter 0.18s, background 0.18s;
-  }
-  .doll-card.is-hot { border-color: var(--gold); background: rgba(59, 130, 246, 0.10); }
-  .doll-card.is-boss { border-color: rgba(59, 130, 246, 0.55); }
-  .doll-card.is-boss::after {
-    content: "BOSS";
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    padding: 2px 7px;
-    background: var(--gold);
-    color: #FFFFFF;
-    font-size: 9.5px;
-    font-weight: 900;
-    letter-spacing: 0.06em;
-  }
-
-  /* ==== 이번 개선: 30초 트레일러 쇼케이스 ==== */
-  .sec-trailer {
-    background:
-      radial-gradient(120% 90% at 82% 0%, #111318 0%, #0A0B0D 52%, #0A0B0D 100%),
-      radial-gradient(60% 50% at 8% 95%, rgba(59, 130, 246, 0.20), transparent 70%);
-    padding: 76px 0 72px;
-    border-top: 1px solid var(--line-dark);
-  }
-  .trailer-grid {
-    display: grid;
-    grid-template-columns: 1.12fr 0.88fr;
-    gap: clamp(28px, 5vw, 64px);
-    align-items: center;
-  }
-  .trailer-facts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    margin: 26px 0 0;
-    border: 1px solid rgba(242, 241, 236, 0.13);
-    background: rgba(242, 241, 236, 0.055);
-    backdrop-filter: blur(8px);
-  }
-  .trailer-facts > div {
-    padding: 14px 16px;
-    border-right: 1px solid rgba(242, 241, 236, 0.13);
-  }
-  .trailer-facts > div:last-child { border-right: 0; }
-  .trailer-facts dt {
-    margin: 0 0 4px;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: var(--gold);
-  }
-  .trailer-facts dd {
-    margin: 0;
-    font-size: 14.5px;
-    font-weight: 800;
-    color: #F2F1EC;
-  }
-  .trailer-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 44px;
-    margin-top: 26px;
-    padding: 0 20px;
-    border: 1px solid rgba(242, 241, 236, 0.25);
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #F2F1EC;
-    transition: border-color 0.18s, color 0.18s;
-  }
-  .trailer-link:hover { border-color: var(--gold); color: var(--gold); }
-  .trailer-player {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-  }
-  .phone-frame {
-    position: relative;
-    width: min(318px, 76vw);
-    padding: 8px;
-    background: #111318;
-    border: 1px solid rgba(242, 241, 236, 0.25);
-  }
-  .phone-frame::before {
-    content: "";
-    position: absolute;
-    inset: 8px;
-    border: 1px solid rgba(59, 130, 246, 0.38);
-    pointer-events: none;
-    z-index: 3;
-  }
-  .yt-facade {
-    position: relative;
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: #000;
-    cursor: pointer;
-    aspect-ratio: 9 / 16;
-    overflow: hidden;
-  }
-  .yt-facade img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .yt-facade::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 44%, rgba(0, 0, 0, 0.6) 100%);
-  }
-  .yt-play {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 2;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: rgba(17, 19, 24, 0.7);
-    border: 1px solid rgba(242, 241, 236, 0.65);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background 0.18s, border-color 0.18s;
-  }
-  .yt-play svg { width: 22px; height: 22px; fill: #F2F1EC; margin-left: 4px; }
-  .yt-label {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 14px;
-    z-index: 2;
-    text-align: center;
-    font-size: 11.5px;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    color: #F2F1EC;
-  }
-  .yt-facade:hover .yt-play,
-  .yt-facade:focus-visible .yt-play { background: rgba(59, 130, 246, 0.9); border-color: var(--gold); }
-  .phone-frame iframe { display: block; width: 100%; aspect-ratio: 9 / 16; border: 0; }
-  .trailer-cap { margin: 0; font-size: 12px; color: var(--muted-light); text-align: center; }
-
-
-  @media (max-width: 960px) {
-    .trailer-grid { grid-template-columns: 1fr; }
-    .trailer-player { order: -1; }
-  }
-  @media (max-width: 600px) {
-    .sec-trailer { padding: 52px 0; }
-    .trailer-facts { grid-template-columns: 1fr; }
-    .trailer-facts > div { border-right: 0; border-bottom: 1px solid rgba(242, 241, 236, 0.13); }
-    .trailer-facts > div:last-child { border-bottom: 0; }
-    .cb-facts { grid-template-columns: 1fr; gap: 10px; }
-    .country-banner { padding: 16px; }
-    .cb-name { font-size: 17px; }
-    .cb-desc { font-size: 12.5px; }
-    .start-cols { grid-template-columns: 1fr; }
-    .start-col { padding: 28px 20px 24px; }
-  }
-
-  /* ==== NJ Studio 홈페이지: 히어로 배경 영상 + 제품 섹션 ==== */
-  .hero-studio .hero-logo-title { font-size: clamp(38px, 5vw, 54px); }
-  .hero-video {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .hero-video iframe {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100vw;
-    height: 56.25vw;
-    min-height: 100%;
-    min-width: 177.78vh;
-    transform: translate(-50%, -50%);
-    border: 0;
-  }
-  .hero-video video {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100vw;
-    height: 56.25vw;
-    min-height: 100%;
-    min-width: 177.78vh;
-    transform: translate(-50%, -50%);
-    border: 0;
-    object-fit: cover;
-  }
-  .hero-shade {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(180deg, rgba(10, 11, 13, 0.82) 0%, rgba(10, 11, 13, 0.78) 55%, rgba(10, 11, 13, 0.97) 100%);
-  }
-  .hero-cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 32px;
-  }
-
-  /* 제품 섹션 */
-  .sec-products { background: var(--cream-bg); color: var(--ink-dark); padding: 72px 0; }
-  .products-head { margin-bottom: 28px; }
-  .products-lead { margin: 10px 0 0; max-width: 44em; font-size: 15px; line-height: 1.65; color: var(--ink-muted); }
-  .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .product-card {
-    background: rgba(242, 241, 236, 0.055);
-    border: 1px solid var(--cream-line);
-    backdrop-filter: blur(8px);
-    border-top: 3px solid var(--gold);
-    border-radius: 8px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: border-color 0.18s, transform 0.18s;
-  }
-  .product-card:hover { border-color: var(--gold); transform: translateY(-3px); }
-  .product-card.bh { border-top-color: #3B82F6; }
-  .product-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-  .product-media a { display: block; }
-  .product-body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
-  .product-kicker { margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; color: var(--accent-main); }
-  .product-title { margin: 0; font-size: clamp(22px, 2.8vw, 28px); font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink-dark); }
-  .product-lead { margin: 12px 0 0; font-size: 14.5px; line-height: 1.65; color: var(--ink-muted); }
-  .product-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .product-chips span { padding: 4px 10px; border: 1px solid var(--cream-line); background: rgba(242, 241, 236, 0.055); font-size: 11.5px; font-weight: 800; color: #B9BCC4; }
-  .product-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: auto; padding-top: 20px; }
-  .product-badges a { display: inline-block; line-height: 0; }
-  .product-badges img { height: 48px; width: auto; display: block; }
-  .badge-soon {
-    display: inline-flex;
-    align-items: center;
-    height: 48px;
-    padding: 0 16px;
-    border: 1px solid rgba(59, 130, 246, 0.45);
-    background: rgba(59, 130, 246, 0.12);
-    border-radius: 8px;
-    color: #F2F1EC;
-    font-size: 12.5px;
-    font-weight: 800;
-  }
-  .product-more { margin-top: 0; padding-top: 18px; font-size: 13.5px; font-weight: 800; color: var(--accent-main); }
-  .product-more:hover { text-decoration: underline; }
-
-
-  @media (max-width: 960px) {
-    .products-grid { grid-template-columns: 1fr; }
-  }
-  @media (max-width: 600px) {
-    .sec-products { padding: 52px 0; }
-    .product-body { padding: 20px; }
-  }
-
-</style>
-</head>
-<body data-page="home">
-<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
-
-<header class="riot-bar">
-  <div class="riot-bar-inner">
-    <div class="bar-left">
-      <a class="brand-logo-link" href="./"><img class="brand-logo" src="/pv-site/assets/img/njstudio-lockup-color-dark.svg" alt="NJ Studio" width="295" height="26"></a>
-      <nav class="nav-list" aria-label="Main menu" data-i18n-aria-label="nav.mainAria">
-        <div class="nav-item"><a class="nav-link" href="/game/" data-i18n="nav.game">One More Grab</a></div>
-        <div class="nav-item"><a class="nav-link" href="/boomhill/" data-i18n="nav.boomhill">Boomhill Village</a></div>
-        <div class="nav-item"><a class="nav-link" href="#news" data-i18n="nav.news">News</a></div>
-        <div class="nav-item"><a class="nav-link" href="#collection" data-i18n="nav.dolls">Dolls</a></div>
-        <div class="nav-item">
-          <button class="nav-link" type="button" aria-haspopup="true" aria-expanded="false"><span data-i18n="nav.sns">Follow us</span> ▾</button>
-          <div class="nav-dropdown">
-            <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
-            <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
-            <a href="https://www.tiktok.com/@njstudio_official" target="_blank" rel="noopener">TikTok</a>
-            <a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X (트위터)</a>
-            <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">네이버 블로그</a>
-            <a href="https://www.threads.net/@njstudio.official.kr" target="_blank" rel="noopener">Threads</a>
-          </div>
-        </div>
-      </nav>
-    </div>
-    <div class="bar-right">
-      <a class="bar-btn-cta" href="#products" data-i18n="cta.download">Download now</a>
-      <button class="mob-toggle" id="mob-btn" type="button" aria-label="Menu" data-i18n-aria-label="a11y.menu" aria-expanded="false" aria-controls="mob-drawer">☰</button>
-    </div>
+/* ===== 모바일/웹 분리 ===== */
+.menu-btn{min-width:44px;min-height:44px;border:1px solid rgba(220,235,255,.35);background:rgba(0,0,10,.45);color:#f4f6ff;border-radius:4px;font-size:18px;cursor:pointer;line-height:1}
+.panel-menu{position:fixed;inset:0;z-index:80;background:#02030a;overflow-y:auto;padding:calc(76px + env(safe-area-inset-top)) 26px calc(40px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.panel-menu.open{opacity:1;visibility:visible}
+.panel-menu .close{position:absolute;top:calc(14px + env(safe-area-inset-top));inset-inline-end:20px;min-width:44px;min-height:44px;border:1px solid rgba(220,235,255,.35);background:transparent;color:#f4f6ff;border-radius:4px;font-size:18px;cursor:pointer}
+.panel-menu nav{display:flex;flex-direction:column;gap:4px;max-width:560px;margin:0 auto}
+.panel-menu nav>a{font-size:clamp(26px,6vw,40px);font-weight:900;padding:10px 0;min-height:44px}
+.panel-menu h2{font-size:12px;letter-spacing:.18em;opacity:.55;margin:30px 0 10px;text-transform:uppercase}
+.panel-menu .row{display:flex;flex-wrap:wrap;gap:8px}
+.panel-menu .row a{border:1px solid rgba(220,235,255,.3);border-radius:4px;padding:11px 14px;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:700}
+.panel-menu .row a[aria-current]{background:#3B82F6;border-color:#3B82F6}
+.foot-legal{max-width:560px;margin:34px auto 0;font-size:12.5px;line-height:1.8;color:rgba(210,224,250,.78)}
+.foot-legal details{margin-top:14px}
+.foot-legal summary{cursor:pointer;font-weight:800;color:#f4f6ff;min-height:44px;display:flex;align-items:center}
+.foot-copy{margin-top:16px;opacity:.7}
+@media(max-width:760px){ /* 모바일 버전 */
+ .topbar{padding-left:20px;padding-right:12px}
+ .topbar nav{gap:8px}
+ .topbar nav .web-only{display:none}
+ .btn img{height:46px}
+ .intro .lockup{width:88vw}
+}
+@media(min-width:761px){ /* 웹 버전 */
+ .topbar{padding-left:34px;padding-right:26px}
+ .topbar nav{gap:22px;font-size:14px}
+ .panel-menu nav>a{font-size:44px}
+}
+@media(prefers-reduced-motion:reduce){.panel-menu{position:static;opacity:1;visibility:visible}}
+</style><link rel="icon" type="image/png" href="/pv-site/assets/img/njstudio-mark-192.png">
+<link rel="apple-touch-icon" href="/pv-site/assets/img/njstudio-mark-512.png">
+</head><body>
+<canvas id="gl" aria-hidden="true"></canvas><div class="vignette" aria-hidden="true"></div>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="lockup" role="img" aria-label="NJ Studio">
+    <svg class="logo-lockup" viewBox="-6.11 -12.95 1263.91 125.9" aria-hidden="true">
+      <g class="symbol-group">
+        <path class="piece top" d="M 159.2 -0.76 C 63.18 29.89 5.76 92.85 0 100.32 C 32.37 76.26 83.08 57.02 122.4 52.78 C 130.96 29.31 154.79 4.59 159.2 -0.76Z"/>
+        <path class="piece bot" d="M 120.82 57.81 C 90.49 62.12 59.49 74.22 44.68 82.62 C 74.27 79.94 98.91 92.46 127.36 100.76 C 124.26 94.59 115.32 79.77 120.82 57.81Z"/>
+      </g>
+      <path class="letter" style="--i:0" d="M219.1 102.86H237.32V20.79L333.99 102.86H350.93V-2.86H332.7V78.52L236.03 -2.86H219.1Z"/>
+      <path class="letter" style="--i:1" d="M395.07 102.86H424.23Q443.82 102.86 452.18 95.37Q460.43 88 460.43 70.83V-2.86H442.2V70.83Q442.2 80.5 438.44 83.64Q434.46 86.98 424.23 86.98H395.07Q390.8 86.98 387.85 86.38Q385.64 85.94 384.28 84.28Q382.91 82.56 382.13 78.41Q381.26 73.82 381.26 66.67V59.64H363.04V66.67Q363.04 76.48 364.11 82.88Q366.04 94.73 374.33 98.97Q381.94 102.86 395.07 102.86Z"/>
+      <path class="letter" style="--i:2" d="M631.52 71.09Q631.52 77.27 630.65 80.91Q629.97 83.77 627.68 85.26Q624.99 87.01 618.9 87.68Q612.28 88.41 600.79 88.41H570.97Q560.64 88.41 554 87.99Q547.93 87.61 544.78 85.77Q542.01 84.16 540.84 80.23Q539.46 75.62 539.46 66.86V64H521.23V66.86Q521.23 79.05 523.72 86.52Q526.38 94.49 532.58 98.58Q538.5 102.5 548.21 103.75Q557.44 104.95 570.97 104.95H601.44Q616.34 104.95 625.56 103.34Q635.23 101.66 640.53 97.67Q646.06 93.5 647.98 86.61Q649.75 80.27 649.75 71.09Q649.75 62.67 648.33 57.02Q646.75 50.74 641.89 47.01Q637.26 43.46 628.39 41.94Q620 40.5 606.1 40.3L567.29 39.78Q556.74 39.65 550.68 39.04Q545.09 38.49 542.65 37.12Q540.75 36.05 540.21 34.03Q539.46 31.2 539.46 26.3Q539.46 20.52 540.52 17.38Q541.32 14.98 543.77 13.87Q546.87 12.46 553.35 12.04Q560.26 11.59 571.82 11.59H599.03Q608.57 11.59 614.99 11.72Q620.88 11.84 624.17 13.25Q626.85 14.39 628.08 17.7Q629.56 21.67 629.56 29.88V32.75H647.79V29.88Q647.79 18.13 645.39 11.23Q642.8 3.79 636.68 0.2Q630.92 -3.18 621.44 -4.09Q612.45 -4.95 599.03 -4.95H571.17Q556.32 -4.95 546.88 -3.65Q537.04 -2.3 531.47 1.15Q525.56 4.81 523.31 11.3Q521.23 17.29 521.23 26.3Q521.23 34.49 522.73 40.07Q524.39 46.24 529.35 49.92Q534.07 53.42 542.87 54.97Q551.23 56.44 564.87 56.64L601.07 57.16Q612.64 57.36 619.27 57.84Q625.41 58.28 628.09 59.63Q630.14 60.65 630.71 62.74Q631.52 65.69 631.52 71.09Z"/>
+      <path class="letter" style="--i:3" d="M714.85 102.86H733.08V13.28H783.08V-2.86H664.85V13.28H714.85Z"/>
+      <path class="letter" style="--i:4" d="M846.42 104.95H869.99Q884.94 104.95 894.67 102.9Q904.95 100.74 910.86 94.79Q916.76 88.85 919.05 78Q921.23 67.68 921.23 51.3V-2.86H903V51.3Q903 62.22 902.23 69.36Q901.5 76.14 899.58 80.05Q897.84 83.59 894.64 85.3Q891.14 87.18 885.35 87.78Q879.15 88.41 869.99 88.41H846.42Q837.32 88.41 831.09 87.78Q825.27 87.18 821.77 85.3Q818.57 83.59 816.83 80.05Q814.91 76.14 814.18 69.36Q813.41 62.22 813.41 51.3V-2.86H795.18V51.3Q795.18 67.68 797.36 78Q799.65 88.85 805.55 94.79Q811.46 100.74 821.74 102.9Q831.47 104.95 846.42 104.95Z"/>
+      <path class="letter" style="--i:5" d="M937.33 102.86H1014.41Q1029.35 102.86 1039.07 100.89Q1049.34 98.8 1055.25 93.03Q1061.17 87.26 1063.47 76.82Q1065.65 66.91 1065.65 51.3V48.7Q1065.65 32.57 1063.47 22.63Q1061.16 12.14 1055.22 6.49Q1049.3 0.85 1039.03 -1.06Q1029.33 -2.86 1014.41 -2.86H937.33ZM955.56 86.33V13.67H1014.41Q1023.61 13.67 1029.87 14.18Q1035.72 14.66 1039.25 16.35Q1042.39 17.86 1044.07 21.08Q1045.94 24.68 1046.66 31.18Q1047.42 38.05 1047.42 48.7V51.3Q1047.42 64.08 1046.16 71.46Q1045.01 78.18 1041.95 81.24Q1038.9 84.29 1032.72 85.26Q1025.85 86.33 1014.41 86.33H955.56Z"/>
+      <path class="letter" style="--i:6" d="M1084.75 102.86H1102.98V-2.86H1084.75Z"/>
+      <path class="letter" style="--i:7" d="M1172.32 104.95H1198.56Q1213.51 104.95 1223.24 102.9Q1233.52 100.74 1239.43 94.79Q1245.33 88.85 1247.62 78Q1249.8 67.68 1249.8 51.3V48.7Q1249.8 35.21 1248.47 25.99Q1247.09 16.44 1243.64 10.31Q1240.04 3.93 1233.82 0.54Q1227.85 -2.71 1218.98 -3.85Q1210.46 -4.95 1198.56 -4.95H1172.32Q1160.42 -4.95 1151.91 -3.85Q1143.04 -2.71 1137.07 0.54Q1130.84 3.93 1127.25 10.31Q1123.8 16.44 1122.42 25.99Q1121.09 35.21 1121.09 48.7V51.3Q1121.09 67.68 1123.27 78Q1125.56 88.85 1131.46 94.79Q1137.37 100.74 1147.65 102.9Q1157.38 104.95 1172.32 104.95ZM1172.32 88.41Q1163.16 88.41 1156.93 87.78Q1151.11 87.18 1147.61 85.3Q1144.42 83.59 1142.71 80.06Q1140.81 76.15 1140.08 69.36Q1139.32 62.22 1139.32 51.3V48.7Q1139.32 37.39 1140.08 30.12Q1140.81 23.2 1142.7 19.36Q1144.39 15.94 1147.52 14.38Q1151.04 12.64 1156.88 12.13Q1163.14 11.59 1172.32 11.59H1198.56Q1207.75 11.59 1214 12.13Q1219.84 12.64 1223.36 14.38Q1226.5 15.94 1228.19 19.36Q1230.08 23.2 1230.8 30.12Q1231.57 37.39 1231.57 48.7V51.3Q1231.57 62.22 1230.8 69.36Q1230.08 76.15 1228.18 80.06Q1226.47 83.59 1223.28 85.3Q1219.78 87.18 1213.96 87.78Q1207.73 88.41 1198.56 88.41Z"/>
+    </svg>
   </div>
-  <nav class="mob-drawer" id="mob-drawer">
-    <a href="/game/" data-i18n="nav.game">One More Grab</a>
-    <a href="/boomhill/" data-i18n="nav.boomhill">Boomhill Village</a>
-    <a href="#news" data-i18n="nav.news">News</a>
-    <a href="#collection" data-i18n="nav.dolls">Dolls</a>
-    <a href="https://onemoregrab.com/support/" data-i18n="nav.support">Support</a>
-    <div class="mob-sns">
-      <span class="mob-sns-title" data-i18n="sns.title">Official SNS</span>
-      <div class="mob-sns-links">
-        <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.tiktok.com/@njstudio_official" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X</a>
-        <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener" data-i18n="sns.blogShort">Blog</a>
-        <a href="https://www.threads.net/@njstudio.official.kr" target="_blank" rel="noopener">Threads</a>
-      </div>
-    </div>
-  </nav>
+</div>
+
+
+<header class="topbar">
+ <a href="#game-0" data-game="0" aria-label="NJ Studio home"><picture><source media="(min-width:761px)" srcset="/assets/runway/logo-dark.svg"><img src="/assets/runway/logo-symbol.svg" alt="NJ Studio"></picture></a>
+ <nav><a href="#game-0" data-game="0">One More Grab</a><a href="#game-1" data-game="1">Boomhill</a><a href="#game-2" data-game="2">Mini Games</a><a class="web-only" href="/notice/">News</a><a class="web-only" href="mailto:njstudio@onemoregrab.com">Contact</a><button class="menu-btn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menu">☰</button></nav>
 </header>
 
-<main id="main">
-  <section class="hero hero-studio">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="hero-video" aria-hidden="true"><video autoplay muted loop playsinline preload="metadata" poster="/pv-site/assets/img/hero-video-poster-v3.jpg" title="NJ Studio — One More Grab · Boomhill Village" data-i18n-title="hero.videoTitle"><source src="/pv-site/assets/video/njstudio-hero-16x9-30s-v3.mp4" type="video/mp4"></video></div>
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-content">
-      <span class="hero-kicker fade-up" style="--d:.05s" data-i18n="hero.kicker">NJ STUDIO</span>
-      <h1 class="hero-logo-title fade-up" style="--d:.15s" data-i18n-html="hero.title">NJ Studio<span>One More Grab · Boomhill Village</span></h1>
-      <p class="hero-desc fade-up" style="--d:.25s" data-i18n-html="hero.desc">A studio making claw machine games with real physics engines.<br>Meet One More Grab and Boomhill Village — two games, one feel.</p>
-      <div class="hero-cta-row fade-up" style="--d:.35s">
-        <a class="tft-btn" href="#products" data-i18n="hero.cta">View products</a>
-        <a class="tft-btn-ghost" href="#trailer" data-i18n="hero.cta2">Watch the 30-second trailer</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-products" id="products">
-    <div class="wrap">
-      <div class="products-head reveal">
-        <p class="cream-kicker" data-i18n="products.kicker">OUR GAMES</p>
-        <h2 class="cream-title" data-i18n="products.title">Games by NJ Studio</h2>
-        <p class="products-lead" data-i18n="products.lead">Two claw machine games, one feel. Grab dolls with a claw that swings like a real machine.</p>
-      </div>
-      <div class="products-grid">
-        <article class="product-card reveal">
-          <div class="product-media"><a href="/game/" aria-label="Learn more about One More Grab" data-i18n-aria-label="products.omk.aria"><img src="/pv-site/assets/img/product-onemoregrab-16x9.webp?v=winter1" alt="One More Grab key art" data-i18n-alt="products.omk.img" width="1280" height="720" loading="lazy"></a></div>
-          <div class="product-body">
-            <p class="product-kicker" data-i18n="products.omk.kicker">FLAGSHIP · Launched Nov 13, 2026</p>
-            <h3 class="product-title">한 판 더! 인형뽑기</h3>
-            <p class="product-lead" data-i18n="products.omk.lead">A 100% real-time 3D physics claw machine with no rigged odds. Win 66 dolls across 190 stages in 11 countries and complete the collection.</p>
-            <div class="product-chips"><span data-i18n="products.omk.chip1">190 stages in 11 countries</span><span data-i18n="products.omk.chip2">66 dolls</span><span data-i18n="products.omk.chip3">Live in 146 countries</span><span data-i18n="products.omk.chip4">Free to play</span></div>
-            <div class="product-badges">
-              <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_en" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-en.svg" alt="Download on the App Store" data-i18n-alt="img.appstore" width="144" height="48" loading="lazy"></a>
-              <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Den%26utm_content%3Dhero" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-en.png" alt="Get it on Google Play" data-i18n-alt="img.play" width="162" height="48" loading="lazy"></a>
-            </div>
-            <a class="product-more" href="/game/" data-i18n="products.more">Learn more →</a>
-          </div>
-        </article>
-        <article class="product-card bh reveal">
-          <div class="product-media"><a href="/boomhill/" aria-label="Learn more about Boomhill Village" data-i18n-aria-label="products.bh.aria"><img src="/pv-site/assets/img/product-boomhill-16x9.webp?v=art1" alt="Boomhill Village claw machine key art" data-i18n-alt="products.bh.img" width="1280" height="720" loading="lazy"></a></div>
-          <div class="product-body">
-            <p class="product-kicker" data-i18n="products.bh.kicker">NEXON REPLAY · Derivative work</p>
-            <h3 class="product-title">한 판 더! 붐힐마을 인형뽑기</h3>
-            <p class="product-lead" data-i18n="products.bh.lead">Boomhill Village has moved inside a claw machine. 12 dolls including Dao and Bazzi, 5 areas, 10 stages, and the final boss, the great pirate king Lodumani.</p>
-            <div class="product-chips"><span data-i18n="products.bh.chip1">5 areas, 10 stages</span><span data-i18n="products.bh.chip2">12 dolls</span><span data-i18n="products.bh.chip3">No ads</span><span data-i18n="products.bh.chip4">Out now on iOS &amp; Android</span></div>
-            <div class="product-badges">
-              <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-en.svg" alt="Download on the App Store" data-i18n-alt="img.appstore" width="144" height="48" loading="lazy"></a>
-              <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Den%26utm_content%3Dproducts" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-en.png" alt="Get it on Google Play" data-i18n-alt="img.play" width="162" height="48" loading="lazy"></a>
-            </div>
-            <a class="product-more" href="/boomhill/" data-i18n="products.more">Learn more →</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-trailer" id="trailer">
-    <div class="wrap trailer-grid">
-      <div class="trailer-copy reveal">
-        <p class="red-kicker" data-i18n="trailer.kicker">30-SECOND TRAILER</p>
-        <h2 class="red-title" data-i18n-html="trailer.title">One More Grab<br>in 30 seconds</h2>
-        <p class="red-lead" data-i18n="trailer.lead">A new 30-second ad made for the Christmas season. The swaying claw and dolls that grab differently by weight — all real gameplay footage.</p>
-        <dl class="trailer-facts">
-          <div><dt data-i18n="trailer.factLen">Length</dt><dd data-i18n="trailer.len">30 seconds</dd></div>
-          <div><dt data-i18n="trailer.factLang">Language</dt><dd data-i18n="trailer.lang">Korean</dd></div>
-          <div><dt data-i18n="trailer.factDate">Released</dt><dd>2026. 12. 10</dd></div>
-        </dl>
-        <a class="trailer-link" href="https://www.youtube.com/shorts/K-aA-uAVpAA" target="_blank" rel="noopener" data-i18n="trailer.youtube">Watch on YouTube</a>
-      </div>
-      <div class="trailer-player reveal">
-        <div class="phone-frame">
-          <button class="yt-facade" type="button" data-yt="K-aA-uAVpAA" aria-label="Play the 30-second ad" data-i18n-aria-label="trailer.play">
-            <img src="/pv-site/assets/img/trailer-poster.webp" width="720" height="1280" alt="One More Grab 30-second ad cover" data-i18n-alt="trailer.poster">
-            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-            <span class="yt-label" data-i18n="trailer.playLabel">Play 30-second ad</span>
-          </button>
-        </div>
-        <p class="trailer-cap" data-i18n="trailer.cap">Real in-game footage · Christmas season</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-accent" id="physics">
-    <div class="wrap red-grid">
-      <div class="reveal">
-        <p class="red-kicker" data-i18n="physics.kicker">SYSTEM OVERVIEW</p>
-        <h2 class="red-title" data-i18n-html="physics.title">A 100% real physics engine<br>that answers every move</h2>
-        <p class="red-lead" data-i18n="physics.lead">A 3D crane claw that swings on momentum, and dolls that shift with their centre of gravity. Start in Korea and work through a world tour of 11 countries: 190 stages in all.</p>
-        <p class="red-note" data-i18n="physics.gimmick">Every country plays differently. Japan has slopes and stairs, France has shelves, drawers and pyramids, the USA has ramps and rolling dolls, Brazil has a rhythm-shaking floor, Australia has bounce pads, New Zealand has a breeze that moves only the claw, and Canada has an icy floor.</p>
-        <div class="red-specs">
-          <div class="spec-cell reveal">
-            <strong data-i18n="physics.spec1t">66 dolls from 11 countries</strong>
-            <span data-i18n="physics.spec1d">6 dolls per country, with themed machines and boss dolls</span>
-          </div>
-          <div class="spec-cell reveal">
-            <strong data-i18n="physics.spec2t">190 stages in 11 countries</strong>
-            <span data-i18n="physics.spec2d">10–20 stages and a different gimmick in every country</span>
-          </div>
-          <div class="spec-cell reveal">
-            <strong data-i18n="physics.spec3t">Live in 146 countries</strong>
-            <span data-i18n="physics.spec3d">Install and play, no sign-in needed</span>
-          </div>
-        </div>
-      </div>
-      <div class="red-visual reveal">
-        <div class="frame-sharp"><img src="/pv-site/assets/img/play-korea.webp" alt="Real in-game screen: the crane claw and the dolls of stage 1-1" data-i18n-alt="img.playShot" width="432" height="993"></div>
-        <div class="frame-sharp shift"><img src="/pv-site/assets/img/worldmap.webp" alt="Real world map screen: the world tour from Korea to Japan and Australia" data-i18n-alt="img.mapShot" width="431" height="992"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-cream" id="news">
-    <div class="wrap">
-      <div class="cream-header reveal">
-        <div>
-          <p class="cream-kicker" data-i18n="news.kicker">LATEST NEWS</p>
-          <h2 class="cream-title" data-i18n="news.title">Latest news</h2>
-        </div>
-        <a class="cream-more" href="https://onemoregrab.com/notice/" data-i18n="news.more">View all notices →</a>
-      </div>
-      <div class="news-grid">
-        <a class="news-card" href="/notice/boomhill-android/">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/boomhill-news.webp" alt="Boomhill Village claw machine gameplay: Boomhill character dolls inside the machine" data-i18n-alt="img.news1" loading="lazy">
-            <span class="news-badge gold" data-i18n="news.1.badge">Launch</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta">2026. 12. 21</span>
-            <h3 class="news-head" data-i18n="news.1.head">Boomhill Village claw machine launches on Google Play</h3>
-            <p class="news-txt" data-i18n="news.1.text">Boomhill Village claw game is now on Android too. Get it on Google Play today.</p>
-          </div>
-        </a>
-        <a class="news-card" href="/notice/nvidia-inception/">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/event-nvidia-inception.webp" alt="Official NVIDIA Inception Program member badge" data-i18n-alt="img.news2" loading="lazy">
-            <span class="news-badge" data-i18n="news.2.badge">Program</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta">2026. 12. 15</span>
-            <h3 class="news-head" data-i18n="news.2.head">Approved for NVIDIA Inception</h3>
-            <p class="news-txt" data-i18n="news.2.text">NJ Studio has been approved for the NVIDIA Inception program.</p>
-          </div>
-        </a>
-        <a class="news-card" href="/notice/v1011/">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/home-menu.webp" alt="Refreshed home screen — the Game Start button and dolls in the machine" data-i18n-alt="img.news3" loading="lazy">
-            <span class="news-badge" data-i18n="news.3.badge">Update</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta">2026. 12. 14</span>
-            <h3 class="news-head" data-i18n="news.3.head">v1.0.11 update</h3>
-            <p class="news-txt" data-i18n="news.3.text">Refreshed buttons and screens, plus pusher stages for Mexico, Indonesia, and the Philippines.</p>
-          </div>
-        </a>
-        <a class="news-card" href="/notice/jan5-event/">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/product-onemoregrab-16x9.webp" alt="One More Grab winter key art — the claw machine and its dolls in a snowy night market" data-i18n-alt="img.news4" loading="lazy">
-            <span class="news-badge gold" data-i18n="news.4.badge">Event</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta">2026. 12. 11</span>
-            <h3 class="news-head" data-i18n="news.4.head">Log in by January 10 for limited items!</h3>
-            <p class="news-txt" data-i18n="news.4.text">Log in by January 10 to get Christmas-season limited items. Check in every day so you do not miss them.</p>
-          </div>
-        </a>
-        <a class="news-card" href="/notice/reddit-gotd/">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/devvit-daily-card.webp" alt="One More Grab daily card on Reddit — the Japan daily machine" data-i18n-alt="img.news5" loading="lazy">
-            <span class="news-badge" data-i18n="news.5.badge">Hackathon</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta">2026. 12. 11</span>
-            <h3 class="news-head" data-i18n="news.5.head">Entered in Reddit Game of the Day</h3>
-            <p class="news-txt" data-i18n="news.5.text">We entered One More Grab in Reddit Game of the Day.</p>
-          </div>
-        </a>
-        <a class="news-card" href="/notice/grok-builders/">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/event-grok-builders.webp" alt="Grok for Builders — the Grok logo" data-i18n-alt="img.news6" loading="lazy">
-            <span class="news-badge" data-i18n="news.6.badge">Program</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta">2026. 12. 11</span>
-            <h3 class="news-head" data-i18n="news.6.head">Applied to Grok for Builders</h3>
-            <p class="news-txt" data-i18n="news.6.text">Applied to the Grok for Builders program.</p>
-          </div>
-        </a>
-        <a class="news-card" href="/notice/sail-startups/">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/event-sail-startups.webp" alt="Sail for Startups — the Sail logo" data-i18n-alt="img.news7" loading="lazy">
-            <span class="news-badge" data-i18n="news.7.badge">Program</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta">2026. 12. 11</span>
-            <h3 class="news-head" data-i18n="news.7.head">Applied to Sail for Startups</h3>
-            <p class="news-txt" data-i18n="news.7.text">Applied to the Sail for Startups credit program.</p>
-          </div>
-        </a>
-        <a class="news-card" href="/notice/cloud9-jetbrains/">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/event-cloud9-devpost.webp" alt="Cloud9 x JetBrains hackathon — Sky's the Limit, official Devpost thumbnail" data-i18n-alt="img.news8" loading="lazy">
-            <span class="news-badge" data-i18n="news.8.badge">Hackathon</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta">2026. 12. 10</span>
-            <h3 class="news-head" data-i18n="news.8.head">Joined the Cloud9 x JetBrains hackathon</h3>
-            <p class="news-txt" data-i18n="news.8.text">We registered for the Cloud9 x JetBrains hackathon, taking on the challenge with 2 free months of JetBrains All Products Pack + AI Ultimate.</p>
-          </div>
-        </a>
-        <a class="news-card" href="/notice/verse8-tripothon/">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/event-tripothon-s15.webp" alt="Tripothon S1.5 Game Jam: Chapter Zero official cover" data-i18n-alt="img.news9" loading="lazy">
-            <span class="news-badge" data-i18n="news.9.badge">Hackathon</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta">2026. 12. 11</span>
-            <h3 class="news-head" data-i18n="news.9.head">Entered in Tripothon S1.5</h3>
-            <p class="news-txt" data-i18n="news.9.text">We're entering Tripothon S1.5 (submissions open January 1).</p>
-          </div>
-        </a>
-        <a class="news-card" href="/notice/boomhill-launch/">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/boomhill-news.webp" alt="Boomhill Village claw machine gameplay: Boomhill character dolls inside the machine" data-i18n-alt="img.news10" loading="lazy">
-            <span class="news-badge gold" data-i18n="news.10.badge">Launch</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta">2026. 12. 07</span>
-            <h3 class="news-head" data-i18n="news.10.head">Boomhill Village claw machine launches on the App Store</h3>
-            <p class="news-txt" data-i18n="news.10.text">Boomhill Village characters are now in a 3D claw machine. iOS 1.0.2 is live; Android is coming soon.</p>
-          </div>
-        </a>
-        <a class="news-card" href="/notice/v1010/">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/event-v1010-mexico.webp" alt="v1.0.10 new country Mexico art — the piñata machine and new dolls" data-i18n-alt="img.news11" loading="lazy">
-            <span class="news-badge" data-i18n="news.11.badge">Update</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta">2026. 12. 08</span>
-            <h3 class="news-head" data-i18n="news.11.head">Main game v1.0.10 update — Mexico, Indonesia and the Philippines</h3>
-            <p class="news-txt" data-i18n="news.11.text">The world map now uses flags, with Mexico, Indonesia, the Philippines and new dolls. Out as 1.0.10 on the App Store and updated on Google Play on December 7.</p>
-          </div>
-        </a>
-        <a class="news-card" href="/notice/worldtour/">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/stage-road.webp" alt="World map route from Korea through Japan, France, the USA, Brazil, Australia, New Zealand and Canada" data-i18n-alt="img.news12" loading="lazy">
-            <span class="news-badge" data-i18n="news.12.badge">Update</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta">2026. 11. 16</span>
-            <h3 class="news-head" data-i18n="news.12.head">An 11-country world tour on the world map</h3>
-            <p class="news-txt" data-i18n="news.12.text">From Korea through Japan, France, the USA, Brazil, Australia, New Zealand, Canada, Mexico, Indonesia and the Philippines — 11 countries linked into one road.</p>
-          </div>
-        </a>
-        <a class="news-card" href="#collection">
-          <div class="news-thumb">
-            <img src="/pv-site/assets/img/collection-lineup.webp" alt="One More Grab doll lineup — Mongle Bear, rabbit, daruma, toucan, koala and tiger" data-i18n-alt="img.news13" loading="lazy">
-            <span class="news-badge" data-i18n="news.13.badge">Guide</span>
-          </div>
-          <div class="news-body">
-            <span class="news-meta" data-i18n="news.13.meta">Always on</span>
-            <h3 class="news-head" data-i18n="news.13.head">A 66-doll collection across 11 countries</h3>
-            <p class="news-txt" data-i18n="news.13.text">Six dolls per country, 66 in all — fill the 11-country collection. Dolls you collect can be viewed again in each country’s collection.</p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec-dark" id="collection">
-    <div class="wrap">
-      <p class="red-kicker" style="color:var(--gold)" data-i18n="coll.kicker">COLLECTION</p>
-      <h2 class="cream-title reveal" style="color:#F2F1EC" data-i18n="coll.title">66 dolls across 11 countries</h2>
-      <div class="tabs reveal" id="doll-tabs">
-        <button class="tab-btn is-active" data-tab="all" type="button" data-name="All picks" data-stages="190 stages in 11 countries" data-doll="6 dolls per country, 66 in all" data-boss="Final stage of each country" data-desc="Eleven countries — Korea, Japan, France, the USA, Brazil, Australia, New Zealand, Canada, Mexico, Indonesia and the Philippines — with 6 dolls each, 66 in all. The cards below show 6 of them." data-i18n="tab.all" data-i18n-data-name="tab.all.name" data-i18n-data-stages="tab.all.stages" data-i18n-data-doll="tab.all.doll" data-i18n-data-boss="tab.all.boss" data-i18n-data-desc="tab.all.desc">All picks</button>
-        <button class="tab-btn" data-tab="korea" type="button" data-name="Korea" data-stages="20 stages · 1-1 to 1-20" data-doll="Mongle Bear · Songpyeon Squishy · Moon Rabbit · Magpie Kkabong · Lucky Pouch Keyring · Magpie Tiger Chief" data-boss="1-20 Great Magpie Tiger" data-desc="The first country open to you. A good place to learn the basic claw." data-i18n="tab.korea" data-i18n-data-name="tab.korea.name" data-i18n-data-stages="tab.korea.stages" data-i18n-data-doll="tab.korea.doll" data-i18n-data-boss="tab.korea.boss" data-i18n-data-desc="tab.korea.desc">Korea</button>
-        <button class="tab-btn" data-tab="japan" type="button" data-name="Japan" data-stages="20 stages · 2-1 to 2-20" data-doll="Mochi Mong · Daruma Roly-Poly · Coco the Fox · Ponta the Raccoon Dog · Koi Carp · Golden Beckoning Cat Chief" data-boss="2-20 Great Golden Beckoning Cat" data-desc="A machine with slopes and stairs. The final stage boss is the legendary Great Golden Beckoning Cat." data-i18n="tab.japan" data-i18n-data-name="tab.japan.name" data-i18n-data-stages="tab.japan.stages" data-i18n-data-doll="tab.japan.doll" data-i18n-data-boss="tab.japan.boss" data-i18n-data-desc="tab.japan.desc">Japan</button>
-        <button class="tab-btn" data-tab="france" type="button" data-name="France" data-stages="20 stages · 3-1 to 3-20" data-doll="Macaron Keyring · Croissant Cushion · Baguette Doll · French Bulldog · Beret Rooster · Great Macaron Tower" data-boss="3-20 Great Macaron Tower" data-desc="Shelves, drawers and pyramid structures hide the dolls. Clear Japan or use a country unlock ticket to enter." data-i18n="tab.france" data-i18n-data-name="tab.france.name" data-i18n-data-stages="tab.france.stages" data-i18n-data-doll="tab.france.doll" data-i18n-data-boss="tab.france.boss" data-i18n-data-desc="tab.france.desc">France</button>
-        <button class="tab-btn" data-tab="usa" type="button" data-name="USA" data-stages="20 stages · 4-1 to 4-20" data-doll="Hot Dog Keyring · Popcorn Tub Cushion · Bison Doll · Baseball Squishy · Astro Bear · Bald Eagle Chief" data-boss="4-20 Great Bald Eagle Chief" data-desc="Ramps and dolls that roll. Clear France or use a country unlock ticket to enter." data-i18n="tab.usa" data-i18n-data-name="tab.usa.name" data-i18n-data-stages="tab.usa.stages" data-i18n-data-doll="tab.usa.doll" data-i18n-data-boss="tab.usa.boss" data-i18n-data-desc="tab.usa.desc">USA</button>
-        <button class="tab-btn" data-tab="brazil" type="button" data-name="Brazil" data-stages="20 stages · 5-1 to 5-20" data-doll="Soccer Ball Keyring · Pineapple Cushion · Tropical Toucan · Sloth Doll · Capybara Doll · Festival Feather Parrot" data-boss="5-20 Great Festival Feather Parrot" data-desc="A rhythm-shaking floor moves the dolls on every beat. Clear the USA or use a country unlock ticket to enter." data-i18n="tab.brazil" data-i18n-data-name="tab.brazil.name" data-i18n-data-stages="tab.brazil.stages" data-i18n-data-doll="tab.brazil.doll" data-i18n-data-boss="tab.brazil.boss" data-i18n-data-desc="tab.brazil.desc">Brazil</button>
-        <button class="tab-btn" data-tab="australia" type="button" data-name="Australia" data-stages="20 stages · 6-1 to 6-20" data-doll="Koala Doll · Wombat Doll · Quokka Doll · Kookaburra Doll · Platypus Doll · Kangaroo with a Joey" data-boss="6-20 Great Kangaroo with a Joey" data-desc="Bounce pads pop the dolls on the floor to the beat. Clear Brazil or use a country unlock ticket to enter." data-i18n="tab.australia" data-i18n-data-name="tab.australia.name" data-i18n-data-stages="tab.australia.stages" data-i18n-data-doll="tab.australia.doll" data-i18n-data-boss="tab.australia.boss" data-i18n-data-desc="tab.australia.desc">Australia</button>
-        <button class="tab-btn" data-tab="newzealand" type="button" data-name="New Zealand" data-stages="20 stages · 7-1 to 7-20" data-doll="Kiwi Fruit Cushion · Fluffy Sheep · Little Penguin · Tuatara Doll · Kakapo Doll · Kiwi Bird" data-boss="7-20 Great Kiwi Bird" data-desc="A breeze that moves only the claw makes your aim drift. Clear Australia or use a country unlock ticket to enter." data-i18n="tab.newzealand" data-i18n-data-name="tab.newzealand.name" data-i18n-data-stages="tab.newzealand.stages" data-i18n-data-doll="tab.newzealand.doll" data-i18n-data-boss="tab.newzealand.boss" data-i18n-data-desc="tab.newzealand.desc">New Zealand</button>
-        <button class="tab-btn" data-tab="canada" type="button" data-name="Canada" data-stages="20 stages · 8-1 to 8-20" data-doll="Chickadee Doll · Poutine Cup Cushion · Maple Syrup Bottle Keyring · Moose Doll · Polar Bear Doll · Log Beaver Chief" data-boss="8-20 Great Log Beaver" data-desc="The icy floor makes the dolls slide. Clear New Zealand or use a country unlock ticket to enter." data-i18n="tab.canada" data-i18n-data-name="tab.canada.name" data-i18n-data-stages="tab.canada.stages" data-i18n-data-doll="tab.canada.doll" data-i18n-data-boss="tab.canada.boss" data-i18n-data-desc="tab.canada.desc">Canada</button>
-        <button class="tab-btn" data-tab="mexico" type="button" data-name="Mexico" data-stages="10 stages · 9-1 to 9-10" data-doll="Avocado Cushion · Cactus Buddy · Alebrije Buddy · Axolotl Buddy · Monarch Butterfly Box · Piñata Donkey Captain" data-boss="9-Great Piñata Donkey" data-desc="A pusher machine. The pusher plate pushes the dolls off the edge. Clear Canada or use a country unlock ticket to enter." data-i18n="tab.mexico" data-i18n-data-name="tab.mexico.name" data-i18n-data-stages="tab.mexico.stages" data-i18n-data-doll="tab.mexico.doll" data-i18n-data-boss="tab.mexico.boss" data-i18n-data-desc="tab.mexico.desc" data-pusher>Mexico</button>
-        <button class="tab-btn" data-tab="indonesia" type="button" data-name="Indonesia" data-stages="10 stages · 10-1 to 10-10" data-doll="Sate Skewer Cushion · Orangutan Buddy · Batik Elephant Buddy · Javan Rhino Figure · Hornbill Box · Komodo Dragon Captain" data-boss="10-Great Komodo Dragon" data-desc="A pusher machine. Time your grabs with the pusher plate. Clear Mexico or use a country unlock ticket to enter." data-i18n="tab.indonesia" data-i18n-data-name="tab.indonesia.name" data-i18n-data-stages="tab.indonesia.stages" data-i18n-data-doll="tab.indonesia.doll" data-i18n-data-boss="tab.indonesia.boss" data-i18n-data-desc="tab.indonesia.desc" data-pusher>Indonesia</button>
-        <button class="tab-btn" data-tab="philippines" type="button" data-name="Philippines" data-stages="10 stages · 11-1 to 11-10" data-doll="Halo-Halo Cup Cushion · Mango Buddy · Tarsier Buddy · Carabao Figure · Jeepney Box · Philippine Eagle Captain" data-boss="11-Great Philippine Eagle" data-desc="A pusher machine. The pusher plate pushes the dolls off the edge. Clear Indonesia or use a country unlock ticket to enter." data-i18n="tab.philippines" data-i18n-data-name="tab.philippines.name" data-i18n-data-stages="tab.philippines.stages" data-i18n-data-doll="tab.philippines.doll" data-i18n-data-boss="tab.philippines.boss" data-i18n-data-desc="tab.philippines.desc" data-pusher>Philippines</button>
-      </div>
-      <div class="country-banner reveal">
-        <div class="cb-top">
-          <span class="cb-name" id="cb-name">All picks</span>
-          <span class="cb-pusher" id="cb-pusher" hidden>푸셔</span>
-          <span class="cb-desc" id="cb-desc">Eleven countries — Korea, Japan, France, the USA, Brazil, Australia, New Zealand, Canada, Mexico, Indonesia and the Philippines — with 6 dolls each, 66 in all. The cards below show 6 of them.</span>
-        </div>
-        <dl class="cb-facts">
-          <div><dt data-i18n="cb.stages">Stages</dt><dd id="cb-stages">190 stages in 11 countries</dd></div>
-          <div><dt data-i18n="cb.doll">Featured dolls</dt><dd id="cb-doll">6 dolls per country, 66 in all</dd></div>
-          <div><dt data-i18n="cb.boss">Boss</dt><dd id="cb-boss">Final stage of each country</dd></div>
-        </dl>
-      </div>
-      <div class="doll-grid reveal" id="doll-grid"></div>
-    </div>
-  </section>
-
-  <section class="sec-start" id="start">
-    <div class="wrap">
-      <p class="start-kicker" data-i18n="start.kicker">PLAY NOW</p>
-      <h2 class="start-title reveal" data-i18n="start.title">Start playing now</h2>
-      <div class="start-cols reveal">
-        <article class="start-col">
-          <img class="start-mark" src="/pv-site/assets/img/icon-512.png" alt="One More Grab game icon" data-i18n-alt="img.omgIcon" width="76" height="76" loading="lazy">
-          <h3 class="start-game">한 판 더! 인형뽑기</h3>
-          <p class="start-line" data-i18n="start.omg.line">100% real-time 3D physics claw machine with no rigged odds — 11 countries, 190 stages, 66 dolls</p>
-          <div class="start-badges">
-            <a href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_hero_en" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-en.svg" alt="Download on the App Store" data-i18n-alt="img.appstore" width="144" height="48" loading="lazy"></a>
-            <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Den%26utm_content%3Dhero" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-en.png" alt="Get it on Google Play" data-i18n-alt="img.play" width="162" height="48" loading="lazy"></a>
-          </div>
-        </article>
-        <article class="start-col">
-          <img class="start-mark" src="/pv-site/assets/img/icon-boomhill-256.png" alt="Boomhill Village game icon" data-i18n-alt="img.bhIcon" width="76" height="76" loading="lazy">
-          <h3 class="start-game">한 판 더! 붐힐마을 인형뽑기</h3>
-          <p class="start-line" data-i18n="start.bh.line">12 dolls including Dao and Bazzi · 5 areas, 10 stages · final boss, the great pirate king Lodumani</p>
-          <div class="start-badges">
-            <a href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-en.svg" alt="Download on the App Store" data-i18n-alt="img.appstore" width="144" height="48" loading="lazy"></a>
-            <a href="https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Den%26utm_content%3Dstart" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-en.png" alt="Get it on Google Play" data-i18n-alt="img.play" width="162" height="48" loading="lazy"></a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="foot">
-  <div class="wrap foot-inner">
-    <div class="foot-top">
-      <div class="foot-brand-col">
-        <a class="foot-logo-link" href="/"><img class="foot-logo" src="/pv-site/assets/img/njstudio-lockup-color-dark.svg" alt="NJ Studio" width="318" height="28"></a>
-        <p class="foot-note" data-i18n-html="foot.note">NJ Studio makes 3D physics claw machine games. With One More Grab and Boomhill Village, we bring you the feel of a claw that swings like a real machine.<br>This game contains ads and in-app purchases. Game coins are virtual currency for use only inside the game, and no physical dolls are shipped.</p>
-        <div class="foot-sns">
-        <a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.tiktok.com/@njstudio_official" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X</a>
-        <a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">Naver Blog</a>
-        <a href="https://www.threads.net/@njstudio.official.kr" target="_blank" rel="noopener">Threads</a>
-      </div>
-      </div>
-      <div class="foot-links-col">
-        <div class="foot-links-group">
-          <p class="foot-links-title" data-i18n="foot.products">Products</p>
-          <nav class="foot-links" aria-label="Products" data-i18n-aria-label="foot.products">
-        <a href="/game/" data-i18n="nav.game">One More Grab</a>
-        <a href="/boomhill/" data-i18n="nav.boomhill">Boomhill Village</a>
-      </nav>
-        </div>
-        <div class="foot-links-group">
-          <p class="foot-links-title" data-i18n="foot.policyAria">Terms and policies</p>
-          <nav class="foot-links" aria-label="Terms and policies" data-i18n-aria-label="foot.policyAria">
-        <a href="https://onemoregrab.com/legal/terms/" data-i18n="foot.terms">Terms of Service</a>
-        <a href="https://onemoregrab.com/legal/privacy/" data-i18n="foot.privacy">Privacy Policy</a>
-        <a href="https://onemoregrab.com/legal/refund/" data-i18n="foot.refund">Refund Policy</a>
-        <a href="https://onemoregrab.com/legal/delete-request/" data-i18n="foot.delete">Delete my data</a>
-        <a href="https://onemoregrab.com/support/" data-i18n="nav.support">Support</a>
-      </nav>
-        </div>
-      </div>
-    </div>
-    <div class="foot-biz-block">
-      <details class="foot-biz-details">
-        <summary data-i18n="foot.bizSummary">Business info</summary>
-        <div class="foot-biz">
-          <p data-i18n="foot.biz1">Business name: NJ Studio · CEO: Jongwook Kim · Business registration no.: 840-37-01529</p>
-          <p data-i18n="foot.biz2">E-commerce registration: 2026-Seoul Gangdong-1664 · Game production registration: No. 2026-000010</p>
-          <p data-i18n="foot.biz3">Address: 64-11, Seongnae-ro 15-gil, Gangdong-gu, Seoul, Korea · Phone: +82 10-9426-4567 · Email: njstudio0603@gmail.com</p>
-        </div>
-      </details>
-    </div>
-    <p class="foot-copy">&copy; 2026 NJ Studio. All rights reserved.</p>
+<div class="panel-menu" id="panelMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+ <button class="close" id="menuClose" type="button" aria-label="Close">✕</button>
+ <nav>
+  <a href="#game-0" data-game="0">One More Grab</a>
+  <a href="#game-1" data-game="1">Boomhill Village</a>
+  <a href="#game-2" data-game="2">One More Mini Game</a>
+  <a href="/notice/">News</a>
+  <a href="/support/">Support</a>
+  <a href="mailto:njstudio@onemoregrab.com">Contact</a>
+  <h2>Language</h2><div class="row"><a href="/" data-lang="ko">한국어</a><a href="/en/" data-lang="en" aria-current="true">English</a><a href="/ja/" data-lang="ja">日本語</a><a href="/zh-tw/" data-lang="zh-tw">繁體中文</a><a href="/es/" data-lang="es">Español</a><a href="/pt/" data-lang="pt">Português</a><a href="/ar/" data-lang="ar">العربية</a></div>
+  <h2>SNS</h2><div class="row"><a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@njstudio_official" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X</a><a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">Naver Blog</a><a href="https://www.threads.net/@njstudio.official.kr" target="_blank" rel="noopener">Threads</a></div>
+  <h2>Terms · Privacy Policy</h2><div class="row">
+   <a href="/legal/terms/">Terms</a><a href="/legal/privacy/">Privacy Policy</a>
+   <a href="/legal/refund/">Refund Policy</a><a href="/legal/delete-request/">Data Deletion</a>
   </div>
-</footer>
-
-<script src="/pv-site/assets/portal.js?v=20261211h" defer></script>
-<script src="/assets/i18n-dict-a.js?v=20261221b" defer></script>
-<script src="/assets/i18n-dict-b.js?v=20261221b" defer></script>
-<script src="/assets/i18n.js?v=20261115i" defer></script>
+ </nav>
+ <footer class="foot-legal">
+  <p>NJ Studio makes 3D physics claw machine games. With One More Grab and Boomhill Village, we bring you the feel of a claw that swings like a real machine.<br>This game contains ads and in-app purchases. Game coins are virtual currency for use only inside the game, and no physical dolls are shipped.</p>
+  <details><summary>Business Info</summary><p>Business name: NJ Studio · CEO: Jongwook Kim · Business registration no.: 840-37-01529</p><p>E-commerce registration: 2026-Seoul Gangdong-1664 · Game production registration: No. 2026-000010</p><p>Address: 64-11, Seongnae-ro 15-gil, Gangdong-gu, Seoul, Korea · Phone: +82 10-9426-4567 · Email: njstudio0603@gmail.com</p></details>
+  <p class="foot-copy">&copy; 2026 NJ Studio. All rights reserved.</p>
+ </footer>
+</div>
+<span class="sr-only" id="game-0"></span><span class="sr-only" id="game-1"></span><span class="sr-only" id="game-2"></span><span class="sr-only" id="news"></span><span class="sr-only" id="collection"></span><span class="sr-only" id="physics"></span><span class="sr-only" id="start"></span><span class="sr-only" id="products"></span><span class="sr-only" id="trailer"></span><div class="fallback">
+ <a href="/game/" target="_blank" rel="noopener" aria-label="One More Grab"><img src="/assets/runway/product-onemoregrab-hq.webp" alt="One More Grab"></a>
+ <a href="/boomhill/" target="_blank" rel="noopener" aria-label="Boomhill Village"><img src="/assets/runway/product-boomhill-en-16x9.webp" alt="Boomhill Village"></a>
+ <a href="/notice/" target="_blank" rel="noopener" aria-label="One More Mini Game — Coming to iOS · See news"><img src="/assets/runway/minigames-icon-hq.webp" alt="One More Mini Game"></a>
+</div>
+<nav class="sr-links" aria-label="게임 바로가기">
+ <a href="/game/" target="_blank" rel="noopener">One More Grab</a>
+ <a href="/boomhill/" target="_blank" rel="noopener">Boomhill Village</a>
+ <a href="#game-2" data-game="2">One More Mini Game</a>
+</nav>
+<button class="hint" id="hint" type="button" aria-label="Scroll down to see games"></button>
+<div id="fade" aria-hidden="true"></div>
+<main id="top"><h1 class="sr-only">NJ Studio — One More Grab · Boomhill Village</h1>
+ <div class="spacer" id="spacer" aria-hidden="true"></div>
+ <div class="btns" data-gamebtn="0">
+  <a class="btn" aria-label="One More Grab — App Store" href="https://apps.apple.com/app/id6832755431?mt=8&ct=omgweb_runway_en" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-en.svg" alt="App Store"></a>
+  <a class="btn" aria-label="One More Grab — Google Play" href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Den%26utm_content%3Drunway" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-en.png" alt="Google Play"></a></div>
+ <div class="btns" data-gamebtn="1">
+  <a class="btn" aria-label="Boomhill Village — App Store" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-en.svg" alt="App Store"></a>
+  <a class="btn" aria-label="Boomhill Village — Google Play" href="https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill&referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Den%26utm_content%3Drunway" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-en.png" alt="Google Play"></a></div>
+ <p class="legal" id="legal">붐힐마을 © NEXON Korea Corporation. All Rights Reserved. 이 게임은 NEXON REPLAY를 통해 이용 허락을 받은 2차 창작 콘텐츠입니다. 콘텐츠 고유번호 RL-26G-BH-PN1RT-A</p>
+ <div class="btns" data-gamebtn="2"><a class="chip btn" href="/notice/" target="_blank" rel="noopener" aria-label="한 판 더! 미니게임 iOS 준비 중, 공지 보기">Coming to iOS · See news</a></div>
+</main>
+<script src="/assets/runway/vendor/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"/assets/runway/vendor/three.module.min.js"}}</script>
 <script>
-  (function () {
-    'use strict';
+;(function(){"use strict";
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var intro=document.getElementById("intro"),done=false;
+function endIntro(){if(done)return;done=true;if(intro){intro.classList.add("done");setTimeout(function(){intro.remove();},600);}}
+var seen=false;try{seen=sessionStorage.getItem("nj-intro")==="1";sessionStorage.setItem("nj-intro","1");}catch(e){}
+if(reduced||location.hash||seen){done=true;if(intro)intro.remove();}
+else{setTimeout(endIntro,2450);intro.addEventListener("click",endIntro);addEventListener("touchmove",endIntro,{once:true,passive:true});}
+// 무한 루프: 게임 3종이 한 사이클, 스크롤 위치를 사이클 단위로 감아 끝없이 순환
+var SPACING_WORLD=10.5;
+var loop={spacingPx:innerHeight*1.05,cyclePx:0,scrolled:false};
+loop.cyclePx=loop.spacingPx*3;
+window.__loop=loop;window.__progress={value:0};
+var spacer=document.getElementById("spacer");
+function layout(){
+ loop.spacingPx=innerHeight*1.05;loop.cyclePx=loop.spacingPx*3;
+ if(spacer)spacer.style.height=(innerHeight+loop.cyclePx*3)+"px";
+}
+layout();
+var lenis=null;
+if(!reduced&&window.Lenis){
+ lenis=new Lenis({lerp:.09});window.__lenis=lenis;
+ function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
+ requestAnimationFrame(raf);
+}
+function jumpTo(y){
+ if(lenis)lenis.scrollTo(y,{immediate:true,force:true});
+ else scrollTo(0,y);
+}
+if(!reduced){
+ jumpTo(loop.cyclePx); // 중간 사이클에서 시작해 위로도 무한 스크롤
+ addEventListener("resize",function(){
+  var phase=(scrollY%loop.cyclePx)/loop.cyclePx;
+  layout();jumpTo(loop.cyclePx+phase*loop.cyclePx);
+ });
+ addEventListener("wheel",function(){loop.scrolled=true;},{passive:true});
+ addEventListener("touchmove",function(){loop.scrolled=true;},{passive:true});
+ (function wrap(){
+  requestAnimationFrame(wrap);
+  if(window.__transitioning)return;
+  var y=scrollY,c=loop.cyclePx;
+  if(y>=c*2)jumpTo(y-c);
+  else if(y<c)jumpTo(y+c);
+  window.__progress.value=((y/c)%1+1)%1;
+ })();
+}
+loop.phase=function(){ // 0~3, 정수 지점이 각 게임 정중앙
+ var v=(scrollY/loop.spacingPx)%3;return v<0?v+3:v;
+};
+loop.goGame=function(i){
+ var c=loop.cyclePx,y=scrollY;
+ var base=Math.floor(y/c)*c,target=base+i*loop.spacingPx;
+ while(target<y+40)target+=c;
+ while(target>y+c-40)target-=c;
+ loop.scrolled=true;
+ if(lenis)lenis.scrollTo(target,{duration:1.5});
+ else scrollTo({top:target,behavior:"smooth"});
+};
+loop.next=function(){
+ var target=(Math.floor(scrollY/loop.spacingPx)+1)*loop.spacingPx;
+ loop.scrolled=true;
+ if(lenis)lenis.scrollTo(target,{duration:1.2});
+ else scrollTo({top:target,behavior:"smooth"});
+};
+document.addEventListener("click",function(e){
+ var a=e.target.closest?e.target.closest("a[data-game]"):null;if(!a)return;
+ e.preventDefault();loop.goGame(parseInt(a.getAttribute("data-game"),10));
+});
+var hint=document.getElementById("hint");
+if(hint)hint.addEventListener("click",function(){loop.next();});
+})();
 
-    /* ---------- 히어로 배경 영상: 움직임 줄이기 설정 시 정지 이미지로 ---------- */
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var hv = document.querySelector('.hero-video');
-      if (hv) hv.remove();
-    }
-
-    /* ---------- 30초 트레일러: 표지를 누르면 유튜브 재생기로 교체 ---------- */
-    var facade = document.querySelector('.yt-facade');
-    if (facade) {
-      facade.addEventListener('click', function () {
-        var id = facade.getAttribute('data-yt');
-        var iframe = document.createElement('iframe');
-        iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
-        iframe.title = tr('trailer.playAria', '한 판 더! 인형뽑기 30초 광고 영상');
-        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-        iframe.setAttribute('allowfullscreen', '');
-        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-        facade.parentNode.replaceChild(iframe, facade);
-      });
-    }
-
-    /* ---------- 인형 도감: 실제 게임 데이터(repos/onemoregrab-game/game/src) ----------
-       이름·등급·보스 이름은 products_*.js(한국은 products.js), 인형이 처음 목표로 나오는
-       스테이지는 stages/*.js 의 quest/goals 에서 확인한 값. 보스는 마지막 스테이지(기존 20 / 신규 10) 표기. 밀판(푸셔) 3개국은 stages/*.js 에 인형별 첫 등장 스테이지가 없어(매 스테이지 6종 전부 등장) 등급 순서대로 1·2·3·4·7·보스 스테이지를 표기. */
-    var GRADE = { 1: '★ 일반', 2: '★★ 레어', 3: '★★★ 에픽', 4: '★★★★ 전설' };
-    var COUNTRY = {
-      korea: {
-        name: '한국', prefix: '1',
-        desc: '가장 먼저 열려 있는 첫 나라예요. 기본 집게 조작을 익히기 좋아요.',
-        boss: '1-20 대왕 까치호랑이',
-        dolls: [
-          { id: 'mongle', name: '몽글곰', grade: 1, stage: '1-1' },
-          { id: 'songpyeon', name: '송편 말랑이', grade: 1, stage: '1-3' },
-          { id: 'rabbit', name: '달토끼', grade: 2, stage: '1-4' },
-          { id: 'magpie', name: '까봉이', grade: 3, stage: '1-7' },
-          { id: 'bokju', name: '복주머니 키링', grade: 2, stage: '1-8' },
-          { id: 'tiger', name: '대왕 까치호랑이', grade: 4, stage: '1-20 보스', boss: true }
-        ]
-      },
-      japan: {
-        name: '일본', prefix: '2',
-        desc: '경사로와 계단이 있는 기계예요. 마지막 스테이지 보스가 전설 등급 대왕 황금 복냥이예요.',
-        boss: '2-20 대왕 황금 복냥이',
-        dolls: [
-          { id: 'mochi', name: '모찌몽', grade: 1, stage: '2-1' },
-          { id: 'daruma', name: '달마 오뚝이', grade: 1, stage: '2-2' },
-          { id: 'fox', name: '여우 코코', grade: 2, stage: '2-1' },
-          { id: 'tanuki', name: '너구리 폰타', grade: 2, stage: '2-3' },
-          { id: 'koi', name: '코이 잉어', grade: 3, stage: '2-7' },
-          { id: 'neko', name: '대왕 황금 복냥이', grade: 4, stage: '2-20 보스', boss: true }
-        ]
-      },
-      france: {
-        name: '프랑스', prefix: '3',
-        desc: '선반·서랍·피라미드 구조몰이 인형을 가려요. 일본을 클리어하거나 국가 해금권으로 입장할 수 있어요.',
-        boss: '3-20 대왕 마카롱 탑',
-        dolls: [
-          { id: 'macaron', name: '마카롱 키링', grade: 1, stage: '3-1' },
-          { id: 'croissant', name: '크루아상 쿠션', grade: 1, stage: '3-2' },
-          { id: 'baguette', name: '바게트 인형', grade: 2, stage: '3-3' },
-          { id: 'rooster', name: '베레모 수탉', grade: 3, stage: '3-7' },
-          { id: 'bulldog', name: '불독 불봉', grade: 2, stage: '3-9' },
-          { id: 'macatower', name: '대왕 마카롱 탑', grade: 4, stage: '3-20 보스', boss: true }
-        ]
-      },
-      usa: {
-        name: '미국', prefix: '4',
-        desc: '경사로와 굴러가는 인형이 있어요. 프랑스를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
-        boss: '4-20 대왕 대머리독수리 대장',
-        dolls: [
-          { id: 'hotdog', name: '핫도그 키링', grade: 1, stage: '4-1' },
-          { id: 'popcorn', name: '팝콘 통 쿠션', grade: 1, stage: '4-3' },
-          { id: 'bison', name: '들소 인형', grade: 2, stage: '4-4' },
-          { id: 'baseball', name: '야구공 말랑이', grade: 2, stage: '4-6' },
-          { id: 'astrobear', name: '우주비행사 곰', grade: 3, stage: '4-4' },
-          { id: 'eagle', name: '대왕 대머리독수리 대장', grade: 4, stage: '4-20 보스', boss: true }
-        ]
-      },
-      brazil: {
-        name: '브라질', prefix: '5',
-        desc: '리듬 진동 바닥이 박자마다 인형을 흔들어요. 미국을 클리어하거나 국가 해금권으로 입장할 수 있어요.',
-        boss: '5-20 대왕 축제 깃털 앵무새',
-        dolls: [
-          { id: 'soccerball', name: '축구공 키링', grade: 1, stage: '5-1' },
-          { id: 'pineapple', name: '파인애플 쿠션', grade: 1, stage: '5-2' },
-          { id: 'toucan', name: '투칸 인형', grade: 2, stage: '5-3' },
-          { id: 'sloth', name: '나무늘보 인형', grade: 2, stage: '5-4' },
-          { id: 'capybara', name: '카피바라 인형', grade: 3, stage: '5-6' },
-          { id: 'parrot', name: '대왕 축제 깃털 앵무새', grade: 4, stage: '5-20 보스', boss: true }
-        ]
-      },
-      australia: {
-        name: '호주', prefix: '6',
-        desc: '깡충 패드가 박자마다 바닥 인형을 톡 튀게 해요. 브라질을 클리어하거나 국가 해금권으로 입장할 수 있어요.',
-        boss: '6-20 대왕 아기 품은 캥거루',
-        dolls: [
-          { id: 'koala', name: '코알라 인형', grade: 1, stage: '6-1' },
-          { id: 'wombat', name: '웜뱃 인형', grade: 1, stage: '6-2' },
-          { id: 'quokka', name: '쿼카 인형', grade: 2, stage: '6-6' },
-          { id: 'kookaburra', name: '쿠카부라 인형', grade: 2, stage: '6-7' },
-          { id: 'platypus', name: '오리너구리 인형', grade: 3, stage: '6-11' },
-          { id: 'kangaroo', name: '대왕 아기 품은 캥거루', grade: 4, stage: '6-20 보스', boss: true }
-        ]
-      },
-      newzealand: {
-        name: '뉴질랜드', prefix: '7',
-        desc: '산들바람이 집게에만 작용해 조준을 흔들어요. 호주를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
-        boss: '7-20 대왕 키위새',
-        dolls: [
-          { id: 'sheep', name: '뭉치양', grade: 1, stage: '7-1' },
-          { id: 'kiwifruit', name: '키위 열매 쿠션', grade: 1, stage: '7-2' },
-          { id: 'penguin', name: '꼬마펭귄', grade: 2, stage: '7-6' },
-          { id: 'tuatara', name: '투아타라 인형', grade: 2, stage: '7-7' },
-          { id: 'kakapo', name: '카카포 인형', grade: 3, stage: '7-11' },
-          { id: 'kiwibird', name: '대왕 키위새', grade: 4, stage: '7-20 보스', boss: true }
-        ]
-      },
-      canada: {
-        name: '캐나다', prefix: '8',
-        desc: '얼음 바닥에서 인형이 미끄러워요. 뉴질랜드를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
-        boss: '8-20 대왕 통나무 비버',
-        dolls: [
-          { id: 'poutine', name: '푸틴 컵 쿠션', grade: 1, stage: '8-1' },
-          { id: 'chickadee', name: '박새 인형', grade: 1, stage: '8-2' },
-          { id: 'maplesyrup', name: '메이플시럽 병 키링', grade: 2, stage: '8-6' },
-          { id: 'moose', name: '무스 인형', grade: 2, stage: '8-7' },
-          { id: 'polarbear', name: '북극곰 인형', grade: 3, stage: '8-11' },
-          { id: 'logbeaver', name: '대왕 통나무 비버', grade: 4, stage: '8-20 보스', boss: true }
-        ]
-      },
-      mexico: {
-        name: '멕시코', prefix: '9',
-        desc: '밀판(푸셔) 기계예요. 밀판이 인형을 밀어 떨어뜨려요. 캐나다를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
-        boss: '9-10 대왕 피냐타 당나귀',
-        dolls: [
-          { id: 'avocado', name: '아보카도 쿠션', grade: 1, stage: '9-1' },
-          { id: 'cactus', name: '선인장 인형', grade: 1, stage: '9-2' },
-          { id: 'alebrije', name: '알레브리헤 인형', grade: 2, stage: '9-3' },
-          { id: 'axolotl', name: '아홀로틀 인형', grade: 2, stage: '9-4' },
-          { id: 'monarch', name: '모나크 나비 박스', grade: 3, stage: '9-7' },
-          { id: 'pinata', name: '대왕 피냐타 당나귀', grade: 4, stage: '9-10 보스', boss: true }
-        ]
-      },
-      indonesia: {
-        name: '인도네시아', prefix: '10',
-        desc: '밀판(푸셔) 기계예요. 밀판 주기에 맞춰 인형을 떨어뜨려요. 멕시코를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
-        boss: '10-10 대왕 코모도 용',
-        dolls: [
-          { id: 'sate', name: '사테 꼬치 쿠션', grade: 1, stage: '10-1' },
-          { id: 'orangutan', name: '오랑우탄 인형', grade: 1, stage: '10-2' },
-          { id: 'elephant', name: '바틱 코끼리 인형', grade: 2, stage: '10-3' },
-          { id: 'rhino', name: '자바 코뿔소 피규어', grade: 2, stage: '10-4' },
-          { id: 'hornbill', name: '코뿔새 박스', grade: 3, stage: '10-7' },
-          { id: 'komodo', name: '대왕 코모도 용', grade: 4, stage: '10-10 보스', boss: true }
-        ]
-      },
-      philippines: {
-        name: '필리핀', prefix: '11',
-        desc: '밀판(푸셔) 기계예요. 밀판이 인형을 밀어 떨어뜨려요. 인도네시아를 클리어하거나 국가 해금권으로 입장할 수 있어요.',
-        boss: '11-10 대왕 필리핀 독수리',
-        dolls: [
-          { id: 'halohalo', name: '할로할로 컵 쿠션', grade: 1, stage: '11-1' },
-          { id: 'mango', name: '망고 인형', grade: 1, stage: '11-2' },
-          { id: 'tarsier', name: '타르시어 인형', grade: 2, stage: '11-3' },
-          { id: 'carabao', name: '카라바오 피규어', grade: 2, stage: '11-4' },
-          { id: 'jeepney', name: '지프니 박스', grade: 3, stage: '11-7' },
-          { id: 'eagle_ph', name: '대왕 필리핀 독수리', grade: 4, stage: '11-10 보스', boss: true }
-        ]
-      }
-    };
-
-    /* 전체 탭: 지금 사이트에 있던 대표 6종을 그대로 보여 준다 */
-    var REPRESENT = ['mongle', 'rabbit', 'daruma', 'bulldog', 'astrobear', 'toucan'];
-
-    function findDoll(id) {
-      var keys = Object.keys(COUNTRY);
-      for (var i = 0; i < keys.length; i++) {
-        var list = COUNTRY[keys[i]].dolls;
-        for (var j = 0; j < list.length; j++) if (list[j].id === id) return list[j];
-      }
-      return null;
-    }
-
-    function card(d) {
-      var cls = 'doll-card' + (d.boss ? ' is-boss' : '');
-      var name = tr('doll.' + d.id + '.name', d.name);
-      var stage = String(d.stage).replace(' 보스', ' ' + tr('doll.boss', '보스'));
-      return '<article class="' + cls + '">' +
-        '<img src="/pv-site/assets/img/dolls/' + d.id + '.webp?v=20261211b" alt="' + name + '" width="84" height="84" loading="lazy">' +
-        '<span class="doll-grade">' + tr('grade.' + d.grade, GRADE[d.grade]) + '</span>' +
-        '<h3 class="doll-name">' + name + '</h3>' +
-        '<span class="doll-stage">' + d.countryName + ' · ' + stage + '</span>' +
-        '</article>';
-    }
-
-    var grid = document.getElementById('doll-grid');
-    var fName = document.getElementById('cb-name');
-    var fDesc = document.getElementById('cb-desc');
-    var fStages = document.getElementById('cb-stages');
-    var fDoll = document.getElementById('cb-doll');
-    var fBoss = document.getElementById('cb-boss');
-    var fPusher = document.getElementById('cb-pusher');
-
-    function dictLang() {
-      if (window.OMG_I18N && window.OMG_I18N.lang) return window.OMG_I18N.lang();
-      var l = document.documentElement.lang || 'ko';
-      return l === 'zh-Hant' ? 'zh-TW' : l;
-    }
-    function tr(key, fb) {
-      var lang = dictLang();
-      if (lang === 'ko') return fb;
-      // 사전 스크립트(defer)는 이 인라인 스크립트보다 늦게 실행되므로, 여기서
-      // 사전을 캡처해 두면 빈 객체가 영원히 남는다. 호출 때마다 직접 읽는다.
-      var DICT = window.OMG_I18N_DICT || {};
-      var d = DICT[lang] || {};
-      if (d[key] != null) return d[key];
-      var e = DICT.en || {};
-      return e[key] != null ? e[key] : fb;
-    }
-    function countryName(key) {
-      var btn = document.querySelector('#doll-tabs .tab-btn[data-tab="' + key + '"]');
-      return btn ? (btn.getAttribute('data-name') || COUNTRY[key].name) : COUNTRY[key].name;
-    }
-
-    function withCountry(key) {
-      var c = COUNTRY[key];
-      return c.dolls.map(function (d) {
-        var copy = {};
-        for (var k in d) copy[k] = d[k];
-        copy.countryName = countryName(key);
-        return copy;
-      });
-    }
-
-    function paint(btn) {
-      var tab = btn.getAttribute('data-tab');
-      var cards;
-      if (tab === 'all') {
-        cards = REPRESENT.map(findDoll).filter(Boolean).map(function (d) {
-          var copy = {};
-          for (var k in d) copy[k] = d[k];
-          for (var key in COUNTRY) {
-            if (COUNTRY[key].dolls.indexOf(d) >= 0) copy.countryName = countryName(key);
-          }
-          return copy;
-        });
-      } else {
-        cards = withCountry(tab);
-      }
-      fName.textContent = btn.getAttribute('data-name') || '';
-      fDesc.textContent = btn.getAttribute('data-desc') || '';
-      fStages.textContent = btn.getAttribute('data-stages') || '';
-      fDoll.textContent = btn.getAttribute('data-doll') || '';
-      fBoss.textContent = btn.getAttribute('data-boss') || '';
-      if (fPusher) { var isPusher = btn.hasAttribute('data-pusher'); fPusher.hidden = !isPusher; if (isPusher) fPusher.textContent = tr('pusher.label', '푸셔'); }
-      grid.innerHTML = cards.map(card).join('');
-    }
-
-    var tabs = document.querySelectorAll('#doll-tabs .tab-btn');
-    Array.prototype.forEach.call(tabs, function (btn) {
-      btn.setAttribute('aria-pressed', btn.classList.contains('is-active') ? 'true' : 'false');
-      btn.addEventListener('click', function () {
-        Array.prototype.forEach.call(tabs, function (b) {
-          b.classList.remove('is-active');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        btn.classList.add('is-active');
-        btn.setAttribute('aria-pressed', 'true');
-        paint(btn);
-      });
-    });
-    document.addEventListener('DOMContentLoaded', function () {
-      setTimeout(function () { paint(document.querySelector('#doll-tabs .tab-btn.is-active')); }, 0);
-    });
-  })();
+;(function(){"use strict";
+var btn=document.getElementById("menuBtn"),panel=document.getElementById("panelMenu"),close=document.getElementById("menuClose");
+function setMenu(open){
+ if(!panel)return;
+ panel.hidden=!open;
+ requestAnimationFrame(function(){panel.classList.toggle("open",open);});
+ if(btn)btn.setAttribute("aria-expanded",String(open));
+ if(window.__lenis){open?window.__lenis.stop():window.__lenis.start();}
+ if(open&&close)close.focus(); else if(btn)btn.focus();
+}
+if(btn)btn.addEventListener("click",function(){setMenu(panel.hidden);});
+if(close)close.addEventListener("click",function(){setMenu(false);});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&panel&&!panel.hidden)setMenu(false);
+ if(e.key==="ArrowDown"&&window.__loop)window.__loop.next();
+ if(e.key==="ArrowUp"&&window.__loop){var l=window.__loop,t=(Math.ceil(scrollY/l.spacingPx)-1)*l.spacingPx;
+   if(window.__lenis)window.__lenis.scrollTo(t,{duration:1.2});else scrollTo({top:t,behavior:"smooth"});}
+});
+if(panel)panel.addEventListener("click",function(e){
+ var a=e.target.closest?e.target.closest("a"):null;if(!a)return;
+ if(a.hasAttribute("data-game"))setMenu(false);
+ if(a.hasAttribute("data-lang")){try{localStorage.setItem("omg-lang",a.getAttribute("data-lang"));}catch(err){}}
+});
+// 옛 앵커 별칭: /#collection, /#news, /#start, /#game-N
+var m=location.hash.match(/^#game-([0-2])$/);
+var alias={"#collection":0,"#start":0,"#games":0,"#physics":0,"#products":0,"#trailer":0,"#boomhill":1,"#minigames":2};
+function goHash(){
+ if(!window.__loop)return;
+ if(m)window.__loop.goGame(parseInt(m[1],10));
+ else if(location.hash in alias)window.__loop.goGame(alias[location.hash]);
+ else if(location.hash==="#news")location.href="/notice/";
+}
+if(location.hash)setTimeout(goHash,60);
+// WebGL 실패 폴백: 3.5초 안에 캔버스가 그려지지 않으면 정적 목록 표시
+setTimeout(function(){
+ var c=document.getElementById("gl");
+ if(c&&!window.__glReady){
+   document.querySelectorAll(".fallback").forEach(function(el){el.style.display="block";el.hidden=false;});
+   var sp=document.getElementById("spacer");if(sp)sp.style.display="none";
+   document.querySelectorAll(".btns").forEach(function(el){el.classList.add("on");el.style.position="static";el.style.transform="none";el.style.margin="0 auto 14px";});
+ }
+},3500);
+})();
 </script>
-</body>
-</html>
+<script type="module">
+import * as THREE from "three";
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!reduced){
+const canvas=document.getElementById("gl");
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+const isMobile=matchMedia('(max-width:760px)').matches;
+renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.75:2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x000000);
+scene.fog=new THREE.Fog(0x000000,34,88);
+const camera=new THREE.PerspectiveCamera(58,1,.1,160);
+camera.position.set(0,1.75,6);
+
+// 바닥: 색 구간 + 그리드 셰이더
+const floorMat=new THREE.ShaderMaterial({
+ uniforms:{uCam:{value:0}},
+ vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`varying vec3 vW;uniform float uCam;
+ vec3 zone(float z){
+  float m=mod(-z+1.65,31.5);
+  vec3 c=vec3(0.,.11,.52);
+  c=mix(c,vec3(0.,.33,.17),smoothstep(8.5,12.5,m));
+  c=mix(c,vec3(.30,0.,.29),smoothstep(19.,23.,m));
+  c=mix(c,vec3(0.,.11,.52),smoothstep(29.5,31.5,m));
+  return c;}
+ void main(){
+  vec3 c=zone(vW.z);
+  float edge=smoothstep(8.6,6.8,abs(vW.x));
+  vec2 g=abs(fract(vec2(vW.x,vW.z)/1.)-.5);
+  float line=smoothstep(.46,.5,max(g.x,g.y))*.13;
+  float glow=exp(-abs(vW.x)*.16)*.35;
+  float dist=clamp(1.-(uCam-vW.z)/78.,0.,1.);
+  vec3 col=(c*(.78+glow*.5)+line)*edge*dist;
+  gl_FragColor=vec4(col,1.);}`
+});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(17.5,110),floorMat);
+floor.rotation.x=-Math.PI/2;floor.position.set(0,-1.85,-42);scene.add(floor);
+
+// 와이어프레임 타워
+const towerMat=new THREE.LineBasicMaterial({color:0x6fa8ff,transparent:true,opacity:.42});
+const towers=[];
+for(let i=0;i<14;i++){
+ const h=10+((i*37)%11),w=2.6+((i*13)%3);
+ const geo=new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,w,1,Math.round(h/1.6),1));
+ const t=new THREE.LineSegments(geo,towerMat);
+ t.position.set((i%2?1:-1)*(8.2+(i%3)*1.6),h/2-1.85,-3-i*4.5);
+ scene.add(t);towers.push(t);
+}
+
+// 상단 공간 파티클
+const pGeo=new THREE.BufferGeometry();const pPos=[];
+for(let i=0;i<420;i++){pPos.push((Math.sin(i*127.1)*.5)*36,Math.abs(Math.sin(i*311.7))*13-1,-(i%60)-2);}
+pGeo.setAttribute("position",new THREE.Float32BufferAttribute(pPos,3));
+const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x9fc2ff,size:.055,transparent:true,opacity:.55,sizeAttenuation:true}));
+scene.add(particles);
+
+// 썸네일 플레인
+const loader=new THREE.TextureLoader();
+const panels=[];
+const maxAniso=renderer.capabilities.getMaxAnisotropy();
+function panel(src,x,y,z,w,ar,tilt,href,label){
+ const g=new THREE.Group();
+ const tex=loader.load(src);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=true;
+ const back=new THREE.Mesh(new THREE.PlaneGeometry(w+.14,w/ar+.14),
+   new THREE.MeshBasicMaterial({color:0xf7f9ff,transparent:true}));
+ back.position.z=-.03;g.add(back);
+ const img=new THREE.Mesh(new THREE.PlaneGeometry(w,w/ar),
+   new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+ g.add(img);
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(w*1.05,w*.24),
+   new THREE.MeshBasicMaterial({color:0x000008,transparent:true,opacity:.5,depthWrite:false}));
+ sh.rotation.x=-Math.PI/2;sh.position.set(0,-w/ar/2-.55,.4);g.add(sh);
+ g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,hs:0,baseScale:1,mats:[back.material,img.material],shadow:sh.material};img.userData.panel=g;back.userData.panel=g;
+ scene.add(g);panels.push(g);return g;
+}
+const W=8.6;
+const GAMES=[
+ ["/assets/runway/product-onemoregrab-hq.webp",-1.25,2.4,W*.86,16/9,"/game/","One More Grab"],
+ ["/assets/runway/product-boomhill-en-16x9.webp",1.3,2.25,W*.86,16/9,"/boomhill/","Boomhill Village"],
+ ["/assets/runway/minigames-icon-hq.webp",-1.2,2.4,W*.62,1,"scroll:2","One More Mini Game"]];
+for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
+ const g=GAMES[gi];
+ panel(g[0],g[1],g[2],-3.6-(cyc*3+gi)*10.5,g[3],g[4],-.30,g[5],g[6]);
+}
+
+let mx=0,my=0;
+addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+
+// 패널 클릭: 레이캐스트, 드래그/스크롤과 구분
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+const hitMeshes=[];panels.forEach(p=>p.children.forEach(c=>{if(c.userData.panel)hitMeshes.push(c);}));
+let hovered=null,downAt=null;
+function pick(cx,cy){
+ ndc.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);
+ ray.setFromCamera(ndc,camera);
+ const hits=ray.intersectObjects(hitMeshes,false).filter(h=>{const d=camera.position.z-h.object.userData.panel.position.z;return d>2&&d<17&&h.object.userData.panel.visible;});
+ return hits.length?hits[0].object.userData.panel:null;
+}
+canvas.addEventListener("pointermove",e=>{
+ if(e.pointerType!=="mouse")return;
+ hovered=pick(e.clientX,e.clientY);
+ canvas.style.cursor=hovered?"pointer":"";
+ canvas.title=hovered?hovered.userData.label:"";
+},{passive:true});
+canvas.addEventListener("pointerdown",e=>{downAt={x:e.clientX,y:e.clientY,t:performance.now()};hovered=pick(e.clientX,e.clientY);},{passive:true});
+let trans=null;
+const fadeEl=document.getElementById("fade");
+canvas.addEventListener("pointerup",e=>{
+ if(!downAt||trans)return;
+ const dx=e.clientX-downAt.x,dy=e.clientY-downAt.y,dt=performance.now()-downAt.t;
+ downAt=null;
+ if(dx*dx+dy*dy>100||dt>600)return; // 스크롤/드래그면 무시
+ const p=pick(e.clientX,e.clientY);
+ if(!p||!p.userData.href)return;
+ // 썸네일 반응: 카메라 돌진 + 패널 확대 후 게임 페이지 접속
+ trans={panel:p,t0:performance.now(),href:p.userData.href,
+   fromPos:camera.position.clone(),fromFov:camera.fov};
+ window.__transitioning=true;
+ if(window.__lenis)window.__lenis.stop();
+},{passive:true});
+
+function resize(){
+ const w=innerWidth,h=innerHeight;
+ renderer.setSize(w,h);camera.aspect=w/h;
+ camera.fov=w<h?62:52;camera.updateProjectionMatrix();
+ const visW=2*Math.tan(camera.fov*Math.PI/360)*9.6*camera.aspect;
+ const s=Math.min(1,visW/10.8);
+ const xs=Math.min(1.55,Math.max(.3,camera.aspect/1.25));
+ panels.forEach(p=>{p.userData.baseScale=s;p.position.x=p.userData.baseX*xs;p.scale.setScalar(s*(1+p.userData.hs*.045));});
+}
+addEventListener("resize",resize);resize();
+
+const btnGroups=[...document.querySelectorAll("[data-gamebtn]")];
+const legalEl=document.getElementById("legal");
+const hintEl=document.getElementById("hint");
+const navGames=[...document.querySelectorAll(".topbar nav a[data-game]")];
+let curZ=6;const clock=new THREE.Clock();
+function wrapZ(obj,camZ){
+ while(obj.position.z>camZ+2.5)obj.position.z-=63;
+ while(obj.position.z<camZ-60.5)obj.position.z+=63;
+}
+function frame(){
+ requestAnimationFrame(frame);
+ const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;
+ const loop=window.__loop;
+ const phase=loop?loop.phase():0;
+ const targetZ=6-phase*10.5;
+ // 사이클 경계에서 카메라가 31.5 점프해도 패턴이 주기적이라 화면은 연속
+ if(Math.abs(targetZ-curZ)>15.75)curZ=targetZ;
+ curZ+=(targetZ-curZ)*(1-Math.exp(-dt*4.6));
+ const camZ=curZ;
+ if(trans){
+  const k=Math.min(1,(performance.now()-trans.t0)/900);
+  const e=k*k*k; // easeInCubic 돌진
+  const p=trans.panel;
+  const dest=new THREE.Vector3(p.position.x*.85,p.position.y+.1,p.position.z+3.1);
+  camera.position.lerpVectors(trans.fromPos,dest,e);
+  camera.lookAt(p.position.x,p.position.y,p.position.z);
+  camera.fov=trans.fromFov+(46-trans.fromFov)*e;camera.updateProjectionMatrix();
+  p.scale.setScalar(p.userData.baseScale*(1+e*.18));
+  if(fadeEl)fadeEl.style.opacity=String(Math.max(0,(k-.55)/.45));
+  if(k>=1){
+   const href=trans.href;trans=null;window.__transitioning=false;
+   if(href.indexOf("scroll:")===0){
+    if(fadeEl)fadeEl.style.opacity="0";
+    camera.fov=innerWidth<innerHeight?62:52;camera.updateProjectionMatrix();
+    if(window.__lenis)window.__lenis.start();
+    if(loop)loop.goGame(parseInt(href.slice(7),10));
+   }else{
+    location.href=href;
+   }
+  }
+  renderer.render(scene,camera);
+  return;
+ }
+ camera.position.z=camZ;
+ camera.position.x+=((mx*1.5)-camera.position.x)*.05;
+ camera.position.y+=((1.75-my*.7)-camera.position.y)*.05;
+ camera.lookAt(mx*2,1.2,camZ-14);
+ floor.position.z=camZ-42;
+ floorMat.uniforms.uCam.value=camZ;
+ panels.forEach((p,i)=>{
+   wrapZ(p,camZ);
+   const d=camZ-p.position.z;
+   p.position.y=p.userData.baseY+Math.sin(t*.8+i*1.7)*.07;
+   p.rotation.x=p.userData.tilt+THREE.MathUtils.clamp((d-11)*.006,-.1,.14);
+   p.rotation.y=mx*.08*(i%2?-1:1);
+   p.userData.hs+=(((hovered===p)?1:0)-p.userData.hs)*.12;
+   p.scale.setScalar(p.userData.baseScale*(1+p.userData.hs*.045));
+   const fo=THREE.MathUtils.clamp((d-1.1)/2.4,0,1);
+   p.userData.mats.forEach(m=>m.opacity=fo);
+   p.userData.shadow.opacity=.5*fo;
+   p.visible=fo>0.01;
+ });
+ towers.forEach(tw=>wrapZ(tw,camZ));
+ particles.position.z=camZ-6-((camZ%1)+1)%1;
+ const nearest=((Math.round(phase)%3)+3)%3;
+ const dist=Math.abs(phase-Math.round(phase));
+ btnGroups.forEach((b,i)=>b.classList.toggle("on",i===nearest&&dist<.34));
+ navGames.forEach((a,i)=>a.classList.toggle("active",i===nearest));
+ if(legalEl)legalEl.style.opacity=(nearest===1&&dist<.34)?"1":"0";
+ if(hintEl)hintEl.classList.toggle("off",!!(loop&&loop.scrolled));
+ renderer.render(scene,camera);
+}
+frame();window.__glReady=true;
+}
+</script>
+<script src="/assets/analytics.js?v=20261115i" defer></script>
+</body></html>
