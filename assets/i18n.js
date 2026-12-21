@@ -24,7 +24,7 @@
     if (dictLoading[lang]) { dictLoading[lang].push(done); return }
     dictLoading[lang] = done ? [done] : []
     var sc = document.createElement('script')
-    sc.src = '/assets/i18n-dict-' + DICT_SLUG[lang] + '.js?v=20261222t16'
+    sc.src = '/assets/i18n-dict-' + DICT_SLUG[lang] + '.js?v=20261222t17'
     sc.onload = sc.onerror = function () {
       var cbs = dictLoading[lang] || []
       delete dictLoading[lang]
@@ -56,7 +56,7 @@
   }
 
   // 1. 표시가 붙은 요소의 한국어 원문을 기억해 둔다(언어를 되돌릴 때 그대로 복원).
-  var ATTRS = ['alt', 'aria-label', 'title', 'content', 'data-name', 'data-desc', 'data-stages', 'data-doll', 'data-boss']
+  var ATTRS = ['alt', 'aria-label', 'title', 'content', 'data-name', 'data-desc', 'data-stages', 'data-doll', 'data-boss', 'placeholder']
 
   function collect() {
     marks = []
