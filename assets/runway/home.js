@@ -1,0 +1,166 @@
+;(function(){"use strict";
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var intro=document.getElementById("intro"),done=false;
+function endIntro(){if(done)return;done=true;if(intro){intro.classList.add("done");setTimeout(function(){intro.remove();},600);}}
+var seen=false;try{seen=sessionStorage.getItem("nj-intro")==="1";sessionStorage.setItem("nj-intro","1");}catch(e){}
+if(reduced||location.hash||seen){done=true;if(intro)intro.remove();}
+else{setTimeout(endIntro,1800);intro.addEventListener("click",endIntro);addEventListener("touchmove",endIntro,{once:true,passive:true});addEventListener("wheel",endIntro,{once:true,passive:true});addEventListener("keydown",endIntro,{once:true});}
+// 무한 루프: 게임 3종이 한 사이클, 스크롤 위치를 사이클 단위로 감아 끝없이 순환
+var SPACING_WORLD=10.5;
+var loop={spacingPx:innerHeight*1.05,cyclePx:0,scrolled:false};
+loop.cyclePx=loop.spacingPx*3;
+window.__loop=loop;window.__progress={value:0};
+var spacer=document.getElementById("spacer");
+function layout(){
+ loop.spacingPx=innerHeight*1.05;loop.cyclePx=loop.spacingPx*3;
+ if(spacer)spacer.style.height=(innerHeight+loop.cyclePx*3)+"px";
+}
+layout();
+var lenis=null;
+if(!reduced&&window.Lenis){
+ lenis=new Lenis({lerp:.09});window.__lenis=lenis;
+ function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
+ requestAnimationFrame(raf);
+}
+function jumpTo(y){
+ if(lenis)lenis.scrollTo(y,{immediate:true,force:true});
+ else scrollTo(0,y);
+}
+if(!reduced){
+ jumpTo(loop.cyclePx); // 중간 사이클에서 시작해 위로도 무한 스크롤
+ addEventListener("resize",function(){
+  var phase=(scrollY%loop.cyclePx)/loop.cyclePx;
+  layout();jumpTo(loop.cyclePx+phase*loop.cyclePx);
+ });
+ addEventListener("wheel",function(){loop.scrolled=true;},{passive:true});
+ addEventListener("touchmove",function(){loop.scrolled=true;},{passive:true});
+ (function wrap(){
+  requestAnimationFrame(wrap);
+  if(window.__transitioning)return;
+  var y=scrollY,c=loop.cyclePx;
+  if(y>=c*2)jumpTo(y-c);
+  else if(y<c)jumpTo(y+c);
+  window.__progress.value=((y/c)%1+1)%1;
+ })();
+}
+loop.phase=function(){ // 0~3, 정수 지점이 각 게임 정중앙
+ var v=(scrollY/loop.spacingPx)%3;return v<0?v+3:v;
+};
+function rebase(target){var c=loop.cyclePx;if(target>=c*2){jumpTo(scrollY-c);return target-c;}if(target<c){jumpTo(scrollY+c);return target+c;}return target;}
+loop.rebase=rebase;
+loop.goGame=function(i,instant){
+ var c=loop.cyclePx,y=scrollY,ph=loop.phase();
+ var d=((i-ph)%3+3)%3; if(d>1.5)d-=3;
+ if(Math.abs(d)<0.04&&!instant)return;
+ var target=rebase(y+d*loop.spacingPx);
+ loop.scrolled=true;
+ if(instant){jumpTo(loop.cyclePx+i*loop.spacingPx);return;}
+ if(lenis)lenis.scrollTo(target,{duration:Math.max(.5,Math.abs(d)*.9)});
+ else scrollTo({top:target,behavior:"smooth"});
+};
+loop.next=function(){
+ var target=rebase((Math.floor(scrollY/loop.spacingPx)+1)*loop.spacingPx);
+ loop.scrolled=true;
+ if(lenis)lenis.scrollTo(target,{duration:1.2});
+ else scrollTo({top:target,behavior:"smooth"});
+};
+var snapT=null,snapping=false;
+function armSnap(){
+ if(reduced)return;
+ clearTimeout(snapT);
+ snapT=setTimeout(function(){
+  if(window.__transitioning)return;
+  var pm=document.getElementById("panelMenu");if(pm&&!pm.hidden)return;
+  var ph=loop.phase(),nearest=Math.round(ph),dist=Math.abs(ph-nearest);
+  if(dist<0.06||dist>0.42)return;
+  snapping=true;
+  var target=rebase(scrollY+(nearest-ph)*loop.spacingPx);
+  if(lenis)lenis.scrollTo(target,{duration:.55,onComplete:function(){snapping=false;}});
+  else{scrollTo({top:target,behavior:"smooth"});snapping=false;}
+ },160);
+}
+addEventListener("wheel",armSnap,{passive:true});
+addEventListener("touchend",armSnap,{passive:true});
+document.addEventListener("click",function(e){
+ var a=e.target.closest?e.target.closest("a[data-game]"):null;if(!a)return;
+ e.preventDefault();loop.goGame(parseInt(a.getAttribute("data-game"),10));
+});
+var hint=document.getElementById("hint");
+if(hint)hint.addEventListener("click",function(){loop.next();});
+document.querySelectorAll("#dots button").forEach(function(b){b.addEventListener("click",function(){loop.goGame(parseInt(b.getAttribute("data-dot"),10));});});
+addEventListener("pageshow",function(e){if(!e.persisted)return;window.__transitioning=false;var fd=document.getElementById("fade");if(fd)fd.style.opacity="0";if(window.__lenis)window.__lenis.start();});
+})();
+
+;(function(){"use strict";
+var btn=document.getElementById("menuBtn"),panel=document.getElementById("panelMenu"),close=document.getElementById("menuClose");
+function setMenu(open){
+ if(!panel)return;
+ panel.hidden=!open;
+ requestAnimationFrame(function(){panel.classList.toggle("open",open);});
+ if(btn)btn.setAttribute("aria-expanded",String(open));
+ if(window.__lenis){open?window.__lenis.stop():window.__lenis.start();}
+ if(open&&close)close.focus(); else if(btn)btn.focus();
+}
+if(btn)btn.addEventListener("click",function(){setMenu(panel.hidden);});
+if(close)close.addEventListener("click",function(){setMenu(false);});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Tab"&&panel&&!panel.hidden){var els=panel.querySelectorAll("a[href],button:not([disabled]),summary,[tabindex]:not([tabindex='-1'])");var vis=[].filter.call(els,function(el){return el.offsetParent!==null;});if(vis.length){var first=vis[0],last=vis[vis.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
+ if(e.key==="Escape"&&panel&&!panel.hidden)setMenu(false);
+ if(panel&&!panel.hidden)return;
+ if(e.key==="ArrowDown"&&window.__loop)window.__loop.next();
+ if(e.key==="ArrowUp"&&window.__loop){var l=window.__loop,t=l.rebase((Math.ceil(scrollY/l.spacingPx)-1)*l.spacingPx);
+   if(window.__lenis)window.__lenis.scrollTo(t,{duration:1.2});else scrollTo({top:t,behavior:"smooth"});}
+});
+if(panel)panel.addEventListener("click",function(e){
+ var a=e.target.closest?e.target.closest("a"):null;if(!a)return;
+ if(a.hasAttribute("data-game"))setMenu(false);
+ if(a.hasAttribute("data-lang")){try{localStorage.setItem("omg-lang",a.getAttribute("data-lang"));}catch(err){}}
+});
+// 메뉴 탭: 메뉴 / 사업자 정보
+;(function(){"use strict";
+var tabs=[document.getElementById("tabMenu"),document.getElementById("tabBiz")];
+var panels=[document.getElementById("tabPanelMenu"),document.getElementById("tabPanelBiz")];
+if(!tabs[0]||!tabs[1])return;
+function select(i,focus){
+ tabs.forEach(function(t,j){
+  t.setAttribute("aria-selected",String(i===j));
+  t.tabIndex=i===j?0:-1;
+  panels[j].hidden=i!==j;
+ });
+ if(focus)tabs[i].focus();
+ var p=document.getElementById("panelMenu");if(p)p.scrollTop=0;
+}
+tabs.forEach(function(t,i){
+ t.addEventListener("click",function(){select(i,false);});
+ t.addEventListener("keydown",function(e){
+  var rtl=document.documentElement.dir==="rtl";
+  if(e.key==="ArrowRight")select(rtl?0:1,true);
+  else if(e.key==="ArrowLeft")select(rtl?1:0,true);
+  else if(e.key==="Home")select(0,true);
+  else if(e.key==="End")select(1,true);
+ });
+});
+window.__menuTab=select;
+var btn=document.getElementById("menuBtn");
+if(btn)btn.addEventListener("click",function(){select(0,false);});
+})();
+// 옛 앵커 별칭: /#collection, /#news, /#start, /#game-N
+var m=location.hash.match(/^#game-([0-2])$/);
+var alias={"#collection":0,"#start":0,"#games":0,"#physics":0,"#products":0,"#trailer":0,"#boomhill":1,"#minigames":2};
+function goHash(){
+ if(!window.__loop)return;
+ if(m)window.__loop.goGame(parseInt(m[1],10),true);
+ else if(location.hash in alias)window.__loop.goGame(alias[location.hash],true);
+ else if(location.hash==="#news")location.href="/notice/";
+}
+if(location.hash)setTimeout(goHash,60);
+// WebGL 실패 폴백: 3.5초 안에 캔버스가 그려지지 않으면 정적 목록 표시
+setTimeout(function(){
+ var c=document.getElementById("gl");
+ if(c&&!window.__glReady){document.documentElement.classList.add("gl-failed");
+   document.querySelectorAll(".fallback").forEach(function(el){el.style.display="block";el.hidden=false;});
+   var sp=document.getElementById("spacer");if(sp)sp.style.display="none";
+   document.querySelectorAll(".btns").forEach(function(el){el.classList.add("on");el.style.position="static";el.style.transform="none";el.style.margin="0 auto 14px";});
+ }
+},3500);
+})();
