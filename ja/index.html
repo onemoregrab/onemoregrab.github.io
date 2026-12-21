@@ -28,14 +28,14 @@
 <meta property="og:image" content="https://onemoregrab.com/pv-site/assets/img/og-njstudio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="NJ Studio">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="NJ Studio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NJ Studio — もう一回！ · Boomhill Village">
 <meta name="twitter:description" content="NJ Studioは100%リアルタイム3D物理クレーンゲームを作るスタジオです。もう一回！（11ヶ国190ステージ66種）とブムヒル村のクレーンゲーム（ネクソンリプレイ二次創作）をお楽しみください。">
 <meta name="twitter:image" content="https://onemoregrab.com/pv-site/assets/img/og-njstudio.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="modulepreload" href="/assets/runway/vendor/three.module.min.js">
-<link rel="preload" as="image" fetchpriority="high" href="/assets/runway/product-onemoregrab-hq.webp">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var l=document.createElement("link");l.rel="modulepreload";l.href="/assets/runway/vendor/three.module.min.js";document.head.appendChild(l);}</script>
+<link rel="preload" as="image" fetchpriority="high" media="(min-width:761px)" href="/assets/runway/product-onemoregrab-hq.webp"><link rel="preload" as="image" fetchpriority="high" media="(max-width:760px)" href="/assets/runway/product-onemoregrab-m.webp">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -45,7 +45,7 @@ a{color:inherit;text-decoration:none}
 #gl{position:fixed;inset:0;z-index:0;display:block}
 .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(115% 88% at 50% 44%,transparent 55%,rgba(0,0,0,.6))}
 .topbar{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 20px 18px 28px;background:linear-gradient(180deg,rgba(0,0,5,.97),rgba(0,0,5,.9) 62%,transparent)}
-.topbar img{height:28px;width:auto;display:block}
+.topbar img{height:28px;width:auto;display:block}.topbar>a{display:flex;align-items:center;min-height:44px}
 .topbar nav{display:flex;gap:14px;font-size:13px;font-weight:700;white-space:nowrap}
 .topbar nav a{padding:10px 2px;min-height:44px;display:flex;align-items:center;opacity:.55;transition:opacity .3s}
 .topbar nav a.active{opacity:1;box-shadow:inset 0 -2px 0 #3B82F6}
@@ -54,14 +54,14 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 0 5px #
 .intro.done{opacity:0;visibility:hidden;pointer-events:none}
 .intro .lockup{width:min(82vw,920px)}
 .intro .logo-lockup{display:block;width:100%;height:auto;overflow:visible}
-.intro .symbol-group{transform-box:fill-box;transform-origin:center;animation:symbolSettle 1.42s cubic-bezier(.19,1,.22,1) both}
+.intro .symbol-group{transform-box:fill-box;transform-origin:center;animation:symbolSettle 1.12s cubic-bezier(.19,1,.22,1) both}
 .intro .piece{fill:#3B82F6;transform-box:fill-box;transform-origin:center}
-.intro .piece.top{animation:pieceT 1.02s cubic-bezier(.19,1,.22,1) .04s both}
-.intro .piece.bot{animation:pieceB 1.02s cubic-bezier(.19,1,.22,1) .11s both}
+.intro .piece.top{animation:pieceT .82s cubic-bezier(.19,1,.22,1) .04s both}
+.intro .piece.bot{animation:pieceB .82s cubic-bezier(.19,1,.22,1) .11s both}
 @keyframes symbolSettle{0%,52%{transform:translate(546px,-132px) scale(3.05)}100%{transform:none}}
 @keyframes pieceT{from{transform:translate(-72px,-24px);opacity:0}42%{opacity:1}to{transform:none;opacity:1}}
 @keyframes pieceB{from{transform:translate(72px,24px);opacity:0}42%{opacity:1}to{transform:none;opacity:1}}
-.intro .letter{fill:#F2F1EC;transform-box:fill-box;transform-origin:center;animation:letterIn .72s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(1.02s + var(--i)*55ms)}
+.intro .letter{fill:#F2F1EC;transform-box:fill-box;transform-origin:center;animation:letterIn .58s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(.76s + var(--i)*45ms)}
 @keyframes letterIn{from{transform:translateY(58px);opacity:0}to{transform:none;opacity:1}}
 main{position:relative;z-index:2;pointer-events:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -73,7 +73,7 @@ section.sr-only:focus-within{position:fixed;left:16px;right:16px;top:76px;width:
 .btn:active{transform:scale(.97)}
 .btn{display:flex;align-items:center;justify-content:center}
 .btn img{height:52px;width:auto;max-width:100%;display:block;filter:drop-shadow(0 14px 22px rgba(0,0,12,.8))}
-.chip{color:#f4f6ff;justify-content:center;text-align:center;cursor:pointer;padding:15px 18px;min-height:52px;border:1px dashed rgba(220,235,255,.6);border-radius:4px;font-size:14px;font-weight:800;background:rgba(0,0,10,.45)}
+.btns[data-gamebtn="2"]{justify-content:center}.chip{flex:0 1 auto;padding-left:30px;padding-right:30px;color:#f4f6ff;justify-content:center;text-align:center;cursor:pointer;padding:15px 18px;min-height:52px;border:1px dashed rgba(220,235,255,.6);border-radius:4px;font-size:14px;font-weight:800;background:rgba(0,0,10,.45)}
 .legal{pointer-events:none;opacity:0;background:rgba(0,0,12,.88);padding:10px 14px;border-radius:4px;transition:opacity .45s;position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:calc(100% - 44px);max-width:560px;font-size:12px;line-height:1.7;color:rgba(210,224,250,.75);text-align:center;word-break:keep-all}
 .fallback{display:none}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:90}
@@ -158,8 +158,8 @@ html.gl-failed .spacer{display:none}
 .dots{left:auto;right:calc(6px + env(safe-area-inset-right));bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column}
 .dots button.on::before{width:8px;height:22px}
 @media(max-height:500px){.btn img{height:40px}.legal{font-size:11px;bottom:calc(84px + env(safe-area-inset-bottom))}.hint{display:none}}
-</style><noscript><style>.intro,#gl,.vignette,.hint,.dots{display:none}.spacer{display:none}.fallback{display:block;padding:90px 22px 0;max-width:640px;margin:0 auto}.fallback img{width:100%;margin-bottom:22px}.btns{position:static;opacity:1;visibility:visible;pointer-events:auto;transform:none;margin:0 auto 14px}.legal{position:static;opacity:1;transform:none;margin:0 auto 30px}</style></noscript><link rel="icon" type="image/svg+xml" href="/assets/runway/logo-symbol.svg"><link rel="icon" type="image/png" href="/pv-site/assets/img/njstudio-mark-192.png">
-<link rel="apple-touch-icon" href="/pv-site/assets/img/njstudio-mark-512.png">
+</style><noscript><style>.intro,#gl,.vignette,.hint,.dots{display:none}.spacer{display:none}.fallback{display:block;padding:90px 22px 0;max-width:640px;margin:0 auto}.fallback img{width:100%;margin-bottom:22px}.btns{position:static;opacity:1;visibility:visible;pointer-events:auto;transform:none;margin:0 auto 14px}.legal{position:static;opacity:1;transform:none;margin:0 auto 30px}</style></noscript><link rel="icon" type="image/svg+xml" href="/assets/runway/logo-symbol.svg"><link rel="icon" type="image/png" sizes="192x192" href="/pv-site/assets/img/njstudio-mark-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="/pv-site/assets/img/njstudio-mark-512.png">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -177,7 +177,7 @@ html.gl-failed .spacer{display:none}
     "https://www.tiktok.com/@njstudio_official",
     "https://x.com/njstudio_kr",
     "https://blog.naver.com/njstudio_official",
-    "https://www.threads.net/@njstudio.official.kr"
+    "https://www.threads.com/@njstudio.official.kr"
    ]
   },
   {
@@ -244,7 +244,7 @@ html.gl-failed .spacer{display:none}
 
 <header class="topbar">
  <a href="#game-0" data-game="0" aria-label="NJ Studio ホーム"><picture><source media="(min-width:761px)" srcset="/assets/runway/logo-dark.svg"><img src="/assets/runway/logo-symbol.svg" alt="NJ Studio"></picture></a>
- <nav><button class="menu-btn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="メニュー">☰</button></nav>
+ <nav><button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="メニュー">☰</button></nav>
 </header>
 
 <div class="panel-menu" id="panelMenu" role="dialog" aria-modal="true" aria-label="メニュー" hidden>
@@ -258,8 +258,8 @@ html.gl-failed .spacer{display:none}
   <a href="/notice/">お知らせ</a>
   <a href="/support/">サポート</a>
   <a href="mailto:njstudio@onemoregrab.com">お問い合わせ</a>
-  <h2>言語</h2><div class="row"><a href="/" data-lang="ko">한국어</a><a href="/en/" data-lang="en">English</a><a href="/ja/" data-lang="ja" aria-current="true">日本語</a><a href="/zh-tw/" data-lang="zh-tw">繁體中文</a><a href="/es/" data-lang="es">Español</a><a href="/pt/" data-lang="pt">Português</a><a href="/ar/" data-lang="ar">العربية</a></div>
-  <h2>SNS</h2><div class="row"><a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@njstudio_official" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X</a><a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">Naver Blog</a><a href="https://www.threads.net/@njstudio.official.kr" target="_blank" rel="noopener">Threads</a></div>
+  <h2>言語</h2><div class="row"><a href="/" data-lang="ko" lang="ko" hreflang="ko">한국어</a><a href="/en/" data-lang="en" lang="en" hreflang="en">English</a><a href="/ja/" data-lang="ja" aria-current="page" lang="ja" hreflang="ja">日本語</a><a href="/zh-tw/" data-lang="zh-tw" lang="zh-tw" hreflang="zh-tw">繁體中文</a><a href="/es/" data-lang="es" lang="es" hreflang="es">Español</a><a href="/pt/" data-lang="pt" lang="pt" hreflang="pt">Português</a><a href="/ar/" data-lang="ar" lang="ar" hreflang="ar">العربية</a></div>
+  <h2>SNS</h2><div class="row"><a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@njstudio_official" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/njstudio_kr" target="_blank" rel="noopener">X</a><a href="https://blog.naver.com/njstudio_official" target="_blank" rel="noopener">Naver Blog</a><a href="https://www.threads.com/@njstudio.official.kr" target="_blank" rel="noopener">Threads</a></div>
  </nav>
  </div>
  <div class="biz-panel" role="tabpanel" id="tabPanelBiz" aria-labelledby="tabBiz" hidden>
@@ -275,9 +275,9 @@ html.gl-failed .spacer{display:none}
  </div>
 </div>
 <span class="sr-only" id="game-0"></span><span class="sr-only" id="game-1"></span><span class="sr-only" id="game-2"></span><span class="sr-only" id="news"></span><span class="sr-only" id="collection"></span><span class="sr-only" id="physics"></span><span class="sr-only" id="start"></span><span class="sr-only" id="products"></span><span class="sr-only" id="trailer"></span><div class="fallback">
- <a href="/game/" aria-label="もう一回！クレーンゲーム"><img loading="lazy" src="/assets/runway/product-onemoregrab-hq.webp" width="1920" height="1080" alt="もう一回！クレーンゲーム"></a>
- <a href="/boomhill/" aria-label="Boomhill Village"><img src="/assets/runway/product-boomhill-en-16x9.webp" alt="Boomhill Village"></a>
- <a href="/notice/" target="_blank" rel="noopener" aria-label="ミニゲーム — iOS準備中 · お知らせ"><img src="/assets/runway/minigames-icon-hq.webp" width="1024" height="1024" alt="ミニゲーム"></a>
+ <a href="/game/" aria-label="もう一回！クレーンゲーム"><img loading="lazy" decoding="async" src="/assets/runway/product-onemoregrab-hq.webp" srcset="/assets/runway/product-onemoregrab-m.webp 1024w, /assets/runway/product-onemoregrab-hq.webp 1920w" sizes="(max-width:760px) 320px, 640px" width="1920" height="1080" alt="もう一回！クレーンゲーム"></a>
+ <a href="/boomhill/" aria-label="Boomhill Village"><img loading="lazy" decoding="async" src="/assets/runway/product-boomhill-en-16x9.webp" alt="Boomhill Village"></a>
+ <a href="/notice/" target="_blank" rel="noopener" aria-label="ミニゲーム — iOS準備中 · お知らせ"><img loading="lazy" decoding="async" src="/assets/runway/minigames-icon-hq.webp" srcset="/assets/runway/minigames-icon-m.webp 640w, /assets/runway/minigames-icon-hq.webp 1024w" sizes="(max-width:760px) 320px, 640px" width="1024" height="1024" alt="ミニゲーム"></a>
 </div>
 <nav class="sr-links" aria-label="ゲームへのショートカット">
  <a href="/game/">もう一回！クレーンゲーム</a>
@@ -317,7 +317,7 @@ var intro=document.getElementById("intro"),done=false;
 function endIntro(){if(done)return;done=true;if(intro){intro.classList.add("done");setTimeout(function(){intro.remove();},600);}}
 var seen=false;try{seen=sessionStorage.getItem("nj-intro")==="1";sessionStorage.setItem("nj-intro","1");}catch(e){}
 if(reduced||location.hash||seen){done=true;if(intro)intro.remove();}
-else{setTimeout(endIntro,2450);intro.addEventListener("click",endIntro);addEventListener("touchmove",endIntro,{once:true,passive:true});addEventListener("wheel",endIntro,{once:true,passive:true});addEventListener("keydown",endIntro,{once:true});}
+else{setTimeout(endIntro,1800);intro.addEventListener("click",endIntro);addEventListener("touchmove",endIntro,{once:true,passive:true});addEventListener("wheel",endIntro,{once:true,passive:true});addEventListener("keydown",endIntro,{once:true});}
 // 무한 루프: 게임 3종이 한 사이클, 스크롤 위치를 사이클 단위로 감아 끝없이 순환
 var SPACING_WORLD=10.5;
 var loop={spacingPx:innerHeight*1.05,cyclePx:0,scrolled:false};
@@ -479,9 +479,8 @@ setTimeout(function(){
 })();
 </script>
 <script type="module">
-import * as THREE from "three";
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-if(!reduced){
+if(!reduced){const THREE=await import("three");
 const canvas=document.getElementById("gl");
 canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});canvas.style.display="none";});
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!matchMedia("(max-width:760px)").matches,stencil:false,alpha:false,powerPreference:"low-power"});
@@ -556,14 +555,14 @@ function panel(src,x,y,z,w,ar,tilt,href,label){
  g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,hs:0,baseScale:1,mats:[back.material,img.material],shadow:sh.material};img.userData.panel=g;back.userData.panel=g;
  scene.add(g);panels.push(g);return g;
 }
-const W=8.6;
+const W=8.6;const MOB=matchMedia("(max-width:760px)").matches;const texSrc=u=>MOB?u.replace("-hq.webp","-m.webp"):u;
 const GAMES=[
  ["/assets/runway/product-onemoregrab-hq.webp",-1.25,2.4,W*.86,16/9,"/game/","もう一回！クレーンゲーム"],
  ["/assets/runway/product-boomhill-en-16x9.webp",1.3,2.25,W*.86,16/9,"/boomhill/","Boomhill Village"],
  ["/assets/runway/minigames-icon-hq.webp",-1.2,2.4,W*.62,1,"scroll:2","ミニゲーム"]];
 for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const g=GAMES[gi];
- panel(g[0],g[1],g[2],-3.6-(cyc*3+gi)*10.5,g[3],g[4],-.18,g[5],g[6]);
+ panel(texSrc(g[0]),g[1],g[2],-3.6-(cyc*3+gi)*10.5,g[3],g[4],-.18,g[5],g[6]);
 }
 
 let mx=0,my=0;
@@ -698,5 +697,5 @@ frame();window.__glReady=true;
 }
 </script>
 <script>addEventListener("load",()=>{const pf=()=>["/game/","/boomhill/"].forEach(h=>{const l=document.createElement("link");l.rel="prefetch";l.href=h;document.head.appendChild(l);});("requestIdleCallback"in window)?requestIdleCallback(pf,{timeout:4000}):setTimeout(pf,2500);});</script>
-<script src="/assets/analytics.js?v=20261115i" defer></script>
+<script src="/assets/config.js?v=20261115i" defer></script><script src="/assets/analytics.js?v=20261115i" defer></script>
 </body></html>
