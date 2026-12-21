@@ -124,7 +124,11 @@ document.addEventListener("keydown",function(e){
 if(panel)panel.addEventListener("click",function(e){
  var a=e.target.closest?e.target.closest("a"):null;if(!a)return;
  if(a.hasAttribute("data-game"))setMenu(false);
- if(a.hasAttribute("data-lang")){try{localStorage.setItem("omg-lang",a.getAttribute("data-lang"));}catch(err){}}
+});
+// 언어 선택 저장: 메뉴 안 링크와 왼쪽 언어 레일 모두 (하위 페이지 i18n이 omg-lang을 읽음)
+document.addEventListener("click",function(e){
+ var a=e.target.closest?e.target.closest("a[data-lang]"):null;if(!a)return;
+ try{localStorage.setItem("omg-lang",a.getAttribute("data-lang"));}catch(err){}
 });
 // 메뉴 탭: 메뉴 / 사업자 정보
 ;(function(){"use strict";

@@ -152,3 +152,9 @@ html.gl-failed .spacer{display:none}
 @media(max-height:500px){.lang-rail a{min-height:28px}}
 .fallback img{border:10px solid #14161d;border-radius:18px;box-shadow:0 24px 48px rgba(0,0,12,.75),inset 0 0 0 1px rgba(157,180,216,.35);background:#05060a}
 @media(forced-colors:active){.lang-rail a{color:ButtonText}.lang-rail a[aria-current]{color:Highlight}}
+
+/* R26: 모바일 언어 레일이 패널 키아트 위에 겹쳐 읽히지 않음 -> 배경 필 */
+@media(max-width:760px){
+ .lang-rail{background:rgba(0,0,10,.55);border:1px solid rgba(220,235,255,.14);border-radius:14px;padding:6px 2px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+ .lang-rail a{color:rgba(244,246,255,.62)}
+}
