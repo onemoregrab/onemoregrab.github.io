@@ -162,6 +162,18 @@ function softShadowTex(){
  ctx.fillStyle=gr;ctx.fillRect(0,0,256,256);
  shadowTex=new THREE.CanvasTexture(c);return shadowTex;
 }
+// 도착 보상용 흰 방사형 글로우 텍스처(구간 색은 재질 color로 입힘)
+let glowTexCache=null;
+function glowTex(){
+ if(glowTexCache)return glowTexCache;
+ const c=document.createElement("canvas");c.width=c.height=256;
+ const ctx=c.getContext("2d");
+ const gr=ctx.createRadialGradient(128,128,4,128,128,126);
+ gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.4,"rgba(255,255,255,.45)");gr.addColorStop(1,"rgba(255,255,255,0)");
+ ctx.fillStyle=gr;ctx.fillRect(0,0,256,256);
+ glowTexCache=new THREE.CanvasTexture(c);return glowTexCache;
+}
+const ZONE_GLOW=[0x2f7bff,0x2fe07a,0xff3fc4];
 // 게임별 구간 색에 맞춘 화려한 태블릿 본체 컬러(형님 지시 2026-12-21)
 // 01 한 판 더! 일렉트릭 블루 / 02 붐힐마을 비비드 그린 / 03 미니게임 핫 마젠타
 const TABLET_COLORS=[
@@ -241,7 +253,15 @@ function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
  const detail=[back,glass,gloss,camRing,lens,lensDot,home,topBtn,ant,...g.children.filter(c=>c.geometry&&c.geometry.type==="CircleGeometry")];
  // 측면 버튼(본체와 같은 그룹 자식 중 RoundedBox 소형)도 디테일로
  g.children.forEach(c=>{if(c!==body&&c!==bezel&&c!==img&&c!==sh&&!detail.includes(c))detail.push(c);});
- g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,gi:ci,hs:0,baseScale:1,mats,shadow:sh.material,tex:tex,texFade:0,texFailed:false,imgMat:img.material,detail,detailOn:true};
+ // 도착 보상: 패널 뒤 밝은 문 글로우 + 바닥 빛 웅덩이(안착도에 비례해 켜짐, 되돌리면 꺼짐)
+ // blending:2 = AdditiveBlending(슬림 번들에 상수 미포함)
+ const backGlow=new THREE.Mesh(new THREE.PlaneGeometry(BW*1.5,BH*2.05),
+   new THREE.MeshBasicMaterial({map:glowTex(),color:ZONE_GLOW[ci%3],transparent:true,opacity:0,depthWrite:false,blending:2}));
+ backGlow.position.set(0,0,-.4);g.add(backGlow);
+ const pool=new THREE.Mesh(new THREE.PlaneGeometry(w*1.55,w*.62),
+   new THREE.MeshBasicMaterial({map:glowTex(),color:ZONE_GLOW[ci%3],transparent:true,opacity:0,depthWrite:false,blending:2}));
+ pool.rotation.x=-Math.PI/2;pool.position.set(0,-BH/2-.6,.7);g.add(pool);
+ g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,gi:ci,hs:0,baseScale:1,mats,shadow:sh.material,tex:tex,texFade:0,texFailed:false,imgMat:img.material,detail,detailOn:true,glowMat:backGlow.material,poolMat:pool.material,bodyMat:body.material,arrival:0};
  [body,bezel,img,glass].forEach(m=>m.userData.panel=g);
  scene.add(g);panels.push(g);return g;
 }
@@ -363,8 +383,13 @@ for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  lab.add(face);labMats.push({m:faceMat,base:1});
  lab.position.set(0,6.14,.2);lab.rotation.x=-.06;
  g.add(lab);
+ // 도착 보상: 게이트 양옆 빛기둥(문틀 조명, 안착 시 켜짐)
+ const pillarMat=new THREE.MeshBasicMaterial({map:glowTex(),color:GATE_COLORS[gi],transparent:true,opacity:0,depthWrite:false,blending:2,side:2});
+ [-7.6,7.6].forEach(px=>{
+  const pil=new THREE.Mesh(new THREE.PlaneGeometry(1.5,8.6),pillarMat);
+  pil.position.set(px,2.35,-.1);g.add(pil);});
  g.position.set(0,0,-5.4-(cyc*3+gi)*10.5);
- g.userData={mat,lab,labMats,gi};
+ g.userData={mat,lab,labMats,gi,pillarMat};
  scene.add(g);gates.push(g);
 }
 
@@ -541,6 +566,11 @@ function frame(){
  const tint=ZONE_TINT[zi].clone().lerp(ZONE_TINT[(zi+1)%3],zk);
  scene.background.copy(tint);scene.fog.color.copy(tint);
  edgeMat.color.copy(ZONE_EDGE[zi]).lerp(ZONE_EDGE[(zi+1)%3],zk);
+ // 림 라이트가 카메라를 따라오며 구간 색으로 물들고, 안착하면 밝아짐(고정 위치면 스크롤 후 뒤에 남음)
+ const settleK=Math.pow(Math.max(0,1-Math.min(zk,1-zk)*2),2);
+ rimLight.position.set(-9,4,camZ-12);
+ rimLight.color.copy(edgeMat.color);
+ rimLight.intensity=55+80*settleK;
  edgeStrips.forEach(m=>m.position.z=camZ-42+enterOff*.55);
  dust.position.z=camZ-4-(((camZ*1.6)%1)+1)%1;
  dust.position.x=Math.sin(t*.17)*.3;
@@ -576,13 +606,23 @@ function frame(){
    if(detailOn!==p.userData.detailOn){p.userData.detailOn=detailOn;p.userData.detail.forEach(m=>m.visible=detailOn);}
    p.userData.mats.forEach(m=>{m.opacity=fo*m.userData.base*(m.map?p.userData.texFade:1);});
    p.userData.shadow.opacity=.5*fo;
+   // 도착 보상: 정중앙 거리(d=9.6)에 가까울수록 뒤 글로우·바닥 빛·본체 발광이 켜짐
+   const arr=Math.exp(-Math.pow((d-9.6)/3.1,2));
+   p.userData.arrival+=(arr-p.userData.arrival)*Math.min(1,dt*6);
+   const ak=p.userData.arrival*fo*(.93+.07*Math.sin(t*1.7+i*2.1));
+   p.userData.glowMat.opacity=.34*ak;
+   p.userData.poolMat.opacity=.5*ak;
+   p.userData.bodyMat.emissiveIntensity=.85+.55*p.userData.arrival;
+   (window.__arrivals=window.__arrivals||[])[i]=+p.userData.arrival.toFixed(3);
    p.visible=fo>0.01;
  });
  towers.forEach(tw=>wrapZ(tw,camZ));
  gates.forEach((g,i)=>{wrapZ(g,camZ);
   const gd=camZ-g.position.z;
   const go=THREE.MathUtils.clamp((gd-2.2)/3.5,0,1);
-  g.userData.mat.opacity=.42*go;
+  const ga=Math.exp(-Math.pow((gd-11.4)/3.4,2)); // 게이트 정중앙 거리에서 도착 보상 최대
+  g.userData.mat.opacity=(.42+.5*ga)*go;
+  g.userData.pillarMat.opacity=.5*ga*go*(.93+.07*Math.sin(t*1.7+i*1.3));
   g.userData.labMats.forEach(o=>o.m.opacity=o.base*go);
   const lab=g.userData.lab;
   lab.position.y=6.14+Math.sin(t*1.15+i*1.9)*.09; // 간판 부유
