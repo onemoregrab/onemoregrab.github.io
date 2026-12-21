@@ -838,6 +838,7 @@
       <h2 id="cup-title">인형 월드컵</h2>
       <p class="lead" id="cup-lead">66종 중 16종이 출전해요. 마음에 드는 쪽을 눌러 우승 인형을 골라 보세요. 오늘의 인형도 출전합니다.</p>
       <div class="cup-box" id="cup-box"></div>
+      <dialog class="team-card-dlg" id="cup-card-dlg" aria-labelledby="cup-card-title"><div class="team-card-sheet"><h4 id="cup-card-title"></h4><img id="cup-card-img" alt="" width="1200" height="630"><div class="team-card-actions"><a id="cup-card-dl" download="njstudio-worldcup-champion.png"></a><button type="button" id="cup-card-share" hidden></button><button type="button" id="cup-card-close"></button></div><p class="dex-mine-msg" id="cup-card-msg" role="status" aria-live="polite"></p></div></dialog>
       <p class="cup-note" id="cup-note">우승 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
     </div>
   </section>
@@ -1046,7 +1047,7 @@
 
 
 
-<script src="/assets/topbar.js?v=aedfbaf2" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
+<script src="/assets/topbar.js?v=b818d652" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -2968,7 +2969,9 @@
           '<div class="cup-actions"><button class="cup-main-btn" type="button" id="cup-start">' + esc(t.start) + '</button></div>' +
           '<p class="cup-last">' + (record.last && slugs.indexOf(record.last) >= 0
             ? t.last(esc(nameOf(slugs.indexOf(record.last))), record.plays)
-            : esc(t.first)) + '</p>';
+            : esc(t.first)) + '</p>' +
+          (record.last && slugs.indexOf(record.last) >= 0
+            ? '<div class="cup-actions"><button class="cup-btn" type="button" id="cup-card-last">' + esc(CT().card) + '</button></div>' : '');
       } else if (mode === 'match') {
         var total = entrants.length / 2;
         html = '<div class="cup-head"><p class="cup-round" tabindex="-1" id="cup-head">' + esc(t.rounds[entrants.length]) + '</p>' +
@@ -2992,7 +2995,9 @@
           '<ul class="cup-path">' + pathHtml + '</ul>' +
           '<div class="cup-actions"><button class="cup-main-btn" type="button" id="cup-again">' + esc(t.again) + '</button>' +
           '<button class="cup-btn" type="button" id="cup-share">' + esc(t.share) + '</button>' +
+          '<button class="cup-btn" type="button" id="cup-card">' + esc(CT().card) + '</button>' +
           '<button class="cup-btn" type="button" id="cup-view">' + esc(t.view) + '</button></div>' +
+          (record.plays >= 3 ? '<a class="dex-team-trophy" href="/studio/?lang=' + langKey() + '#record">' + esc(CT().trophy + ' ' + CT().shelf) + '</a>' : '') +
           '<p class="cup-msg" id="cup-msg" role="status" aria-live="polite"></p></div>';
       }
       box.innerHTML = html;
@@ -3020,6 +3025,10 @@
             function () { if (msgEl) msgEl.textContent = text; });
         } else if (msgEl) msgEl.textContent = text + ' ' + url;
       });
+      var cardBtn = document.getElementById('cup-card');
+      if (cardBtn) cardBtn.addEventListener('click', function () { makeCupCard(champion, path.filter(function (p) { return p.win === champion; }), cardBtn); });
+      var lastCardBtn = document.getElementById('cup-card-last');
+      if (lastCardBtn) lastCardBtn.addEventListener('click', function () { makeCupCard(slugs.indexOf(record.last), [], lastCardBtn); });
       var viewBtn = document.getElementById('cup-view');
       if (viewBtn) viewBtn.addEventListener('click', function () {
         var card = cards[champion];
@@ -3048,6 +3057,132 @@
         var chead = document.getElementById('cup-head');
         if (chead) chead.focus({ preventScroll: true });
       }
+    }
+
+    /* 49턴: 우승 카드 이미지 — 챔피언 실렌더+격파 경로를 1200x630 PNG로 공유/저장.
+       우승 3번이면 우승 심판 트로피 동선도 우승 화면에 노출한다. */
+    var CARD_STR = {
+      ko: { card:'우승 카드 이미지', title:'인형 월드컵 우승 카드', dl:'PNG 내려받기', share:'이미지 공유', close:'닫기', alt:function(n){return '월드컵 우승 인형 '+n+' 카드 이미지';}, fail:'카드 이미지를 만들지 못했어요. 다시 눌러 보세요.', shareFail:'이미지 공유가 안 됐어요. 내려받기로 저장해 보세요.', trophy:'⚖️ 우승 심판 트로피 획득!', shelf:'트로피 선반 보기 →', stats:function(p,w){return '지금까지 우승 '+p+'번 결정 · 이 인형 우승 '+w+'번';} },
+      en: { card:'Champion card image', title:'Doll World Cup champion card', dl:'Download PNG', share:'Share image', close:'Close', alt:function(n){return 'Card image of World Cup champion '+n;}, fail:'Could not make the card image. Try again.', shareFail:'Image sharing failed. Try downloading instead.', trophy:'⚖️ Champion judge trophy earned!', shelf:'See the trophy shelf →', stats:function(p,w){return p+(p===1?' cup':' cups')+' decided · this doll won '+w+(w===1?' time':' times');} },
+      ja: { card:'優勝カード画像', title:'人形ワールドカップ優勝カード', dl:'PNGをダウンロード', share:'画像をシェア', close:'閉じる', alt:function(n){return 'ワールドカップ優勝人形'+n+'のカード画像';}, fail:'カード画像を作れませんでした。もう一度押してみてください。', shareFail:'画像のシェアに失敗しました。ダウンロードで保存してみてください。', trophy:'⚖️ 優勝審判トロフィー獲得！', shelf:'トロフィー棚を見る →', stats:function(p,w){return 'これまで優勝'+p+'回決定 · この人形の優勝'+w+'回';} },
+      'zh-tw': { card:'冠軍卡片圖片', title:'娃娃世界盃冠軍卡片', dl:'下載 PNG', share:'分享圖片', close:'關閉', alt:function(n){return '世界盃冠軍娃娃'+n+'的卡片圖片';}, fail:'無法製作卡片圖片，請再試一次。', shareFail:'圖片分享失敗，請改用下載保存。', trophy:'⚖️ 已獲得冠軍裁判獎盃！', shelf:'查看獎盃架 →', stats:function(p,w){return '至今選出 '+p+' 次冠軍 · 這隻娃娃奪冠 '+w+' 次';} },
+      es: { card:'Imagen del campeón', title:'Tarjeta del campeón de la Copa', dl:'Descargar PNG', share:'Compartir imagen', close:'Cerrar', alt:function(n){return 'Imagen del campeón de la Copa '+n;}, fail:'No se pudo crear la imagen. Inténtalo otra vez.', shareFail:'No se pudo compartir la imagen. Prueba a descargarla.', trophy:'⚖️ ¡Trofeo de juez de campeones ganado!', shelf:'Ver el estante de trofeos →', stats:function(p,w){return p+(p===1?' copa decidida':' copas decididas')+' · este muñeco ganó '+w+(w===1?' vez':' veces');} },
+      pt: { card:'Imagem do campeão', title:'Cartão do campeão da Copa', dl:'Baixar PNG', share:'Compartilhar imagem', close:'Fechar', alt:function(n){return 'Imagem do campeão da Copa '+n;}, fail:'Não foi possível criar a imagem. Tente de novo.', shareFail:'Não foi possível compartilhar a imagem. Tente baixar.', trophy:'⚖️ Troféu de juiz de campeões ganho!', shelf:'Ver a prateleira de troféus →', stats:function(p,w){return p+(p===1?' copa decidida':' copas decididas')+' · este boneco venceu '+w+(w===1?' vez':' vezes');} },
+      ar: { card:'صورة بطاقة البطلة', title:'بطاقة بطلة كأس العالم للدمى', dl:'تنزيل PNG', share:'شارك الصورة', close:'إغلاق', alt:function(n){return 'صورة بطاقة بطلة كأس العالم '+n;}, fail:'تعذّر إنشاء صورة البطاقة. حاول مرة أخرى.', shareFail:'تعذّرت مشاركة الصورة. جرّب التنزيل بدلًا من ذلك.', trophy:'⚖️ حصلت على كأس حكم البطلات!', shelf:'شاهد رفّ الكؤوس ←', stats:function(p,w){return 'حسمت '+p+' كؤوس · فازت هذه الدمية '+w+' مرات';} }
+    };
+    function CT() { return CARD_STR[langKey()]; }
+    var cupCardFile = null, cupCardUrl = '';
+    var cupCardDlg = document.getElementById('cup-card-dlg');
+    if (cupCardDlg) {
+      document.getElementById('cup-card-close').addEventListener('click', function () { cupCardDlg.close(); });
+      cupCardDlg.addEventListener('click', function (e) { if (e.target === cupCardDlg) cupCardDlg.close(); });
+      document.getElementById('cup-card-share').addEventListener('click', function () {
+        if (!cupCardFile) return;
+        navigator.share({ files: [cupCardFile] }).catch(function (e) {
+          if (e && (e.name === 'AbortError' || e.name === 'InvalidStateError')) return;
+          document.getElementById('cup-card-msg').textContent = CT().shareFail;
+        });
+      });
+    }
+    function drawCupCard(idx, beats, imgs) {
+      var t = T(), ct = CT(), W = 1200, H = 630, cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var x = cv.getContext('2d'), rtl = langKey() === 'ar';
+      var g = x.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#02030a'); g.addColorStop(.55, '#001a66'); g.addColorStop(1, '#0038ff');
+      x.fillStyle = g; x.fillRect(0, 0, W, H);
+      x.fillStyle = 'rgba(125,177,255,.28)';
+      for (var dx = 36; dx < W; dx += 36) for (var dy = 36; dy < H; dy += 36) { x.beginPath(); x.arc(dx, dy, 2, 0, 7); x.fill(); }
+      var F = '"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
+      function rr(px, py, w, h, r) {
+        x.beginPath();
+        x.moveTo(px + r, py); x.arcTo(px + w, py, px + w, py + h, r); x.arcTo(px + w, py + h, px, py + h, r);
+        x.arcTo(px, py + h, px, py, r); x.arcTo(px, py, px + w, py, r); x.closePath();
+      }
+      /* 챔피언 무대: LTR 왼쪽, RTL 오른쪽 */
+      var stageX = rtl ? W - 56 - 400 : 56, stageY = 96, stageW = 400, stageH = 400;
+      var sg = x.createRadialGradient(stageX + 200, stageY + 150, 40, stageX + 200, stageY + 200, 300);
+      sg.addColorStop(0, 'rgba(232,199,102,.42)'); sg.addColorStop(1, 'rgba(10,11,13,.12)');
+      rr(stageX, stageY, stageW, stageH, 28); x.fillStyle = sg; x.fill();
+      x.strokeStyle = 'rgba(232,199,102,.9)'; x.lineWidth = 3; x.stroke();
+      if (imgs.champ) x.drawImage(imgs.champ, stageX + 20, stageY + 20, 360, 360);
+      x.textAlign = 'center'; x.fillStyle = '#ffd166'; x.font = '900 30px ' + F;
+      x.fillText('★ ' + t.champ + ' ★', stageX + 200, stageY + stageH + 52);
+      /* 텍스트 열 */
+      var tx = rtl ? W - 512 : 512, tw = W - 512 - 56;
+      x.textAlign = rtl ? 'right' : 'left';
+      try { x.letterSpacing = '6px'; } catch (e) {}
+      x.fillStyle = '#7db1ff'; x.font = '900 24px ' + F; x.fillText('NJ STUDIO', tx, 66);
+      try { x.letterSpacing = '0px'; } catch (e) {}
+      x.fillStyle = '#ffffff';
+      var titleSize = 44; x.font = '900 ' + titleSize + 'px ' + F;
+      while (x.measureText(ct.title).width > tw && titleSize > 26) { titleSize -= 2; x.font = '900 ' + titleSize + 'px ' + F; }
+      x.fillText(ct.title, tx, 122);
+      var name = nameOf(idx), nameSize = 72; x.font = '900 ' + nameSize + 'px ' + F;
+      while (x.measureText(name).width > tw && nameSize > 34) { nameSize -= 3; x.font = '900 ' + nameSize + 'px ' + F; }
+      x.fillStyle = '#ffd166'; x.fillText(name, tx, 122 + nameSize + 14);
+      var y = 122 + nameSize + 58;
+      x.fillStyle = '#dbe7ff'; x.font = '800 27px ' + F; x.fillText(metaOf(idx), tx, y); y += 42;
+      x.fillStyle = '#aebfe0'; x.font = '800 25px ' + F;
+      x.fillText(ct.stats(record.plays, record.champs[slugs[idx]] || 0), tx, y); y += 30;
+      beats.forEach(function (p) {
+        y += 62;
+        var thumbX = rtl ? tx - 52 : tx;
+        rr(thumbX, y - 44, 52, 52, 12);
+        x.fillStyle = 'rgba(242,241,236,.07)'; x.fill();
+        x.strokeStyle = 'rgba(242,241,236,.3)'; x.lineWidth = 1.5; x.stroke();
+        var im = imgs['b' + p.lose];
+        if (im) { x.save(); x.globalAlpha = .55; try { x.filter = 'grayscale(.6)'; } catch (e) {} x.drawImage(im, thumbX + 3, y - 41, 46, 46); x.restore(); }
+        x.textAlign = rtl ? 'right' : 'left';
+        x.fillStyle = '#aebfe0'; x.font = '800 25px ' + F;
+        x.fillText(t.pathBeat(t.rounds[p.round], nameOf(p.lose)), rtl ? tx - 68 : tx + 68, y - 8);
+      });
+      x.textAlign = rtl ? 'right' : 'left'; x.fillStyle = '#7db1ff'; x.font = '800 23px ' + F;
+      x.fillText('onemoregrab.com/game', rtl ? W - 56 : 56, 592);
+      var d = new Date(), ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+      x.textAlign = rtl ? 'left' : 'right'; x.fillStyle = '#aebfe0'; x.font = '700 21px ' + F;
+      x.fillText(ds, rtl ? 56 : W - 56, 592);
+      return cv;
+    }
+    function makeCupCard(idx, beats, btn) {
+      if (idx < 0 || !slugs[idx]) return;
+      btn.disabled = true;
+      var imgs = {}, jobs = [{ key: 'champ', slug: slugs[idx] }];
+      beats.forEach(function (p) { jobs.push({ key: 'b' + p.lose, slug: slugs[p.lose] }); });
+      var left = jobs.length;
+      function go() {
+        var done = function () {
+          try {
+            drawCupCard(idx, beats, imgs).toBlob(function (blob) {
+              btn.disabled = false;
+              if (!blob) { var m = document.getElementById('cup-msg'); if (m) m.textContent = CT().fail; return; }
+              cupCardFile = new File([blob], 'njstudio-worldcup-champion.png', { type: 'image/png' });
+              if (cupCardUrl) URL.revokeObjectURL(cupCardUrl);
+              cupCardUrl = URL.createObjectURL(blob);
+              var ct = CT();
+              document.getElementById('cup-card-title').textContent = ct.title;
+              var im = document.getElementById('cup-card-img');
+              im.src = cupCardUrl; im.alt = ct.alt(nameOf(idx));
+              var dl = document.getElementById('cup-card-dl');
+              dl.href = cupCardUrl; dl.textContent = ct.dl;
+              var shBtn = document.getElementById('cup-card-share');
+              shBtn.textContent = ct.share;
+              shBtn.hidden = !(navigator.share && navigator.canShare && navigator.canShare({ files: [cupCardFile] }));
+              document.getElementById('cup-card-close').textContent = ct.close;
+              document.getElementById('cup-card-msg').textContent = '';
+              if (cupCardDlg && typeof cupCardDlg.showModal === 'function') cupCardDlg.showModal();
+              dl.focus();
+            }, 'image/png');
+          } catch (e) { btn.disabled = false; var m2 = document.getElementById('cup-msg'); if (m2) m2.textContent = CT().fail; }
+        };
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(done, done); else done();
+      }
+      jobs.forEach(function (job) {
+        var im = new Image();
+        im.onload = function () { imgs[job.key] = im; if (--left === 0) go(); };
+        im.onerror = function () { imgs[job.key] = null; if (--left === 0) go(); };
+        im.src = '/pv-site/assets/img/dolls/' + job.slug + '.webp';
+      });
     }
     sec.addEventListener('keydown', function (e) {
       if (mode !== 'match' || e.metaKey || e.ctrlKey || e.altKey) return;
