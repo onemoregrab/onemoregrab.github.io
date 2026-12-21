@@ -88,23 +88,31 @@ function softShadowTex(){
  ctx.fillStyle=gr;ctx.fillRect(0,0,256,256);
  shadowTex=new THREE.CanvasTexture(c);return shadowTex;
 }
-function panel(src,x,y,z,w,ar,tilt,href,label){
+// 게임별 구간 색에 맞춘 화려한 태블릿 본체 컬러(형님 지시 2026-12-21)
+// 01 한 판 더! 일렉트릭 블루 / 02 붐힐마을 비비드 그린 / 03 미니게임 핫 마젠타
+const TABLET_COLORS=[
+ {body:0x0057ff,back:0x2f7bff,btn:0x8fc0ff,ant:0xbcd7ff,glow:0x002fa3,dot:0xcfe4ff},
+ {body:0x00b84a,back:0x2fe07a,btn:0x9df2b8,ant:0xc4ffd6,glow:0x00662a,dot:0xd8ffe2},
+ {body:0xe600a8,back:0xff3fc4,btn:0xff9add,ant:0xffc7ee,glow:0x7a0058,dot:0xffd9f4},
+];
+function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
+ const C=TABLET_COLORS[ci%3];
  const g=new THREE.Group();
  const tex=texCache[src]||(texCache[src]=loader.load(src));tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=true;
  const h=w/ar,bz=Math.max(.17,w*.038),depth=.24,mats=[];
  const reg=(m,base=1)=>{m.transparent=true;m.userData.base=base;mats.push(m);return m;};
  const BW=w+bz*2,BH=h+bz*2;
- // 본체: 라운드 코너 + 두께, 아노다이즈드 알루미늄
+ // 본체: 라운드 코너 + 두께, 구간 색 비비드 아노다이즈드 알루미늄(미세 발광으로 화려하게)
  const body=new THREE.Mesh(
    new THREE.RoundedBoxGeometry(BW,BH,depth,5,.1),
-   reg(new THREE.MeshPhysicalMaterial({color:0x151a23,metalness:.8,roughness:.42,clearcoat:.35,clearcoatRoughness:.45,envMapIntensity:.4})));
+   reg(new THREE.MeshPhysicalMaterial({color:C.body,metalness:.55,roughness:.3,clearcoat:.8,clearcoatRoughness:.25,envMapIntensity:.9,emissive:C.glow,emissiveIntensity:.85})));
  g.add(body);
- // 후면 패널(살짝 밝은 메탈, 가장자리에서 두께감)
+ // 후면 패널(한 톤 밝은 구간 색, 가장자리에서 두께감)
  const back=new THREE.Mesh(roundedRectGeo(BW-.06,BH-.06,.09),
-   reg(new THREE.MeshPhysicalMaterial({color:0x262c38,metalness:.85,roughness:.45,envMapIntensity:.55})));
+   reg(new THREE.MeshPhysicalMaterial({color:C.back,metalness:.55,roughness:.35,envMapIntensity:.9,emissive:C.glow,emissiveIntensity:.6})));
  back.position.z=-depth/2-.002;back.rotation.y=Math.PI;g.add(back);
  // 전면 검은 유리 베젤
- const bezel=new THREE.Mesh(roundedRectGeo(BW-.05,BH-.05,.085),
+ const bezel=new THREE.Mesh(roundedRectGeo(BW-bz*1.15,BH-bz*1.15,.075),
    reg(new THREE.MeshBasicMaterial({color:0x05070c})));
  bezel.position.z=depth/2+.003;g.add(bezel);
  // 화면(라운드 코너, 자체 발광처럼 선명하게)
@@ -112,7 +120,7 @@ function panel(src,x,y,z,w,ar,tilt,href,label){
    reg(new THREE.MeshBasicMaterial({map:tex})));
  img.position.z=depth/2+.009;g.add(img);
  // 화면 유리: 클리어코트 반사층
- const glass=new THREE.Mesh(roundedRectGeo(BW-.05,BH-.05,.085),
+ const glass=new THREE.Mesh(roundedRectGeo(BW-bz*1.15,BH-bz*1.15,.075),
    reg(new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.05,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.55,depthWrite:false}),.02));
  glass.position.z=depth/2+.014;g.add(glass);
  // 대각선 광택 띠(유리 반사 보조)
@@ -122,20 +130,20 @@ function panel(src,x,y,z,w,ar,tilt,href,label){
  // 전면 카메라: 렌즈 링 + 렌즈 + 하이라이트
  const camY=BH/2-bz*.5;
  const camRing=new THREE.Mesh(new THREE.TorusGeometry(.042,.014,12,32),
-   reg(new THREE.MeshPhysicalMaterial({color:0x59637a,metalness:.95,roughness:.25,envMapIntensity:1.4})));
+   reg(new THREE.MeshPhysicalMaterial({color:C.btn,metalness:.9,roughness:.22,envMapIntensity:1.5,emissive:C.glow,emissiveIntensity:.35})));
  camRing.position.set(0,camY,depth/2+.012);g.add(camRing);
  const lens=new THREE.Mesh(new THREE.CircleGeometry(.04,32),
    reg(new THREE.MeshPhysicalMaterial({color:0x0a1626,metalness:.1,roughness:.05,clearcoat:1,envMapIntensity:2})));
  lens.position.set(0,camY,depth/2+.013);g.add(lens);
  const lensDot=new THREE.Mesh(new THREE.CircleGeometry(.013,16),
-   reg(new THREE.MeshBasicMaterial({color:0x7db1ff}),.9));
+   reg(new THREE.MeshBasicMaterial({color:C.dot}),.95));
  lensDot.position.set(.014,camY+.014,depth/2+.015);g.add(lensDot);
  // 홈 인디케이터 바
  const home=new THREE.Mesh(new THREE.RoundedBoxGeometry(w*.15,.05,.02,3,.024),
-   reg(new THREE.MeshBasicMaterial({color:0xaebdd6}),.9));
+   reg(new THREE.MeshBasicMaterial({color:C.ant}),.95));
  home.position.set(0,-BH/2+bz*.5,depth/2+.01);g.add(home);
  // 측면 버튼(전원·볼륨) + 상단 버튼: 메탈 재질, 본체에서 살짝 돌출
- const btnMat=reg(new THREE.MeshPhysicalMaterial({color:0x454e63,metalness:.95,roughness:.28,envMapIntensity:1.3}));
+ const btnMat=reg(new THREE.MeshPhysicalMaterial({color:C.btn,metalness:.9,roughness:.25,envMapIntensity:1.4,emissive:C.glow,emissiveIntensity:.3}));
  [[BW/2+.018,h*.3,.52],[BW/2+.018,h*.06,.36]].forEach(([bx,by,bh])=>{
    const b=new THREE.Mesh(new THREE.RoundedBoxGeometry(.05,bh,depth*.5,3,.02),btnMat);
    b.position.set(bx,by,0);g.add(b);});
@@ -149,7 +157,7 @@ function panel(src,x,y,z,w,ar,tilt,href,label){
    hole.position.set(side*(w*.3+i*.075),-BH/2+bz*.5,depth/2+.011);g.add(hole);}});
  // 안테나 라인(상단 가장자리 얇은 띠)
  const ant=new THREE.Mesh(new THREE.BoxGeometry(BW*.92,.018,depth*.7),
-   reg(new THREE.MeshBasicMaterial({color:0x6b7690}),.55));
+   reg(new THREE.MeshBasicMaterial({color:C.ant}),.85));
  ant.position.set(0,BH/2-.012,0);g.add(ant);
  // 소프트 그림자
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(w*1.28,w*.42),
@@ -163,7 +171,7 @@ const W=8.6;const MOB=matchMedia("(max-width:760px)").matches;const texSrc=u=>MO
 const GAMES=window.__GAMES;
 for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const g=GAMES[gi];
- panel(texSrc(g[0]),g[1],g[2],-3.6-(cyc*3+gi)*10.5,g[3],g[4],-.18,g[5],g[6]);
+ panel(texSrc(g[0]),g[1],g[2],-3.6-(cyc*3+gi)*10.5,g[3],g[4],-.18,g[5],g[6],gi);
 }
 
 let mx=0,my=0;

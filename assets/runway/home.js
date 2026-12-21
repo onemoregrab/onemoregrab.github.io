@@ -18,7 +18,7 @@ function layout(){
 layout();
 var lenis=null;
 if(!reduced&&window.Lenis){
- lenis=new Lenis({lerp:.09});window.__lenis=lenis;
+ lenis=new Lenis({lerp:.09,smoothWheel:false});window.__lenis=lenis; // 휠은 한 칸 페이징이 직접 처리
  function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
  requestAnimationFrame(raf);
 }
@@ -59,18 +59,26 @@ loop.goGame=function(i,instant){
  var target=rebase(y+d*loop.spacingPx);
  loop.scrolled=true;
  if(instant){jumpTo(loop.cyclePx+i*loop.spacingPx);return;}
- if(lenis)lenis.scrollTo(target,{duration:Math.max(.5,Math.abs(d)*.9)});
- else scrollTo({top:target,behavior:"smooth"});
+ pageTo(target,Math.max(.7,Math.abs(d)*.95));
 };
-loop.next=function(){
- var target=rebase((Math.floor(scrollY/loop.spacingPx)+1)*loop.spacingPx);
- loop.scrolled=true;
- if(lenis)lenis.scrollTo(target,{duration:1.2});
- else scrollTo({top:target,behavior:"smooth"});
+var paging=false;
+var pageEase=function(t){return 1-Math.pow(1-t,4);}; // 부드럽게 감속해 딱 멈춤
+function pageTo(target,duration){
+ paging=true;loop.scrolled=true;
+ if(lenis)lenis.scrollTo(target,{duration:duration||.95,easing:pageEase,lock:true,onComplete:function(){paging=false;}});
+ else{scrollTo({top:target,behavior:"smooth"});setTimeout(function(){paging=false;},950);}
+}
+// 한 번 스크롤 = 다음/이전 태블릿 하나에 딱 멈춤(형님 지시 2026-12-21)
+loop.step=function(dir){
+ if(paging||reduced||window.__transitioning)return false;
+ var idx=Math.round(scrollY/loop.spacingPx);
+ pageTo(rebase((idx+dir)*loop.spacingPx),.95);
+ return true;
 };
+loop.next=function(){return loop.step(1);};
 var snapT=null,snapping=false,snapY=null;
 function armSnap(){
- if(reduced)return;
+ if(reduced||paging)return;
  clearTimeout(snapT);snapY=null;
  snapT=setTimeout(function check(){
   if(window.__transitioning)return;
@@ -84,8 +92,36 @@ function armSnap(){
   else{scrollTo({top:target,behavior:"smooth"});snapping=false;}
  },160);
 }
-addEventListener("wheel",armSnap,{passive:true});
-addEventListener("touchend",armSnap,{passive:true});
+// 휠 한 번(트랙패드 관성 포함) = 태블릿 한 칸. 이동 중·관성이 끝나기 전 추가 휠은 무시
+var wheelAcc=0,wheelQuietT=null,needWheelQuiet=false;
+function menuOpen(){var pm=document.getElementById("panelMenu");return pm&&!pm.hidden;}
+addEventListener("wheel",function(e){
+ if(reduced||menuOpen()||window.__transitioning)return;
+ e.preventDefault();loop.scrolled=true;
+ clearTimeout(wheelQuietT);
+ wheelQuietT=setTimeout(function(){wheelAcc=0;needWheelQuiet=false;},220);
+ if(paging||needWheelQuiet)return;
+ var d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?innerHeight:1);
+ wheelAcc+=d;
+ if(Math.abs(wheelAcc)>=40){
+  var dir=wheelAcc>0?1:-1;wheelAcc=0;needWheelQuiet=true;
+  loop.step(dir);
+ }
+},{passive:false});
+// 터치 스와이프 한 번 = 태블릿 한 칸
+var touchY=null,touchSwiped=false;
+addEventListener("touchstart",function(e){
+ if(reduced||menuOpen()){touchY=null;return;}
+ touchY=e.touches[0].clientY;touchSwiped=false;
+},{passive:true});
+addEventListener("touchmove",function(e){
+ if(reduced||touchY===null||menuOpen()||window.__transitioning)return;
+ e.preventDefault();loop.scrolled=true;
+ if(touchSwiped||paging)return;
+ var dy=touchY-e.touches[0].clientY;
+ if(Math.abs(dy)>=56){touchSwiped=true;loop.step(dy>0?1:-1);}
+},{passive:false});
+addEventListener("touchend",function(){touchY=null;armSnap();},{passive:true});
 // 스크롤바 드래그·PageDown·Space 등 휠/터치 아닌 스크롤도 멈추면 스냅
 // (이동 중에는 check가 scrollY 변화를 보고 재검사하므로 goGame/스냅 애니메이션과 충돌 없음)
 addEventListener("scroll",armSnap,{passive:true});
@@ -118,8 +154,7 @@ document.addEventListener("keydown",function(e){
  var ls=document.getElementById("langSwitch");if(ls&&ls.classList.contains("is-open"))return;
  var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName||"")))return;
  if((e.key==="ArrowDown"||e.key==="PageDown"||(e.key===" "&&!/^(BUTTON|A)$/.test(tg.tagName||"")))&&window.__loop){e.preventDefault();window.__loop.next();}
- if((e.key==="ArrowUp"||e.key==="PageUp")&&window.__loop){e.preventDefault();var l=window.__loop,t=l.rebase((Math.ceil(scrollY/l.spacingPx)-1)*l.spacingPx);
-   if(window.__lenis)window.__lenis.scrollTo(t,{duration:1.2});else scrollTo({top:t,behavior:"smooth"});}
+ if((e.key==="ArrowUp"||e.key==="PageUp")&&window.__loop){e.preventDefault();window.__loop.step(-1);}
  if(e.key==="Home"&&window.__loop){e.preventDefault();window.__loop.goGame(0);}
 });
 if(panel)panel.addEventListener("click",function(e){
