@@ -259,12 +259,19 @@ function setMenu(open){
   void panel.offsetWidth; // 닫힘 도중 재열기에도 진입 전이 재시작
   panel.classList.add("open");document.documentElement.classList.add("menu-open");
   if(close)close.focus();
+  // inert가 된 메뉴 버튼에서 브라우저가 포커스를 body로 되돌리는 정리가 늦게 오면
+  // 닫기 버튼 포커스까지 떨어질 수 있음(하위 페이지에서 실측). 포커스가 실제로
+  // body로 떨어졌을 때만 다시 옮겨, 이미 메뉴 안으로 이동한 포커스는 건드리지 않음
+  setTimeout(function(){if(gen===menuGen&&panel.classList.contains("open")&&close&&document.activeElement===document.body)close.focus();},60);
  }else{
   // 닫힘도 공간 이동: 즉시 사라지지 않고 버튼 쪽으로 접히며 뒤 공간이 돌아옴(열림보다 짧게)
+  // reduced-motion은 전이가 없어 패널이 그대로 보이는데 클릭만 통과하므로 즉시 숨김
   panel.classList.remove("open");panel.classList.add("closing");
   document.documentElement.classList.remove("menu-open");
-  menuTimer=setTimeout(function(){if(gen===menuGen){panel.hidden=true;panel.classList.remove("closing");}},300);
+  var reducedMenu=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  menuTimer=setTimeout(function(){if(gen===menuGen){panel.hidden=true;panel.classList.remove("closing");}},reducedMenu?0:300);
   if(btn)btn.focus();
+  setTimeout(function(){if(gen===menuGen&&!panel.classList.contains("open")&&btn&&document.activeElement===document.body)btn.focus();},60);
   if(window.__loop&&window.__loop.armSnap)window.__loop.armSnap(); // 이동 중 메뉴를 열었다 닫으면 가까운 패널에 정착
  }
  if(btn)btn.setAttribute("aria-expanded",String(open));
@@ -272,6 +279,13 @@ function setMenu(open){
 }
 if(btn)btn.addEventListener("click",function(){setMenu(!panel.classList.contains("open"));});
 if(close)close.addEventListener("click",function(){setMenu(false);});
+// bfcache 복귀: 닫힘 페이드 중 떠났으면 반투명 패널이 남지 않게 즉시 정리(하위 페이지와 동일)
+addEventListener("pageshow",function(e){
+ if(!e.persisted||!panel||!panel.classList.contains("closing"))return;
+ menuGen++;clearTimeout(menuTimer);
+ panel.hidden=true;panel.classList.remove("closing");
+ if(btn)btn.setAttribute("aria-expanded","false");
+});
 document.addEventListener("keydown",function(e){
  if(e.key==="Tab"&&panel&&panel.classList.contains("open")){var els=panel.querySelectorAll("a[href],button:not([disabled]),summary,[tabindex]:not([tabindex='-1'])");var vis=[].filter.call(els,function(el){return el.getClientRects().length>0;});if(vis.length){var first=vis[0],last=vis[vis.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
  if(e.key==="Escape"&&panel&&panel.classList.contains("open"))setMenu(false);

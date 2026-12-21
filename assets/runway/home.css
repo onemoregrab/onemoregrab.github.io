@@ -90,7 +90,6 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
  .topbar nav{gap:22px;font-size:14px}
  .panel-menu nav>a{font-size:44px}
 }
-@media(prefers-reduced-motion:reduce){.panel-menu{position:static;opacity:1;visibility:visible}}
 /* ===== 상단탭 메뉴로 숨김 + 사업자 정보 탭 ===== */
 .topbar nav{gap:0}
 .menu-tabs{display:flex;gap:8px;max-width:560px;margin:0 auto 26px}
@@ -372,3 +371,10 @@ html.gl-failed .panel-menu{background:#02030a}
  .panel-menu nav>*{opacity:1;translate:none;transition:none}
 }
 @media(forced-colors:active){.panel-menu{background:Canvas;color:CanvasText}.intro-prog{display:none}}
+
+/* ===== 7시간 개선 6턴: reduced-motion 메뉴 오버레이 복원 =====
+   옛 규칙(.panel-menu{position:static})이 reduced-motion에서만 메뉴를 문서 흐름에
+   끼워 넣어, inert인 상단바가 닫기 버튼 위에 겹치고(포커스 링 가려짐) 패널 높이만큼
+   본문이 밀렸음(실측 1256px). 하위 페이지(topbar.css)와 동일하게 고정 오버레이로
+   두고 움직임만 끈다(전이 제거는 4턴 블록). */
+@media(prefers-reduced-motion:reduce){.panel-menu{position:fixed;inset:0}}
