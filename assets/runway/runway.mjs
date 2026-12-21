@@ -123,7 +123,7 @@ streaks.frustumCulled=false;scene.add(streaks);
 // 스피커 홀, 안테나 라인, 소프트 그림자(방사형 그라데이션 텍스처)
 const loader=new THREE.TextureLoader();
 const panels=[];
-const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());const texCache={},texUsers={};
+const maxAniso=Math.min(16,renderer.capabilities.getMaxAnisotropy());const texCache={},texUsers={};
 function configTex(tex){tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=true;return tex;}
 function texFailAll(src){(texUsers[src]||[]).forEach(u=>{u.userData.texFailed=true;u.userData.texFade=1;const m=u.userData.imgMat;if(m){m.map=null;m.color.set(0x0a0f1c);m.needsUpdate=true;}});}
 function panelTexture(src,g,delay=0){
@@ -255,19 +255,36 @@ for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
 // 게임별 게이트: 패널 뒤 아치 프레임 + 상단 라벨(상단 빈 검정 공간 밀도·다음 게임 예고)
 const gates=[];
 const GATE_COLORS=[0x2f7bff,0x2fe07a,0xff3fc4];
-function gateLabelTex(gi,label){
- const c=document.createElement("canvas");c.width=1024;c.height=128;
- const x=c.getContext("2d");
- x.fillStyle="rgba(2,6,20,.62)";
- x.beginPath();x.roundRect(112,18,800,92,46);x.fill();
- x.strokeStyle="rgba(157,192,255,.55)";x.lineWidth=3;x.stroke();
- x.font="800 56px system-ui,sans-serif";x.textAlign="center";x.textBaseline="middle";
- x.fillStyle="#eaf2ff";
- const txt="0"+(gi+1)+"  "+label;
- x.fillText(txt,512,66,760);
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+// 태블릿 위 게임 제목: 평면 알약 라벨 -> 3D 익스트루드 타이포(형님 지시 2026-12-21)
+// 캔버스 2048px 고해상도 페이스(그라데이션+굵은 아웃라인) + 실루엣 레이어를 z축으로 쌓아 실제 두께를 만들고,
+// 뒤에 구간 색 글로우, 부유·미세 회전으로 공간 속 간판처럼 띄움
+const GATE_HEX=["#2f7bff","#2fe07a","#ff3fc4"];
+const GATE_DARK=["#001a4d","#003d1c","#4d0038"];
+function gateTitleTex(gi,label){
+ const W=2048,H=384,txt="0"+(gi+1)+"  "+label;
+ const arabic=/[\u0600-\u06FF]/.test(label);
+ const mk=draw=>{const c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d");x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";
+  let fs=238;const setF=()=>{x.font=(arabic?"":"italic ")+"900 "+fs+"px Pretendard,system-ui,-apple-system,sans-serif";};
+  setF();while(x.measureText(txt).width>W-190&&fs>70){fs-=8;setF();}
+  x.save();x.translate(W/2,H/2+6);if(!arabic)x.transform(1,0,-.06,1,0,0);
+  draw(x,fs);x.restore();
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;return t;};
+ // 측면(익스트루전) 실루엣: 어두운 구간 색 덩어리
+ const side=mk((x,fs)=>{x.strokeStyle=GATE_DARK[gi];x.lineWidth=fs*.16;x.strokeText(txt,0,0);
+  x.fillStyle=GATE_DARK[gi];x.fillText(txt,0,0);});
+ // 페이스: 흰→구간 색 그라데이션 + 진한 아웃라인 + 상단 하이라이트
+ const face=mk((x,fs)=>{
+  x.strokeStyle="rgba(2,6,24,.96)";x.lineWidth=fs*.17;x.strokeText(txt,0,0);
+  x.strokeStyle=GATE_HEX[gi];x.lineWidth=fs*.075;x.strokeText(txt,0,0);
+  const gr=x.createLinearGradient(0,-fs*.55,0,fs*.55);
+  gr.addColorStop(0,"#ffffff");gr.addColorStop(.52,"#f2f7ff");gr.addColorStop(.78,GATE_HEX[gi]);gr.addColorStop(1,"#ffffff");
+  x.fillStyle=gr;x.fillText(txt,0,0);
+  x.save();x.beginPath();x.rect(-W/2,-H/2,W,H*.34);x.clip();
+  x.fillStyle="rgba(255,255,255,.55)";x.fillText(txt,0,-fs*.035);x.restore();});
+ return{face,side};
 }
-const gateLabelTexes=[0,1,2].map(gi=>gateLabelTex(gi,GAMES[gi][6])); // 사이클 2벌이 같은 라벨 텍스처 공유
+const gateTitleTexes=[0,1,2].map(gi=>gateTitleTex(gi,GAMES[gi][6])); // 사이클 2벌이 같은 텍스처 공유
 for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const g=new THREE.Group();
  const mat=new THREE.LineBasicMaterial({color:GATE_COLORS[gi],transparent:true,opacity:.5});
@@ -278,11 +295,29 @@ for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const geo=new THREE.BufferGeometry();
  geo.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));
  g.add(new THREE.LineSegments(geo,mat));
- const labMat=new THREE.MeshBasicMaterial({map:gateLabelTexes[gi],transparent:true,opacity:.92,depthWrite:false});
- const lab=new THREE.Mesh(new THREE.PlaneGeometry(6.4,.8),labMat);
- lab.position.set(0,6.02,.2);g.add(lab);
+ // 3D 타이틀: 글로우 + 익스트루전 레이어 12장 + 페이스
+ const lab=new THREE.Group();
+ const labMats=[];
+ const TW=8.1,TH=TW*384/2048;
+ const glowMat=new THREE.MeshBasicMaterial({map:gateTitleTexes[gi].side,transparent:true,opacity:.5,depthWrite:false,blending:2/*AdditiveBlending(슬림 번들 미포함)*/,color:GATE_COLORS[gi]});
+ const glow=new THREE.Mesh(new THREE.PlaneGeometry(TW*1.07,TH*1.22),glowMat);
+ glow.position.z=-.34;lab.add(glow);labMats.push({m:glowMat,base:.5});
+ const LAYERS=12;
+ for(let i=LAYERS;i>=1;i--){
+  const k=i/LAYERS;
+  const m=new THREE.MeshBasicMaterial({map:gateTitleTexes[gi].side,transparent:true,opacity:1,depthWrite:false,
+   color:new THREE.Color(0xffffff).lerp(new THREE.Color(GATE_COLORS[gi]),.25+.55*k)});
+  const layer=new THREE.Mesh(new THREE.PlaneGeometry(TW,TH),m);
+  layer.position.set(.02*i,-.014*i,-.026*i); // 오른쪽 아래로 쌓여 두께가 보임
+  lab.add(layer);labMats.push({m,base:1});
+ }
+ const faceMat=new THREE.MeshBasicMaterial({map:gateTitleTexes[gi].face,transparent:true,opacity:1,depthWrite:false});
+ const face=new THREE.Mesh(new THREE.PlaneGeometry(TW,TH),faceMat);
+ lab.add(face);labMats.push({m:faceMat,base:1});
+ lab.position.set(0,6.14,.2);lab.rotation.x=-.06;
+ g.add(lab);
  g.position.set(0,0,-5.4-(cyc*3+gi)*10.5);
- g.userData={mat,labMat};
+ g.userData={mat,lab,labMats,gi};
  scene.add(g);gates.push(g);
 }
 
@@ -497,10 +532,16 @@ function frame(){
    p.visible=fo>0.01;
  });
  towers.forEach(tw=>wrapZ(tw,camZ));
- gates.forEach(g=>{wrapZ(g,camZ);
+ gates.forEach((g,i)=>{wrapZ(g,camZ);
   const gd=camZ-g.position.z;
   const go=THREE.MathUtils.clamp((gd-2.2)/3.5,0,1);
-  g.userData.mat.opacity=.42*go;g.userData.labMat.opacity=.92*go;g.visible=go>0.01;});
+  g.userData.mat.opacity=.42*go;
+  g.userData.labMats.forEach(o=>o.m.opacity=o.base*go);
+  const lab=g.userData.lab;
+  lab.position.y=6.14+Math.sin(t*1.15+i*1.9)*.09; // 간판 부유
+  lab.rotation.y=Math.sin(t*.55+i*2.3)*.07+mx*.12;
+  lab.rotation.x=-.06+Math.sin(t*.8+i)*.025;
+  g.visible=go>0.01;});
  particles.position.z=camZ-6-((camZ%1)+1)%1;
  const nearest=((Math.round(phase)%3)+3)%3;
  const dist=Math.abs(phase-Math.round(phase));
