@@ -73,6 +73,9 @@
   position: fixed; left: 50%; z-index: 60;
   bottom: calc(14px + env(safe-area-inset-bottom));
   transform: translate(-50%, 140%);
+  /* left:50%만으로는 shrink-to-fit 너비가 화면 오른쪽 절반으로 제한돼
+     배지가 눌려 구겨진다. 내용 너비를 명시해 배지 원본 비율을 지킨다. */
+  width: max-content; max-width: calc(100vw - 24px); box-sizing: border-box;
   display: flex; gap: 10px; align-items: center;
   padding: 10px 12px; border-radius: 18px;
   background: rgba(10, 11, 13, .82);
@@ -86,12 +89,17 @@
   transform: translate(-50%, 0); visibility: visible;
   transition: transform .34s cubic-bezier(.22, 1, .36, 1);
 }
-.sticky-dl a { display: block; line-height: 0; border-radius: 10px; }
-.sticky-dl img { height: 44px; width: auto; display: block; }
+.sticky-dl a { display: block; flex: 0 0 auto; line-height: 0; border-radius: 10px; }
+.sticky-dl img {
+  /* 두 배지 높이를 똑같이, 좁은 화면에서는 비율 그대로 함께 줄어든다 */
+  height: min(44px, calc((100vw - 56px) / 6.8));
+  width: auto; max-width: none; display: block;
+}
+/* 다운로드 바가 떠 있을 때 맨 위로 버튼이 바와 겹치지 않게 위로 비킨다 */
+body:has(.sticky-dl.is-on) .to-top { bottom: calc(92px + env(safe-area-inset-bottom)); }
 .sticky-dl a:focus-visible { outline: 3px solid #3B82F6; outline-offset: 3px; }
 @media (max-width: 480px) {
-  .sticky-dl { gap: 8px; padding: 8px 10px; border-radius: 16px; max-width: calc(100vw - 24px); }
-  .sticky-dl img { height: 40px; }
+  .sticky-dl { gap: 8px; padding: 8px 10px; border-radius: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sticky-dl, .sticky-dl.is-on { transition: none; }
