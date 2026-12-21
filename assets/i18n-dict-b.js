@@ -529,7 +529,6 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
     'nf.reportBody': 'Esta dirección mostró una página 404:\n{url}\n\n¿Dónde encontraste el enlace? (opcional)\n',
     'nf.note': '¿Sigues sin encontrarlo? Escríbenos a ',
     'nf.install': 'Enlace de instalación · QR',
-    'nf.daily': 'Muñeco de hoy · sello diario',
     'nf.record': 'Mi registro de NJ Studio',
   },
 
@@ -1061,7 +1060,6 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
     'nf.reportBody': 'Este endereço mostrou uma página 404:\n{url}\n\nOnde você encontrou o link? (opcional)\n',
     'nf.note': 'Ainda não achou? Envie um e-mail para ',
     'nf.install': 'Link de instalação · QR',
-    'nf.daily': 'Boneco de hoje · carimbo diário',
     'nf.record': 'Meu registro NJ Studio',
   },
 
@@ -1593,7 +1591,6 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
     'nf.reportBody': 'عرض هذا العنوان صفحة 404:\n{url}\n\nأين وجدت الرابط؟ (اختياري)\n',
     'nf.note': 'ما زلت لا تجده؟ راسلنا على ',
     'nf.install': 'رابط التثبيت · QR',
-    'nf.daily': 'دمية اليوم · ختم يومي',
     'nf.record': 'سجلّي في NJ Studio',
   }
 })

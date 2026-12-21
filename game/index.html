@@ -348,96 +348,7 @@
 
   .dex-card.try-highlight { outline: 3px solid #3B82F6; outline-offset: 3px; }
 
-  /* 26턴: 오늘의 인형 — 날짜로 고정되는 매일의 인형, 확인 도장·연속 기록 */
-  #daily { scroll-margin-top: 84px; }
-  .daily-card { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 26px; margin-top: 26px; padding: 24px; border: 1px solid rgba(59,130,246,.5); border-radius: 20px; background: radial-gradient(90% 130% at 12% 0%, rgba(59,130,246,.24), rgba(59,130,246,.04) 58%), rgba(242,241,236,.04); }
-  .daily-stage { position: relative; display: grid; place-items: center; min-height: 280px; border: 1px solid var(--cream-line); border-radius: 16px; overflow: hidden; background: radial-gradient(80% 70% at 50% 32%, rgba(122,162,255,.32), rgba(10,11,13,.12) 72%); }
-  .daily-stage img { width: min(78%, 260px); height: auto; aspect-ratio: 1; object-fit: contain; transform: scale(1.22); filter: drop-shadow(0 18px 22px rgba(0,0,0,.5)); animation: daily-float 3.6s ease-in-out infinite; }
-  @keyframes daily-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -9px; } }
-  .daily-boss { position: absolute; top: 12px; inset-inline-end: 12px; padding: 3px 10px; border-radius: 999px; background: #B8860B; color: #fff; font-size: 11px; font-weight: 900; }
-  .daily-boss[hidden] { display: none; }
-  .daily-date { margin: 0; font-size: 12.5px; font-weight: 900; letter-spacing: .1em; color: #7AA2FF; text-transform: uppercase; }
-  .daily-name { margin: 6px 0 0; font-size: clamp(28px, 4vw, 40px); font-weight: 900; line-height: 1.15; letter-spacing: -.02em; word-break: keep-all; }
-  .daily-meta { margin: 8px 0 0; font-size: 14px; font-weight: 800; color: var(--ink-muted); }
-  .daily-owned { margin: 14px 0 0; padding: 12px 14px; border: 1px dashed rgba(59,130,246,.55); border-radius: 12px; font-size: 14px; font-weight: 800; line-height: 1.6; }
-  .daily-stats { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 18px; font-size: 12.5px; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-  .daily-stats b { display: block; font-size: 22px; font-weight: 900; color: var(--ink-dark); line-height: 1.2; }
-  .daily-week { display: flex; gap: 7px; margin-top: 14px; padding: 0; list-style: none; }
-  .daily-week li { display: grid; place-items: center; gap: 3px; width: 40px; padding: 7px 0 6px; border: 1px solid var(--cream-line); border-radius: 10px; font-size: 10.5px; font-weight: 900; color: var(--ink-muted); }
-  .daily-week .daily-dot { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgba(242,241,236,.45); display: grid; place-items: center; font-size: 11px; color: #fff; }
-  .daily-week li.is-seen .daily-dot { background: #3B82F6; border-color: #3B82F6; }
-  .daily-week li.is-today { border-color: #3B82F6; color: var(--ink-dark); }
-  .daily-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-  .daily-stamp-btn { font: inherit; font-size: 15px; font-weight: 900; min-height: 52px; padding: 12px 22px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #4C8DFF, #2563EB); color: #fff; cursor: pointer; box-shadow: 0 10px 26px rgba(37,99,235,.35); transition: transform .15s, filter .15s; }
-  .daily-stamp-btn:hover:not(:disabled) { filter: brightness(1.1); }
-  .daily-stamp-btn:active:not(:disabled) { transform: scale(.97); }
-  .daily-stamp-btn:disabled { background: rgba(59,130,246,.25); color: #BFD6FF; box-shadow: none; cursor: default; }
-  .daily-btn { font: inherit; font-size: 13px; font-weight: 800; min-height: 44px; padding: 9px 15px; border: 1px solid var(--cream-line); background: rgba(242,241,236,.06); color: var(--ink-dark); border-radius: 999px; cursor: pointer; align-self: center; }
-  .daily-btn:hover { border-color: #3B82F6; }
-  .daily-stamp-btn:focus-visible, .daily-btn:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
-  .daily-next { margin: 14px 0 0; font-size: 12.5px; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-  .daily-msg { margin: 10px 0 0; font-size: 13px; font-weight: 800; color: #7AA2FF; min-height: 1.2em; }
-  .daily-msg:empty { margin: 0; min-height: 0; }
-  .daily-note { margin: 12px 0 0; font-size: 12px; line-height: 1.65; color: var(--ink-muted); }
-  @media (max-width: 760px) {
-    .daily-card { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
-    .daily-stage { min-height: 230px; }
-    .daily-week li { flex: 1; width: auto; }
-    .daily-stamp-btn { flex: 1 1 100%; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .daily-stage img { animation: none; }
-    .daily-stamp-btn { transition: none; }
-    .daily-stamp-btn:active:not(:disabled) { transform: none; }
-  }
-  @media (forced-colors: active) {
-    .daily-card, .daily-stage, .daily-week li, .daily-btn, .daily-owned { border: 1px solid ButtonText; }
-    .daily-week li.is-seen .daily-dot { background: Highlight; color: HighlightText; }
-    .daily-stamp-btn { border: 1px solid ButtonText; }
-  }
-  @media print { .daily-actions { display: none !important; } .daily-card { break-inside: avoid; } .daily-stage img { animation: none; } }
-  /* 36턴: 도장 달력 — 월별 달력에 그날의 인형과 도장 표시 */
-  .daily-cal { margin-top: 16px; padding: 20px; border: 1px solid var(--cream-line); border-radius: 20px; background: rgba(242,241,236,.04); }
-  .daily-cal[hidden] { display: none; }
-  .cal-head { display: flex; align-items: center; gap: 10px; }
-  .cal-title { flex: 1; margin: 0; text-align: center; font-size: 19px; font-weight: 900; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-  .cal-nav { font: inherit; min-width: 44px; min-height: 44px; border: 1px solid var(--cream-line); border-radius: 12px; background: rgba(242,241,236,.06); color: var(--ink-dark); font-size: 17px; font-weight: 900; cursor: pointer; }
-  .cal-nav:hover:not(:disabled) { border-color: #3B82F6; }
-  .cal-nav:disabled { opacity: .35; cursor: default; }
-  .cal-nav:focus-visible, .cal-day:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
-  [dir="rtl"] .cal-nav span { display: inline-block; transform: scaleX(-1); }
-  .cal-sum { margin: 8px 0 0; text-align: center; font-size: 13px; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 16px; }
-  .cal-wd { padding: 2px 0; text-align: center; font-size: 11.5px; font-weight: 900; color: var(--ink-muted); }
-  .cal-blank { min-height: 44px; }
-  .cal-day { position: relative; font: inherit; display: grid; justify-items: center; gap: 1px; min-height: 64px; padding: 5px 2px 4px; border: 1px solid rgba(242,241,236,.13); border-radius: 12px; background: rgba(242,241,236,.035); color: var(--ink-dark); cursor: pointer; transition: border-color .15s, transform .15s; }
-  .cal-day:hover { border-color: rgba(59,130,246,.7); transform: translateY(-2px); }
-  .cal-day .cal-num { font-size: 11.5px; font-weight: 900; color: var(--ink-muted); font-variant-numeric: tabular-nums; line-height: 1.2; }
-  .cal-day img { width: 38px; height: 38px; object-fit: contain; transform: scale(1.18); }
-  .cal-day.is-future { cursor: default; color: var(--ink-muted); }
-  .cal-day.is-future:hover { border-color: rgba(242,241,236,.13); transform: none; }
-  .cal-day .cal-q { display: grid; place-items: center; width: 38px; height: 38px; font-size: 19px; font-weight: 900; color: rgba(242,241,236,.38); }
-  .cal-day.is-seen { border-color: #3B82F6; background: rgba(59,130,246,.16); }
-  .cal-day .cal-check { position: absolute; top: 3px; inset-inline-end: 3px; display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #3B82F6; color: #fff; font-size: 10.5px; font-weight: 900; }
-  .cal-day.is-today { border-color: #7AA2FF; box-shadow: 0 0 0 2px rgba(59,130,246,.55) inset; }
-  .cal-day.is-today .cal-num { color: #7AA2FF; }
-  .cal-day .cal-own { position: absolute; bottom: 5px; inset-inline-start: 5px; width: 7px; height: 7px; border-radius: 50%; background: #34C759; }
-  .cal-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font-size: 12px; font-weight: 800; color: var(--ink-muted); }
-  .cal-legend .lg-check { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-inline-end: 5px; border-radius: 50%; background: #3B82F6; color: #fff; font-size: 9.5px; vertical-align: -2px; }
-  .cal-legend .lg-own { display: inline-block; width: 7px; height: 7px; margin-inline-end: 6px; border-radius: 50%; background: #34C759; vertical-align: 1px; }
-  @media (max-width: 760px) {
-    .daily-cal { padding: 14px 10px; }
-    .cal-grid { gap: 4px; }
-    .cal-day { min-height: 56px; border-radius: 10px; }
-    .cal-day img, .cal-day .cal-q { width: 30px; height: 30px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .cal-day { transition: none; } .cal-day:hover { transform: none; } }
-  @media (forced-colors: active) {
-    .daily-cal, .cal-nav, .cal-day { border: 1px solid ButtonText; }
-    .cal-day .cal-check, .cal-legend .lg-check { background: Highlight; color: HighlightText; }
-    .cal-day.is-today { outline: 2px solid Highlight; outline-offset: -2px; }
-  }
-  @media print { .daily-cal { break-inside: avoid; } .cal-nav { display: none !important; } }
+  @keyframes doll-float { 0%,100% { translate: 0 0; } 50% { translate: 0 -9px; } }
   /* 29턴: 인형 월드컵 — 실제 인형 렌더 16종 토너먼트 */
   #worldcup { scroll-margin-top: 84px; }
   .cup-box { margin-top: 26px; padding: 24px; border: 1px solid rgba(59,130,246,.5); border-radius: 20px; background: radial-gradient(90% 130% at 50% 0%, rgba(59,130,246,.22), rgba(59,130,246,.04) 60%), rgba(242,241,236,.04); }
@@ -458,7 +369,6 @@
   .cup-pick-meta { display: block; margin-top: 4px; font-size: 13px; font-weight: 800; color: var(--ink-muted); }
   .cup-tag { position: absolute; top: 12px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 900; line-height: 1.5; }
   .cup-tag-boss { inset-inline-end: 12px; background: #B8860B; color: #fff; }
-  .cup-tag-today { inset-inline-start: 12px; background: #3B82F6; color: #fff; }
   .cup-tag-owned { inset-inline-start: 12px; top: 44px; background: rgba(59,130,246,.22); color: #BFD6FF; border: 1px solid rgba(59,130,246,.6); }
   .cup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
   .cup-main-btn { font: inherit; font-size: 15px; font-weight: 900; min-height: 52px; padding: 12px 24px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #4C8DFF, #2563EB); color: #fff; cursor: pointer; box-shadow: 0 10px 26px rgba(37,99,235,.35); transition: transform .15s, filter .15s; }
@@ -473,7 +383,7 @@
   .cup-champ { text-align: center; padding: 8px 0 2px; }
   .cup-champ-kicker { margin: 0; font-size: 12.5px; font-weight: 900; letter-spacing: .16em; color: #E8C766; text-transform: uppercase; }
   .cup-champ-stage { position: relative; width: min(66vw, 320px); margin: 16px auto 0; border: 2px solid rgba(184,134,11,.75); border-radius: 24px; background: radial-gradient(80% 70% at 50% 30%, rgba(232,199,102,.30), rgba(10,11,13,.10) 74%); padding: 18px 10px 6px; }
-  .cup-champ-stage img { width: 86%; height: auto; aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto; transform: scale(1.16); filter: drop-shadow(0 18px 22px rgba(0,0,0,.5)); animation: daily-float 3.6s ease-in-out infinite; }
+  .cup-champ-stage img { width: 86%; height: auto; aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto; transform: scale(1.16); filter: drop-shadow(0 18px 22px rgba(0,0,0,.5)); animation: doll-float 3.6s ease-in-out infinite; }
   .cup-champ-name { margin: 16px 0 0; font-size: clamp(28px, 4.4vw, 42px); font-weight: 900; line-height: 1.2; letter-spacing: -.02em; word-break: keep-all; }
   .cup-champ-meta { margin: 6px 0 0; font-size: 14px; font-weight: 800; color: var(--ink-muted); }
   .cup-path { margin: 18px auto 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; max-width: 720px; }
@@ -517,7 +427,7 @@
   .sil-stage { position: relative; width: min(72vw, 300px); margin: 22px auto 0; border: 1px solid var(--cream-line); border-radius: 24px; background: radial-gradient(80% 70% at 50% 30%, rgba(122,162,255,.30), rgba(10,11,13,.10) 74%); padding: 18px 10px 6px; text-align: center; }
   .sil-stage img { width: 86%; height: auto; aspect-ratio: 1; object-fit: contain; display: block; margin: 0 auto; transform: scale(1.16); pointer-events: none; transition: filter .45s ease; }
   .sil-stage.is-hidden img { filter: brightness(0) opacity(.82) drop-shadow(0 14px 18px rgba(0,0,0,.55)); }
-  .sil-stage.is-revealed img { filter: drop-shadow(0 16px 20px rgba(0,0,0,.5)); animation: daily-float 3.6s ease-in-out infinite; }
+  .sil-stage.is-revealed img { filter: drop-shadow(0 16px 20px rgba(0,0,0,.5)); animation: doll-float 3.6s ease-in-out infinite; }
   .sil-stage.is-revealed { border-color: rgba(184,134,11,.75); }
   .sil-answer { margin: 14px 0 4px; font-size: clamp(20px, 3vw, 27px); font-weight: 900; letter-spacing: -.02em; word-break: keep-all; min-height: 1.3em; }
   .sil-answer-meta { margin: 0 0 10px; font-size: 13px; font-weight: 800; color: var(--ink-muted); min-height: 1.2em; }
@@ -536,7 +446,7 @@
   .sil-trophy { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 900; color: #E8C766; }
   .sil-note { margin: 14px 0 0; font-size: 12px; line-height: 1.65; color: var(--ink-muted); }
   .sil-idle { text-align: center; padding: 6px 0 2px; }
-  .sil-idle .sil-stage img { animation: daily-float 3.6s ease-in-out infinite; }
+  .sil-idle .sil-stage img { animation: doll-float 3.6s ease-in-out infinite; }
   @media (max-width: 640px) {
     .sil-box { padding: 18px 14px; }
     .sil-choices { grid-template-columns: 1fr; }
@@ -655,56 +565,6 @@
   @media (forced-colors: active) { .dex-card.is-fulfilled .dex-wish::after { border: 1px solid ButtonText; background: Highlight; color: HighlightText; } }
   @media print { .dex-wish { display: none !important; } }
 
-  /* 38턴: 오늘의 한 판 코스 — 오늘 도장·목표 인형을 한 동선으로 연결 */
-  #course { scroll-margin-top: 84px; }
-  .course-box { margin-top: 26px; padding: 24px; border: 1px solid rgba(59,130,246,.5); border-radius: 20px; background: radial-gradient(90% 130% at 50% 0%, rgba(59,130,246,.20), rgba(59,130,246,.04) 62%), rgba(242,241,236,.04); }
-  .course-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; }
-  .course-progress { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 900; letter-spacing: -.02em; line-height: 1.25; font-variant-numeric: tabular-nums; }
-  .course-record { margin: 0; margin-inline-start: auto; font-size: 13px; font-weight: 900; color: #7AA2FF; }
-  .course-track { height: 8px; margin-top: 14px; border-radius: 4px; background: rgba(242,241,236,.14); overflow: hidden; }
-  .course-fill { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #3B82F6, #35C48D); transition: width .5s cubic-bezier(.22,1,.36,1); }
-  .course-list { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
-  .course-list::before { content: ""; position: absolute; top: 27px; inset-inline: 12%; border-top: 2px dashed rgba(122,162,255,.42); }
-  .course-stop { position: relative; display: flex; flex-direction: column; min-height: 238px; padding: 18px; border: 1px solid var(--cream-line); border-radius: 18px; background: rgba(10,11,13,.34); }
-  .course-stop.is-next { border-color: #3B82F6; box-shadow: 0 14px 34px rgba(37,99,235,.22); }
-  .course-stop.is-done { border-color: rgba(53,196,141,.72); background: linear-gradient(160deg, rgba(53,196,141,.16), rgba(10,11,13,.30) 62%); }
-  .course-num { position: relative; z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #3B82F6; background: #0A0B0D; color: #BFD6FF; font-size: 15px; font-weight: 900; }
-  .course-stop.is-done .course-num { border-color: #35C48D; background: #35C48D; color: #fff; }
-  .course-stop h3 { margin: 14px 0 0; font-size: 18px; font-weight: 900; line-height: 1.35; letter-spacing: -.02em; word-break: keep-all; }
-  .course-stop p { margin: 7px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-muted); word-break: keep-all; }
-  .course-target { display: flex; align-items: center; gap: 10px; margin-top: 12px; min-height: 58px; }
-  .course-target img { width: 58px; height: 58px; object-fit: contain; transform: scale(1.22); }
-  .course-target b { font-size: 14px; line-height: 1.4; word-break: keep-all; }
-  .course-target span { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 800; color: var(--ink-muted); }
-  .course-go { margin-top: auto; padding-top: 16px; }
-  .course-go button, .course-main, .course-share, .course-trophy { font: inherit; font-weight: 900; border-radius: 999px; cursor: pointer; }
-  .course-go button { width: 100%; min-height: 48px; padding: 11px 16px; border: 1px solid rgba(122,162,255,.65); background: rgba(59,130,246,.16); color: var(--ink-dark); font-size: 14px; }
-  .course-stop.is-done .course-go button { border-color: rgba(53,196,141,.65); background: rgba(53,196,141,.14); }
-  .course-go button:hover, .course-share:hover { border-color: #7AA2FF; }
-  .course-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
-  .course-main { min-height: 52px; padding: 12px 24px; border: 0; background: linear-gradient(180deg, #4C8DFF, #2563EB); color: #fff; font-size: 15px; box-shadow: 0 10px 26px rgba(37,99,235,.35); transition: transform .15s, filter .15s; }
-  .course-main:hover { filter: brightness(1.1); }
-  .course-main:active { transform: scale(.97); }
-  .course-trophy { display: inline-flex; align-items: center; min-height: 48px; padding: 11px 18px; border: 1px solid rgba(53,196,141,.65); background: rgba(53,196,141,.14); color: var(--ink-dark); font-size: 13.5px; text-decoration: none; }
-  .course-share { min-height: 48px; padding: 11px 18px; border: 1px solid var(--cream-line); background: rgba(242,241,236,.06); color: var(--ink-dark); font-size: 13.5px; }
-  .course-share[hidden], .course-main[hidden], .course-trophy[hidden] { display: none; }
-  .course-share.is-primary { border: 0; background: linear-gradient(180deg, #4C8DFF, #2563EB); color: #fff; box-shadow: 0 10px 26px rgba(37,99,235,.35); }
-  .course-go button:focus-visible, .course-main:focus-visible, .course-share:focus-visible, .course-trophy:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
-  .course-msg { margin: 12px 0 0; min-height: 1.5em; font-size: 14px; font-weight: 900; color: #35C48D; }
-  .course-msg:empty { min-height: 0; margin-top: 0; }
-  .course-note { margin: 10px 0 0; font-size: 12px; line-height: 1.65; color: var(--ink-muted); }
-  @media (max-width: 760px) {
-    .course-box { padding: 18px; }
-    .course-record { margin-inline-start: 0; }
-    .course-list { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .course-list::before { top: 8%; bottom: 8%; inset-inline: auto; inset-inline-start: 36px; border-top: 0; border-inline-start: 2px dashed rgba(122,162,255,.42); }
-    .course-stop { min-height: 0; padding-inline-start: 70px; }
-    .course-num { position: absolute; inset-inline-start: 17px; top: 18px; }
-    .course-stop h3 { margin-top: 2px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .course-fill, .course-main { transition: none; } .course-main:active { transform: none; } }
-  @media (forced-colors: active) { .course-box, .course-stop, .course-go button, .course-share, .course-trophy { border: 1px solid ButtonText; } .course-fill, .course-stop.is-done .course-num { background: Highlight; } .course-list::before { border-color: ButtonText; } }
-  @media print { .course-actions, .course-go, .course-trophy { display: none !important; } .course-stop { break-inside: avoid; } }
   /* 52턴 점검에서 발견: 일본어·중국어는 keep-all이면 긴 문장이 한 덩어리가 돼
      모바일에서 가로로 넘친다(portal.css 본문 규칙을 인라인 keep-all이 덮음) */
   html:lang(ja) .dex-name, html:lang(zh) .dex-name,
@@ -712,15 +572,11 @@
   html:lang(ja) .dex-team-name, html:lang(zh) .dex-team-name,
   html:lang(ja) .doll-name, html:lang(zh) .doll-name,
   html:lang(ja) .try-result, html:lang(zh) .try-result,
-  html:lang(ja) .daily-name, html:lang(zh) .daily-name,
   html:lang(ja) .cup-pick-name, html:lang(zh) .cup-pick-name,
   html:lang(ja) .cup-champ-name, html:lang(zh) .cup-champ-name,
   html:lang(ja) .sil-answer, html:lang(zh) .sil-answer,
   html:lang(ja) .sil-choice, html:lang(zh) .sil-choice,
-  html:lang(ja) .mem-front b, html:lang(zh) .mem-front b,
-  html:lang(ja) .course-stop h3, html:lang(zh) .course-stop h3,
-  html:lang(ja) .course-stop p, html:lang(zh) .course-stop p,
-  html:lang(ja) .course-target b, html:lang(zh) .course-target b { word-break: normal; }
+  html:lang(ja) .mem-front b, html:lang(zh) .mem-front b { word-break: normal; }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "한 판 더! 인형뽑기", "alternateName": "One More Grab", "url": "https://onemoregrab.com/game/", "image": "https://onemoregrab.com/pv-site/assets/img/product-onemoregrab-16x9.webp", "description": "확률 조작 없는 100% 실시간 3D 물리 인형뽑기. 11개국 190스테이지, 66종 인형.", "gamePlatform": ["iOS", "Android"], "applicationCategory": "GameApplication", "operatingSystem": "iOS, Android", "inLanguage": ["ko", "en", "ja", "zh-TW", "es", "pt", "ar"], "author": {"@type": "Organization", "name": "NJ Studio", "url": "https://onemoregrab.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "sameAs": ["https://apps.apple.com/app/id6832755431", "https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame"]}</script></head>
 <body data-page="game">
@@ -804,72 +660,17 @@
   </section>
 
 
-  <section class="game-sec alt" id="course" hidden>
-    <div class="wrap">
-      <h2 id="course-title">오늘의 한 판 코스</h2>
-      <p class="lead" id="course-lead">오늘의 인형 도장을 찍고, 목표 인형까지 챙겨 보세요.</p>
-      <div class="course-box">
-        <div class="course-head"><p class="course-progress" id="course-progress"></p><p class="course-record" id="course-record"></p></div>
-        <div class="course-track"><span class="course-fill" id="course-fill" role="progressbar" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0"></span></div>
-        <ol class="course-list" id="course-list"></ol>
-        <div class="course-actions">
-          <button class="course-main" type="button" id="course-next"></button>
-          <button class="course-share" type="button" id="course-share" hidden></button>
-        </div>
-        <p class="course-msg" id="course-msg" role="status" aria-live="polite"></p>
-        <p class="course-note" id="course-note">코스 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="game-sec" id="daily" hidden>
-    <div class="wrap">
-      <h2 id="daily-title">오늘의 인형</h2>
-      <p class="lead" id="daily-lead">매일 자정에 바뀌는, 오늘 하루의 인형이에요. 만나서 도장을 찍고 내일 또 와 보세요.</p>
-      <div class="daily-card">
-        <div class="daily-stage"><img id="daily-img" src="" alt="" width="448" height="448" decoding="async"><span class="daily-boss" id="daily-boss" hidden></span></div>
-        <div>
-          <p class="daily-date" id="daily-date"></p>
-          <p class="daily-name" id="daily-name"></p>
-          <p class="daily-meta" id="daily-meta"></p>
-          <p class="daily-owned" id="daily-owned" role="status"></p>
-          <div class="daily-stats" id="daily-stats"></div>
-          <ul class="daily-week" id="daily-week" aria-label="최근 7일"></ul>
-          <div class="daily-actions">
-            <button class="daily-stamp-btn" type="button" id="daily-stamp">오늘 도장 찍기</button>
-            <button class="daily-btn" type="button" id="daily-view">도감에서 보기</button>
-            <button class="daily-btn" type="button" id="daily-share">오늘의 인형 공유</button>
-            <button class="daily-btn" type="button" id="daily-cal-btn" aria-expanded="false" aria-controls="daily-cal">도장 달력</button>
-          </div>
-          <p class="daily-next" id="daily-next"></p>
-          <p class="daily-msg" id="daily-msg" role="status" aria-live="polite"></p>
-          <p class="daily-note" id="daily-note">오늘의 인형은 날짜만으로 정해져요. 도장 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
-        </div>
-      </div>
-      <div class="daily-cal" id="daily-cal" hidden>
-        <div class="cal-head">
-          <button class="cal-nav" type="button" id="cal-prev"><span aria-hidden="true">‹</span></button>
-          <h3 class="cal-title" id="cal-title"></h3>
-          <button class="cal-nav" type="button" id="cal-next"><span aria-hidden="true">›</span></button>
-        </div>
-        <p class="cal-sum" id="cal-sum" role="status"></p>
-        <div class="cal-grid" id="cal-grid"></div>
-        <p class="cal-legend" id="cal-legend"></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="game-sec alt" id="worldcup" hidden>
+  <section class="game-sec" id="worldcup" hidden>
     <div class="wrap">
       <h2 id="cup-title">인형 월드컵</h2>
-      <p class="lead" id="cup-lead">66종 중 16종이 출전해요. 마음에 드는 쪽을 눌러 우승 인형을 골라 보세요. 오늘의 인형도 출전합니다.</p>
+      <p class="lead" id="cup-lead">66종 중 16종이 출전해요. 마음에 드는 쪽을 눌러 우승 인형을 골라 보세요.</p>
       <div class="cup-box" id="cup-box"></div>
       <dialog class="team-card-dlg" id="cup-card-dlg" aria-labelledby="cup-card-title"><div class="team-card-sheet"><h4 id="cup-card-title"></h4><img id="cup-card-img" alt="" width="1200" height="630"><div class="team-card-actions"><a id="cup-card-dl" download="njstudio-worldcup-champion.png"></a><button type="button" id="cup-card-share" hidden></button><button type="button" id="cup-card-close"></button></div><p class="dex-mine-msg" id="cup-card-msg" role="status" aria-live="polite"></p></div></dialog>
       <p class="cup-note" id="cup-note">우승 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
     </div>
   </section>
 
-  <section class="game-sec" id="silhouette" hidden>
+  <section class="game-sec alt" id="silhouette" hidden>
     <div class="wrap">
       <h2 id="sil-title">실루엣 퀴즈</h2>
       <p class="lead" id="sil-lead">그림자만 보고 어떤 인형인지 맞혀 보세요. 보스 인형은 보스끼리만 선택지에 나와요.</p>
@@ -878,7 +679,7 @@
     </div>
   </section>
 
-  <section class="game-sec alt" id="memory" hidden>
+  <section class="game-sec" id="memory" hidden>
     <div class="wrap">
       <h2 id="mem-title">인형 짝 맞추기</h2>
       <p class="lead" id="mem-lead">카드 12장을 뒤집어 같은 인형 6쌍을 찾아 보세요. 시작하면 잠깐 전부 보여줘요.</p>
@@ -1089,7 +890,7 @@
 
 
 
-<script src="/assets/topbar.js?v=5022ff4c" defer></script><script src="/assets/i18n.js?v=8834cf76" defer></script>
+<script src="/assets/topbar.js?v=33bf7af9" defer></script><script src="/assets/i18n.js?v=695bd0fb" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -1735,7 +1536,7 @@
 <script>
   /* 44턴: 내 드림팀 5.
      - 상세 시트에서 인형을 골라 다섯 자리를 채운다. 순서는 고른 순서 그대로 유지.
-     - 추천 채우기: 월드컵 우승 → 찜 → 뽑은 인형 → 오늘의 인형 → 도감 순으로 빈자리만 채운다.
+     - 추천 채우기: 월드컵 우승 → 찜 → 뽑은 인형 → 도감 순으로 빈자리만 채운다.
      - 기록은 이 기기에만(omg-team-v1), 백업 코드에도 합쳐진다. */
   (function () {
     var box = document.getElementById('dex-team');
@@ -1864,9 +1665,7 @@
       var champs = slugs.filter(function (id) { return wins[id] > 0; }).sort(function (a, b) { return wins[b] - wins[a]; });
       var wished = cards.filter(function (c) { return c.classList.contains('is-wished'); }).map(slugOf);
       var owned = cards.filter(function (c) { return c.classList.contains('is-owned'); }).map(slugOf);
-      var d = new Date(), num = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-      var today = slugs[((num * 37 + 11) % 66 + 66) % 66];
-      var pool = champs.concat(wished, owned, [today], slugs);
+      var pool = champs.concat(wished, owned, slugs);
       pool.forEach(function (id) { if (team.length < MAX && team.indexOf(id) < 0) team.push(id); });
       save(); render(); msg(T().autoDone);
     });
@@ -2017,7 +1816,7 @@
 <script>
   /* 32턴: 인형 상세 시트.
      - 도감 카드(사진·이름)를 누르면 네이티브 dialog로 큰 렌더와 상태를 보여준다:
-       뽑았는지(21턴 보유와 동기화), 오늘의 인형인지(26턴 날짜 공식),
+       뽑았는지(21턴 보유와 동기화),
        월드컵 우승 횟수(29턴 기록), 나라 도감 진행(24턴 여권과 같은 계산).
      - #doll-<슬러그> 딥링크와 공유(Web Share/클립보드)로 특정 인형을 바로 보낼 수 있고,
        이전/다음·방향키로 지금 보이는 목록 안에서 넘겨 본다. 새 기록은 만들지 않는다. */
@@ -2028,13 +1827,13 @@
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.dex-card'));
     if (cards.length !== 66) return;
     var STR = {
-      ko: { hint: '상세 보기', open: function (n) { return n + ' 상세 보기'; }, close: '닫기', prev: '← 이전 인형', next: '다음 인형 →', share: '이 인형 공유', copied: '공유 문구를 복사했어요.', got: '✓ 뽑았어요', notYet: '뽑았어요로 표시', chipGot: '✓ 내 도감에 있어요', chipMissing: '아직 못 뽑았어요', wish: '♥ 찜하기', wished: '♥ 찜했어요', chipWish: '♥ 찜한 인형', chipFulfilled: '♥✓ 찜을 이뤘어요', today: '오늘의 인형', champ: function (n) { return '월드컵 우승 ' + n + '회'; }, prog: function (c, n) { return c + ' 도감 ' + n + '/6'; }, teamAdd:'☆ 드림팀에 넣기', teamIn:'★ 드림팀에 있어요', chipTeam:'★ 드림팀', teamFull:'드림팀 다섯 자리가 다 찼어요. 한 자리를 비우고 넣어 보세요.', shareText: function (no, n, c) { return '한 판 더! 인형뽑기 ' + no + ' ' + n + ' (' + c + ')'; } },
-      en: { hint: 'View details', open: function (n) { return 'View ' + n + ' details'; }, close: 'Close', prev: '← Previous doll', next: 'Next doll →', share: 'Share this doll', copied: 'Share text copied.', got: '✓ Got it', notYet: 'Mark as got', chipGot: '✓ In my collection', chipMissing: 'Not grabbed yet', wish: '♥ Wishlist', wished: '♥ Wishlisted', chipWish: '♥ On your wishlist', chipFulfilled: '♥✓ Wish fulfilled', today: "Today's doll", champ: function (n) { return 'World Cup champion ×' + n; }, prog: function (c, n) { return c + ' dex ' + n + '/6'; }, teamAdd:'☆ Add to dream team', teamIn:'★ On your dream team', chipTeam:'★ Dream team', teamFull:'Your dream team is full. Free a slot first.', shareText: function (no, n, c) { return 'One More Grab ' + no + ' ' + n + ' (' + c + ')'; } },
-      ja: { hint: '詳細を見る', open: function (n) { return n + 'の詳細を見る'; }, close: '閉じる', prev: '← 前の人形', next: '次の人形 →', share: 'この人形をシェア', copied: 'シェア文をコピーしました。', got: '✓ 取れた！', notYet: '取れたことに印', chipGot: '✓ マイ図鑑にあります', chipMissing: 'まだ取れていません', wish: '♥ ほしいもの', wished: '♥ ほしいもの済み', chipWish: '♥ ほしいもの', chipFulfilled: '♥✓ 願いがかないました', today: '今日の人形', champ: function (n) { return 'ワールドカップ優勝 ' + n + '回'; }, prog: function (c, n) { return c + ' 図鑑 ' + n + '/6'; }, teamAdd:'☆ ドリームチームに入れる', teamIn:'★ ドリームチーム入り', chipTeam:'★ ドリームチーム', teamFull:'ドリームチームは満員です。1枠空けてください。', shareText: function (no, n, c) { return 'もう一回！クレーンゲーム ' + no + ' ' + n + '（' + c + '）'; } },
-      'zh-tw': { hint: '查看詳情', open: function (n) { return '查看' + n + '詳情'; }, close: '關閉', prev: '← 上一隻娃娃', next: '下一隻娃娃 →', share: '分享這隻娃娃', copied: '已複製分享文字。', got: '✓ 抓到了', notYet: '標記為已抓到', chipGot: '✓ 已在我的圖鑑', chipMissing: '還沒抓到', wish: '♥ 收藏', wished: '♥ 已收藏', chipWish: '♥ 已收藏', chipFulfilled: '♥✓ 心願達成', today: '今日娃娃', champ: function (n) { return '世界盃冠軍 ' + n + ' 次'; }, prog: function (c, n) { return c + ' 圖鑑 ' + n + '/6'; }, teamAdd:'☆ 加入夢幻隊伍', teamIn:'★ 已在夢幻隊伍', chipTeam:'★ 夢幻隊伍', teamFull:'夢幻隊伍已滿，請先空出一格。', shareText: function (no, n, c) { return '再來一次！夾娃娃機 ' + no + ' ' + n + '（' + c + '）'; } },
-      es: { hint: 'Ver detalles', open: function (n) { return 'Ver detalles de ' + n; }, close: 'Cerrar', prev: '← Muñeco anterior', next: 'Muñeco siguiente →', share: 'Compartir este muñeco', copied: 'Texto para compartir copiado.', got: '✓ ¡Lo tengo!', notYet: 'Marcar como conseguido', chipGot: '✓ En mi colección', chipMissing: 'Aún no lo agarraste', wish: '♥ Favorito', wished: '♥ En favoritos', chipWish: '♥ En tus favoritos', chipFulfilled: '♥✓ Deseo cumplido', today: 'Muñeco de hoy', champ: function (n) { return 'Campeón de la Copa ×' + n; }, prog: function (c, n) { return 'Colección ' + c + ' ' + n + '/6'; }, teamAdd:'☆ Añadir al equipo soñado', teamIn:'★ En tu equipo soñado', chipTeam:'★ Equipo soñado', teamFull:'Tu equipo soñado está completo. Libera un puesto primero.', shareText: function (no, n, c) { return '¡Una más! ' + no + ' ' + n + ' (' + c + ')'; } },
-      pt: { hint: 'Ver detalhes', open: function (n) { return 'Ver detalhes de ' + n; }, close: 'Fechar', prev: '← Boneco anterior', next: 'Próximo boneco →', share: 'Compartilhar este boneco', copied: 'Texto de compartilhamento copiado.', got: '✓ Peguei!', notYet: 'Marcar como pego', chipGot: '✓ Na minha coleção', chipMissing: 'Você ainda não pegou', wish: '♥ Favoritar', wished: '♥ Favoritado', chipWish: '♥ Nos favoritos', chipFulfilled: '♥✓ Desejo realizado', today: 'Boneco de hoje', champ: function (n) { return 'Campeão da Copa ×' + n; }, prog: function (c, n) { return 'Coleção ' + c + ' ' + n + '/6'; }, teamAdd:'☆ Adicionar ao time dos sonhos', teamIn:'★ No seu time dos sonhos', chipTeam:'★ Time dos sonhos', teamFull:'Seu time dos sonhos está cheio. Libere uma vaga primeiro.', shareText: function (no, n, c) { return 'Mais uma! ' + no + ' ' + n + ' (' + c + ')'; } },
-      ar: { hint: 'عرض التفاصيل', open: function (n) { return 'عرض تفاصيل ' + n; }, close: 'إغلاق', prev: 'الدمية السابقة →', next: '← الدمية التالية', share: 'شارك هذه الدمية', copied: 'تم نسخ نص المشاركة.', got: '✓ حصلت عليها', notYet: 'وضع علامة كمُحصّلة', chipGot: '✓ في مجموعتي', chipMissing: 'لم تحصل عليها بعد', wish: '♥ المفضلة', wished: '♥ في المفضلة', chipWish: '♥ في المفضلة', chipFulfilled: '♥✓ تحقّقت الأمنية', today: 'دمية اليوم', champ: function (n) { return 'بطل كأس العالم ×' + n; }, prog: function (c, n) { return 'مجموعة ' + c + ' ' + n + '/6'; }, teamAdd:'☆ أضف إلى فريق الأحلام', teamIn:'★ في فريق أحلامك', chipTeam:'★ فريق الأحلام', teamFull:'فريق الأحلام ممتلئ. حرّر مكانًا أولًا.', shareText: function (no, n, c) { return 'مرة أخرى! ' + no + ' ' + n + ' (' + c + ')'; } }
+      ko: { hint: '상세 보기', open: function (n) { return n + ' 상세 보기'; }, close: '닫기', prev: '← 이전 인형', next: '다음 인형 →', share: '이 인형 공유', copied: '공유 문구를 복사했어요.', got: '✓ 뽑았어요', notYet: '뽑았어요로 표시', chipGot: '✓ 내 도감에 있어요', chipMissing: '아직 못 뽑았어요', wish: '♥ 찜하기', wished: '♥ 찜했어요', chipWish: '♥ 찜한 인형', chipFulfilled: '♥✓ 찜을 이뤘어요', champ: function (n) { return '월드컵 우승 ' + n + '회'; }, prog: function (c, n) { return c + ' 도감 ' + n + '/6'; }, teamAdd:'☆ 드림팀에 넣기', teamIn:'★ 드림팀에 있어요', chipTeam:'★ 드림팀', teamFull:'드림팀 다섯 자리가 다 찼어요. 한 자리를 비우고 넣어 보세요.', shareText: function (no, n, c) { return '한 판 더! 인형뽑기 ' + no + ' ' + n + ' (' + c + ')'; } },
+      en: { hint: 'View details', open: function (n) { return 'View ' + n + ' details'; }, close: 'Close', prev: '← Previous doll', next: 'Next doll →', share: 'Share this doll', copied: 'Share text copied.', got: '✓ Got it', notYet: 'Mark as got', chipGot: '✓ In my collection', chipMissing: 'Not grabbed yet', wish: '♥ Wishlist', wished: '♥ Wishlisted', chipWish: '♥ On your wishlist', chipFulfilled: '♥✓ Wish fulfilled', champ: function (n) { return 'World Cup champion ×' + n; }, prog: function (c, n) { return c + ' dex ' + n + '/6'; }, teamAdd:'☆ Add to dream team', teamIn:'★ On your dream team', chipTeam:'★ Dream team', teamFull:'Your dream team is full. Free a slot first.', shareText: function (no, n, c) { return 'One More Grab ' + no + ' ' + n + ' (' + c + ')'; } },
+      ja: { hint: '詳細を見る', open: function (n) { return n + 'の詳細を見る'; }, close: '閉じる', prev: '← 前の人形', next: '次の人形 →', share: 'この人形をシェア', copied: 'シェア文をコピーしました。', got: '✓ 取れた！', notYet: '取れたことに印', chipGot: '✓ マイ図鑑にあります', chipMissing: 'まだ取れていません', wish: '♥ ほしいもの', wished: '♥ ほしいもの済み', chipWish: '♥ ほしいもの', chipFulfilled: '♥✓ 願いがかないました', champ: function (n) { return 'ワールドカップ優勝 ' + n + '回'; }, prog: function (c, n) { return c + ' 図鑑 ' + n + '/6'; }, teamAdd:'☆ ドリームチームに入れる', teamIn:'★ ドリームチーム入り', chipTeam:'★ ドリームチーム', teamFull:'ドリームチームは満員です。1枠空けてください。', shareText: function (no, n, c) { return 'もう一回！クレーンゲーム ' + no + ' ' + n + '（' + c + '）'; } },
+      'zh-tw': { hint: '查看詳情', open: function (n) { return '查看' + n + '詳情'; }, close: '關閉', prev: '← 上一隻娃娃', next: '下一隻娃娃 →', share: '分享這隻娃娃', copied: '已複製分享文字。', got: '✓ 抓到了', notYet: '標記為已抓到', chipGot: '✓ 已在我的圖鑑', chipMissing: '還沒抓到', wish: '♥ 收藏', wished: '♥ 已收藏', chipWish: '♥ 已收藏', chipFulfilled: '♥✓ 心願達成', champ: function (n) { return '世界盃冠軍 ' + n + ' 次'; }, prog: function (c, n) { return c + ' 圖鑑 ' + n + '/6'; }, teamAdd:'☆ 加入夢幻隊伍', teamIn:'★ 已在夢幻隊伍', chipTeam:'★ 夢幻隊伍', teamFull:'夢幻隊伍已滿，請先空出一格。', shareText: function (no, n, c) { return '再來一次！夾娃娃機 ' + no + ' ' + n + '（' + c + '）'; } },
+      es: { hint: 'Ver detalles', open: function (n) { return 'Ver detalles de ' + n; }, close: 'Cerrar', prev: '← Muñeco anterior', next: 'Muñeco siguiente →', share: 'Compartir este muñeco', copied: 'Texto para compartir copiado.', got: '✓ ¡Lo tengo!', notYet: 'Marcar como conseguido', chipGot: '✓ En mi colección', chipMissing: 'Aún no lo agarraste', wish: '♥ Favorito', wished: '♥ En favoritos', chipWish: '♥ En tus favoritos', chipFulfilled: '♥✓ Deseo cumplido', champ: function (n) { return 'Campeón de la Copa ×' + n; }, prog: function (c, n) { return 'Colección ' + c + ' ' + n + '/6'; }, teamAdd:'☆ Añadir al equipo soñado', teamIn:'★ En tu equipo soñado', chipTeam:'★ Equipo soñado', teamFull:'Tu equipo soñado está completo. Libera un puesto primero.', shareText: function (no, n, c) { return '¡Una más! ' + no + ' ' + n + ' (' + c + ')'; } },
+      pt: { hint: 'Ver detalhes', open: function (n) { return 'Ver detalhes de ' + n; }, close: 'Fechar', prev: '← Boneco anterior', next: 'Próximo boneco →', share: 'Compartilhar este boneco', copied: 'Texto de compartilhamento copiado.', got: '✓ Peguei!', notYet: 'Marcar como pego', chipGot: '✓ Na minha coleção', chipMissing: 'Você ainda não pegou', wish: '♥ Favoritar', wished: '♥ Favoritado', chipWish: '♥ Nos favoritos', chipFulfilled: '♥✓ Desejo realizado', champ: function (n) { return 'Campeão da Copa ×' + n; }, prog: function (c, n) { return 'Coleção ' + c + ' ' + n + '/6'; }, teamAdd:'☆ Adicionar ao time dos sonhos', teamIn:'★ No seu time dos sonhos', chipTeam:'★ Time dos sonhos', teamFull:'Seu time dos sonhos está cheio. Libere uma vaga primeiro.', shareText: function (no, n, c) { return 'Mais uma! ' + no + ' ' + n + ' (' + c + ')'; } },
+      ar: { hint: 'عرض التفاصيل', open: function (n) { return 'عرض تفاصيل ' + n; }, close: 'إغلاق', prev: 'الدمية السابقة →', next: '← الدمية التالية', share: 'شارك هذه الدمية', copied: 'تم نسخ نص المشاركة.', got: '✓ حصلت عليها', notYet: 'وضع علامة كمُحصّلة', chipGot: '✓ في مجموعتي', chipMissing: 'لم تحصل عليها بعد', wish: '♥ المفضلة', wished: '♥ في المفضلة', chipWish: '♥ في المفضلة', chipFulfilled: '♥✓ تحقّقت الأمنية', champ: function (n) { return 'بطل كأس العالم ×' + n; }, prog: function (c, n) { return 'مجموعة ' + c + ' ' + n + '/6'; }, teamAdd:'☆ أضف إلى فريق الأحلام', teamIn:'★ في فريق أحلامك', chipTeam:'★ فريق الأحلام', teamFull:'فريق الأحلام ممتلئ. حرّر مكانًا أولًا.', shareText: function (no, n, c) { return 'مرة أخرى! ' + no + ' ' + n + ' (' + c + ')'; } }
     };
     function langKey() {
       var l = (document.documentElement.lang || 'ko').toLowerCase();
@@ -2049,11 +1848,6 @@
       return m ? m[1] : null;
     }
     function nameOf(card) { var n = card.querySelector('.dex-name'); return n ? n.textContent : ''; }
-    function todayIndex() {
-      var d = new Date();
-      var num = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-      return ((num * 37 + 11) % 66 + 66) % 66;
-    }
     function cupWins(slug) {
       try {
         var raw = JSON.parse(localStorage.getItem('omg-cup-v1') || 'null');
@@ -2073,7 +1867,6 @@
       '<h3 class="doll-name" id="doll-dlg-name"></h3>' +
       '<p class="doll-meta" id="doll-meta"></p>' +
       '<div class="doll-chips"><span class="doll-chip" id="doll-chip-owned"></span>' +
-      '<span class="doll-chip is-gold" id="doll-chip-today" hidden></span>' +
       '<span class="doll-chip is-gold" id="doll-chip-champ" hidden></span>' +
       '<span class="doll-chip is-pink" id="doll-chip-wish" hidden></span>' +
       '<span class="doll-chip is-team" id="doll-chip-team" hidden></span>' +
@@ -2089,7 +1882,7 @@
       '</div>';
     document.body.appendChild(dlg);
     var el = {};
-    ['close', 'img', 'boss', 'no', 'meta', 'chip-owned', 'chip-today', 'chip-champ', 'chip-wish', 'chip-team', 'chip-prog', 'toggle', 'wish', 'team', 'share', 'prev', 'next', 'pos', 'msg'].forEach(function (k) {
+    ['close', 'img', 'boss', 'no', 'meta', 'chip-owned', 'chip-champ', 'chip-wish', 'chip-team', 'chip-prog', 'toggle', 'wish', 'team', 'share', 'prev', 'next', 'pos', 'msg'].forEach(function (k) {
       el[k] = dlg.querySelector('#doll-' + k);
     });
     var nameEl = dlg.querySelector('#doll-dlg-name');
@@ -2114,8 +1907,6 @@
       el.meta.textContent = meta ? meta.textContent.trim() : '';
       el['chip-owned'].textContent = owned ? t.chipGot : t.chipMissing;
       el['chip-owned'].classList.toggle('is-on', owned);
-      el['chip-today'].hidden = current !== todayIndex();
-      el['chip-today'].textContent = t.today;
       var wins = slug ? cupWins(slug) : 0;
       el['chip-champ'].hidden = wins === 0;
       el['chip-champ'].textContent = t.champ(wins);
@@ -2311,284 +2102,8 @@
   })();
 </script>
 <script>
-  /* 26턴: 오늘의 인형.
-     - 선정은 날짜만으로 결정된다: 로컬 날짜의 일련번호에 37을 곱해 66으로 나눈 나머지.
-       37과 66은 서로소라 66일을 한 바퀴 돌며 모든 인형이 정확히 한 번씩 나오고,
-       어제와 같은 인형이 연속으로 나오지 않는다. 확률·서버 없이 모두가 같은 날 같은 인형을 본다.
-     - 도장(확인)은 이 기기에만 저장(omg-daily-v1). 연속 일수는 어제까지 이어졌으면 유지되고,
-       오늘 찍으면 +1, 하루라도 비면 1부터 다시 시작한다. 최고 기록은 따로 남는다.
-     - 이름·나라·보스 표기는 도감 카드에서 읽어 언어 전환을 그대로 따라가고,
-       보유 여부는 내 도감(21턴) 표시와 연동된다. */
-  (function () {
-    'use strict';
-    var sec = document.getElementById('daily');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.dex-card'));
-    if (!sec || cards.length !== 66) return;
-    var STR = {
-      ko: { title: '오늘의 인형', lead: '매일 자정에 바뀌는, 오늘 하루의 인형이에요. 만나서 도장을 찍고 내일 또 와 보세요.', stamp: '오늘 도장 찍기', stamped: '✓ 오늘 도장 완료', view: '도감에서 보기', share: '오늘의 인형 공유', copied: '공유 문구를 복사했어요.', owned: '이미 뽑은 인형이에요. 오늘의 인형까지 수집 완료!', missing: '아직 못 뽑은 인형이에요. 오늘은 이 인형을 노려 보세요!', streak: '연속 도장', best: '최고 기록', total: '모은 도장', days: function (n) { return n + '일'; }, week: '최근 7일', next: function (t) { return '다음 인형까지 ' + t; }, note: '오늘의 인형은 날짜만으로 정해져요. 도장 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', shareText: function (d, name, streak) { return '오늘의 인형 (' + d + '): ' + name + ' · 연속 도장 ' + streak + '일 — 한 판 더! 인형뽑기'; }, justStamped: function (n) { return n > 1 ? '도장 완료! ' + n + '일 연속이에요.' : '도장 완료! 내일 또 만나요.'; }, cal: '도장 달력', calHide: '달력 접기', prevM: '지난달', nextM: '다음 달', calSum: function (a, b) { return '이번 달 도장 ' + a + '개 · 만난 인형 ' + b + '종'; }, calFuture: '아직 비밀인 인형', calStamped: '도장 찍음', calToday: '오늘', calOwned: '뽑은 인형', calLegendSeen: '도장 찍은 날', calLegendOwn: '뽑은 인형이 나온 날', calHint: '지난 날짜를 누르면 그날의 인형이 열려요.' },
-      en: { title: "Today's doll", lead: "One doll for today, changing at midnight. Meet it, stamp your visit, and come back tomorrow.", stamp: "Stamp today's visit", stamped: '✓ Stamped today', view: 'See it in the dex', share: "Share today's doll", copied: 'Share text copied.', owned: "You already grabbed this one — today's doll, collected!", missing: "You haven't grabbed this one yet. Make it today's target!", streak: 'Day streak', best: 'Best streak', total: 'Total stamps', days: function (n) { return n + (n === 1 ? ' day' : ' days'); }, week: 'Last 7 days', next: function (t) { return 'Next doll in ' + t; }, note: "Today's doll is picked by the date alone. Your stamps stay on this device only and are not linked to your game account.", shareText: function (d, name, streak) { return "Today's doll (" + d + '): ' + name + ' · ' + streak + '-day streak — One More Grab'; }, justStamped: function (n) { return n > 1 ? 'Stamped — ' + n + ' days in a row!' : 'Stamped! See you tomorrow.'; }, cal: 'Stamp calendar', calHide: 'Hide calendar', prevM: 'Previous month', nextM: 'Next month', calSum: function (a, b) { return a + (a === 1 ? ' stamp' : ' stamps') + ' this month · ' + b + (b === 1 ? ' doll' : ' dolls') + ' met'; }, calFuture: 'Still a secret doll', calStamped: 'stamped', calToday: 'today', calOwned: 'already grabbed', calLegendSeen: 'Stamped day', calLegendOwn: 'Doll you already grabbed', calHint: 'Tap a past day to open that day\'s doll.' },
-      ja: { title: '今日の人形', lead: '毎日0時に変わる、今日だけの人形です。会ってスタンプを押して、明日また来てみてください。', stamp: '今日のスタンプを押す', stamped: '✓ 今日は押しました', view: '図鑑で見る', share: '今日の人形をシェア', copied: 'シェア文をコピーしました。', owned: 'もう取れた人形です。今日の人形までコンプリート！', missing: 'まだ取れていない人形です。今日はこの人形を狙いましょう！', streak: '連続スタンプ', best: '最高記録', total: '集めたスタンプ', days: function (n) { return n + '日'; }, week: '最近7日', next: function (t) { return '次の人形まで ' + t; }, note: '今日の人形は日付だけで決まります。スタンプ記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', shareText: function (d, name, streak) { return '今日の人形（' + d + '）: ' + name + ' · 連続スタンプ ' + streak + '日 — もう一回！クレーンゲーム'; }, justStamped: function (n) { return n > 1 ? 'スタンプ完了！' + n + '日連続です。' : 'スタンプ完了！明日また会いましょう。'; }, cal: 'スタンプカレンダー', calHide: 'カレンダーを閉じる', prevM: '先月', nextM: '来月', calSum: function (a, b) { return '今月のスタンプ ' + a + '個 · 会えた人形 ' + b + '種'; }, calFuture: 'まだ秘密の人形', calStamped: 'スタンプ済み', calToday: '今日', calOwned: '取れた人形', calLegendSeen: 'スタンプを押した日', calLegendOwn: '取れた人形が出た日', calHint: '過去の日を押すと、その日の人形が開きます。' },
-      'zh-tw': { title: '今日娃娃', lead: '每天午夜更換，只屬於今天的娃娃。來見見它、蓋個章，明天再來吧。', stamp: '蓋今天的章', stamped: '✓ 今天已蓋章', view: '在圖鑑中查看', share: '分享今日娃娃', copied: '已複製分享文字。', owned: '這隻你已經抓到了，今日娃娃收集完成！', missing: '這隻你還沒抓到，今天就以它為目標吧！', streak: '連續蓋章', best: '最高紀錄', total: '累積印章', days: function (n) { return n + ' 天'; }, week: '最近 7 天', next: function (t) { return '下一隻娃娃還有 ' + t; }, note: '今日娃娃只由日期決定。蓋章紀錄只保存在這台裝置上，不會與遊戲帳號連動。', shareText: function (d, name, streak) { return '今日娃娃（' + d + '）：' + name + ' · 連續蓋章 ' + streak + ' 天 — 再來一次！夾娃娃機'; }, justStamped: function (n) { return n > 1 ? '蓋章完成！連續 ' + n + ' 天。' : '蓋章完成！明天見。'; }, cal: '蓋章月曆', calHide: '收起月曆', prevM: '上個月', nextM: '下個月', calSum: function (a, b) { return '本月印章 ' + a + ' 個 · 遇見的娃娃 ' + b + ' 種'; }, calFuture: '還是秘密的娃娃', calStamped: '已蓋章', calToday: '今天', calOwned: '已抓到', calLegendSeen: '蓋章的日子', calLegendOwn: '出現已抓到娃娃的日子', calHint: '點過去的日期，就會打開那天的娃娃。' },
-      es: { title: 'Muñeco de hoy', lead: 'Un muñeco para hoy, que cambia a medianoche. Conócelo, sella tu visita y vuelve mañana.', stamp: 'Sellar la visita de hoy', stamped: '✓ Sellado hoy', view: 'Verlo en la colección', share: 'Compartir el muñeco de hoy', copied: 'Texto para compartir copiado.', owned: '¡Ya agarraste este! El muñeco de hoy, coleccionado.', missing: 'Aún no agarraste este. ¡Que sea tu meta de hoy!', streak: 'Racha de días', best: 'Mejor racha', total: 'Sellos totales', days: function (n) { return n + (n === 1 ? ' día' : ' días'); }, week: 'Últimos 7 días', next: function (t) { return 'Siguiente muñeco en ' + t; }, note: 'El muñeco de hoy se elige solo por la fecha. Tus sellos se guardan solo en este dispositivo y no se vinculan con tu cuenta del juego.', shareText: function (d, name, streak) { return 'Muñeco de hoy (' + d + '): ' + name + ' · racha de ' + streak + ' días — ¡Una más!'; }, justStamped: function (n) { return n > 1 ? '¡Sellado! ' + n + ' días seguidos.' : '¡Sellado! Hasta mañana.'; }, cal: 'Calendario de sellos', calHide: 'Ocultar calendario', prevM: 'Mes anterior', nextM: 'Mes siguiente', calSum: function (a, b) { return a + (a === 1 ? ' sello' : ' sellos') + ' este mes · ' + b + (b === 1 ? ' muñeco' : ' muñecos') + ' conocidos'; }, calFuture: 'Muñeco aún secreto', calStamped: 'sellado', calToday: 'hoy', calOwned: 'ya agarrado', calLegendSeen: 'Día sellado', calLegendOwn: 'Muñeco que ya agarraste', calHint: 'Toca un día pasado para abrir el muñeco de ese día.' },
-      pt: { title: 'Boneco de hoje', lead: 'Um boneco para hoje, que muda à meia-noite. Conheça, carimbe a visita e volte amanhã.', stamp: 'Carimbar a visita de hoje', stamped: '✓ Carimbado hoje', view: 'Ver na coleção', share: 'Compartilhar o boneco de hoje', copied: 'Texto de compartilhamento copiado.', owned: 'Você já pegou este! Boneco de hoje colecionado.', missing: 'Você ainda não pegou este. Que seja a meta de hoje!', streak: 'Sequência de dias', best: 'Melhor sequência', total: 'Carimbos totais', days: function (n) { return n + (n === 1 ? ' dia' : ' dias'); }, week: 'Últimos 7 dias', next: function (t) { return 'Próximo boneco em ' + t; }, note: 'O boneco de hoje é escolhido só pela data. Seus carimbos ficam só neste aparelho e não se conectam à sua conta do jogo.', shareText: function (d, name, streak) { return 'Boneco de hoje (' + d + '): ' + name + ' · sequência de ' + streak + ' dias — Mais uma!'; }, justStamped: function (n) { return n > 1 ? 'Carimbado! ' + n + ' dias seguidos.' : 'Carimbado! Até amanhã.'; }, cal: 'Calendário de carimbos', calHide: 'Ocultar calendário', prevM: 'Mês anterior', nextM: 'Próximo mês', calSum: function (a, b) { return a + (a === 1 ? ' carimbo' : ' carimbos') + ' neste mês · ' + b + (b === 1 ? ' boneco' : ' bonecos') + ' conhecidos'; }, calFuture: 'Boneco ainda secreto', calStamped: 'carimbado', calToday: 'hoje', calOwned: 'já pegou', calLegendSeen: 'Dia carimbado', calLegendOwn: 'Boneco que você já pegou', calHint: 'Toque num dia passado para abrir o boneco daquele dia.' },
-      ar: { title: 'دمية اليوم', lead: 'دمية واحدة لليوم، تتغير عند منتصف الليل. قابلها واختم زيارتك وعد غدًا.', stamp: 'اختم زيارة اليوم', stamped: '✓ خُتم اليوم', view: 'شاهدها في المجموعة', share: 'شارك دمية اليوم', copied: 'تم نسخ نص المشاركة.', owned: 'لقد حصلت على هذه من قبل — دمية اليوم في مجموعتك!', missing: 'لم تحصل على هذه بعد. اجعلها هدفك اليوم!', streak: 'أيام متتالية', best: 'أفضل سلسلة', total: 'مجموع الأختام', days: function (n) { return n + ' يوم'; }, week: 'آخر 7 أيام', next: function (t) { return 'الدمية التالية بعد ' + t; }, note: 'تُختار دمية اليوم بالتاريخ فقط. تُحفظ أختامك على هذا الجهاز فقط ولا ترتبط بحساب اللعبة.', shareText: function (d, name, streak) { return 'دمية اليوم (' + d + '): ' + name + ' · سلسلة ' + streak + ' يوم — مرة أخرى!'; }, justStamped: function (n) { return n > 1 ? 'تم الختم! ' + n + ' أيام متتالية.' : 'تم الختم! أراك غدًا.'; }, cal: 'تقويم الأختام', calHide: 'إخفاء التقويم', prevM: 'الشهر السابق', nextM: 'الشهر التالي', calSum: function (a, b) { return a + ' ختم هذا الشهر · قابلت ' + b + ' دمية'; }, calFuture: 'دمية ما زالت سرية', calStamped: 'مختوم', calToday: 'اليوم', calOwned: 'حصلت عليها', calLegendSeen: 'يوم مختوم', calLegendOwn: 'دمية حصلت عليها من قبل', calHint: 'اضغط يومًا ماضيًا لفتح دمية ذلك اليوم.' }
-    };
-    function langKey() {
-      var l = (document.documentElement.lang || 'ko').toLowerCase();
-      if (l === 'zh-hant' || l.indexOf('zh') === 0) return 'zh-tw';
-      return STR[l] ? l : 'ko';
-    }
-    function T() { return STR[langKey()]; }
-    function locale() { var k = langKey(); return k === 'zh-tw' ? 'zh-TW' : k; }
-    function pad(n) { return (n < 10 ? '0' : '') + n; }
-    function keyOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-    function dayNumber(d) { return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
-    function dollIndex(d) { return ((dayNumber(d) * 37 + 11) % 66 + 66) % 66; }
-    var KEY = 'omg-daily-v1';
-    var seen = {};
-    try {
-      var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
-      if (Array.isArray(raw)) raw.forEach(function (k) { if (typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k)) seen[k] = true; });
-    } catch (e) { seen = {}; }
-    function save() {
-      try { localStorage.setItem(KEY, JSON.stringify(Object.keys(seen).sort().slice(-400))); } catch (e) {}
-    }
-    function streak() {
-      var d = new Date(); d.setHours(0, 0, 0, 0);
-      if (!seen[keyOf(d)]) d.setDate(d.getDate() - 1); /* 오늘 아직 안 찍었으면 어제까지의 연속을 보여준다 */
-      var n = 0;
-      while (seen[keyOf(d)]) { n++; d.setDate(d.getDate() - 1); }
-      return n;
-    }
-    function best() {
-      var keys = Object.keys(seen).sort(), run = 0, top = 0, prev = null;
-      keys.forEach(function (k) {
-        var parts = k.split('-');
-        var num = Math.floor(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]) / 86400000);
-        run = (prev !== null && num === prev + 1) ? run + 1 : 1;
-        if (run > top) top = run;
-        prev = num;
-      });
-      return top;
-    }
-    var todayKey = keyOf(new Date());
-    var card = cards[dollIndex(new Date())];
-    function cardName() { var n = card.querySelector('.dex-name'); return n ? n.textContent : ''; }
-    function render() {
-      var t = T();
-      todayKey = keyOf(new Date());
-      card = cards[dollIndex(new Date())];
-      document.getElementById('daily-title').textContent = t.title;
-      document.getElementById('daily-lead').textContent = t.lead;
-      document.getElementById('daily-note').textContent = t.note;
-      var img = card.querySelector('img'), dimg = document.getElementById('daily-img');
-      if (img) { dimg.src = img.getAttribute('src'); dimg.alt = cardName(); }
-      var bossEl = document.getElementById('daily-boss');
-      var badge = card.querySelector('.dex-badge');
-      bossEl.hidden = !badge;
-      if (badge) bossEl.textContent = badge.textContent;
-      try {
-        document.getElementById('daily-date').textContent =
-          new Intl.DateTimeFormat(locale(), { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' }).format(new Date());
-      } catch (e) { document.getElementById('daily-date').textContent = todayKey; }
-      document.getElementById('daily-name').textContent = cardName();
-      var meta = card.querySelector('.dex-meta'), no = card.querySelector('.dex-no');
-      document.getElementById('daily-meta').textContent =
-        ((no ? no.textContent + ' · ' : '') + (meta ? meta.textContent.trim() : ''));
-      document.getElementById('daily-owned').textContent =
-        card.classList.contains('is-owned') ? t.owned : t.missing;
-      var st = streak();
-      document.getElementById('daily-stats').innerHTML =
-        '<span><b>' + t.days(st) + '</b>' + t.streak + '</span>' +
-        '<span><b>' + t.days(best()) + '</b>' + t.best + '</span>' +
-        '<span><b>' + Object.keys(seen).length + '</b>' + t.total + '</span>';
-      var week = document.getElementById('daily-week');
-      week.setAttribute('aria-label', t.week);
-      week.innerHTML = '';
-      for (var i = 6; i >= 0; i--) {
-        var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - i);
-        var li = document.createElement('li');
-        if (seen[keyOf(d)]) li.className = 'is-seen';
-        if (i === 0) li.className += (li.className ? ' ' : '') + 'is-today';
-        var wd = '';
-        try { wd = new Intl.DateTimeFormat(locale(), { weekday: 'narrow' }).format(d); } catch (e) { wd = String(d.getDate()); }
-        li.innerHTML = '<span class="daily-dot" aria-hidden="true">' + (seen[keyOf(d)] ? '✓' : '') + '</span><span>' + wd + '</span>';
-        li.setAttribute('aria-label', keyOf(d) + (seen[keyOf(d)] ? ' ✓' : ''));
-        week.appendChild(li);
-      }
-      var btn = document.getElementById('daily-stamp');
-      var done = !!seen[todayKey];
-      btn.disabled = done;
-      btn.textContent = done ? t.stamped : t.stamp;
-      document.getElementById('daily-view').textContent = t.view;
-      document.getElementById('daily-share').textContent = t.share;
-      if (typeof renderCal === 'function') renderCal();
-      tick();
-    }
-    function tick() {
-      var now = new Date();
-      if (keyOf(now) !== todayKey) { render(); return; } /* 자정을 넘기면 새 인형으로 */
-      var end = new Date(now); end.setHours(24, 0, 0, 0);
-      var s = Math.max(0, Math.floor((end - now) / 1000));
-      var txt = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60);
-      document.getElementById('daily-next').textContent = T().next(txt);
-    }
-    document.getElementById('daily-stamp').addEventListener('click', function () {
-      if (seen[todayKey]) return;
-      seen[todayKey] = true;
-      save();
-      render();
-      document.getElementById('daily-msg').textContent = T().justStamped(streak());
-    });
-    document.getElementById('daily-view').addEventListener('click', function () {
-      var all = document.querySelector('[data-dex-country="all"]');
-      if (all && all.getAttribute('aria-pressed') !== 'true') all.click();
-      var bossBtn = document.querySelector('[data-dex-boss]');
-      if (bossBtn && bossBtn.getAttribute('aria-pressed') === 'true') bossBtn.click();
-      ['dex-owned-only', 'dex-missing-only'].forEach(function (id) {
-        var b = document.getElementById(id);
-        if (b && b.getAttribute('aria-pressed') === 'true') b.click();
-      });
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      card.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
-      card.classList.add('try-highlight');
-      setTimeout(function () { card.classList.remove('try-highlight'); }, 2600);
-      var got = card.querySelector('.dex-got');
-      if (got) setTimeout(function () { got.focus({ preventScroll: true }); }, reduced ? 0 : 450);
-    });
-    document.getElementById('daily-share').addEventListener('click', function () {
-      var text = T().shareText(todayKey, cardName(), streak());
-      var url = 'https://onemoregrab.com/game/#daily';
-      var msgEl = document.getElementById('daily-msg');
-      if (navigator.share) {
-        navigator.share({ title: T().title, text: text, url: url }).catch(function () {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text + ' ' + url).then(
-          function () { msgEl.textContent = T().copied; },
-          function () { msgEl.textContent = text; });
-      } else msgEl.textContent = text + ' ' + url;
-    });
-    /* 내 도감 표시가 바뀌면 보유 안내도 따라간다 */
-    document.addEventListener('click', function (e) {
-      if (e.target && e.target.classList && e.target.classList.contains('dex-got')) {
-        setTimeout(function () {
-          document.getElementById('daily-owned').textContent =
-            card.classList.contains('is-owned') ? T().owned : T().missing;
-        }, 0);
-      }
-    });
-    /* 36턴: 도장 달력 — 그날의 인형은 날짜로 고정이라 과거 달도 그대로 재현된다.
-       미래 날짜는 스포일러를 막아 '?'로만 보여주고, 지난 날짜를 누르면 상세 시트(#doll-)가 열린다. */
-    var calBox = document.getElementById('daily-cal');
-    var calBtn = document.getElementById('daily-cal-btn');
-    var calView = null; /* {y, m} 보고 있는 달 */
-    function slugOfCard(c) {
-      var img = c.querySelector('img');
-      var m = img ? /\/([a-z0-9_]+)\.webp/.exec(img.getAttribute('src') || '') : null;
-      return m ? m[1] : '';
-    }
-    function renderCal() {
-      var t = T();
-      calBtn.textContent = calBox.hidden ? t.cal : t.calHide;
-      calBtn.setAttribute('aria-expanded', calBox.hidden ? 'false' : 'true');
-      if (calBox.hidden) return;
-      var now = new Date();
-      if (!calView) calView = { y: now.getFullYear(), m: now.getMonth() };
-      var y = calView.y, m = calView.m;
-      var first = new Date(y, m, 1);
-      var lastDay = new Date(y, m + 1, 0).getDate();
-      try {
-        document.getElementById('cal-title').textContent =
-          new Intl.DateTimeFormat(locale(), { year: 'numeric', month: 'long' }).format(first);
-      } catch (e) { document.getElementById('cal-title').textContent = y + '-' + pad(m + 1); }
-      var prevBtn = document.getElementById('cal-prev'), nextBtn = document.getElementById('cal-next');
-      prevBtn.setAttribute('aria-label', t.prevM);
-      nextBtn.setAttribute('aria-label', t.nextM);
-      var monthsFromNow = (y - now.getFullYear()) * 12 + (m - now.getMonth());
-      prevBtn.disabled = monthsFromNow <= -12;
-      nextBtn.disabled = monthsFromNow >= 1;
-      var grid = document.getElementById('cal-grid');
-      grid.innerHTML = '';
-      for (var w = 0; w < 7; w++) {
-        var wd = document.createElement('span');
-        wd.className = 'cal-wd';
-        try { wd.textContent = new Intl.DateTimeFormat(locale(), { weekday: 'narrow' }).format(new Date(2026, 11, 20 + w)); }
-        catch (e) { wd.textContent = ''; }
-        grid.appendChild(wd);
-      }
-      for (var b = 0; b < first.getDay(); b++) {
-        var blank = document.createElement('span');
-        blank.className = 'cal-blank';
-        blank.setAttribute('aria-hidden', 'true');
-        grid.appendChild(blank);
-      }
-      var stamps = 0, met = {};
-      for (var d = 1; d <= lastDay; d++) {
-        var date = new Date(y, m, d);
-        var k = keyOf(date);
-        var future = k > todayKey;
-        var doll = cards[dollIndex(date)];
-        var nameEl = doll.querySelector('.dex-name');
-        var name = nameEl ? nameEl.textContent : '';
-        if (seen[k]) stamps++;
-        if (!future) met[dollIndex(date)] = true;
-        var cell = document.createElement('button');
-        cell.type = 'button';
-        cell.className = 'cal-day' + (future ? ' is-future' : '') + (seen[k] ? ' is-seen' : '') + (k === todayKey ? ' is-today' : '');
-        var dateLabel = k;
-        try { dateLabel = new Intl.DateTimeFormat(locale(), { month: 'long', day: 'numeric', weekday: 'short' }).format(date); } catch (e) {}
-        if (future) {
-          cell.disabled = true;
-          cell.setAttribute('aria-label', dateLabel + ' · ' + t.calFuture);
-          cell.innerHTML = '<span class="cal-num">' + d + '</span><span class="cal-q" aria-hidden="true">?</span>';
-        } else {
-          var owned = doll.classList.contains('is-owned');
-          cell.setAttribute('aria-label', dateLabel + ' · ' + name +
-            (k === todayKey ? ' · ' + t.calToday : '') +
-            (seen[k] ? ' · ' + t.calStamped : '') +
-            (owned ? ' · ' + t.calOwned : ''));
-          var src = doll.querySelector('img');
-          cell.innerHTML = '<span class="cal-num">' + d + '</span>' +
-            '<img src="' + (src ? src.getAttribute('src') : '') + '" alt="" width="448" height="448" loading="lazy" decoding="async">' +
-            (seen[k] ? '<span class="cal-check" aria-hidden="true">✓</span>' : '') +
-            (owned ? '<span class="cal-own" aria-hidden="true"></span>' : '');
-          (function (slug) {
-            cell.addEventListener('click', function () {
-              if (slug) location.hash = 'doll-' + slug;
-            });
-          })(slugOfCard(doll));
-        }
-        grid.appendChild(cell);
-      }
-      document.getElementById('cal-sum').textContent = t.calSum(stamps, Object.keys(met).length);
-      document.getElementById('cal-legend').innerHTML =
-        '<span><span class="lg-check" aria-hidden="true">✓</span>' + t.calLegendSeen + '</span>' +
-        '<span><span class="lg-own" aria-hidden="true"></span>' + t.calLegendOwn + '</span>' +
-        '<span>' + t.calHint + '</span>';
-    }
-    calBtn.addEventListener('click', function () {
-      calBox.hidden = !calBox.hidden;
-      renderCal();
-    });
-    document.getElementById('cal-prev').addEventListener('click', function () {
-      if (!calView) return;
-      calView.m--; if (calView.m < 0) { calView.m = 11; calView.y--; }
-      renderCal();
-    });
-    document.getElementById('cal-next').addEventListener('click', function () {
-      if (!calView) return;
-      calView.m++; if (calView.m > 11) { calView.m = 0; calView.y++; }
-      renderCal();
-    });
-    document.addEventListener('omg:langchange', render);
-    sec.hidden = false;
-    render();
-    setInterval(function () { if (!document.hidden) tick(); }, 1000);
-  })();
-</script>
-<script>
   /* 29턴: 인형 월드컵.
-     - 66종 중 16종(오늘의 인형 포함)을 무작위 대진으로 뽑아 16강→결승까지
+     - 66종 중 16종을 무작위 대진으로 뽑아 16강→결승까지
        마음에 드는 쪽을 눌러 우승을 정한다. 이름·나라·보스·보유 표기는
        도감 카드에서 읽어 언어 전환을 그대로 따라간다.
      - 우승 기록(횟수·마지막 우승)은 이 기기에만 저장(omg-cup-v1)하고,
@@ -2600,13 +2115,13 @@
     var cards = Array.prototype.slice.call(document.querySelectorAll('.dex-card'));
     if (!sec || !box || cards.length !== 66) return;
     var STR = {
-      ko: { title: '인형 월드컵', lead: '66종 중 16종이 출전해요. 마음에 드는 쪽을 눌러 우승 인형을 골라 보세요. 오늘의 인형도 출전합니다.', start: '16강 시작하기', again: '새 대진으로 다시 하기', restart: '처음부터 다시', undo: '한 경기 되돌리기', share: '우승 인형 공유', copied: '공유 문구를 복사했어요.', view: '도감에서 보기', champ: '우승', rounds: { 16: '16강', 8: '8강', 4: '4강', 2: '결승' }, match: function (x, y) { return x + ' / ' + y + ' 경기'; }, pick: function (name) { return name + ' 선택'; }, pathBeat: function (round, name) { return round + '에서 ' + name + ' 격파'; }, last: function (name, n) { return '지난 우승: <b>' + name + '</b> · 지금까지 ' + n + '번 우승을 정했어요.'; }, first: '아직 우승 인형이 없어요. 첫 우승을 정해 보세요.', today: '오늘의 인형', owned: '뽑은 인형', note: '우승 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', shareText: function (name) { return '인형 월드컵 우승: ' + name + ' — 한 판 더! 인형뽑기'; }, progress: '월드컵 진행' },
-      en: { title: 'Doll World Cup', lead: 'Sixteen of the 66 dolls enter. Tap the one you like more and crown a champion. Today’s doll is in the bracket too.', start: 'Start the round of 16', again: 'Play again with a new bracket', restart: 'Restart', undo: 'Undo last match', share: 'Share the champion', copied: 'Share text copied.', view: 'See it in the dex', champ: 'Champion', rounds: { 16: 'Round of 16', 8: 'Quarterfinal', 4: 'Semifinal', 2: 'Final' }, match: function (x, y) { return 'Match ' + x + ' of ' + y; }, pick: function (name) { return 'Pick ' + name; }, pathBeat: function (round, name) { return 'Beat ' + name + ' in the ' + round; }, last: function (name, n) { return 'Last champion: <b>' + name + '</b> · ' + n + (n === 1 ? ' cup' : ' cups') + ' decided so far.'; }, first: 'No champion yet. Crown your first one.', today: 'Today’s doll', owned: 'In my collection', note: 'Your champions stay on this device only and are not linked to your game account.', shareText: function (name) { return 'Doll World Cup champion: ' + name + ' — One More Grab'; }, progress: 'World Cup progress' },
-      ja: { title: '人形ワールドカップ', lead: '66種のうち16種が出場します。好きな方を押して優勝人形を決めましょう。今日の人形も出場します。', start: 'ベスト16を始める', again: '新しい組み合わせでもう一度', restart: '最初からやり直す', undo: '1試合戻る', share: '優勝人形をシェア', copied: 'シェア文をコピーしました。', view: '図鑑で見る', champ: '優勝', rounds: { 16: 'ベスト16', 8: '準々決勝', 4: '準決勝', 2: '決勝' }, match: function (x, y) { return x + ' / ' + y + ' 試合目'; }, pick: function (name) { return name + 'を選ぶ'; }, pathBeat: function (round, name) { return round + 'で' + name + 'に勝利'; }, last: function (name, n) { return '前回の優勝: <b>' + name + '</b> · これまで' + n + '回優勝を決めました。'; }, first: 'まだ優勝人形がいません。最初の優勝を決めましょう。', today: '今日の人形', owned: '取れた人形', note: '優勝記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', shareText: function (name) { return '人形ワールドカップ優勝: ' + name + ' — もう一回！クレーンゲーム'; }, progress: 'ワールドカップ進行' },
-      'zh-tw': { title: '娃娃世界盃', lead: '66 種娃娃中派出 16 種。點選你更喜歡的一邊，選出冠軍娃娃。今日娃娃也會參賽。', start: '開始 16 強賽', again: '換新對戰組合再玩一次', restart: '重新開始', undo: '退回上一場', share: '分享冠軍娃娃', copied: '已複製分享文字。', view: '在圖鑑中查看', champ: '冠軍', rounds: { 16: '16 強', 8: '8 強', 4: '4 強', 2: '決賽' }, match: function (x, y) { return '第 ' + x + ' / ' + y + ' 場'; }, pick: function (name) { return '選擇' + name; }, pathBeat: function (round, name) { return round + '擊敗' + name; }, last: function (name, n) { return '上一屆冠軍：<b>' + name + '</b> · 至今已選出 ' + n + ' 次冠軍。'; }, first: '還沒有冠軍娃娃，來選出第一隻吧。', today: '今日娃娃', owned: '已抓到的娃娃', note: '冠軍紀錄只保存在這台裝置上，不會與遊戲帳號連動。', shareText: function (name) { return '娃娃世界盃冠軍：' + name + ' — 再來一次！夾娃娃機'; }, progress: '世界盃進度' },
-      es: { title: 'Copa Mundial de Muñecos', lead: 'Compiten 16 de los 66 muñecos. Toca el que más te guste y corona a un campeón. El muñeco de hoy también compite.', start: 'Empezar los octavos', again: 'Jugar otra vez con otro cuadro', restart: 'Reiniciar', undo: 'Deshacer el último duelo', share: 'Compartir el campeón', copied: 'Texto para compartir copiado.', view: 'Verlo en la colección', champ: 'Campeón', rounds: { 16: 'Octavos de final', 8: 'Cuartos de final', 4: 'Semifinal', 2: 'Final' }, match: function (x, y) { return 'Duelo ' + x + ' de ' + y; }, pick: function (name) { return 'Elegir ' + name; }, pathBeat: function (round, name) { return 'Venció a ' + name + ' en ' + round; }, last: function (name, n) { return 'Último campeón: <b>' + name + '</b> · ' + n + (n === 1 ? ' copa decidida' : ' copas decididas') + ' hasta ahora.'; }, first: 'Aún no hay campeón. Corona al primero.', today: 'Muñeco de hoy', owned: 'Ya lo tengo', note: 'Tus campeones se guardan solo en este dispositivo y no se vinculan con tu cuenta del juego.', shareText: function (name) { return 'Campeón de la Copa Mundial de Muñecos: ' + name + ' — ¡Una más!'; }, progress: 'Progreso de la copa' },
-      pt: { title: 'Copa do Mundo de Bonecos', lead: 'Dezesseis dos 66 bonecos entram em campo. Toque no que você gosta mais e coroe um campeão. O boneco de hoje também participa.', start: 'Começar as oitavas', again: 'Jogar de novo com outra chave', restart: 'Recomeçar', undo: 'Desfazer o último duelo', share: 'Compartilhar o campeão', copied: 'Texto de compartilhamento copiado.', view: 'Ver na coleção', champ: 'Campeão', rounds: { 16: 'Oitavas de final', 8: 'Quartas de final', 4: 'Semifinal', 2: 'Final' }, match: function (x, y) { return 'Duelo ' + x + ' de ' + y; }, pick: function (name) { return 'Escolher ' + name; }, pathBeat: function (round, name) { return 'Venceu ' + name + ' em ' + round; }, last: function (name, n) { return 'Último campeão: <b>' + name + '</b> · ' + n + (n === 1 ? ' copa decidida' : ' copas decididas') + ' até agora.'; }, first: 'Ainda não há campeão. Coroe o primeiro.', today: 'Boneco de hoje', owned: 'Já peguei', note: 'Seus campeões ficam só neste aparelho e não se conectam à sua conta do jogo.', shareText: function (name) { return 'Campeão da Copa do Mundo de Bonecos: ' + name + ' — Mais uma!'; }, progress: 'Progresso da copa' },
-      ar: { title: 'كأس العالم للدمى', lead: 'تتنافس 16 دمية من أصل 66. اضغط على التي تعجبك أكثر وتوّج بطلة. دمية اليوم مشاركة أيضًا.', start: 'ابدأ دور الـ16', again: 'العب مجددًا بجدول جديد', restart: 'إعادة البدء', undo: 'تراجع عن آخر مباراة', share: 'شارك البطلة', copied: 'تم نسخ نص المشاركة.', view: 'شاهدها في المجموعة', champ: 'البطلة', rounds: { 16: 'دور الـ16', 8: 'ربع النهائي', 4: 'نصف النهائي', 2: 'النهائي' }, match: function (x, y) { return 'المباراة ' + x + ' من ' + y; }, pick: function (name) { return 'اختر ' + name; }, pathBeat: function (round, name) { return 'هزمت ' + name + ' في ' + round; }, last: function (name, n) { return 'آخر بطلة: <b>' + name + '</b> · حسمت ' + n + ' كؤوس حتى الآن.'; }, first: 'لا توجد بطلة بعد. توّج أول بطلة.', today: 'دمية اليوم', owned: 'في مجموعتي', note: 'تُحفظ بطلاتك على هذا الجهاز فقط ولا ترتبط بحساب اللعبة.', shareText: function (name) { return 'بطلة كأس العالم للدمى: ' + name + ' — مرة أخرى!'; }, progress: 'تقدم الكأس' }
+      ko: { title: '인형 월드컵', lead: '66종 중 16종이 출전해요. 마음에 드는 쪽을 눌러 우승 인형을 골라 보세요.', start: '16강 시작하기', again: '새 대진으로 다시 하기', restart: '처음부터 다시', undo: '한 경기 되돌리기', share: '우승 인형 공유', copied: '공유 문구를 복사했어요.', view: '도감에서 보기', champ: '우승', rounds: { 16: '16강', 8: '8강', 4: '4강', 2: '결승' }, match: function (x, y) { return x + ' / ' + y + ' 경기'; }, pick: function (name) { return name + ' 선택'; }, pathBeat: function (round, name) { return round + '에서 ' + name + ' 격파'; }, last: function (name, n) { return '지난 우승: <b>' + name + '</b> · 지금까지 ' + n + '번 우승을 정했어요.'; }, first: '아직 우승 인형이 없어요. 첫 우승을 정해 보세요.', owned: '뽑은 인형', note: '우승 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', shareText: function (name) { return '인형 월드컵 우승: ' + name + ' — 한 판 더! 인형뽑기'; }, progress: '월드컵 진행' },
+      en: { title: 'Doll World Cup', lead: 'Sixteen of the 66 dolls enter. Tap the one you like more and crown a champion.', start: 'Start the round of 16', again: 'Play again with a new bracket', restart: 'Restart', undo: 'Undo last match', share: 'Share the champion', copied: 'Share text copied.', view: 'See it in the dex', champ: 'Champion', rounds: { 16: 'Round of 16', 8: 'Quarterfinal', 4: 'Semifinal', 2: 'Final' }, match: function (x, y) { return 'Match ' + x + ' of ' + y; }, pick: function (name) { return 'Pick ' + name; }, pathBeat: function (round, name) { return 'Beat ' + name + ' in the ' + round; }, last: function (name, n) { return 'Last champion: <b>' + name + '</b> · ' + n + (n === 1 ? ' cup' : ' cups') + ' decided so far.'; }, first: 'No champion yet. Crown your first one.', owned: 'In my collection', note: 'Your champions stay on this device only and are not linked to your game account.', shareText: function (name) { return 'Doll World Cup champion: ' + name + ' — One More Grab'; }, progress: 'World Cup progress' },
+      ja: { title: '人形ワールドカップ', lead: '66種のうち16種が出場します。好きな方を押して優勝人形を決めましょう。', start: 'ベスト16を始める', again: '新しい組み合わせでもう一度', restart: '最初からやり直す', undo: '1試合戻る', share: '優勝人形をシェア', copied: 'シェア文をコピーしました。', view: '図鑑で見る', champ: '優勝', rounds: { 16: 'ベスト16', 8: '準々決勝', 4: '準決勝', 2: '決勝' }, match: function (x, y) { return x + ' / ' + y + ' 試合目'; }, pick: function (name) { return name + 'を選ぶ'; }, pathBeat: function (round, name) { return round + 'で' + name + 'に勝利'; }, last: function (name, n) { return '前回の優勝: <b>' + name + '</b> · これまで' + n + '回優勝を決めました。'; }, first: 'まだ優勝人形がいません。最初の優勝を決めましょう。', owned: '取れた人形', note: '優勝記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', shareText: function (name) { return '人形ワールドカップ優勝: ' + name + ' — もう一回！クレーンゲーム'; }, progress: 'ワールドカップ進行' },
+      'zh-tw': { title: '娃娃世界盃', lead: '66 種娃娃中派出 16 種。點選你更喜歡的一邊，選出冠軍娃娃。', start: '開始 16 強賽', again: '換新對戰組合再玩一次', restart: '重新開始', undo: '退回上一場', share: '分享冠軍娃娃', copied: '已複製分享文字。', view: '在圖鑑中查看', champ: '冠軍', rounds: { 16: '16 強', 8: '8 強', 4: '4 強', 2: '決賽' }, match: function (x, y) { return '第 ' + x + ' / ' + y + ' 場'; }, pick: function (name) { return '選擇' + name; }, pathBeat: function (round, name) { return round + '擊敗' + name; }, last: function (name, n) { return '上一屆冠軍：<b>' + name + '</b> · 至今已選出 ' + n + ' 次冠軍。'; }, first: '還沒有冠軍娃娃，來選出第一隻吧。', owned: '已抓到的娃娃', note: '冠軍紀錄只保存在這台裝置上，不會與遊戲帳號連動。', shareText: function (name) { return '娃娃世界盃冠軍：' + name + ' — 再來一次！夾娃娃機'; }, progress: '世界盃進度' },
+      es: { title: 'Copa Mundial de Muñecos', lead: 'Compiten 16 de los 66 muñecos. Toca el que más te guste y corona a un campeón.', start: 'Empezar los octavos', again: 'Jugar otra vez con otro cuadro', restart: 'Reiniciar', undo: 'Deshacer el último duelo', share: 'Compartir el campeón', copied: 'Texto para compartir copiado.', view: 'Verlo en la colección', champ: 'Campeón', rounds: { 16: 'Octavos de final', 8: 'Cuartos de final', 4: 'Semifinal', 2: 'Final' }, match: function (x, y) { return 'Duelo ' + x + ' de ' + y; }, pick: function (name) { return 'Elegir ' + name; }, pathBeat: function (round, name) { return 'Venció a ' + name + ' en ' + round; }, last: function (name, n) { return 'Último campeón: <b>' + name + '</b> · ' + n + (n === 1 ? ' copa decidida' : ' copas decididas') + ' hasta ahora.'; }, first: 'Aún no hay campeón. Corona al primero.', owned: 'Ya lo tengo', note: 'Tus campeones se guardan solo en este dispositivo y no se vinculan con tu cuenta del juego.', shareText: function (name) { return 'Campeón de la Copa Mundial de Muñecos: ' + name + ' — ¡Una más!'; }, progress: 'Progreso de la copa' },
+      pt: { title: 'Copa do Mundo de Bonecos', lead: 'Dezesseis dos 66 bonecos entram em campo. Toque no que você gosta mais e coroe um campeão.', start: 'Começar as oitavas', again: 'Jogar de novo com outra chave', restart: 'Recomeçar', undo: 'Desfazer o último duelo', share: 'Compartilhar o campeão', copied: 'Texto de compartilhamento copiado.', view: 'Ver na coleção', champ: 'Campeão', rounds: { 16: 'Oitavas de final', 8: 'Quartas de final', 4: 'Semifinal', 2: 'Final' }, match: function (x, y) { return 'Duelo ' + x + ' de ' + y; }, pick: function (name) { return 'Escolher ' + name; }, pathBeat: function (round, name) { return 'Venceu ' + name + ' em ' + round; }, last: function (name, n) { return 'Último campeão: <b>' + name + '</b> · ' + n + (n === 1 ? ' copa decidida' : ' copas decididas') + ' até agora.'; }, first: 'Ainda não há campeão. Coroe o primeiro.', owned: 'Já peguei', note: 'Seus campeões ficam só neste aparelho e não se conectam à sua conta do jogo.', shareText: function (name) { return 'Campeão da Copa do Mundo de Bonecos: ' + name + ' — Mais uma!'; }, progress: 'Progresso da copa' },
+      ar: { title: 'كأس العالم للدمى', lead: 'تتنافس 16 دمية من أصل 66. اضغط على التي تعجبك أكثر وتوّج بطلة.', start: 'ابدأ دور الـ16', again: 'العب مجددًا بجدول جديد', restart: 'إعادة البدء', undo: 'تراجع عن آخر مباراة', share: 'شارك البطلة', copied: 'تم نسخ نص المشاركة.', view: 'شاهدها في المجموعة', champ: 'البطلة', rounds: { 16: 'دور الـ16', 8: 'ربع النهائي', 4: 'نصف النهائي', 2: 'النهائي' }, match: function (x, y) { return 'المباراة ' + x + ' من ' + y; }, pick: function (name) { return 'اختر ' + name; }, pathBeat: function (round, name) { return 'هزمت ' + name + ' في ' + round; }, last: function (name, n) { return 'آخر بطلة: <b>' + name + '</b> · حسمت ' + n + ' كؤوس حتى الآن.'; }, first: 'لا توجد بطلة بعد. توّج أول بطلة.', owned: 'في مجموعتي', note: 'تُحفظ بطلاتك على هذا الجهاز فقط ولا ترتبط بحساب اللعبة.', shareText: function (name) { return 'بطلة كأس العالم للدمى: ' + name + ' — مرة أخرى!'; }, progress: 'تقدم الكأس' }
     };
     function langKey() {
       var l = (document.documentElement.lang || 'ko').toLowerCase();
@@ -2626,11 +2141,6 @@
     function metaOf(i) {
       var no = cards[i].querySelector('.dex-no'), meta = cards[i].querySelector('.dex-meta');
       return (no ? no.textContent + ' · ' : '') + (meta ? meta.textContent.trim() : '');
-    }
-    function todayIndex() {
-      var d = new Date();
-      var num = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-      return ((num * 37 + 11) % 66 + 66) % 66;
     }
     var KEY = 'omg-cup-v1';
     var record = { plays: 0, last: '', champs: {} };
@@ -2659,10 +2169,9 @@
       return a;
     }
     function start() {
-      var today = todayIndex();
       var pool = [];
-      for (var i = 0; i < 66; i++) if (i !== today) pool.push(i);
-      entrants = shuffle(shuffle(pool).slice(0, 15).concat([today]));
+      for (var i = 0; i < 66; i++) pool.push(i);
+      entrants = shuffle(shuffle(pool).slice(0, 16));
       winners = []; matchIdx = 0; path = []; history = []; champion = -1;
       mode = 'match';
       render(true);
@@ -2699,7 +2208,6 @@
       var t = T(), out = '';
       var badge = cards[i].querySelector('.dex-badge');
       if (badge) out += '<span class="cup-tag cup-tag-boss">' + esc(badge.textContent) + '</span>';
-      if (i === todayIndex()) out += '<span class="cup-tag cup-tag-today">' + esc(t.today) + '</span>';
       if (cards[i].classList.contains('is-owned')) out += '<span class="cup-tag cup-tag-owned">' + esc(t.owned) + '</span>';
       return out;
     }
@@ -2947,168 +2455,6 @@
   })();
 </script>
 
-<script>
-(function () {
-  /* 38턴: 오늘의 한 판 코스.
-     - 완료 판정은 각 기능의 실제 기록에서 파생한다: 오늘 도장, 목표 인형의 찜/보유.
-     - omg-course-v1에는 날짜별 목표·완료 날짜만 저장한다(계정 연동 아님). */
-  var sec = document.getElementById('course');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.dex-grid .dex-card'));
-  if (!sec || cards.length !== 66) return;
-  var STR = {
-    ko: { title:'오늘의 한 판 코스', lead:'오늘의 인형 도장을 찍고, 목표 인형까지 챙겨 보세요.', progress:function(n){return n+' / 2 정거장 완료';}, record:function(s,n){return s>0?'연속 '+s+'일 · 총 '+n+'회 완주':'총 '+n+'회 완주';}, next:'다음 정거장으로 가기', share:'완주 기록 공유', trophy:function(n){return n>=3?'🏁 코스 완주자 트로피 획득':'🏁 트로피까지 '+n+'/3회';}, trophyGo:'트로피 선반 보기 →', copied:'공유 문구를 복사했어요.', allDone:'오늘 코스 완주! 내일 새 코스가 열려요.', oneDone:'정거장 완료! 다음으로 가 보세요.', note:'코스 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', aria:'오늘의 한 판 코스 진행', stops:[
-      {t:'오늘의 인형 도장', d:function(n){return '오늘의 인형은 '+n+'예요. 만나서 도장을 찍어 보세요.';}, go:'도장 찍으러 가기', done:'✓ 오늘 도장 완료'},
-      {t:'오늘의 목표 인형', wish:'찜해 둔 인형이에요. 뽑았다면 도감에 표시해 보세요.', fresh:'오늘은 이 인형을 찜하거나, 뽑았다면 표시해 보세요.', owned:'이미 뽑은 인형이에요.', go:'목표 인형 보기', done:'✓ 목표 챙겼어요'}],
-      shareText:function(s,n){return '한 판 더! 인형뽑기 오늘의 한 판 코스 완주! 연속 '+s+'일 · 총 '+n+'회';} },
-    en: { title:"Today's One More Grab course", lead:"Stamp today's doll, and look after today's target doll.", progress:function(n){return n+' / 2 stops done';}, record:function(s,n){return s>0?s+'-day streak · '+n+' finishes':n+' finishes';}, next:'Go to the next stop', share:'Share finish', trophy:function(n){return n>=3?'🏁 Course finisher trophy earned':'🏁 Trophy at '+n+'/3 finishes';}, trophyGo:'See the trophy shelf →', copied:'Share text copied.', allDone:"Course finished for today! A new one opens tomorrow.", oneDone:'Stop complete! On to the next one.', note:'Your course record stays on this device only and is not linked to your game account.', aria:"Today's course progress", stops:[
-      {t:"Stamp today's doll", d:function(n){return "Today's doll is "+n+'. Meet it and stamp your visit.';}, go:'Go stamp it', done:'✓ Stamped today'},
-      {t:"Today's target doll", wish:'This one is on your wishlist. Mark it in the dex once you grab it.', fresh:'Wishlist this doll today, or mark it if you already grabbed it.', owned:'You already grabbed this doll.', go:'See target doll', done:'✓ Target looked after'}],
-      shareText:function(s,n){return "I finished today's One More Grab course! "+s+'-day streak · '+n+' finishes';} },
-    ja: { title:'今日のもう一回コース', lead:'今日の人形にスタンプを押し、目標の人形まで見てみましょう。', progress:function(n){return n+' / 2 か所完了';}, record:function(s,n){return s>0?s+'日連続 · 合計'+n+'回完走':'合計'+n+'回完走';}, next:'次の場所へ行く', share:'完走記録をシェア', trophy:function(n){return n>=3?'🏁 コース完走者トロフィー獲得':'🏁 トロフィーまで'+n+'/3回';}, trophyGo:'トロフィー棚を見る →', copied:'シェア文をコピーしました。', allDone:'今日のコース完走！明日また新しいコースが開きます。', oneDone:'完了！次へ進みましょう。', note:'コース記録はこの端末にのみ保存され、ゲームアカウントとは連携しません。', aria:'今日のコース進行', stops:[
-      {t:'今日の人形スタンプ', d:function(n){return '今日の人形は'+n+'です。会ってスタンプを押しましょう。';}, go:'スタンプを押しに行く', done:'✓ 今日は押しました'},
-      {t:'今日の目標人形', wish:'ほしいものに入れた人形です。取れたら図鑑に印を付けましょう。', fresh:'今日はこの人形をほしいものに入れるか、取れていたら印を付けましょう。', owned:'もう取れた人形です。', go:'目標人形を見る', done:'✓ 目標を確認しました'}],
-      shareText:function(s,n){return 'もう一回！クレーンゲーム 今日のコース完走！'+s+'日連続 · 合計'+n+'回';} },
-    'zh-tw': { title:'今日的再來一次路線', lead:'蓋今日娃娃的章，再照顧今天的目標娃娃。', progress:function(n){return '完成 '+n+' / 2 站';}, record:function(s,n){return s>0?'連續 '+s+' 天 · 共完成 '+n+' 次':'共完成 '+n+' 次';}, next:'前往下一站', share:'分享完成紀錄', trophy:function(n){return n>=3?'🏁 已獲得路線完成者獎盃':'🏁 獎盃進度 '+n+'/3 次';}, trophyGo:'查看獎盃架 →', copied:'已複製分享文字。', allDone:'今日路線完成！明天會有新路線。', oneDone:'這一站完成！前往下一站吧。', note:'路線紀錄只保存在這台裝置上，不會與遊戲帳號連動。', aria:'今日路線進度', stops:[
-      {t:'蓋今日娃娃的章', d:function(n){return '今日娃娃是'+n+'，來見見它並蓋章吧。';}, go:'去蓋章', done:'✓ 今天已蓋章'},
-      {t:'今日目標娃娃', wish:'這隻在你的收藏清單裡，抓到後在圖鑑標記吧。', fresh:'今天收藏這隻娃娃，或在抓到後標記它。', owned:'這隻你已經抓到了。', go:'查看目標娃娃', done:'✓ 已照顧目標'}],
-      shareText:function(s,n){return '再來一次！夾娃娃機今日路線完成！連續 '+s+' 天 · 共 '+n+' 次';} },
-    es: { title:'Ruta de hoy de ¡Una más!', lead:'Sella el muñeco de hoy y cuida el muñeco objetivo.', progress:function(n){return n+' / 2 paradas listas';}, record:function(s,n){return s>0?'Racha de '+s+' días · '+n+' rutas terminadas':n+' rutas terminadas';}, next:'Ir a la siguiente parada', share:'Compartir ruta', trophy:function(n){return n>=3?'🏁 Trofeo de ruta terminada ganado':'🏁 Trofeo en '+n+'/3 rutas';}, trophyGo:'Ver el estante de trofeos →', copied:'Texto para compartir copiado.', allDone:'¡Ruta de hoy terminada! Mañana se abre una nueva.', oneDone:'¡Parada lista! Vamos a la siguiente.', note:'Tu ruta se guarda solo en este dispositivo y no se vincula a tu cuenta del juego.', aria:'Progreso de la ruta de hoy', stops:[
-      {t:'Sella el muñeco de hoy', d:function(n){return 'El muñeco de hoy es '+n+'. Conócelo y sella tu visita.';}, go:'Ir a sellar', done:'✓ Sellado hoy'},
-      {t:'Muñeco objetivo de hoy', wish:'Está en tus favoritos. Márcalo en la colección cuando lo agarres.', fresh:'Añade este muñeco a favoritos hoy, o márcalo si ya lo agarraste.', owned:'Ya agarraste este muñeco.', go:'Ver muñeco objetivo', done:'✓ Objetivo cuidado'}],
-      shareText:function(s,n){return '¡Terminé la ruta de hoy de ¡Una más!! Racha de '+s+' días · '+n+' rutas';} },
-    pt: { title:'Rota de hoje de Mais uma!', lead:'Carimbe o boneco de hoje e cuide do boneco-alvo.', progress:function(n){return n+' / 2 paradas prontas';}, record:function(s,n){return s>0?'Sequência de '+s+' dias · '+n+' rotas concluídas':n+' rotas concluídas';}, next:'Ir à próxima parada', share:'Compartilhar rota', trophy:function(n){return n>=3?'🏁 Troféu de rota concluída ganho':'🏁 Troféu em '+n+'/3 rotas';}, trophyGo:'Ver a prateleira de troféus →', copied:'Texto de compartilhamento copiado.', allDone:'Rota de hoje concluída! Amanhã abre uma nova.', oneDone:'Parada pronta! Vamos à próxima.', note:'Sua rota fica só neste aparelho e não se conecta à sua conta do jogo.', aria:'Progresso da rota de hoje', stops:[
-      {t:'Carimbe o boneco de hoje', d:function(n){return 'O boneco de hoje é '+n+'. Conheça e carimbe a visita.';}, go:'Ir carimbar', done:'✓ Carimbado hoje'},
-      {t:'Boneco-alvo de hoje', wish:'Ele está nos favoritos. Marque na coleção quando pegar.', fresh:'Favorite este boneco hoje, ou marque se já pegou.', owned:'Você já pegou este boneco.', go:'Ver boneco-alvo', done:'✓ Alvo cuidado'}],
-      shareText:function(s,n){return 'Concluí a rota de hoje de Mais uma! Sequência de '+s+' dias · '+n+' rotas';} },
-    ar: { title:'مسار اليوم في مرة أخرى!', lead:'اختم دمية اليوم، واعتنِ بدمية الهدف.', progress:function(n){return 'أنجزت '+n+' / 2 محطات';}, record:function(s,n){return s>0?'سلسلة '+s+' يوم · '+n+' مرة إكمال':n+' مرة إكمال';}, next:'اذهب إلى المحطة التالية', share:'شارك الإكمال', trophy:function(n){return n>=3?'🏁 حصلت على كأس مُكمل المسار':'🏁 الكأس عند '+n+'/3 مرات';}, trophyGo:'شاهد رفّ الكؤوس ←', copied:'تم نسخ نص المشاركة.', allDone:'أكملت مسار اليوم! يفتح مسار جديد غدًا.', oneDone:'اكتملت المحطة! إلى التالية.', note:'يُحفظ سجل المسار على هذا الجهاز فقط ولا يرتبط بحساب اللعبة.', aria:'تقدم مسار اليوم', stops:[
-      {t:'اختم دمية اليوم', d:function(n){return 'دمية اليوم هي '+n+'. قابلها واختم زيارتك.';}, go:'اذهب للختم', done:'✓ خُتم اليوم'},
-      {t:'دمية هدف اليوم', wish:'هذه في المفضلة. علّمها في المجموعة عندما تحصل عليها.', fresh:'أضف هذه الدمية إلى المفضلة اليوم، أو علّمها إن حصلت عليها.', owned:'لقد حصلت على هذه الدمية.', go:'شاهد دمية الهدف', done:'✓ اعتنيت بالهدف'}],
-      shareText:function(s,n){return 'أكملت مسار اليوم في مرة أخرى! سلسلة '+s+' يوم · '+n+' مرة';} }
-  };
-  function langKey() { var l=(document.documentElement.lang||'ko').toLowerCase(); if(l==='zh-hant'||l.indexOf('zh')===0)return 'zh-tw'; return STR[l]?l:'ko'; }
-  function T(){ return STR[langKey()]; }
-  function slugOf(card){ var img=card.querySelector('img'); var m=img&&/dolls\/([a-z0-9_]+)\.webp/.exec(img.getAttribute('src')||''); return m?m[1]:''; }
-  function nameOf(card){ var n=card&&card.querySelector('.dex-name'); return n?n.textContent:''; }
-  function countryOf(card){ var n=card&&card.querySelector('.dex-meta'); return n?n.textContent.trim():''; }
-  var slugs=cards.map(slugOf), bySlug={};
-  cards.forEach(function(c){ bySlug[slugOf(c)]=c; });
-  function readSet(key){ var out={}; try{ var raw=JSON.parse(localStorage.getItem(key)||'[]'); if(Array.isArray(raw))raw.forEach(function(id){ if(slugs.indexOf(id)>=0)out[id]=true; }); }catch(e){} return out; }
-  function readDates(key){ var out={}; try{ var raw=JSON.parse(localStorage.getItem(key)||'[]'); if(Array.isArray(raw))raw.forEach(function(k){ if(typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k))out[k]=true; }); }catch(e){} return out; }
-  function pad(n){ return (n<10?'0':'')+n; }
-  function keyOf(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
-  function dayNumber(d){ return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000); }
-  var KEY='omg-course-v1', state=null, prevDone=-1;
-  function sanitize(raw){
-    var done={};
-    if(raw&&Array.isArray(raw.done))raw.done.forEach(function(k){ if(typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k))done[k]=true; });
-    return { date:raw&&typeof raw.date==='string'?raw.date:'', target:raw&&slugs.indexOf(raw.target)>=0?raw.target:'', mode:raw&&raw.mode==='wish'?'wish':'new', done:Object.keys(done).sort().slice(-400) };
-  }
-  function load(){ try{ state=sanitize(JSON.parse(localStorage.getItem(KEY)||'null')); }catch(e){ state=sanitize(null); } }
-  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
-  function chooseTarget(today){
-    var owned=readSet('omg-dex-owned-v1'), wished=readSet('omg-dex-wish-v1');
-    var missing=slugs.filter(function(id){ return !owned[id]; });
-    if(!missing.length)return {target:'',mode:'new'};
-    var wishedMissing=missing.filter(function(id){ return wished[id]; });
-    var pool=wishedMissing.length?wishedMissing:missing;
-    var target=pool[((dayNumber(today)*29+7)%pool.length+pool.length)%pool.length];
-    return {target:target,mode:wishedMissing.length?'wish':'new'};
-  }
-  function ensureState(){
-    var today=new Date(), todayKey=keyOf(today);
-    if(!state)load();
-    if(state.date!==todayKey||!state.target&&Object.keys(readSet('omg-dex-owned-v1')).length<66){
-      var picked=chooseTarget(today);
-      state={date:todayKey,target:picked.target,mode:picked.mode,done:state.done||[]};
-      save();
-    }
-    return today;
-  }
-  function streak(doneSet,today){
-    var d=new Date(today.getFullYear(),today.getMonth(),today.getDate());
-    if(!doneSet[keyOf(d)])d.setDate(d.getDate()-1);
-    var n=0; while(doneSet[keyOf(d)]){ n++; d.setDate(d.getDate()-1); }
-    return n;
-  }
-  function goStop(i){
-    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(i===1&&state.target){
-      var h='#doll-'+state.target;
-      if(location.hash===h)window.dispatchEvent(new Event('hashchange')); else location.hash=h;
-      return;
-    }
-    var target=document.getElementById('daily');
-    if(target)target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
-    var focusId='daily-stamp';
-    setTimeout(function(){ var b=document.getElementById(focusId); if(b)b.focus({preventScroll:true}); },reduced?0:520);
-  }
-  function render(announce){
-    var today=ensureState(), todayKey=keyOf(today), t=T();
-    var owned=readSet('omg-dex-owned-v1'), wished=readSet('omg-dex-wish-v1'), stamps=readDates('omg-daily-v1');
-    var dailyCard=cards[((dayNumber(today)*37+11)%66+66)%66];
-    var targetCard=state.target?bySlug[state.target]:null;
-    var done=[!!stamps[todayKey],!state.target||!!owned[state.target]||(state.mode==='new'&&!!wished[state.target])];
-    var doneCount=done.filter(Boolean).length;
-    if(doneCount===2&&state.done.indexOf(todayKey)<0){ state.done.push(todayKey); state.done.sort(); state.done=state.done.slice(-400); save(); }
-    var doneSet={}; state.done.forEach(function(k){doneSet[k]=true;});
-    var streakN=streak(doneSet,today), total=state.done.length;
-    document.getElementById('course-title').textContent=t.title;
-    document.getElementById('course-lead').textContent=t.lead;
-    document.getElementById('course-note').textContent=t.note;
-    document.getElementById('course-progress').textContent=t.progress(doneCount);
-    document.getElementById('course-record').textContent=t.record(streakN,total)+' · '+t.trophy(total);
-    var fill=document.getElementById('course-fill');
-    fill.style.width=(doneCount/2*100)+'%'; fill.setAttribute('aria-valuenow',String(doneCount)); fill.setAttribute('aria-label',t.aria);
-    var list=document.getElementById('course-list'); list.innerHTML='';
-    var nextIndex=done.indexOf(false);
-    t.stops.forEach(function(stop,i){
-      var li=document.createElement('li');
-      li.className='course-stop'+(done[i]?' is-done':i===nextIndex?' is-next':'');
-      var num=document.createElement('span'); num.className='course-num'; num.setAttribute('aria-hidden','true'); num.textContent=done[i]?'✓':String(i+1); li.appendChild(num);
-      var h=document.createElement('h3'); h.textContent=stop.t; li.appendChild(h);
-      var p=document.createElement('p');
-      p.textContent=i===0?stop.d(nameOf(dailyCard)):i===1?(targetCard&&owned[state.target]?stop.owned:state.mode==='wish'?stop.wish:stop.fresh):stop.d;
-      li.appendChild(p);
-      if(i===1&&targetCard){
-        var box=document.createElement('div'); box.className='course-target';
-        var img=document.createElement('img'); var src=targetCard.querySelector('img');
-        img.src=src?src.getAttribute('src'):''; img.alt=''; img.width=448; img.height=448; img.loading='lazy'; img.decoding='async';
-        var label=document.createElement('b'); label.textContent=nameOf(targetCard);
-        var meta=document.createElement('span'); meta.textContent=countryOf(targetCard); label.appendChild(meta);
-        box.appendChild(img); box.appendChild(label); li.appendChild(box);
-      }
-      var go=document.createElement('div'); go.className='course-go';
-      var btn=document.createElement('button'); btn.type='button'; btn.textContent=done[i]?stop.done:stop.go;
-      btn.setAttribute('aria-label',stop.t+' — '+btn.textContent);
-      btn.addEventListener('click',function(){ goStop(i); });
-      go.appendChild(btn); li.appendChild(go); list.appendChild(li);
-    });
-    var main=document.getElementById('course-next'), share=document.getElementById('course-share');
-    main.textContent=t.next; main.hidden=doneCount===2;
-    share.textContent=t.share; share.hidden=doneCount!==2; share.classList.toggle('is-primary',doneCount===2);
-    main.onclick=function(){ goStop(nextIndex); };
-    share.onclick=function(){ shareCourse(streakN,total); };
-    var msg=document.getElementById('course-msg');
-    if(announce&&prevDone>=0&&doneCount>prevDone)msg.textContent=doneCount===2?t.allDone:t.oneDone;
-    else if(!announce)msg.textContent=doneCount===2?t.allDone:'';
-    prevDone=doneCount;
-    sec.hidden=false;
-  }
-  function shareCourse(streakN,total){
-    var t=T(), text=t.shareText(streakN,total), url='https://onemoregrab.com/game/#course';
-    var msg=document.getElementById('course-msg');
-    if(navigator.share){ navigator.share({title:t.title,text:text,url:url}).catch(function(){}); }
-    else if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text+' '+url).then(function(){ msg.textContent=t.copied; },function(){ msg.textContent=text+' '+url; });
-    }else msg.textContent=text+' '+url;
-  }
-  document.addEventListener('click',function(){ setTimeout(function(){ render(true); },0); });
-  document.addEventListener('omg:langchange',function(){ setTimeout(function(){ render(false); },0); });
-  window.addEventListener('storage',function(){ load(); render(true); });
-  setInterval(function(){ if(!document.hidden)render(false); },30000);
-  render(false);
-})();
-</script>
 
 <script>
 /* 50턴: 실루엣 퀴즈 — 실렌더를 그림자로 가리고 이름 4개 중 고르기.

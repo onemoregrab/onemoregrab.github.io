@@ -530,7 +530,6 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
     'nf.reportBody': 'This address showed a 404 page:\n{url}\n\nWhere did you find the link? (optional)\n',
     'nf.note': 'Still cannot find it? Email us at ',
     'nf.install': 'Install link · QR',
-    'nf.daily': 'Today\'s doll · daily stamp',
     'nf.record': 'My NJ Studio record',
   },
 
@@ -1062,7 +1061,6 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
     'nf.reportBody': 'このアドレスで404ページが表示されました:\n{url}\n\nリンクを見つけた場所（任意）:\n',
     'nf.note': 'それでも見つからない場合は、こちらへメールしてください: ',
     'nf.install': 'インストールリンク・QR',
-    'nf.daily': '今日の人形・毎日スタンプ',
     'nf.record': '私のNJ Studio記録',
   },
 
@@ -1594,7 +1592,6 @@ window.OMG_I18N_DICT = Object.assign(window.OMG_I18N_DICT || {}, {
     'nf.reportBody': '這個網址顯示了 404 頁面：\n{url}\n\n你在哪裡看到這個連結？（選填）\n',
     'nf.note': '還是找不到嗎？請寄信到 ',
     'nf.install': '安裝連結 · QR',
-    'nf.daily': '今日娃娃 · 每日蓋章',
     'nf.record': '我的 NJ Studio 紀錄',
   }
 })
