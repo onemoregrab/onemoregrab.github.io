@@ -146,6 +146,18 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .biz-panel .biz-h{font-size:17px;letter-spacing:0;opacity:1;text-transform:none;margin:22px 0 8px;color:#f4f6ff}
 .panel-menu nav>a.active{color:#7db1ff}
 
+
+.panel-menu{overscroll-behavior:contain}
+.panel-menu .close{position:fixed;z-index:2;background:#02030a}
+.menu-tabs{position:sticky;top:0;z-index:1;background:#02030a;padding:8px 0}
+html.gl-failed #gl,html.gl-failed .vignette,html.gl-failed .hint,html.gl-failed .dots{display:none}
+html.gl-failed .fallback{display:block;position:relative;z-index:2;padding:90px 22px 0;max-width:640px;margin:0 auto}
+html.gl-failed .fallback img{width:100%;margin-bottom:22px;border-radius:4px}
+html.gl-failed .legal{position:static;opacity:1!important;transform:none;margin:0 auto 30px}
+html.gl-failed .spacer{display:none}
+.dots{left:auto;right:calc(6px + env(safe-area-inset-right));bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column}
+.dots button.on::before{width:8px;height:22px}
+@media(max-height:500px){.btn img{height:40px}.legal{font-size:11px;bottom:calc(84px + env(safe-area-inset-bottom))}.hint{display:none}}
 </style><noscript><style>.intro,#gl,.vignette,.hint,.dots{display:none}.spacer{display:none}.fallback{display:block;padding:90px 22px 0;max-width:640px;margin:0 auto}.fallback img{width:100%;margin-bottom:22px}.btns{position:static;opacity:1;visibility:visible;pointer-events:auto;transform:none;margin:0 auto 14px}.legal{position:static;opacity:1;transform:none;margin:0 auto 30px}</style></noscript><link rel="icon" type="image/png" href="/pv-site/assets/img/njstudio-mark-192.png">
 <link rel="apple-touch-icon" href="/pv-site/assets/img/njstudio-mark-512.png">
 <script type="application/ld+json">
@@ -262,7 +274,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
  </div>
 </div>
 <span class="sr-only" id="game-0"></span><span class="sr-only" id="game-1"></span><span class="sr-only" id="game-2"></span><span class="sr-only" id="news"></span><span class="sr-only" id="collection"></span><span class="sr-only" id="physics"></span><span class="sr-only" id="start"></span><span class="sr-only" id="products"></span><span class="sr-only" id="trailer"></span><div class="fallback">
- <a href="/game/" target="_blank" rel="noopener" aria-label="One More Grab"><img src="/assets/runway/product-onemoregrab-hq.webp" alt="One More Grab"></a>
+ <a href="/game/" target="_blank" rel="noopener" aria-label="One More Grab"><img loading="lazy" src="/assets/runway/product-onemoregrab-hq.webp" alt="One More Grab"></a>
  <a href="/boomhill/" target="_blank" rel="noopener" aria-label="Boomhill Village"><img src="/assets/runway/product-boomhill-en-16x9.webp" alt="Boomhill Village"></a>
  <a href="/notice/" target="_blank" rel="noopener" aria-label="One More Mini Game — Coming to iOS · See news"><img src="/assets/runway/minigames-icon-hq.webp" alt="One More Mini Game"></a>
 </div>
@@ -346,18 +358,20 @@ if(!reduced){
 loop.phase=function(){ // 0~3, 정수 지점이 각 게임 정중앙
  var v=(scrollY/loop.spacingPx)%3;return v<0?v+3:v;
 };
+function rebase(target){var c=loop.cyclePx;if(target>=c*2){jumpTo(scrollY-c);return target-c;}if(target<c){jumpTo(scrollY+c);return target+c;}return target;}
+loop.rebase=rebase;
 loop.goGame=function(i,instant){
  var c=loop.cyclePx,y=scrollY,ph=loop.phase();
  var d=((i-ph)%3+3)%3; if(d>1.5)d-=3;
  if(Math.abs(d)<0.04&&!instant)return;
- var target=y+d*loop.spacingPx;
+ var target=rebase(y+d*loop.spacingPx);
  loop.scrolled=true;
  if(instant){jumpTo(loop.cyclePx+i*loop.spacingPx);return;}
  if(lenis)lenis.scrollTo(target,{duration:Math.max(.5,Math.abs(d)*.9)});
  else scrollTo({top:target,behavior:"smooth"});
 };
 loop.next=function(){
- var target=(Math.floor(scrollY/loop.spacingPx)+1)*loop.spacingPx;
+ var target=rebase((Math.floor(scrollY/loop.spacingPx)+1)*loop.spacingPx);
  loop.scrolled=true;
  if(lenis)lenis.scrollTo(target,{duration:1.2});
  else scrollTo({top:target,behavior:"smooth"});
@@ -372,7 +386,7 @@ function armSnap(){
   var ph=loop.phase(),nearest=Math.round(ph),dist=Math.abs(ph-nearest);
   if(dist<0.06||dist>0.42)return;
   snapping=true;
-  var target=scrollY+(nearest-ph)*loop.spacingPx;
+  var target=rebase(scrollY+(nearest-ph)*loop.spacingPx);
   if(lenis)lenis.scrollTo(target,{duration:.55,onComplete:function(){snapping=false;}});
   else{scrollTo({top:target,behavior:"smooth"});snapping=false;}
  },160);
@@ -386,6 +400,7 @@ document.addEventListener("click",function(e){
 var hint=document.getElementById("hint");
 if(hint)hint.addEventListener("click",function(){loop.next();});
 document.querySelectorAll("#dots button").forEach(function(b){b.addEventListener("click",function(){loop.goGame(parseInt(b.getAttribute("data-dot"),10));});});
+addEventListener("pageshow",function(e){if(!e.persisted)return;window.__transitioning=false;var fd=document.getElementById("fade");if(fd)fd.style.opacity="0";if(window.__lenis)window.__lenis.start();});
 })();
 
 ;(function(){"use strict";
@@ -405,7 +420,7 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Escape"&&panel&&!panel.hidden)setMenu(false);
  if(panel&&!panel.hidden)return;
  if(e.key==="ArrowDown"&&window.__loop)window.__loop.next();
- if(e.key==="ArrowUp"&&window.__loop){var l=window.__loop,t=(Math.ceil(scrollY/l.spacingPx)-1)*l.spacingPx;
+ if(e.key==="ArrowUp"&&window.__loop){var l=window.__loop,t=l.rebase((Math.ceil(scrollY/l.spacingPx)-1)*l.spacingPx);
    if(window.__lenis)window.__lenis.scrollTo(t,{duration:1.2});else scrollTo({top:t,behavior:"smooth"});}
 });
 if(panel)panel.addEventListener("click",function(e){
@@ -454,7 +469,7 @@ if(location.hash)setTimeout(goHash,60);
 // WebGL 실패 폴백: 3.5초 안에 캔버스가 그려지지 않으면 정적 목록 표시
 setTimeout(function(){
  var c=document.getElementById("gl");
- if(c&&!window.__glReady){
+ if(c&&!window.__glReady){document.documentElement.classList.add("gl-failed");
    document.querySelectorAll(".fallback").forEach(function(el){el.style.display="block";el.hidden=false;});
    var sp=document.getElementById("spacer");if(sp)sp.style.display="none";
    document.querySelectorAll(".btns").forEach(function(el){el.classList.add("on");el.style.position="static";el.style.transform="none";el.style.margin="0 auto 14px";});
@@ -467,7 +482,7 @@ import * as THREE from "three";
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!reduced){
 const canvas=document.getElementById("gl");
-canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});canvas.style.display="none";});
+canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});canvas.style.display="none";});
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 const isMobile=matchMedia('(max-width:760px)').matches;
 renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.75:2));
@@ -492,7 +507,7 @@ const floorMat=new THREE.ShaderMaterial({
   return c;}
  void main(){
   vec3 c=zone(vW.z);
-  float edge=smoothstep(8.6,6.8,abs(vW.x));
+  float edge=1.-smoothstep(6.8,8.6,abs(vW.x));
   vec2 g=abs(fract(vec2(vW.x,vW.z)/1.)-.5);
   float line=smoothstep(.46,.5,max(g.x,g.y))*.09;
   float glow=exp(-abs(vW.x)*.16)*.35;
