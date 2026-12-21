@@ -37,6 +37,7 @@
     ['game', 'page', '/game/', ['한 판 더! 인형뽑기', 'One More Grab', 'もう一回！クレーンゲーム', '再來一次！夾娃娃機', '¡Una más! Garra', 'Mais uma! Garra', 'مرة أخرى! لعبة المخلب'], 'claw game 인형뽑기 크레인'],
     ['download', 'page', '/game/#download', ['한 판 더! 다운로드', 'Download One More Grab', 'もう一回！ダウンロード', '再來一次！下載', 'Descargar ¡Una más!', 'Baixar Mais uma!', 'تنزيل مرة أخرى!'], 'download install app store google play 다운로드 설치 받기'],
     ['trailer', 'page', '/game/#trailer', ['트레일러 영상', 'Trailer video', 'トレーラー映像', '預告影片', 'Vídeo tráiler', 'Vídeo trailer', 'فيديو الإعلان'], 'trailer video youtube 영상 유튜브'],
+    ['try', 'page', '/game/#try', ['웹에서 한 번 뽑아보기', 'Try one grab on the web', 'ウェブで一回つかんでみる', '在網頁上先抓一次', 'Prueba una garra en la web', 'Teste uma garra na web', 'جرّب قبضة واحدة على الويب'], 'claw try mini game 체험 뽑기 집게 claw machine'],
     ['dex', 'dex', '/game/#collection', ['인형 도감 66종', 'Doll dex — all 66', '人形図鑑 全66種', '娃娃圖鑑 全部66種', 'Colección — 66 muñecos', 'Coleção — 66 bonecos', 'مجموعة الدمى — 66'], 'doll collection dex 도감 인형 보스 boss'],
     ['boomhill', 'page', '/boomhill/', ['붐힐마을 인형뽑기', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village'], 'boomhill nexon 붐힐 넥슨'],
     ['shots', 'page', '/boomhill/#shots', ['붐힐마을 게임 화면', 'Boomhill screenshots', 'Boomhill ゲーム画面', 'Boomhill 遊戲畫面', 'Capturas de Boomhill', 'Capturas de Boomhill', 'لقطات Boomhill'], 'screenshot 스크린샷 화면'],
