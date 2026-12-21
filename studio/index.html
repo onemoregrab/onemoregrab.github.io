@@ -545,7 +545,7 @@ apply(curLang());
  start();
 })();
 </script>
-<script src="/assets/topbar.js?v=8e47c232" defer></script><script src="/assets/config.js?v=20261115i" defer></script><script src="/assets/analytics.js?v=20261221r29" defer></script>
+<script src="/assets/topbar.js?v=8a59cbb1" defer></script><script src="/assets/config.js?v=20261115i" defer></script><script src="/assets/analytics.js?v=20261221r29" defer></script>
 <script>
 /* 내 게임 찾기 (25턴): 3문항으로 게임 3종 중 맞는 것을 추천. 기록은 이 기기에만. */
 ;(function(){
@@ -938,13 +938,13 @@ function render(){
    daily:Object.keys(seen).sort(),try:{a:tryS.a,g:tryS.g,s:tryS.s},
    journey:Object.keys(jSet).map(Number).sort(),bhDolls:Object.keys(bhSet).map(Number).sort(),
    quiz:quizGame?{g:quizGame,a:(find&&Array.isArray(find.a))?find.a.filter(function(x){return typeof x==="string"}).slice(0,12):[]}:null,
-   cup:{plays:cup.plays,last:cup.last,champs:cup.champs},course:course};
+   cup:{plays:cup.plays,last:cup.last,champs:cup.champs},course:course,team:(function(){try{var t=JSON.parse(localStorage.getItem("omg-team-v1")||"[]");return Array.isArray(t)?t.filter(function(id,i){return typeof id==="string"&&ALL.indexOf(id)>=0&&t.indexOf(id)===i}).slice(0,5):[]}catch(e){return[]}})()};
   var body=bkEnc(JSON.stringify({app:"njstudio-record",v:1,at:new Date().toISOString(),data:data}));
   return "NJSTUDIO-RECORD-v1."+body+"."+bkSum(body);
  }
  function bkSanitize(d){
   if(!d||typeof d!=="object")return null;
-  var dex=[],daily=[],journey=[],wish=[],bhDolls=[];
+  var dex=[],daily=[],journey=[],wish=[],bhDolls=[],team=[];
   if(Array.isArray(d.dex))d.dex.forEach(function(id){if(typeof id==="string"&&ALL.indexOf(id)>=0&&dex.indexOf(id)<0)dex.push(id)});
   if(Array.isArray(d.wish))d.wish.forEach(function(id){if(typeof id==="string"&&ALL.indexOf(id)>=0&&wish.indexOf(id)<0)wish.push(id)});
   if(Array.isArray(d.daily))d.daily.forEach(function(k){
@@ -954,12 +954,13 @@ function render(){
   daily=daily.sort().slice(-3660);
   if(Array.isArray(d.journey))d.journey.forEach(function(i){if(typeof i==="number"&&i>=0&&i<6&&journey.indexOf(i|0)<0)journey.push(i|0)});
   if(Array.isArray(d.bhDolls))d.bhDolls.forEach(function(i){if(typeof i==="number"&&i>=0&&i<12&&bhDolls.indexOf(i|0)<0)bhDolls.push(i|0)});
+  if(Array.isArray(d.team))d.team.forEach(function(id){if(typeof id==="string"&&ALL.indexOf(id)>=0&&team.indexOf(id)<0&&team.length<5)team.push(id)});
   function num(v){return typeof v==="number"&&isFinite(v)?Math.max(0,Math.min(100000,Math.floor(v))):0}
   var tr2={a:0,g:0,s:0};
   if(d.try&&typeof d.try==="object"){tr2={a:num(d.try.a),g:num(d.try.g),s:num(d.try.s)};if(tr2.g>tr2.a)tr2.a=tr2.g;if(tr2.s>tr2.g)tr2.s=tr2.g}
   var quiz=null;
   if(d.quiz&&["omg","boom","mini"].indexOf(d.quiz.g)>=0)quiz={g:d.quiz.g,a:Array.isArray(d.quiz.a)?d.quiz.a.filter(function(x){return typeof x==="string"}).slice(0,12):[]};
-  return{dex:dex,wish:wish,daily:daily,try:tr2,journey:journey,bhDolls:bhDolls,quiz:quiz,cup:sanitizeCup(d.cup),course:sanitizeCourse(d.course)};
+  return{dex:dex,wish:wish,daily:daily,try:tr2,journey:journey,bhDolls:bhDolls,quiz:quiz,cup:sanitizeCup(d.cup),course:sanitizeCourse(d.course),team:team};
  }
  function bkParse(text){
   var m=String(text||"").match(/NJSTUDIO-RECORD-v1\.([A-Za-z0-9\-_]+)\.([0-9a-f]{8})/);
@@ -997,7 +998,7 @@ function render(){
  bkCancel.onclick=function(){bkReset();document.getElementById("bkImport").focus()};
  bkConfirm.onclick=function(){
   if(!bkPending)return;
-  var d=bkPending,keys=["omg-dex-owned-v1","omg-dex-wish-v1","omg-daily-v1","omg-try-v1","omg-bh-journey-v1","omg-bh-dolls-v1","omg-find-v1","omg-cup-v1","omg-course-v1"],old={};
+  var d=bkPending,keys=["omg-dex-owned-v1","omg-dex-wish-v1","omg-daily-v1","omg-try-v1","omg-bh-journey-v1","omg-bh-dolls-v1","omg-find-v1","omg-cup-v1","omg-course-v1","omg-team-v1"],old={};
   keys.forEach(function(k){try{old[k]=localStorage.getItem(k)}catch(e){old[k]=null}});
   var dexSet={};Object.keys(owned).forEach(function(id){if(ALL.indexOf(id)>=0)dexSet[id]=1});
   d.dex.forEach(function(id){dexSet[id]=1});
@@ -1029,6 +1030,9 @@ function render(){
    else courseOut={date:course.date||d.course.date,target:course.target||d.course.target,mode:course.target?course.mode:d.course.mode,tryBase:Math.min(course.tryBase,d.course.tryBase),done:[]};
    courseOut={date:courseOut.date,target:courseOut.target,mode:courseOut.mode,tryBase:courseOut.tryBase,done:Object.keys(courseDone).sort().slice(-400)};
    localStorage.setItem("omg-course-v1",JSON.stringify(courseOut));
+   var teamCur=[];try{var tc=JSON.parse(localStorage.getItem("omg-team-v1")||"[]");if(Array.isArray(tc))tc.forEach(function(id){if(ALL.indexOf(id)>=0&&teamCur.indexOf(id)<0&&teamCur.length<5)teamCur.push(id)})}catch(e){}
+   (d.team||[]).forEach(function(id){if(teamCur.indexOf(id)<0&&teamCur.length<5)teamCur.push(id)});
+   localStorage.setItem("omg-team-v1",JSON.stringify(teamCur));
   }catch(e){
    keys.forEach(function(k){try{if(old[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,old[k])}catch(e2){}});
    bkPrev.textContent=BK.fail;return;
