@@ -4,7 +4,7 @@ var intro=document.getElementById("intro"),done=false;
 function endIntro(){if(done)return;done=true;if(intro){intro.classList.add("done");setTimeout(function(){intro.remove();},600);}}
 var seen=false;try{seen=sessionStorage.getItem("nj-intro")==="1";sessionStorage.setItem("nj-intro","1");}catch(e){}
 if(reduced||location.hash||seen){done=true;if(intro)intro.remove();}
-else{setTimeout(endIntro,1800);intro.addEventListener("click",endIntro);addEventListener("touchmove",endIntro,{once:true,passive:true});addEventListener("wheel",endIntro,{once:true,passive:true});addEventListener("keydown",endIntro,{once:true});}
+else if(intro){setTimeout(endIntro,1800);intro.addEventListener("click",endIntro);addEventListener("touchmove",endIntro,{once:true,passive:true});addEventListener("wheel",endIntro,{once:true,passive:true});addEventListener("keydown",endIntro,{once:true});}
 // 무한 루프: 게임 3종이 한 사이클, 스크롤 위치를 사이클 단위로 감아 끝없이 순환
 var SPACING_WORLD=10.5;
 var loop={spacingPx:innerHeight*1.05,cyclePx:0,scrolled:false};
@@ -64,15 +64,16 @@ loop.next=function(){
  if(lenis)lenis.scrollTo(target,{duration:1.2});
  else scrollTo({top:target,behavior:"smooth"});
 };
-var snapT=null,snapping=false;
+var snapT=null,snapping=false,snapY=null;
 function armSnap(){
  if(reduced)return;
- clearTimeout(snapT);
- snapT=setTimeout(function(){
+ clearTimeout(snapT);snapY=null;
+ snapT=setTimeout(function check(){
   if(window.__transitioning)return;
   var pm=document.getElementById("panelMenu");if(pm&&!pm.hidden)return;
+  if(snapY===null||Math.abs(scrollY-snapY)>2){snapY=scrollY;snapT=setTimeout(check,180);return;}
   var ph=loop.phase(),nearest=Math.round(ph),dist=Math.abs(ph-nearest);
-  if(dist<0.06||dist>0.42)return;
+  if(dist<0.06)return;
   snapping=true;
   var target=rebase(scrollY+(nearest-ph)*loop.spacingPx);
   if(lenis)lenis.scrollTo(target,{duration:.55,onComplete:function(){snapping=false;}});
@@ -96,15 +97,15 @@ var btn=document.getElementById("menuBtn"),panel=document.getElementById("panelM
 function setMenu(open){
  if(!panel)return;
  panel.hidden=!open;
- requestAnimationFrame(function(){panel.classList.toggle("open",open);});
+ requestAnimationFrame(function(){panel.classList.toggle("open",open);if(open&&close)close.focus();});
  if(btn)btn.setAttribute("aria-expanded",String(open));
  if(window.__lenis){open?window.__lenis.stop():window.__lenis.start();}
- if(open&&close)close.focus(); else if(btn)btn.focus();
+ if(!open&&btn)btn.focus();
 }
 if(btn)btn.addEventListener("click",function(){setMenu(panel.hidden);});
 if(close)close.addEventListener("click",function(){setMenu(false);});
 document.addEventListener("keydown",function(e){
- if(e.key==="Tab"&&panel&&!panel.hidden){var els=panel.querySelectorAll("a[href],button:not([disabled]),summary,[tabindex]:not([tabindex='-1'])");var vis=[].filter.call(els,function(el){return el.offsetParent!==null;});if(vis.length){var first=vis[0],last=vis[vis.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
+ if(e.key==="Tab"&&panel&&!panel.hidden){var els=panel.querySelectorAll("a[href],button:not([disabled]),summary,[tabindex]:not([tabindex='-1'])");var vis=[].filter.call(els,function(el){return el.getClientRects().length>0;});if(vis.length){var first=vis[0],last=vis[vis.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
  if(e.key==="Escape"&&panel&&!panel.hidden)setMenu(false);
  if(panel&&!panel.hidden)return;
  var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName||"")))return;

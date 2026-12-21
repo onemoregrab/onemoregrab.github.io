@@ -138,3 +138,5 @@ html.gl-failed .spacer{display:none}
 .btn{flex:0 1 auto}
 @media(hover:hover){.btn{transition:transform .18s}.btn:hover{transform:translateY(-3px)}}
 @media(min-width:761px){.panel-menu nav>a{font-size:38px;padding:7px 0}.panel-menu h2{margin:22px 0 9px}}
+/* R18: 메뉴 열 때 visibility 즉시 전환(포커스 이동 가능하게) */
+.panel-menu.open{transition:opacity .35s}
