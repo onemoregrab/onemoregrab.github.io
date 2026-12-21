@@ -4,7 +4,8 @@
 // - 정적 경로가 없는 페이지(/notice/ · /support/ · /legal/*)는 예전처럼 ?lang=xx 로 그 자리에서 바꾼다.
 // - HTML 의 한국어 원문은 그대로 두고, data-i18n 계열 표시가 붙은 요소만 바꾼다.
 //   그래서 한국어로 볼 때 화면은 손대기 전과 완전히 같다(원문을 그대로 되돌려 놓는다).
-// - 사전은 assets/i18n-dict-a.js(영어·일본어·번체중국어), assets/i18n-dict-b.js(스페인어·포르투갈어·아랍어)에 있다.
+// - 사전 원본은 assets/i18n-dict-a/b.js, 런타임에는 언어별 분리본(i18n-dict-<lang>.js)을
+//   현재 언어 것만 지연 로드한다(한국어는 사전이 없어 0KB). 분리: tools/split-i18n-dicts.mjs
 (function () {
   'use strict'
 
@@ -13,7 +14,24 @@
   var NAMES = { ko: '한국어', en: 'English', ja: '日本語', 'zh-TW': '繁體中文', es: 'Español', pt: 'Português', ar: 'العربية' }
   var PATH = { ko: '/', en: '/en/', ja: '/ja/', 'zh-TW': '/zh-tw/', es: '/es/', pt: '/pt/', ar: '/ar/' }
   var STORE_KEY = 'omg-lang'
-  var D = window.OMG_I18N_DICT || {}
+  window.OMG_I18N_DICT = window.OMG_I18N_DICT || {}
+  var D = window.OMG_I18N_DICT
+  var DICT_SLUG = { en: 'en', ja: 'ja', 'zh-TW': 'zh-tw', es: 'es', pt: 'pt', ar: 'ar' }
+  var dictLoading = {}
+  // 현재 언어 사전만 불러온다. 실패하면 한국어 원문 그대로 둔다.
+  function loadDict(lang, done) {
+    if (lang === 'ko' || D[lang]) { if (done) done(); return }
+    if (dictLoading[lang]) { dictLoading[lang].push(done); return }
+    dictLoading[lang] = done ? [done] : []
+    var sc = document.createElement('script')
+    sc.src = '/assets/i18n-dict-' + DICT_SLUG[lang] + '.js?v=20261221r27'
+    sc.onload = sc.onerror = function () {
+      var cbs = dictLoading[lang] || []
+      delete dictLoading[lang]
+      cbs.forEach(function (cb) { if (cb) cb() })
+    }
+    document.head.appendChild(sc)
+  }
   var marks = []
   var current = 'ko'
   var titleKo = document.title
@@ -144,7 +162,13 @@
     }
 
     current = lang
-    apply()
+    // 사전이 도착해 화면이 바뀐 뒤에 알려야 듣는 쪽이 새 언어로 읽는다
+    loadDict(lang, function () {
+      apply()
+      try {
+        document.dispatchEvent(new CustomEvent('omg:langchange', { detail: { lang: lang } }))
+      } catch (e) {}
+    })
     try {
       var url = new URL(location.href)
       if (lang === 'ko') url.searchParams.delete('lang')
@@ -158,9 +182,6 @@
       var mob = document.getElementById('mob-btn')
       if (mob) mob.setAttribute('aria-expanded', 'false')
     }
-    try {
-      document.dispatchEvent(new CustomEvent('omg:langchange', { detail: { lang: lang } }))
-    } catch (e) {}
   }
 
   function mount() {
@@ -325,4 +346,10 @@
   mount()
   collect()
   apply()
+  loadDict(current, function () {
+    apply()
+    try {
+      document.dispatchEvent(new CustomEvent('omg:langchange', { detail: { lang: current } }))
+    } catch (e) {}
+  })
 })()
