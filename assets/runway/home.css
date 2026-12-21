@@ -233,3 +233,22 @@ section.sr-only:focus-within{left:calc(16px + env(safe-area-inset-left));right:c
  .chip{color:#111;border-color:#666;background:#fff}
  .legal{position:static;opacity:1!important;transition:none;transform:none;margin:0 auto 24px;background:#fff;color:#333;width:min(560px,100%)}
 }
+
+/* 메뉴 구조: 탭 제거, 1번 NJ Studio 펼침(최하단 사업자 정보), 고객센터 하위 문의 */
+.panel-menu nav>button.menu-top{display:flex;align-items:baseline;gap:16px;width:100%;background:none;border:0;color:inherit;font:inherit;font-size:clamp(27px,6.2vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.18;padding:11px 0;min-height:44px;text-align:start;cursor:pointer;transition:color .2s,transform .2s}
+.panel-menu nav>button.menu-top::before{counter-increment:menuitem;content:counter(menuitem,decimal-leading-zero);font-size:12px;font-weight:800;letter-spacing:.14em;color:#3B82F6;flex:none;transform:translateY(-2px)}
+.panel-menu nav>button.menu-top .chev{margin-inline-start:auto;font-size:.55em;color:rgba(157,180,216,.8);transition:transform .25s}
+.panel-menu nav>button.menu-top[aria-expanded="true"]{color:#7db1ff}
+.panel-menu nav>button.menu-top[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.panel-menu nav>button.menu-top:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(hover:hover){.panel-menu nav>button.menu-top:hover{color:#7db1ff;transform:translateX(6px)}[dir=rtl] .panel-menu nav>button.menu-top:hover{transform:translateX(-6px)}}
+@media(min-width:761px){.panel-menu nav>button.menu-top{font-size:42px;padding:10px 0}}
+.studio-panel{max-width:none;margin:2px 0 16px;padding:4px 0 18px 18px;border-inline-start:1px solid rgba(59,130,246,.45);border-bottom:1px solid rgba(220,235,255,.12)}
+[dir=rtl] .studio-panel{padding:4px 18px 18px 0}
+.studio-panel .foot-legal{max-width:none}
+.panel-menu .sub-menu{margin-inline-start:44px}
+.panel-menu .sub-menu a.sub{display:flex;align-items:center;min-height:44px;padding:6px 0 6px 16px;border-inline-start:1px solid rgba(220,235,255,.22);font-size:clamp(19px,4.6vw,24px);font-weight:700;letter-spacing:-.015em;color:rgba(196,210,240,.85);transition:color .2s}
+[dir=rtl] .panel-menu .sub-menu a.sub{padding:6px 16px 6px 0}
+.panel-menu .sub-menu a.sub:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(hover:hover){.panel-menu .sub-menu a.sub:hover{color:#7db1ff}}
+@media(prefers-reduced-motion:reduce){.panel-menu nav>button.menu-top,.panel-menu nav>button.menu-top .chev{transition:none}}

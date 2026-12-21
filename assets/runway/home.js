@@ -204,33 +204,14 @@ document.addEventListener("click",function(e){
  var a=e.target.closest?e.target.closest("a[data-lang]"):null;if(!a)return;
  try{localStorage.setItem("omg-lang",a.getAttribute("data-lang"));}catch(err){}
 });
-// 메뉴 탭: 메뉴 / 사업자 정보
+// 메뉴 1번 NJ Studio 펼침/접힘(사업자 정보는 펼침 영역 최하단)
 ;(function(){"use strict";
-var tabs=[document.getElementById("tabMenu"),document.getElementById("tabBiz")];
-var panels=[document.getElementById("tabPanelMenu"),document.getElementById("tabPanelBiz")];
-if(!tabs[0]||!tabs[1])return;
-function select(i,focus){
- tabs.forEach(function(t,j){
-  t.setAttribute("aria-selected",String(i===j));
-  t.tabIndex=i===j?0:-1;
-  panels[j].hidden=i!==j;
- });
- if(focus)tabs[i].focus();
- var p=document.getElementById("panelMenu");if(p)p.scrollTop=0;
-}
-tabs.forEach(function(t,i){
- t.addEventListener("click",function(){select(i,false);});
- t.addEventListener("keydown",function(e){
-  var rtl=document.documentElement.dir==="rtl";
-  if(e.key==="ArrowRight")select(rtl?0:1,true);
-  else if(e.key==="ArrowLeft")select(rtl?1:0,true);
-  else if(e.key==="Home")select(0,true);
-  else if(e.key==="End")select(1,true);
- });
-});
-window.__menuTab=select;
+var t=document.getElementById("studioToggle"),sp=document.getElementById("studioPanel");
+if(!t||!sp)return;
+function setStudio(open){t.setAttribute("aria-expanded",String(open));sp.hidden=!open;}
+t.addEventListener("click",function(){setStudio(sp.hidden);});
 var btn=document.getElementById("menuBtn");
-if(btn)btn.addEventListener("click",function(){select(0,false);});
+if(btn)btn.addEventListener("click",function(){setStudio(false);var p=document.getElementById("panelMenu");if(p)p.scrollTop=0;});
 })();
 // 옛 앵커 별칭: /#collection, /#news, /#start, /#game-N
 var m=location.hash.match(/^#game-([0-2])$/);
