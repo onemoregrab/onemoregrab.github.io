@@ -182,7 +182,7 @@ html.gl-failed .spacer{display:none}
 
 /* ===== 2시간 개선 1차 루프 ===== */
 /* 인트로 페일세이프: JS가 죽어도 인트로가 화면을 영원히 가리지 않음 */
-.intro{animation:introFailsafe .6s ease 2.6s forwards}
+.intro{animation:introFailsafe .6s ease 4s forwards}
 @keyframes introFailsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){.intro{animation:none}}
 /* gl-failed .btns 정적화(reduced와 통일) */
@@ -324,3 +324,51 @@ html.gl-failed .hud{display:none}
 #dots button:nth-child(1).on::before{background:#2F7BFF}
 #dots button:nth-child(2).on::before{background:#2FE07A}
 #dots button:nth-child(3).on::before{background:#FF3FC4}
+
+/* ===== 7시간 개선 4턴: 인트로 정직화 + 메뉴 공간 이동감 ===== */
+/* 인트로 진행선: 실제 마일스톤(홈 준비→첫 프레임→첫 텍스처)만큼만 참 */
+.intro-prog{position:absolute;left:50%;bottom:11vh;transform:translateX(-50%);width:min(220px,44vw);height:2px;background:rgba(244,246,255,.14);border-radius:2px;overflow:hidden;transition:opacity .3s}
+.intro-prog i{display:block;height:100%;background:#3B82F6;transform:scaleX(.12);transform-origin:left center;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.intro.done .intro-prog{opacity:0}
+/* 메뉴: 버튼(우상단) 쪽 원점에서 열리고 같은 곳으로 접힘. 뒤 공간은 밀려나며 흐려져
+   메뉴가 같은 공간 위에 떠 있음을 보여줌(프레임 루프는 열림 동안 정지라 정지 화면 재사용) */
+#gl{transition:transform .55s cubic-bezier(.22,1,.36,1),filter .55s ease}
+html.menu-open #gl{transform:scale(1.045);filter:blur(5px) brightness(.5)}
+.vignette{transition:opacity .55s ease}
+html.menu-open .vignette{opacity:.35}
+.panel-menu{background:linear-gradient(180deg,rgba(2,3,10,.93),rgba(2,3,10,.96));transform-origin:calc(100% - 44px) 36px;transform:scale(.992) translateY(-8px);transition:opacity .38s ease,transform .38s cubic-bezier(.22,1,.36,1),visibility .38s}
+[dir=rtl] .panel-menu{transform-origin:44px 36px}
+.panel-menu.open{transform:none}
+.panel-menu.closing{transition-duration:.26s;pointer-events:none}
+html.gl-failed .panel-menu{background:#02030a}
+/* 항목 스태거: 열릴 때만 순차로 떠오르고, 닫힐 때는 함께 짧게 사라짐.
+   translate 독립 속성을 써서 호버 transform(translateX)과 충돌하지 않음 */
+.panel-menu nav>*{opacity:0;translate:0 18px;transition:opacity .2s ease,translate .2s ease,color .2s,transform .2s}
+.panel-menu.open nav>*{opacity:1;translate:0 0;transition:opacity .5s cubic-bezier(.22,1,.36,1),translate .5s cubic-bezier(.22,1,.36,1),color .2s,transform .2s}
+.panel-menu.open nav>*:nth-child(1){transition-delay:.03s,0.03s,0s,0s}
+.panel-menu.open nav>*:nth-child(2){transition-delay:.065s,.065s,0s,0s}
+.panel-menu.open nav>*:nth-child(3){transition-delay:.1s,.1s,0s,0s}
+.panel-menu.open nav>*:nth-child(4){transition-delay:.135s,.135s,0s,0s}
+.panel-menu.open nav>*:nth-child(5){transition-delay:.17s,.17s,0s,0s}
+.panel-menu.open nav>*:nth-child(6){transition-delay:.205s,.205s,0s,0s}
+.panel-menu.open nav>*:nth-child(7){transition-delay:.24s,.24s,0s,0s}
+.panel-menu.open nav>*:nth-child(8){transition-delay:.275s,.275s,0s,0s}
+.panel-menu.open nav>*:nth-child(9){transition-delay:.31s,.31s,0s,0s}
+.panel-menu.open nav>*:nth-child(10){transition-delay:.345s,.345s,0s,0s}
+.panel-menu.open nav>*:nth-child(n+11){transition-delay:.38s,.38s,0s,0s}
+/* 지금 있는 게임 표시 + 메뉴에서 게임으로 떠나는 항목 강조(구간 색) */
+.panel-menu nav>a.active::after{content:"●";font-size:10px;margin-inline-start:auto;color:#3B82F6}
+.panel-menu nav>a[data-game="1"].active::after{color:#2FE07A}
+.panel-menu nav>a[data-game="2"].active::after{color:#FF3FC4}
+.panel-menu nav>a.leaving{color:#2F7BFF;transform:translateX(10px)}
+.panel-menu nav>a[data-game="1"].leaving{color:#2FE07A}
+.panel-menu nav>a[data-game="2"].leaving{color:#FF3FC4}
+[dir=rtl] .panel-menu nav>a.leaving{transform:translateX(-10px)}
+@media(prefers-reduced-motion:reduce){
+ .intro-prog{display:none}
+ #gl,.vignette{transition:none}
+ html.menu-open #gl{transform:none;filter:none}
+ .panel-menu{transform:none;transition:none;background:#02030a}
+ .panel-menu nav>*{opacity:1;translate:none;transition:none}
+}
+@media(forced-colors:active){.panel-menu{background:Canvas;color:CanvasText}.intro-prog{display:none}}

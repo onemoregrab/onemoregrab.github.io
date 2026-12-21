@@ -125,13 +125,14 @@ const loader=new THREE.TextureLoader();
 const panels=[];
 const maxAniso=Math.min(16,renderer.capabilities.getMaxAnisotropy());const texCache={},texUsers={};
 function configTex(tex){tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=true;return tex;}
-function texFailAll(src){(texUsers[src]||[]).forEach(u=>{u.userData.texFailed=true;u.userData.texFade=1;const m=u.userData.imgMat;if(m){m.map=null;m.color.set(0x0a0f1c);m.needsUpdate=true;}});}
+function markTexReady(){if(!window.__firstTexReady){window.__firstTexReady=true;dispatchEvent(new CustomEvent("nj:tex-ready"));}}
+function texFailAll(src){markTexReady();(texUsers[src]||[]).forEach(u=>{u.userData.texFailed=true;u.userData.texFade=1;const m=u.userData.imgMat;if(m){m.map=null;m.color.set(0x0a0f1c);m.needsUpdate=true;}});}
 function panelTexture(src,g,delay=0){
  if(texCache[src]){(texUsers[src]=texUsers[src]||[]).push(g);return texCache[src];}
  // 첫 화면 패널만 즉시, 나머지는 load 후 지연 로드해 초기 자산 총량을 줄임
  const tex=configTex(new THREE.CanvasTexture(document.createElement("canvas")));
  texCache[src]=tex;texUsers[src]=[g];
- const apply=t=>{configTex(t);t.userData.ready=true;
+ const apply=t=>{configTex(t);t.userData.ready=true;markTexReady();
   (texUsers[src]||[]).forEach(u=>{u.userData.tex=t;const m=u.userData.imgMat;if(m){m.map=t;m.needsUpdate=true;}});};
  const start=()=>loader.load(src,apply,undefined,()=>{
   const alt=src.includes("-hq.webp")?src.replace("-hq.webp","-m.webp"):src.includes("-m.webp")?src.replace("-m.webp","-hq.webp"):src;
@@ -500,7 +501,7 @@ function focusDot(i){const b=dotBtns[i];if(b)b.focus({preventScroll:true});}
 function frame(){
  requestAnimationFrame(frame);
  if(glLost)return;
- if(panelMenuEl&&!panelMenuEl.hidden&&!trans){clock.getDelta();pendingDt=0;return;}
+ if(panelMenuEl&&panelMenuEl.classList.contains("open")&&!trans){clock.getDelta();pendingDt=0;return;}
  const rawDt=clock.getDelta();pendingDt+=rawDt;
  const now=performance.now();
  const loop=window.__loop;
@@ -651,7 +652,7 @@ function frame(){
   if(hintOff&&document.activeElement===hintEl)focusDot(nearest);}
  renderer.render(scene,camera);
 }
-frame();window.__glReady=true;
+frame();window.__glReady=true;window.__sceneReady=true;dispatchEvent(new CustomEvent("nj:scene-ready"));
 }catch(e){// three 로드/WebGL 초기화 실패 시 3.5초 기다리지 않고 즉시 정적 폴백
  if(window.__activateGlFailed)window.__activateGlFailed();
  else{document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});}

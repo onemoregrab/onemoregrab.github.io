@@ -3,11 +3,48 @@ var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function glFailed(){return document.documentElement.classList.contains("gl-failed");}
 function staticMode(){return reduced||glFailed();}
 var GAME_HREFS=["/game/","/boomhill/","/notice/"];
+// 인트로 정직화(7시간 개선 4턴): 고정 시간 재생이 아니라 실제 준비 상태 게이트.
+// 최소 표시(로고 안착이 깜빡임으로 끝나지 않게) + 첫 프레임·첫 텍스처 준비를 모두満た하면 종료,
+// 느린 네트워크에서는 상한까지만 기다리고 진행선은 실제 마일스톤만큼만 찬다(가짜 % 없음).
 var intro=document.getElementById("intro"),done=false;
-function endIntro(){if(done)return;done=true;window.__enterStart=performance.now();document.documentElement.classList.add("entering");setTimeout(function(){document.documentElement.classList.remove("entering");},2400);if(intro){intro.classList.add("done");setTimeout(function(){intro.remove();},1050);}}
-var seen=false;try{seen=sessionStorage.getItem("nj-intro")==="1";sessionStorage.setItem("nj-intro","1");}catch(e){}
-if(reduced||location.hash||seen){done=true;if(intro)intro.remove();}
-else if(intro){window.__enterPending=true;setTimeout(endIntro,1550);intro.addEventListener("click",endIntro);addEventListener("touchmove",endIntro,{once:true,passive:true});addEventListener("wheel",endIntro,{once:true,passive:true});addEventListener("keydown",endIntro,{once:true});}
+window.__introActive=false;window.__skipGuardUntil=0;
+var sceneReady=!!window.__sceneReady,texReady=!!window.__firstTexReady,progBar=null,introPoll=null;
+function setProg(){if(progBar)progBar.style.transform="scaleX("+(texReady?1:sceneReady?.67:.34)+")";}
+function endIntro(instant){
+ if(done)return;done=true;window.__introActive=false;clearInterval(introPoll);
+ try{sessionStorage.setItem("nj-intro","1");}catch(e){} // 실제로 끝나거나 건너뛴 뒤에만 본 것으로 표시
+ if(!intro)return;
+ if(instant){window.__enterPending=false;intro.remove();return;}
+ window.__enterStart=performance.now();document.documentElement.classList.add("entering");
+ setTimeout(function(){document.documentElement.classList.remove("entering");},2400);
+ intro.classList.add("done");setTimeout(function(){intro.remove();},1050);
+}
+window.__endIntro=endIntro;
+function maybeEndIntro(){
+ if(done||!intro)return;
+ var el=performance.now(); // 내비게이션 시작부터의 총 시간(home.js 자체가 늦게 와도 상한은 총량 기준)
+ if((sceneReady&&texReady&&el>=1400)||el>=3400)endIntro(); // 상한: 준비가 늦어도 인트로에 가두지 않음
+}
+function skipIntro(){window.__skipGuardUntil=performance.now()+450;endIntro();} // 스킵 제스처가 페이징까지 하지 않게
+var seen=false;try{seen=sessionStorage.getItem("nj-intro")==="1";}catch(e){}
+var conn=navigator.connection||{};
+if(reduced||location.hash||seen||conn.saveData||/2g/.test(conn.effectiveType||"")||document.hidden){done=true;if(intro)intro.remove();}
+else if(intro){
+ window.__introHandled=true;window.__introActive=true;window.__enterPending=true;
+ progBar=intro.querySelector(".intro-prog i");setProg(); // 진행선은 HTML에 있어 첫 페인트부터 보임
+ addEventListener("nj:scene-ready",function(){sceneReady=true;setProg();maybeEndIntro();});
+ addEventListener("nj:tex-ready",function(){texReady=true;setProg();maybeEndIntro();});
+ introPoll=setInterval(maybeEndIntro,90);setTimeout(maybeEndIntro,1410);setTimeout(maybeEndIntro,3410);maybeEndIntro();
+ intro.addEventListener("click",skipIntro);
+ addEventListener("wheel",function(){if(window.__introActive)skipIntro();},{passive:true});
+ addEventListener("touchmove",function(){if(window.__introActive)skipIntro();},{passive:true});
+ addEventListener("keydown",function(e){
+  if(!window.__introActive)return;
+  if(["Escape","Enter"," ","ArrowDown","ArrowUp","PageDown","PageUp","Home","End"].indexOf(e.key)===-1)return; // Tab·수식키는 스킵 아님
+  e.preventDefault();skipIntro();
+ });
+ document.addEventListener("visibilitychange",function(){if(document.hidden&&window.__introActive)endIntro(true);}); // 안 본 인트로는 재생하지 않음
+}
 // 무한 루프: 게임 3종이 한 사이클, 스크롤 위치를 사이클 단위로 감아 끝없이 순환
 var SPACING_WORLD=10.5;
 var loop={spacingPx:innerHeight*1.05,cyclePx:0,scrolled:false};
@@ -127,7 +164,7 @@ function armSnap(){
  clearTimeout(snapT);snapY=null;
  snapT=setTimeout(function check(){
   if(window.__transitioning||paging)return;
-  var pm=document.getElementById("panelMenu");if(pm&&!pm.hidden)return;
+  var pm=document.getElementById("panelMenu");if(pm&&pm.classList.contains("open"))return;
   if(snapY===null||Math.abs(scrollY-snapY)>2){snapY=scrollY;snapT=setTimeout(check,180);return;}
   var ph=loop.phase(),nearest=Math.round(ph),dist=Math.abs(ph-nearest);
   if(dist<0.06)return;
@@ -135,11 +172,13 @@ function armSnap(){
   pageTo(targetIdx*loop.spacingPx,.5); // 스냅도 같은 취소 가능 경로 사용
  },160);
 }
+loop.armSnap=armSnap;
 // 휠 한 번(트랙패드 관성 포함) = 태블릿 한 칸. 이동 중·관성이 끝나기 전 추가 휠은 무시
 var wheelAcc=0,wheelQuietT=null,needWheelQuiet=false,lastWheelAt=0;
-function menuOpen(){var pm=document.getElementById("panelMenu");return pm&&!pm.hidden;}
+function menuOpen(){var pm=document.getElementById("panelMenu");return pm&&pm.classList.contains("open");}
 addEventListener("wheel",function(e){
  if(e.ctrlKey)return; // Ctrl+휠/트랙패드 핀치는 브라우저 줌에 맡김
+ if(performance.now()<window.__skipGuardUntil){e.preventDefault();return;} // 인트로 스킵 휠·관성 꼬리는 페이징하지 않음
  if(staticMode()||menuOpen()||window.__transitioning)return;
  if(e.target&&e.target.closest&&e.target.closest("#langSwitch"))return;
  e.preventDefault();loop.scrolled=true;
@@ -168,11 +207,12 @@ document.addEventListener("click",function(e){
 },true);
 addEventListener("touchstart",function(e){
  if(e.touches.length>1){touchY=null;touchLastY=null;return;} // 두 손가락 핀치: 스와이프 취소
- if(staticMode()||menuOpen()||(e.target&&e.target.closest&&e.target.closest("#langSwitch"))){touchY=null;return;} // 배지·버튼 위에서 시작한 스와이프도 페이징(클릭은 suppressClickUntil로 차단)
+ if(performance.now()<window.__skipGuardUntil||staticMode()||menuOpen()||(e.target&&e.target.closest&&e.target.closest("#langSwitch"))){touchY=null;return;} // 배지·버튼 위에서 시작한 스와이프도 페이징(클릭은 suppressClickUntil로 차단)
  touchY=touchLastY=e.touches[0].clientY;touchSwiped=false;
 },{passive:true});
 addEventListener("touchmove",function(e){
  if(e.touches.length>1){touchY=null;touchLastY=null;return;} // 핀치 시작 시 진행 중 스와이프 취소
+ if(performance.now()<window.__skipGuardUntil){e.preventDefault();return;}
  if(staticMode()||touchY===null||menuOpen()||window.__transitioning)return;
  e.preventDefault();loop.scrolled=true;
  touchLastY=e.touches[0].clientY;
@@ -206,23 +246,37 @@ addEventListener("pageshow",function(e){if(!e.persisted)return;window.__transiti
 
 ;(function(){"use strict";
 var btn=document.getElementById("menuBtn"),panel=document.getElementById("panelMenu"),close=document.getElementById("menuClose");
+var menuGen=0,menuTimer=null;
 function setMenu(open){
  if(!panel)return;
+ var gen=++menuGen;clearTimeout(menuTimer);
  // 메뉴 뒤 배경은 inert로 포커스·클릭 차단(모달 다이얼로그)
  document.querySelectorAll(".topbar,main,#dots,#hint,.sr-links,.fallback").forEach(function(el){if("inert" in el)el.inert=open;});
- if(open&&window.__loop&&window.__loop.cancelPaging)window.__loop.cancelPaging();
- panel.hidden=!open;
- requestAnimationFrame(function(){panel.classList.toggle("open",open);if(open&&close)close.focus();});
+ if(open){
+  if(window.__loop&&window.__loop.cancelPaging)window.__loop.cancelPaging();
+  panel.querySelectorAll(".leaving").forEach(function(el){el.classList.remove("leaving");});
+  panel.hidden=false;panel.classList.remove("closing");
+  void panel.offsetWidth; // 닫힘 도중 재열기에도 진입 전이 재시작
+  panel.classList.add("open");document.documentElement.classList.add("menu-open");
+  if(close)close.focus();
+ }else{
+  // 닫힘도 공간 이동: 즉시 사라지지 않고 버튼 쪽으로 접히며 뒤 공간이 돌아옴(열림보다 짧게)
+  panel.classList.remove("open");panel.classList.add("closing");
+  document.documentElement.classList.remove("menu-open");
+  menuTimer=setTimeout(function(){if(gen===menuGen){panel.hidden=true;panel.classList.remove("closing");}},300);
+  if(btn)btn.focus();
+  if(window.__loop&&window.__loop.armSnap)window.__loop.armSnap(); // 이동 중 메뉴를 열었다 닫으면 가까운 패널에 정착
+ }
  if(btn)btn.setAttribute("aria-expanded",String(open));
  if(window.__lenis){if(open||document.documentElement.classList.contains("gl-failed"))window.__lenis.stop();else window.__lenis.start();}
- if(!open&&btn)btn.focus();
 }
-if(btn)btn.addEventListener("click",function(){setMenu(panel.hidden);});
+if(btn)btn.addEventListener("click",function(){setMenu(!panel.classList.contains("open"));});
 if(close)close.addEventListener("click",function(){setMenu(false);});
 document.addEventListener("keydown",function(e){
- if(e.key==="Tab"&&panel&&!panel.hidden){var els=panel.querySelectorAll("a[href],button:not([disabled]),summary,[tabindex]:not([tabindex='-1'])");var vis=[].filter.call(els,function(el){return el.getClientRects().length>0;});if(vis.length){var first=vis[0],last=vis[vis.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
- if(e.key==="Escape"&&panel&&!panel.hidden)setMenu(false);
- if(panel&&!panel.hidden)return;
+ if(e.key==="Tab"&&panel&&panel.classList.contains("open")){var els=panel.querySelectorAll("a[href],button:not([disabled]),summary,[tabindex]:not([tabindex='-1'])");var vis=[].filter.call(els,function(el){return el.getClientRects().length>0;});if(vis.length){var first=vis[0],last=vis[vis.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
+ if(e.key==="Escape"&&panel&&panel.classList.contains("open"))setMenu(false);
+ if(panel&&panel.classList.contains("open"))return;
+ if(performance.now()<window.__skipGuardUntil)return; // 인트로 스킵 키가 페이징까지 하지 않게
  if(matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.contains("gl-failed"))return;
  var ls=document.getElementById("langSwitch");if(ls&&ls.classList.contains("is-open"))return;
  var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName||"")))return;
@@ -233,7 +287,7 @@ document.addEventListener("keydown",function(e){
 if(panel)panel.addEventListener("click",function(e){
  var a=e.target.closest?e.target.closest("a"):null;if(!a)return;
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
- if(a.hasAttribute("data-game"))setMenu(false);
+ if(a.hasAttribute("data-game")){a.classList.add("leaving");setMenu(false);}
 });
 // 언어 선택 저장: 메뉴 안 링크와 왼쪽 언어 레일 모두 (하위 페이지 i18n이 omg-lang을 읽음)
 document.addEventListener("click",function(e){
@@ -265,7 +319,7 @@ window.__activateGlFailed=function(){
  document.documentElement.classList.add("gl-failed");
  window.__transitioning=false;
  var fd=document.getElementById("fade");if(fd)fd.style.opacity="0";
- var introEl=document.getElementById("intro");if(introEl)introEl.remove();
+ if(window.__endIntro)window.__endIntro(true);else{var introEl=document.getElementById("intro");if(introEl)introEl.remove();}
  document.querySelectorAll(".fallback").forEach(function(el){el.style.display="block";el.hidden=false;});
  var ae=document.activeElement;
  if(ae&&(ae.id==="hint"||(ae.closest&&ae.closest("#dots")))){var fl=document.querySelector(".fallback a");if(fl)fl.focus({preventScroll:true});}
@@ -273,7 +327,7 @@ window.__activateGlFailed=function(){
  document.querySelectorAll(".btns").forEach(function(el){el.classList.add("on");el.removeAttribute("style");});
  if(window.__lenis){window.__lenis.destroy();window.__lenis=null;} // stop은 휠을 계속 막으므로 폴백 스크롤을 위해 해제
  var pm=document.getElementById("panelMenu");
- if(!pm||pm.hidden)scrollTo(0,0);
+ if(!pm||!pm.classList.contains("open"))scrollTo(0,0);
 };
 // 3.5초 안에 캔버스가 그려지지 않으면 폴백
 setTimeout(function(){
