@@ -118,3 +118,12 @@ html.gl-failed .spacer{display:none}
 .dots{left:auto;right:calc(8px + env(safe-area-inset-right));bottom:auto;top:calc(74px + env(safe-area-inset-top));transform:none;flex-direction:column}
 .dots button.on::before{width:8px;height:22px}
 @media(max-height:500px){.btn img{height:40px}.legal{font-size:11px;bottom:calc(84px + env(safe-area-inset-bottom))}.hint{display:none}}
+
+@media(forced-colors:active){
+ .vignette,.hint{display:none}
+ .menu-btn,.panel-menu .close,.panel-menu .row a,.biz-panel .row a,.menu-tabs [role=tab],.chip{border:1px solid ButtonText}
+ .menu-tabs [role=tab][aria-selected=true],.panel-menu .row a[aria-current]{background:Highlight;color:HighlightText}
+ a:focus-visible,button:focus-visible{outline:3px solid Highlight;outline-offset:2px}
+ .dots button::before{background:ButtonText}
+ .dots button.on::before{background:Highlight}
+}

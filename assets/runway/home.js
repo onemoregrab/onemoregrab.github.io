@@ -107,8 +107,9 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Tab"&&panel&&!panel.hidden){var els=panel.querySelectorAll("a[href],button:not([disabled]),summary,[tabindex]:not([tabindex='-1'])");var vis=[].filter.call(els,function(el){return el.offsetParent!==null;});if(vis.length){var first=vis[0],last=vis[vis.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
  if(e.key==="Escape"&&panel&&!panel.hidden)setMenu(false);
  if(panel&&!panel.hidden)return;
- if(e.key==="ArrowDown"&&window.__loop)window.__loop.next();
- if(e.key==="ArrowUp"&&window.__loop){var l=window.__loop,t=l.rebase((Math.ceil(scrollY/l.spacingPx)-1)*l.spacingPx);
+ var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName||"")))return;
+ if(e.key==="ArrowDown"&&window.__loop){e.preventDefault();window.__loop.next();}
+ if(e.key==="ArrowUp"&&window.__loop){e.preventDefault();var l=window.__loop,t=l.rebase((Math.ceil(scrollY/l.spacingPx)-1)*l.spacingPx);
    if(window.__lenis)window.__lenis.scrollTo(t,{duration:1.2});else scrollTo({top:t,behavior:"smooth"});}
 });
 if(panel)panel.addEventListener("click",function(e){

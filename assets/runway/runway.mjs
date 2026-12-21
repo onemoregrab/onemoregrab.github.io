@@ -71,7 +71,7 @@ function panel(src,x,y,z,w,ar,tilt,href,label){
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(w*1.05,w*.24),
    new THREE.MeshBasicMaterial({color:0x000008,transparent:true,opacity:.5,depthWrite:false}));
  sh.rotation.x=-Math.PI/2;sh.position.set(0,-w/ar/2-.55,.4);g.add(sh);
- g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,hs:0,baseScale:1,mats:[back.material,img.material],shadow:sh.material};img.userData.panel=g;back.userData.panel=g;
+ g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,hs:0,baseScale:1,mats:[back.material,img.material],shadow:sh.material,tex:tex,texFade:0};img.userData.panel=g;back.userData.panel=g;
  scene.add(g);panels.push(g);return g;
 }
 const W=8.6;const MOB=matchMedia("(max-width:760px)").matches;const texSrc=u=>MOB?u.replace("-hq.webp","-m.webp"):u;
@@ -189,7 +189,7 @@ function frame(){
    p.userData.hs+=(((hovered===p)?1:0)-p.userData.hs)*.12;
    p.scale.setScalar(p.userData.baseScale*(1+p.userData.hs*.045));
    const fo=THREE.MathUtils.clamp((d-1.1)/2.4,0,1);
-   p.userData.mats.forEach(m=>m.opacity=fo);
+   p.userData.texFade+=(((p.userData.tex.image)?1:0)-p.userData.texFade)*Math.min(1,dt*5);p.userData.mats[0].opacity=fo;p.userData.mats[1].opacity=fo*p.userData.texFade;
    p.userData.shadow.opacity=.5*fo;
    p.visible=fo>0.01;
  });
