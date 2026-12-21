@@ -504,6 +504,25 @@
     .spec-grid { grid-template-columns: 1fr; }
     .trailer-box { grid-template-columns: 1fr; }
   }
+
+  /* 37턴: 찜한 인형 — 카드 하트·찜 필터·상세 시트 연동 */
+  .dex-wish { position: absolute; top: 5px; inset-inline-end: 5px; z-index: 3; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: rgba(242,241,236,.55); font: inherit; font-size: 21px; line-height: 1; cursor: pointer; transition: color .18s, transform .18s; }
+  .dex-wish::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 1px solid rgba(242,241,236,.28); background: rgba(10,11,13,.45); z-index: -1; }
+  .dex-card.is-boss .dex-wish { top: 34px; }
+  .dex-wish:hover { color: #FF8FA3; transform: scale(1.12); }
+  .dex-wish:active { transform: scale(.92); }
+  .dex-wish:focus-visible { outline: 3px solid #FF8FA3; outline-offset: -3px; }
+  .dex-card.is-wished { border-color: rgba(255,143,163,.75); }
+  .dex-card.is-wished .dex-wish { color: #FF5C7A; }
+  .dex-card.is-wished .dex-wish::before { border-color: rgba(255,92,122,.8); background: rgba(255,92,122,.16); }
+  @keyframes dex-heart { 0% { transform: scale(1); } 40% { transform: scale(1.45) rotate(-8deg); } 100% { transform: scale(1); } }
+  .dex-wish.just-wished { animation: dex-heart .45s cubic-bezier(.34,1.56,.64,1); }
+  .dex-mine-btn.is-wish[aria-pressed="true"] { background: #E5484D; border-color: #E5484D; color: #fff; }
+  .doll-chip.is-pink { border-color: rgba(255,143,163,.8); color: #FFB3C1; }
+  .doll-act.is-wish.is-on { background: #E5484D; border-color: #E5484D; color: #fff; }
+  @media (prefers-reduced-motion: reduce) { .dex-wish { transition: none; } .dex-wish.just-wished { animation: none; } .dex-wish:hover { transform: none; } }
+  @media (forced-colors: active) { .dex-wish::before { border: 1px solid ButtonText; background: Canvas; } .dex-card.is-wished .dex-wish { color: Highlight; } .dex-mine-btn.is-wish[aria-pressed="true"], .doll-act.is-wish.is-on { background: Highlight; color: HighlightText; } }
+  @media print { .dex-wish { display: none !important; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "한 판 더! 인형뽑기", "alternateName": "One More Grab", "url": "https://onemoregrab.com/game/", "image": "https://onemoregrab.com/pv-site/assets/img/product-onemoregrab-16x9.webp", "description": "확률 조작 없는 100% 실시간 3D 물리 인형뽑기. 11개국 190스테이지, 66종 인형.", "gamePlatform": ["iOS", "Android"], "applicationCategory": "GameApplication", "operatingSystem": "iOS, Android", "inLanguage": ["ko", "en", "ja", "zh-TW", "es", "pt", "ar"], "author": {"@type": "Organization", "name": "NJ Studio", "url": "https://onemoregrab.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "sameAs": ["https://apps.apple.com/app/id6832755431", "https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame"]}</script></head>
 <body data-page="game">
@@ -699,6 +718,7 @@
           <div class="dex-mine-actions">
             <button class="dex-mine-btn" type="button" id="dex-owned-only" aria-pressed="false">뽑은 것만</button>
             <button class="dex-mine-btn" type="button" id="dex-missing-only" aria-pressed="false">아직 못 뽑은 것만</button>
+            <button class="dex-mine-btn is-wish" type="button" id="dex-wish-only" aria-pressed="false">♥ 찜한 것만</button>
             <button class="dex-mine-btn" type="button" id="dex-share">내 도감 공유</button>
             <button class="dex-mine-btn" type="button" id="dex-reset">초기화</button>
           </div>
@@ -854,7 +874,7 @@
 
 
 
-<script src="/assets/topbar.js?v=d89b0ec9" defer></script><script src="/assets/i18n.js?v=688dc9c0" defer></script>
+<script src="/assets/topbar.js?v=7c359047" defer></script><script src="/assets/i18n.js?v=688dc9c0" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -920,7 +940,7 @@
   var countEl = document.querySelector('.dex-count');
   var fillEl = document.querySelector('.dex-fill');
   var country = 'all', bossOnly = false, interacted = false;
-  var mine = 'all'; /* 21턴: all | owned | missing */
+  var mine = 'all'; /* 21턴+37턴: all | owned | missing | wish */
   function label() {
     var chip = chips.filter(function (c) { return c.getAttribute('data-dex-country') === country; })[0];
     if (!chip || country === 'all') return 'ALL';
@@ -932,7 +952,7 @@
     cards.forEach(function (card) {
       var ok = (country === 'all' || card.getAttribute('data-country') === country) &&
                (!bossOnly || card.hasAttribute('data-boss')) &&
-               (mine === 'all' || (mine === 'owned') === card.classList.contains('is-owned'));
+               (mine === 'all' || (mine === 'wish' ? card.classList.contains('is-wished') : (mine === 'owned') === card.classList.contains('is-owned')));
       card.hidden = !ok;
       card.classList.remove('pop');
       if (ok) {
@@ -942,16 +962,17 @@
     });
     chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-dex-country') === country ? 'true' : 'false'); });
     if (bossBtn) bossBtn.setAttribute('aria-pressed', bossOnly ? 'true' : 'false');
-    if (countEl) countEl.textContent = label() + (bossOnly ? ' ★★★★' : '') + (mine === 'owned' ? ' ✓' : mine === 'missing' ? ' ○' : '') + ' · ' + shown + ' / 66';
+    if (countEl) countEl.textContent = label() + (bossOnly ? ' ★★★★' : '') + (mine === 'owned' ? ' ✓' : mine === 'missing' ? ' ○' : mine === 'wish' ? ' ♥' : '') + ' · ' + shown + ' / 66';
     if (fillEl) fillEl.style.width = (shown / 66 * 100) + '%';
     var emptyEl = document.getElementById('dex-empty');
     if (emptyEl) {
       emptyEl.hidden = shown > 0;
-      if (shown === 0) emptyEl.textContent = mine === 'owned' ? T().emptyOwned : mine === 'missing' ? T().emptyMissing : T().emptyOwned;
+      if (shown === 0) emptyEl.textContent = mine === 'wish' ? T().emptyWish : mine === 'missing' ? T().emptyMissing : T().emptyOwned;
     }
-    var ob = document.getElementById('dex-owned-only'), mb = document.getElementById('dex-missing-only');
+    var ob = document.getElementById('dex-owned-only'), mb = document.getElementById('dex-missing-only'), wb = document.getElementById('dex-wish-only');
     if (ob) ob.setAttribute('aria-pressed', mine === 'owned' ? 'true' : 'false');
     if (mb) mb.setAttribute('aria-pressed', mine === 'missing' ? 'true' : 'false');
+    if (wb) wb.setAttribute('aria-pressed', mine === 'wish' ? 'true' : 'false');
     if (typeof renderPass === 'function') renderPass();
   }
   function syncHash() {
@@ -964,12 +985,12 @@
     try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) {}
   }
   function fromHash(scroll) {
-    var m = /^#dex-([a-z]+)(-boss)?(-owned|-missing)?$/.exec(location.hash || '');
-    if (m && (m[1] === 'boss' || m[1] === 'owned' || m[1] === 'missing' ||
+    var m = /^#dex-([a-z]+)(-boss)?(-owned|-missing|-wish)?$/.exec(location.hash || '');
+    if (m && (m[1] === 'boss' || m[1] === 'owned' || m[1] === 'missing' || m[1] === 'wish' ||
         chips.some(function (c) { return c.getAttribute('data-dex-country') === m[1]; }))) {
-      country = (m[1] === 'boss' || m[1] === 'owned' || m[1] === 'missing') ? 'all' : m[1];
+      country = (m[1] === 'boss' || m[1] === 'owned' || m[1] === 'missing' || m[1] === 'wish') ? 'all' : m[1];
       bossOnly = m[1] === 'boss' || !!m[2];
-      mine = (m[1] === 'owned' || m[1] === 'missing') ? m[1] : (m[3] ? m[3].slice(1) : 'all');
+      mine = (m[1] === 'owned' || m[1] === 'missing' || m[1] === 'wish') ? m[1] : (m[3] ? m[3].slice(1) : 'all');
       apply(false);
       if (scroll) document.getElementById('collection').scrollIntoView();
       return true;
@@ -1009,13 +1030,13 @@
      - 안정 ID는 인형 파일명 슬러그(doll 키와 동일)라 언어·순서 변경에도 유지된다.
      - 보유/미보유 필터는 나라·보스 필터와 조합되고 해시(#dex-japan-owned 등)에 남는다. */
   var STR = {
-    ko: { mine: '내 도감', got: '뽑았어요', notYet: '아직이에요', ownedOnly: '뽑은 것만', missingOnly: '아직 못 뽑은 것만', share: '내 도감 공유', copied: '공유 문구를 복사했어요.', reset: '초기화', resetAsk: '정말 지울까요?', resetDone: '기록을 지웠어요.', note: '뽑은 인형에 표시해 보세요. 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', emptyOwned: '아직 표시한 인형이 없어요. 뽑은 인형 카드에서 “뽑았어요”를 눌러 보세요.', emptyMissing: '여기 인형은 전부 뽑으셨네요!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · 보스 ' + boss + ' / 11'; }, ariaGot: function (name) { return name + ' 뽑았어요로 표시'; }, ariaUndo: function (name) { return name + ' 표시 지우기'; }, countryDone: function (name) { return name + ' 6종 완성!'; }, allDone: '66종 전부 완성! 도감 마스터예요.', pass: '월드투어 여권', stamps: function (n) { return '도장 ' + n + ' / 11'; }, next: function (name, left) { return '다음 목표: ' + name + ' · ' + left + '종 남았어요'; }, nextStart: function (name) { return '첫 도장은 ' + name + '부터 찍어 보세요'; }, passAll: '11개국 도장 전부 완성!', passAria: function (name, n, boss) { return name + ' 인형 ' + n + '/6' + (boss ? ', 보스 뽑음' : '') + ' — 눌러서 보기'; }, shareStamp: function (n) { return '여권 도장 ' + n + '/11'; }, shareText: function (n, pct, boss) { return '한 판 더! 인형뽑기 내 도감 ' + n + '/66 (' + pct + '%) · 보스 ' + boss + '/11'; } },
-    en: { mine: 'My collection', got: 'Got it', notYet: 'Not yet', ownedOnly: 'Got only', missingOnly: 'Still missing', share: 'Share my collection', copied: 'Share text copied.', reset: 'Reset', resetAsk: 'Really clear it?', resetDone: 'Record cleared.', note: 'Mark the dolls you have grabbed. Your record stays on this device only and is not linked to your game account.', emptyOwned: 'No dolls marked yet. Tap “Got it” on a doll you have grabbed.', emptyMissing: 'You have grabbed every doll here!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · Bosses ' + boss + ' / 11'; }, ariaGot: function (name) { return 'Mark ' + name + ' as grabbed'; }, ariaUndo: function (name) { return 'Unmark ' + name; }, countryDone: function (name) { return name + ' complete — all 6!'; }, allDone: 'All 66 complete — dex master!', pass: 'World tour passport', stamps: function (n) { return 'Stamps ' + n + ' / 11'; }, next: function (name, left) { return 'Next goal: ' + name + ' · ' + left + ' to go'; }, nextStart: function (name) { return 'Start your first stamp with ' + name; }, passAll: 'All 11 country stamps complete!', passAria: function (name, n, boss) { return name + ' dolls ' + n + '/6' + (boss ? ', boss grabbed' : '') + ' — tap to view'; }, shareStamp: function (n) { return 'Passport stamps ' + n + '/11'; }, shareText: function (n, pct, boss) { return 'One More Grab — my doll collection ' + n + '/66 (' + pct + '%) · Bosses ' + boss + '/11'; } },
-    ja: { mine: 'マイ図鑑', got: '取れた！', notYet: 'まだ', ownedOnly: '取れたものだけ', missingOnly: 'まだのものだけ', share: 'マイ図鑑をシェア', copied: 'シェア文をコピーしました。', reset: 'リセット', resetAsk: '本当に消しますか？', resetDone: '記録を消しました。', note: '取れた人形に印を付けましょう。記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', emptyOwned: 'まだ印がありません。取れた人形のカードで「取れた！」を押してみてください。', emptyMissing: 'ここの人形は全部取れています！', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · ボス ' + boss + ' / 11'; }, ariaGot: function (name) { return name + 'を取れたことに印を付ける'; }, ariaUndo: function (name) { return name + 'の印を消す'; }, countryDone: function (name) { return name + ' 全6種コンプリート！'; }, allDone: '全66種コンプリート！図鑑マスターです。', pass: 'ワールドツアー パスポート', stamps: function (n) { return 'スタンプ ' + n + ' / 11'; }, next: function (name, left) { return '次の目標: ' + name + ' · あと' + left + '種'; }, nextStart: function (name) { return '最初のスタンプは' + name + 'から'; }, passAll: '11か国スタンプ全部コンプリート！', passAria: function (name, n, boss) { return name + ' 人形 ' + n + '/6' + (boss ? '、ボス取得' : '') + ' — タップして見る'; }, shareStamp: function (n) { return 'パスポート スタンプ ' + n + '/11'; }, shareText: function (n, pct, boss) { return 'もう一回！クレーンゲーム マイ図鑑 ' + n + '/66（' + pct + '%）· ボス ' + boss + '/11'; } },
-    'zh-tw': { mine: '我的圖鑑', got: '抓到了', notYet: '還沒', ownedOnly: '只看抓到的', missingOnly: '只看還沒抓到的', share: '分享我的圖鑑', copied: '已複製分享文字。', reset: '重置', resetAsk: '確定要清除嗎？', resetDone: '紀錄已清除。', note: '標記你抓到的娃娃。紀錄只保存在這台裝置上，不會與遊戲帳號連動。', emptyOwned: '還沒有標記任何娃娃。在抓到的娃娃卡片上按「抓到了」試試。', emptyMissing: '這裡的娃娃你全都抓到了！', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · Boss ' + boss + ' / 11'; }, ariaGot: function (name) { return '把' + name + '標記為已抓到'; }, ariaUndo: function (name) { return '取消' + name + '的標記'; }, countryDone: function (name) { return name + ' 6種全收集！'; }, allDone: '66種全收集！圖鑑大師！', pass: '世界巡迴護照', stamps: function (n) { return '印章 ' + n + ' / 11'; }, next: function (name, left) { return '下一個目標：' + name + ' · 還差 ' + left + ' 種'; }, nextStart: function (name) { return '第一個印章從' + name + '開始'; }, passAll: '11 國印章全部完成！', passAria: function (name, n, boss) { return name + ' 娃娃 ' + n + '/6' + (boss ? '，已抓到 Boss' : '') + ' — 點按查看'; }, shareStamp: function (n) { return '護照印章 ' + n + '/11'; }, shareText: function (n, pct, boss) { return '再來一次！夾娃娃機 我的圖鑑 ' + n + '/66（' + pct + '%）· Boss ' + boss + '/11'; } },
-    es: { mine: 'Mi colección', got: '¡Lo tengo!', notYet: 'Aún no', ownedOnly: 'Solo los que tengo', missingOnly: 'Solo los que faltan', share: 'Compartir mi colección', copied: 'Texto para compartir copiado.', reset: 'Reiniciar', resetAsk: '¿Seguro que lo borras?', resetDone: 'Registro borrado.', note: 'Marca los muñecos que ya agarraste. Tu registro se guarda solo en este dispositivo y no se vincula con tu cuenta del juego.', emptyOwned: 'Aún no marcaste ningún muñeco. Toca «¡Lo tengo!» en uno que ya agarraste.', emptyMissing: '¡Ya agarraste todos los muñecos de aquí!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · Jefes ' + boss + ' / 11'; }, ariaGot: function (name) { return 'Marcar ' + name + ' como conseguido'; }, ariaUndo: function (name) { return 'Desmarcar ' + name; }, countryDone: function (name) { return '¡' + name + ' completo, los 6!'; }, allDone: '¡Los 66 completos, maestro de la colección!', pass: 'Pasaporte de la gira mundial', stamps: function (n) { return 'Sellos ' + n + ' / 11'; }, next: function (name, left) { return 'Siguiente meta: ' + name + ' · faltan ' + left; }, nextStart: function (name) { return 'Empieza tu primer sello con ' + name; }, passAll: '¡Sellos de los 11 países completos!', passAria: function (name, n, boss) { return name + ': ' + n + '/6 muñecos' + (boss ? ', jefe conseguido' : '') + ' — toca para ver'; }, shareStamp: function (n) { return 'Sellos del pasaporte ' + n + '/11'; }, shareText: function (n, pct, boss) { return '¡Una más! Mi colección de muñecos ' + n + '/66 (' + pct + '%) · Jefes ' + boss + '/11'; } },
-    pt: { mine: 'Minha coleção', got: 'Peguei!', notYet: 'Ainda não', ownedOnly: 'Só os que peguei', missingOnly: 'Só os que faltam', share: 'Compartilhar minha coleção', copied: 'Texto de compartilhamento copiado.', reset: 'Reiniciar', resetAsk: 'Apagar mesmo?', resetDone: 'Registro apagado.', note: 'Marque os bonecos que você já pegou. O registro fica só neste aparelho e não se conecta à sua conta do jogo.', emptyOwned: 'Nenhum boneco marcado ainda. Toque em “Peguei!” em um que você já pegou.', emptyMissing: 'Você já pegou todos os bonecos daqui!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · Chefões ' + boss + ' / 11'; }, ariaGot: function (name) { return 'Marcar ' + name + ' como pego'; }, ariaUndo: function (name) { return 'Desmarcar ' + name; }, countryDone: function (name) { return name + ' completo — todos os 6!'; }, allDone: 'Todos os 66 completos — mestre da coleção!', pass: 'Passaporte da turnê mundial', stamps: function (n) { return 'Carimbos ' + n + ' / 11'; }, next: function (name, left) { return 'Próxima meta: ' + name + ' · faltam ' + left; }, nextStart: function (name) { return 'Comece o primeiro carimbo com ' + name; }, passAll: 'Carimbos dos 11 países completos!', passAria: function (name, n, boss) { return name + ': ' + n + '/6 bonecos' + (boss ? ', chefão pego' : '') + ' — toque para ver'; }, shareStamp: function (n) { return 'Carimbos do passaporte ' + n + '/11'; }, shareText: function (n, pct, boss) { return 'Mais uma! Minha coleção de bonecos ' + n + '/66 (' + pct + '%) · Chefões ' + boss + '/11'; } },
-    ar: { mine: 'مجموعتي', got: 'حصلت عليها', notYet: 'ليس بعد', ownedOnly: 'ما حصلت عليه فقط', missingOnly: 'ما ينقصني فقط', share: 'شارك مجموعتي', copied: 'تم نسخ نص المشاركة.', reset: 'إعادة تعيين', resetAsk: 'هل تريد الحذف حقًا؟', resetDone: 'تم حذف السجل.', note: 'ضع علامة على الدمى التي حصلت عليها. يُحفظ السجل على هذا الجهاز فقط ولا يرتبط بحساب اللعبة.', emptyOwned: 'لا توجد دمى معلّمة بعد. اضغط «حصلت عليها» على دمية حصلت عليها.', emptyMissing: 'لقد حصلت على كل الدمى هنا!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · الزعماء ' + boss + ' / 11'; }, ariaGot: function (name) { return 'وضع علامة على ' + name + ' كمُحصّلة'; }, ariaUndo: function (name) { return 'إزالة علامة ' + name; }, countryDone: function (name) { return name + ' مكتملة — الست كلها!'; }, allDone: 'الـ66 كلها مكتملة — خبير المجموعة!', pass: 'جواز الجولة العالمية', stamps: function (n) { return 'الأختام ' + n + ' / 11'; }, next: function (name, left) { return 'الهدف التالي: ' + name + ' · تبقّى ' + left; }, nextStart: function (name) { return 'ابدأ أول ختم مع ' + name; }, passAll: 'اكتملت أختام الدول الـ11 كلها!', passAria: function (name, n, boss) { return name + ': الدمى ' + n + '/6' + (boss ? '، حصلت على الزعيم' : '') + ' — اضغط للعرض'; }, shareStamp: function (n) { return 'أختام الجواز ' + n + '/11'; }, shareText: function (n, pct, boss) { return 'مرة أخرى! مجموعتي من الدمى ' + n + '/66 (' + pct + '%) · الزعماء ' + boss + '/11'; } }
+    ko: { mine: '내 도감', got: '뽑았어요', notYet: '아직이에요', ownedOnly: '뽑은 것만', missingOnly: '아직 못 뽑은 것만', share: '내 도감 공유', copied: '공유 문구를 복사했어요.', reset: '초기화', resetAsk: '정말 지울까요?', resetDone: '기록을 지웠어요.', note: '뽑은 인형에 표시해 보세요. 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', emptyOwned: '아직 표시한 인형이 없어요. 뽑은 인형 카드에서 “뽑았어요”를 눌러 보세요.', emptyMissing: '여기 인형은 전부 뽑으셨네요!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · 보스 ' + boss + ' / 11'; }, ariaGot: function (name) { return name + ' 뽑았어요로 표시'; }, ariaUndo: function (name) { return name + ' 표시 지우기'; }, countryDone: function (name) { return name + ' 6종 완성!'; }, allDone: '66종 전부 완성! 도감 마스터예요.', wishOnly: '♥ 찜한 것만', emptyWish: '아직 찜한 인형이 없어요. 카드 오른쪽 위 하트를 눌러 다음에 노릴 인형을 모아 보세요.', ariaWish: function (name) { return name + ' 찜하기'; }, ariaUnwish: function (name) { return name + ' 찜 해제'; }, wishNote: '하트를 누르면 찜한 인형으로 모아 볼 수 있어요.', shareWish: function (n) { return '♥ 찜 ' + n + '종'; }, pass: '월드투어 여권', stamps: function (n) { return '도장 ' + n + ' / 11'; }, next: function (name, left) { return '다음 목표: ' + name + ' · ' + left + '종 남았어요'; }, nextStart: function (name) { return '첫 도장은 ' + name + '부터 찍어 보세요'; }, passAll: '11개국 도장 전부 완성!', passAria: function (name, n, boss) { return name + ' 인형 ' + n + '/6' + (boss ? ', 보스 뽑음' : '') + ' — 눌러서 보기'; }, shareStamp: function (n) { return '여권 도장 ' + n + '/11'; }, shareText: function (n, pct, boss) { return '한 판 더! 인형뽑기 내 도감 ' + n + '/66 (' + pct + '%) · 보스 ' + boss + '/11'; } },
+    en: { mine: 'My collection', got: 'Got it', notYet: 'Not yet', ownedOnly: 'Got only', missingOnly: 'Still missing', share: 'Share my collection', copied: 'Share text copied.', reset: 'Reset', resetAsk: 'Really clear it?', resetDone: 'Record cleared.', note: 'Mark the dolls you have grabbed. Your record stays on this device only and is not linked to your game account.', emptyOwned: 'No dolls marked yet. Tap “Got it” on a doll you have grabbed.', emptyMissing: 'You have grabbed every doll here!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · Bosses ' + boss + ' / 11'; }, ariaGot: function (name) { return 'Mark ' + name + ' as grabbed'; }, ariaUndo: function (name) { return 'Unmark ' + name; }, countryDone: function (name) { return name + ' complete — all 6!'; }, allDone: 'All 66 complete — dex master!', wishOnly: '♥ Wishlist only', emptyWish: 'No wishlist dolls yet. Tap the heart on a card to save dolls to aim for next.', ariaWish: function (name) { return 'Add ' + name + ' to wishlist'; }, ariaUnwish: function (name) { return 'Remove ' + name + ' from wishlist'; }, wishNote: 'Tap a heart to build your wishlist.', shareWish: function (n) { return '♥ Wishlist ' + n; }, pass: 'World tour passport', stamps: function (n) { return 'Stamps ' + n + ' / 11'; }, next: function (name, left) { return 'Next goal: ' + name + ' · ' + left + ' to go'; }, nextStart: function (name) { return 'Start your first stamp with ' + name; }, passAll: 'All 11 country stamps complete!', passAria: function (name, n, boss) { return name + ' dolls ' + n + '/6' + (boss ? ', boss grabbed' : '') + ' — tap to view'; }, shareStamp: function (n) { return 'Passport stamps ' + n + '/11'; }, shareText: function (n, pct, boss) { return 'One More Grab — my doll collection ' + n + '/66 (' + pct + '%) · Bosses ' + boss + '/11'; } },
+    ja: { mine: 'マイ図鑑', got: '取れた！', notYet: 'まだ', ownedOnly: '取れたものだけ', missingOnly: 'まだのものだけ', share: 'マイ図鑑をシェア', copied: 'シェア文をコピーしました。', reset: 'リセット', resetAsk: '本当に消しますか？', resetDone: '記録を消しました。', note: '取れた人形に印を付けましょう。記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', emptyOwned: 'まだ印がありません。取れた人形のカードで「取れた！」を押してみてください。', emptyMissing: 'ここの人形は全部取れています！', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · ボス ' + boss + ' / 11'; }, ariaGot: function (name) { return name + 'を取れたことに印を付ける'; }, ariaUndo: function (name) { return name + 'の印を消す'; }, countryDone: function (name) { return name + ' 全6種コンプリート！'; }, allDone: '全66種コンプリート！図鑑マスターです。', wishOnly: '♥ ほしいものだけ', emptyWish: 'まだほしい人形がありません。カードのハートを押して、次に狙う人形を集めましょう。', ariaWish: function (name) { return name + 'をほしいものに入れる'; }, ariaUnwish: function (name) { return name + 'をほしいものから外す'; }, wishNote: 'ハートを押すとほしいものリストに集められます。', shareWish: function (n) { return '♥ ほしいもの ' + n + '種'; }, pass: 'ワールドツアー パスポート', stamps: function (n) { return 'スタンプ ' + n + ' / 11'; }, next: function (name, left) { return '次の目標: ' + name + ' · あと' + left + '種'; }, nextStart: function (name) { return '最初のスタンプは' + name + 'から'; }, passAll: '11か国スタンプ全部コンプリート！', passAria: function (name, n, boss) { return name + ' 人形 ' + n + '/6' + (boss ? '、ボス取得' : '') + ' — タップして見る'; }, shareStamp: function (n) { return 'パスポート スタンプ ' + n + '/11'; }, shareText: function (n, pct, boss) { return 'もう一回！クレーンゲーム マイ図鑑 ' + n + '/66（' + pct + '%）· ボス ' + boss + '/11'; } },
+    'zh-tw': { mine: '我的圖鑑', got: '抓到了', notYet: '還沒', ownedOnly: '只看抓到的', missingOnly: '只看還沒抓到的', share: '分享我的圖鑑', copied: '已複製分享文字。', reset: '重置', resetAsk: '確定要清除嗎？', resetDone: '紀錄已清除。', note: '標記你抓到的娃娃。紀錄只保存在這台裝置上，不會與遊戲帳號連動。', emptyOwned: '還沒有標記任何娃娃。在抓到的娃娃卡片上按「抓到了」試試。', emptyMissing: '這裡的娃娃你全都抓到了！', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · Boss ' + boss + ' / 11'; }, ariaGot: function (name) { return '把' + name + '標記為已抓到'; }, ariaUndo: function (name) { return '取消' + name + '的標記'; }, countryDone: function (name) { return name + ' 6種全收集！'; }, allDone: '66種全收集！圖鑑大師！', wishOnly: '♥ 只看收藏的', emptyWish: '還沒有收藏的娃娃。點卡片上的愛心，把下次想抓的娃娃收集起來。', ariaWish: function (name) { return '收藏' + name; }, ariaUnwish: function (name) { return '取消收藏' + name; }, wishNote: '點愛心就能把娃娃加入收藏。', shareWish: function (n) { return '♥ 收藏 ' + n + ' 種'; }, pass: '世界巡迴護照', stamps: function (n) { return '印章 ' + n + ' / 11'; }, next: function (name, left) { return '下一個目標：' + name + ' · 還差 ' + left + ' 種'; }, nextStart: function (name) { return '第一個印章從' + name + '開始'; }, passAll: '11 國印章全部完成！', passAria: function (name, n, boss) { return name + ' 娃娃 ' + n + '/6' + (boss ? '，已抓到 Boss' : '') + ' — 點按查看'; }, shareStamp: function (n) { return '護照印章 ' + n + '/11'; }, shareText: function (n, pct, boss) { return '再來一次！夾娃娃機 我的圖鑑 ' + n + '/66（' + pct + '%）· Boss ' + boss + '/11'; } },
+    es: { mine: 'Mi colección', got: '¡Lo tengo!', notYet: 'Aún no', ownedOnly: 'Solo los que tengo', missingOnly: 'Solo los que faltan', share: 'Compartir mi colección', copied: 'Texto para compartir copiado.', reset: 'Reiniciar', resetAsk: '¿Seguro que lo borras?', resetDone: 'Registro borrado.', note: 'Marca los muñecos que ya agarraste. Tu registro se guarda solo en este dispositivo y no se vincula con tu cuenta del juego.', emptyOwned: 'Aún no marcaste ningún muñeco. Toca «¡Lo tengo!» en uno que ya agarraste.', emptyMissing: '¡Ya agarraste todos los muñecos de aquí!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · Jefes ' + boss + ' / 11'; }, ariaGot: function (name) { return 'Marcar ' + name + ' como conseguido'; }, ariaUndo: function (name) { return 'Desmarcar ' + name; }, countryDone: function (name) { return '¡' + name + ' completo, los 6!'; }, allDone: '¡Los 66 completos, maestro de la colección!', wishOnly: '♥ Solo favoritos', emptyWish: 'Aún no tienes favoritos. Toca el corazón de una tarjeta para guardar los muñecos que quieres agarrar.', ariaWish: function (name) { return 'Añadir ' + name + ' a favoritos'; }, ariaUnwish: function (name) { return 'Quitar ' + name + ' de favoritos'; }, wishNote: 'Toca un corazón para armar tu lista de favoritos.', shareWish: function (n) { return '♥ Favoritos ' + n; }, pass: 'Pasaporte de la gira mundial', stamps: function (n) { return 'Sellos ' + n + ' / 11'; }, next: function (name, left) { return 'Siguiente meta: ' + name + ' · faltan ' + left; }, nextStart: function (name) { return 'Empieza tu primer sello con ' + name; }, passAll: '¡Sellos de los 11 países completos!', passAria: function (name, n, boss) { return name + ': ' + n + '/6 muñecos' + (boss ? ', jefe conseguido' : '') + ' — toca para ver'; }, shareStamp: function (n) { return 'Sellos del pasaporte ' + n + '/11'; }, shareText: function (n, pct, boss) { return '¡Una más! Mi colección de muñecos ' + n + '/66 (' + pct + '%) · Jefes ' + boss + '/11'; } },
+    pt: { mine: 'Minha coleção', got: 'Peguei!', notYet: 'Ainda não', ownedOnly: 'Só os que peguei', missingOnly: 'Só os que faltam', share: 'Compartilhar minha coleção', copied: 'Texto de compartilhamento copiado.', reset: 'Reiniciar', resetAsk: 'Apagar mesmo?', resetDone: 'Registro apagado.', note: 'Marque os bonecos que você já pegou. O registro fica só neste aparelho e não se conecta à sua conta do jogo.', emptyOwned: 'Nenhum boneco marcado ainda. Toque em “Peguei!” em um que você já pegou.', emptyMissing: 'Você já pegou todos os bonecos daqui!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · Chefões ' + boss + ' / 11'; }, ariaGot: function (name) { return 'Marcar ' + name + ' como pego'; }, ariaUndo: function (name) { return 'Desmarcar ' + name; }, countryDone: function (name) { return name + ' completo — todos os 6!'; }, allDone: 'Todos os 66 completos — mestre da coleção!', wishOnly: '♥ Só favoritos', emptyWish: 'Ainda sem favoritos. Toque no coração de um cartão para guardar os bonecos que você quer pegar.', ariaWish: function (name) { return 'Adicionar ' + name + ' aos favoritos'; }, ariaUnwish: function (name) { return 'Remover ' + name + ' dos favoritos'; }, wishNote: 'Toque num coração para montar sua lista de favoritos.', shareWish: function (n) { return '♥ Favoritos ' + n; }, pass: 'Passaporte da turnê mundial', stamps: function (n) { return 'Carimbos ' + n + ' / 11'; }, next: function (name, left) { return 'Próxima meta: ' + name + ' · faltam ' + left; }, nextStart: function (name) { return 'Comece o primeiro carimbo com ' + name; }, passAll: 'Carimbos dos 11 países completos!', passAria: function (name, n, boss) { return name + ': ' + n + '/6 bonecos' + (boss ? ', chefão pego' : '') + ' — toque para ver'; }, shareStamp: function (n) { return 'Carimbos do passaporte ' + n + '/11'; }, shareText: function (n, pct, boss) { return 'Mais uma! Minha coleção de bonecos ' + n + '/66 (' + pct + '%) · Chefões ' + boss + '/11'; } },
+    ar: { mine: 'مجموعتي', got: 'حصلت عليها', notYet: 'ليس بعد', ownedOnly: 'ما حصلت عليه فقط', missingOnly: 'ما ينقصني فقط', share: 'شارك مجموعتي', copied: 'تم نسخ نص المشاركة.', reset: 'إعادة تعيين', resetAsk: 'هل تريد الحذف حقًا؟', resetDone: 'تم حذف السجل.', note: 'ضع علامة على الدمى التي حصلت عليها. يُحفظ السجل على هذا الجهاز فقط ولا يرتبط بحساب اللعبة.', emptyOwned: 'لا توجد دمى معلّمة بعد. اضغط «حصلت عليها» على دمية حصلت عليها.', emptyMissing: 'لقد حصلت على كل الدمى هنا!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · الزعماء ' + boss + ' / 11'; }, ariaGot: function (name) { return 'وضع علامة على ' + name + ' كمُحصّلة'; }, ariaUndo: function (name) { return 'إزالة علامة ' + name; }, countryDone: function (name) { return name + ' مكتملة — الست كلها!'; }, allDone: 'الـ66 كلها مكتملة — خبير المجموعة!', wishOnly: '♥ المفضلة فقط', emptyWish: 'لا توجد دمى مفضلة بعد. اضغط القلب على بطاقة لحفظ الدمى التي تريدها.', ariaWish: function (name) { return 'إضافة ' + name + ' إلى المفضلة'; }, ariaUnwish: function (name) { return 'إزالة ' + name + ' من المفضلة'; }, wishNote: 'اضغط القلب لبناء قائمة المفضلة.', shareWish: function (n) { return '♥ المفضلة ' + n; }, pass: 'جواز الجولة العالمية', stamps: function (n) { return 'الأختام ' + n + ' / 11'; }, next: function (name, left) { return 'الهدف التالي: ' + name + ' · تبقّى ' + left; }, nextStart: function (name) { return 'ابدأ أول ختم مع ' + name; }, passAll: 'اكتملت أختام الدول الـ11 كلها!', passAria: function (name, n, boss) { return name + ': الدمى ' + n + '/6' + (boss ? '، حصلت على الزعيم' : '') + ' — اضغط للعرض'; }, shareStamp: function (n) { return 'أختام الجواز ' + n + '/11'; }, shareText: function (n, pct, boss) { return 'مرة أخرى! مجموعتي من الدمى ' + n + '/66 (' + pct + '%) · الزعماء ' + boss + '/11'; } }
   };
   function langKey() {
     var l = (document.documentElement.lang || 'ko').toLowerCase();
@@ -1032,6 +1053,17 @@
   function saveOwned() {
     try { localStorage.setItem(KEY, JSON.stringify(Object.keys(owned))); } catch (e) {}
   }
+  /* 37턴: 찜한 인형 — 뽑기 전 목표 목록. 보유와 별도 키, 백업에도 합쳐진다. */
+  var WKEY = 'omg-dex-wish-v1';
+  var wished = {};
+  try {
+    var wraw = JSON.parse(localStorage.getItem(WKEY) || '[]');
+    if (Array.isArray(wraw)) wraw.forEach(function (id) { if (typeof id === 'string') wished[id] = true; });
+  } catch (e) { wished = {}; }
+  function saveWish() {
+    try { localStorage.setItem(WKEY, JSON.stringify(Object.keys(wished))); } catch (e) {}
+  }
+  function wishCount() { return cards.filter(function (c) { return c.classList.contains('is-wished'); }).length; }
   function slugOf(card) {
     var img = card.querySelector('img');
     var m = img ? /dolls\/([a-z0-9_]+)\.webp/.exec(img.getAttribute('src') || '') : null;
@@ -1060,11 +1092,13 @@
     var sh = document.getElementById('dex-share'), rs = document.getElementById('dex-reset');
     if (ob) ob.textContent = t.ownedOnly;
     if (mb) mb.textContent = t.missingOnly;
+    var wb = document.getElementById('dex-wish-only');
+    if (wb) wb.textContent = t.wishOnly + (wishCount() ? ' ' + wishCount() : '');
     if (sh) sh.textContent = t.share;
     if (rs && !rs.classList.contains('is-danger')) rs.textContent = t.reset;
     renderPass();
     var note = document.getElementById('dex-mine-note');
-    if (note) note.textContent = t.note;
+    if (note) note.textContent = t.note + ' ' + t.wishNote;
     cards.forEach(function (card) {
       var btn = card.querySelector('.dex-got');
       if (!btn) return;
@@ -1074,6 +1108,12 @@
       btn.textContent = (isOwned ? '✓ ' : '') + (isOwned ? t.got : t.notYet);
       btn.setAttribute('aria-pressed', isOwned ? 'true' : 'false');
       btn.setAttribute('aria-label', isOwned ? t.ariaUndo(name) : t.ariaGot(name));
+      var hb = card.querySelector('.dex-wish');
+      if (hb) {
+        var isWished = card.classList.contains('is-wished');
+        hb.setAttribute('aria-pressed', isWished ? 'true' : 'false');
+        hb.setAttribute('aria-label', isWished ? t.ariaUnwish(name) : t.ariaWish(name));
+      }
     });
   }
 
@@ -1159,6 +1199,22 @@
       if (!id) return;
       card.setAttribute('data-doll', id);
       if (owned[id]) card.classList.add('is-owned');
+      if (wished[id]) card.classList.add('is-wished');
+      var heart = document.createElement('button');
+      heart.type = 'button'; heart.className = 'dex-wish'; heart.setAttribute('aria-pressed', 'false');
+      heart.textContent = '♥';
+      heart.addEventListener('click', function () {
+        var nowWished = !card.classList.contains('is-wished');
+        card.classList.toggle('is-wished', nowWished);
+        if (nowWished) {
+          wished[id] = true;
+          heart.classList.remove('just-wished'); void heart.offsetWidth; heart.classList.add('just-wished');
+        } else { delete wished[id]; }
+        saveWish();
+        labelMine();
+        if (mine === 'wish') apply(false);
+      });
+      card.appendChild(heart);
       var check = document.createElement('span');
       check.className = 'dex-check'; check.setAttribute('aria-hidden', 'true'); check.textContent = '✓';
       card.appendChild(check);
@@ -1194,10 +1250,12 @@
     function setMine(v) { interacted = true; mine = mine === v ? 'all' : v; apply(true); syncHash(); }
     if (ob) ob.addEventListener('click', function () { setMine('owned'); });
     if (mb) mb.addEventListener('click', function () { setMine('missing'); });
+    var wb = document.getElementById('dex-wish-only');
+    if (wb) wb.addEventListener('click', function () { setMine('wish'); });
     var sh = document.getElementById('dex-share');
     if (sh) sh.addEventListener('click', function () {
       var st = ownedStats();
-      var text = T().shareText(st.n, st.pct, st.boss) + ' · ' + T().shareStamp(passStats().filter(function (x) { return x.n === 6; }).length);
+      var text = T().shareText(st.n, st.pct, st.boss) + ' · ' + T().shareStamp(passStats().filter(function (x) { return x.n === 6; }).length) + (wishCount() ? ' · ' + T().shareWish(wishCount()) : '');
       var url = 'https://onemoregrab.com/game/#collection';
       if (navigator.share) {
         navigator.share({ title: T().mine, text: text, url: url }).catch(function () {});
@@ -1241,13 +1299,13 @@
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.dex-card'));
     if (cards.length !== 66) return;
     var STR = {
-      ko: { hint: '상세 보기', open: function (n) { return n + ' 상세 보기'; }, close: '닫기', prev: '← 이전 인형', next: '다음 인형 →', share: '이 인형 공유', copied: '공유 문구를 복사했어요.', got: '✓ 뽑았어요', notYet: '뽑았어요로 표시', chipGot: '✓ 내 도감에 있어요', chipMissing: '아직 못 뽑았어요', today: '오늘의 인형', champ: function (n) { return '월드컵 우승 ' + n + '회'; }, prog: function (c, n) { return c + ' 도감 ' + n + '/6'; }, shareText: function (no, n, c) { return '한 판 더! 인형뽑기 ' + no + ' ' + n + ' (' + c + ')'; } },
-      en: { hint: 'View details', open: function (n) { return 'View ' + n + ' details'; }, close: 'Close', prev: '← Previous doll', next: 'Next doll →', share: 'Share this doll', copied: 'Share text copied.', got: '✓ Got it', notYet: 'Mark as got', chipGot: '✓ In my collection', chipMissing: 'Not grabbed yet', today: "Today's doll", champ: function (n) { return 'World Cup champion ×' + n; }, prog: function (c, n) { return c + ' dex ' + n + '/6'; }, shareText: function (no, n, c) { return 'One More Grab ' + no + ' ' + n + ' (' + c + ')'; } },
-      ja: { hint: '詳細を見る', open: function (n) { return n + 'の詳細を見る'; }, close: '閉じる', prev: '← 前の人形', next: '次の人形 →', share: 'この人形をシェア', copied: 'シェア文をコピーしました。', got: '✓ 取れた！', notYet: '取れたことに印', chipGot: '✓ マイ図鑑にあります', chipMissing: 'まだ取れていません', today: '今日の人形', champ: function (n) { return 'ワールドカップ優勝 ' + n + '回'; }, prog: function (c, n) { return c + ' 図鑑 ' + n + '/6'; }, shareText: function (no, n, c) { return 'もう一回！クレーンゲーム ' + no + ' ' + n + '（' + c + '）'; } },
-      'zh-tw': { hint: '查看詳情', open: function (n) { return '查看' + n + '詳情'; }, close: '關閉', prev: '← 上一隻娃娃', next: '下一隻娃娃 →', share: '分享這隻娃娃', copied: '已複製分享文字。', got: '✓ 抓到了', notYet: '標記為已抓到', chipGot: '✓ 已在我的圖鑑', chipMissing: '還沒抓到', today: '今日娃娃', champ: function (n) { return '世界盃冠軍 ' + n + ' 次'; }, prog: function (c, n) { return c + ' 圖鑑 ' + n + '/6'; }, shareText: function (no, n, c) { return '再來一次！夾娃娃機 ' + no + ' ' + n + '（' + c + '）'; } },
-      es: { hint: 'Ver detalles', open: function (n) { return 'Ver detalles de ' + n; }, close: 'Cerrar', prev: '← Muñeco anterior', next: 'Muñeco siguiente →', share: 'Compartir este muñeco', copied: 'Texto para compartir copiado.', got: '✓ ¡Lo tengo!', notYet: 'Marcar como conseguido', chipGot: '✓ En mi colección', chipMissing: 'Aún no lo agarraste', today: 'Muñeco de hoy', champ: function (n) { return 'Campeón de la Copa ×' + n; }, prog: function (c, n) { return 'Colección ' + c + ' ' + n + '/6'; }, shareText: function (no, n, c) { return '¡Una más! ' + no + ' ' + n + ' (' + c + ')'; } },
-      pt: { hint: 'Ver detalhes', open: function (n) { return 'Ver detalhes de ' + n; }, close: 'Fechar', prev: '← Boneco anterior', next: 'Próximo boneco →', share: 'Compartilhar este boneco', copied: 'Texto de compartilhamento copiado.', got: '✓ Peguei!', notYet: 'Marcar como pego', chipGot: '✓ Na minha coleção', chipMissing: 'Você ainda não pegou', today: 'Boneco de hoje', champ: function (n) { return 'Campeão da Copa ×' + n; }, prog: function (c, n) { return 'Coleção ' + c + ' ' + n + '/6'; }, shareText: function (no, n, c) { return 'Mais uma! ' + no + ' ' + n + ' (' + c + ')'; } },
-      ar: { hint: 'عرض التفاصيل', open: function (n) { return 'عرض تفاصيل ' + n; }, close: 'إغلاق', prev: 'الدمية السابقة →', next: '← الدمية التالية', share: 'شارك هذه الدمية', copied: 'تم نسخ نص المشاركة.', got: '✓ حصلت عليها', notYet: 'وضع علامة كمُحصّلة', chipGot: '✓ في مجموعتي', chipMissing: 'لم تحصل عليها بعد', today: 'دمية اليوم', champ: function (n) { return 'بطل كأس العالم ×' + n; }, prog: function (c, n) { return 'مجموعة ' + c + ' ' + n + '/6'; }, shareText: function (no, n, c) { return 'مرة أخرى! ' + no + ' ' + n + ' (' + c + ')'; } }
+      ko: { hint: '상세 보기', open: function (n) { return n + ' 상세 보기'; }, close: '닫기', prev: '← 이전 인형', next: '다음 인형 →', share: '이 인형 공유', copied: '공유 문구를 복사했어요.', got: '✓ 뽑았어요', notYet: '뽑았어요로 표시', chipGot: '✓ 내 도감에 있어요', chipMissing: '아직 못 뽑았어요', wish: '♥ 찜하기', wished: '♥ 찜했어요', chipWish: '♥ 찜한 인형', today: '오늘의 인형', champ: function (n) { return '월드컵 우승 ' + n + '회'; }, prog: function (c, n) { return c + ' 도감 ' + n + '/6'; }, shareText: function (no, n, c) { return '한 판 더! 인형뽑기 ' + no + ' ' + n + ' (' + c + ')'; } },
+      en: { hint: 'View details', open: function (n) { return 'View ' + n + ' details'; }, close: 'Close', prev: '← Previous doll', next: 'Next doll →', share: 'Share this doll', copied: 'Share text copied.', got: '✓ Got it', notYet: 'Mark as got', chipGot: '✓ In my collection', chipMissing: 'Not grabbed yet', wish: '♥ Wishlist', wished: '♥ Wishlisted', chipWish: '♥ On your wishlist', today: "Today's doll", champ: function (n) { return 'World Cup champion ×' + n; }, prog: function (c, n) { return c + ' dex ' + n + '/6'; }, shareText: function (no, n, c) { return 'One More Grab ' + no + ' ' + n + ' (' + c + ')'; } },
+      ja: { hint: '詳細を見る', open: function (n) { return n + 'の詳細を見る'; }, close: '閉じる', prev: '← 前の人形', next: '次の人形 →', share: 'この人形をシェア', copied: 'シェア文をコピーしました。', got: '✓ 取れた！', notYet: '取れたことに印', chipGot: '✓ マイ図鑑にあります', chipMissing: 'まだ取れていません', wish: '♥ ほしいもの', wished: '♥ ほしいもの済み', chipWish: '♥ ほしいもの', today: '今日の人形', champ: function (n) { return 'ワールドカップ優勝 ' + n + '回'; }, prog: function (c, n) { return c + ' 図鑑 ' + n + '/6'; }, shareText: function (no, n, c) { return 'もう一回！クレーンゲーム ' + no + ' ' + n + '（' + c + '）'; } },
+      'zh-tw': { hint: '查看詳情', open: function (n) { return '查看' + n + '詳情'; }, close: '關閉', prev: '← 上一隻娃娃', next: '下一隻娃娃 →', share: '分享這隻娃娃', copied: '已複製分享文字。', got: '✓ 抓到了', notYet: '標記為已抓到', chipGot: '✓ 已在我的圖鑑', chipMissing: '還沒抓到', wish: '♥ 收藏', wished: '♥ 已收藏', chipWish: '♥ 已收藏', today: '今日娃娃', champ: function (n) { return '世界盃冠軍 ' + n + ' 次'; }, prog: function (c, n) { return c + ' 圖鑑 ' + n + '/6'; }, shareText: function (no, n, c) { return '再來一次！夾娃娃機 ' + no + ' ' + n + '（' + c + '）'; } },
+      es: { hint: 'Ver detalles', open: function (n) { return 'Ver detalles de ' + n; }, close: 'Cerrar', prev: '← Muñeco anterior', next: 'Muñeco siguiente →', share: 'Compartir este muñeco', copied: 'Texto para compartir copiado.', got: '✓ ¡Lo tengo!', notYet: 'Marcar como conseguido', chipGot: '✓ En mi colección', chipMissing: 'Aún no lo agarraste', wish: '♥ Favorito', wished: '♥ En favoritos', chipWish: '♥ En tus favoritos', today: 'Muñeco de hoy', champ: function (n) { return 'Campeón de la Copa ×' + n; }, prog: function (c, n) { return 'Colección ' + c + ' ' + n + '/6'; }, shareText: function (no, n, c) { return '¡Una más! ' + no + ' ' + n + ' (' + c + ')'; } },
+      pt: { hint: 'Ver detalhes', open: function (n) { return 'Ver detalhes de ' + n; }, close: 'Fechar', prev: '← Boneco anterior', next: 'Próximo boneco →', share: 'Compartilhar este boneco', copied: 'Texto de compartilhamento copiado.', got: '✓ Peguei!', notYet: 'Marcar como pego', chipGot: '✓ Na minha coleção', chipMissing: 'Você ainda não pegou', wish: '♥ Favoritar', wished: '♥ Favoritado', chipWish: '♥ Nos favoritos', today: 'Boneco de hoje', champ: function (n) { return 'Campeão da Copa ×' + n; }, prog: function (c, n) { return 'Coleção ' + c + ' ' + n + '/6'; }, shareText: function (no, n, c) { return 'Mais uma! ' + no + ' ' + n + ' (' + c + ')'; } },
+      ar: { hint: 'عرض التفاصيل', open: function (n) { return 'عرض تفاصيل ' + n; }, close: 'إغلاق', prev: 'الدمية السابقة →', next: '← الدمية التالية', share: 'شارك هذه الدمية', copied: 'تم نسخ نص المشاركة.', got: '✓ حصلت عليها', notYet: 'وضع علامة كمُحصّلة', chipGot: '✓ في مجموعتي', chipMissing: 'لم تحصل عليها بعد', wish: '♥ المفضلة', wished: '♥ في المفضلة', chipWish: '♥ في المفضلة', today: 'دمية اليوم', champ: function (n) { return 'بطل كأس العالم ×' + n; }, prog: function (c, n) { return 'مجموعة ' + c + ' ' + n + '/6'; }, shareText: function (no, n, c) { return 'مرة أخرى! ' + no + ' ' + n + ' (' + c + ')'; } }
     };
     function langKey() {
       var l = (document.documentElement.lang || 'ko').toLowerCase();
@@ -1288,8 +1346,10 @@
       '<div class="doll-chips"><span class="doll-chip" id="doll-chip-owned"></span>' +
       '<span class="doll-chip is-gold" id="doll-chip-today" hidden></span>' +
       '<span class="doll-chip is-gold" id="doll-chip-champ" hidden></span>' +
+      '<span class="doll-chip is-pink" id="doll-chip-wish" hidden></span>' +
       '<span class="doll-chip" id="doll-chip-prog"></span></div>' +
       '<div class="doll-actions"><button type="button" class="doll-act" id="doll-toggle" aria-pressed="false"></button>' +
+      '<button type="button" class="doll-act is-wish" id="doll-wish" aria-pressed="false"></button>' +
       '<button type="button" class="doll-act" id="doll-share"></button></div>' +
       '<div class="doll-nav"><button type="button" class="doll-nav-btn" id="doll-prev"></button>' +
       '<span class="doll-pos" id="doll-pos"></span>' +
@@ -1298,7 +1358,7 @@
       '</div>';
     document.body.appendChild(dlg);
     var el = {};
-    ['close', 'img', 'boss', 'no', 'meta', 'chip-owned', 'chip-today', 'chip-champ', 'chip-prog', 'toggle', 'share', 'prev', 'next', 'pos', 'msg'].forEach(function (k) {
+    ['close', 'img', 'boss', 'no', 'meta', 'chip-owned', 'chip-today', 'chip-champ', 'chip-wish', 'chip-prog', 'toggle', 'wish', 'share', 'prev', 'next', 'pos', 'msg'].forEach(function (k) {
       el[k] = dlg.querySelector('#doll-' + k);
     });
     var nameEl = dlg.querySelector('#doll-dlg-name');
@@ -1332,6 +1392,12 @@
       var inCountry = cards.filter(function (c) { return c.getAttribute('data-country') === ctry; });
       var gotN = inCountry.filter(function (c) { return c.classList.contains('is-owned'); }).length;
       el['chip-prog'].textContent = t.prog(meta ? meta.textContent.trim() : ctry, gotN);
+      var isWished = card.classList.contains('is-wished');
+      el['chip-wish'].hidden = !isWished;
+      el['chip-wish'].textContent = t.chipWish;
+      el.wish.textContent = isWished ? t.wished : t.wish;
+      el.wish.classList.toggle('is-on', isWished);
+      el.wish.setAttribute('aria-pressed', isWished ? 'true' : 'false');
       el.toggle.textContent = owned ? t.got : t.notYet;
       el.toggle.classList.toggle('is-on', owned);
       el.toggle.setAttribute('aria-pressed', owned ? 'true' : 'false');
@@ -1400,6 +1466,11 @@
     el.toggle.addEventListener('click', function () {
       var got = cards[current].querySelector('.dex-got');
       if (got) got.click();
+      render();
+    });
+    el.wish.addEventListener('click', function () {
+      var heart = cards[current].querySelector('.dex-wish');
+      if (heart) heart.click();
       render();
     });
     el.share.addEventListener('click', function () {
