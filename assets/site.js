@@ -156,16 +156,31 @@
     'boomhill-launch': { body: 'Boomhill Village claw game launched on iPhone on December 8. Play 10 Boomhill stages with 12 dolls including Dao and Bazzi in a real-physics claw machine. It is now on Android too.' }
   }
   var NOTICE_UI = {
-    ko: { search: '공지 검색', ph: '제목·내용으로 검색', count: '{n}건', empty: '조건에 맞는 공지가 없어요. 검색어를 바꾸거나 전체 공지를 보세요.', clear: '검색 지우기', group: '공지 분류' },
-    en: { search: 'Search notices', ph: 'Search by title or text', count: '{n} notices', empty: 'No notices match. Try another search, or view all notices.', clear: 'Clear search', group: 'Notice categories' },
-    ja: { search: 'お知らせを検索', ph: 'タイトル・本文で検索', count: '{n}件', empty: '条件に合うお知らせがありません。検索語を変えるか、すべて表示してください。', clear: '検索をクリア', group: 'お知らせの分類' },
-    'zh-Hant': { search: '搜尋公告', ph: '以標題或內容搜尋', count: '{n} 則', empty: '沒有符合條件的公告。請換個關鍵字，或查看全部公告。', clear: '清除搜尋', group: '公告分類' },
-    es: { search: 'Buscar avisos', ph: 'Buscar por título o texto', count: '{n} avisos', empty: 'Ningún aviso coincide. Prueba otra búsqueda o mira todos los avisos.', clear: 'Borrar búsqueda', group: 'Categorías de avisos' },
-    pt: { search: 'Buscar avisos', ph: 'Buscar por título ou texto', count: '{n} avisos', empty: 'Nenhum aviso corresponde. Tente outra busca ou veja todos os avisos.', clear: 'Limpar busca', group: 'Categorias de avisos' },
-    ar: { search: 'بحث في الإشعارات', ph: 'ابحث بالعنوان أو النص', count: '{n} إشعار', empty: 'لا توجد إشعارات مطابقة. جرّب بحثًا آخر أو اعرض كل الإشعارات.', clear: 'مسح البحث', group: 'فئات الإشعارات' }
+    ko: { search: '공지 검색', ph: '제목·내용으로 검색', count: '{n}건', empty: '조건에 맞는 공지가 없어요. 검색어를 바꾸거나 전체 공지를 보세요.', clear: '검색 지우기', group: '공지 분류', unread: '안 읽은 공지', markAll: '모두 읽음', read: '읽음', allRead: '새 공지를 다 읽었어요.' },
+    en: { search: 'Search notices', ph: 'Search by title or text', count: '{n} notices', empty: 'No notices match. Try another search, or view all notices.', clear: 'Clear search', group: 'Notice categories', unread: 'Unread', markAll: 'Mark all read', read: 'Read', allRead: 'You are all caught up.' },
+    ja: { search: 'お知らせを検索', ph: 'タイトル・本文で検索', count: '{n}件', empty: '条件に合うお知らせがありません。検索語を変えるか、すべて表示してください。', clear: '検索をクリア', group: 'お知らせの分類', unread: '未読', markAll: 'すべて既読', read: '既読', allRead: '新しいお知らせはすべて読みました。' },
+    'zh-Hant': { search: '搜尋公告', ph: '以標題或內容搜尋', count: '{n} 則', empty: '沒有符合條件的公告。請換個關鍵字，或查看全部公告。', clear: '清除搜尋', group: '公告分類', unread: '未讀', markAll: '全部標為已讀', read: '已讀', allRead: '新公告都看完了。' },
+    es: { search: 'Buscar avisos', ph: 'Buscar por título o texto', count: '{n} avisos', empty: 'Ningún aviso coincide. Prueba otra búsqueda o mira todos los avisos.', clear: 'Borrar búsqueda', group: 'Categorías de avisos', unread: 'Sin leer', markAll: 'Marcar todo leído', read: 'Leído', allRead: 'Ya estás al día.' },
+    pt: { search: 'Buscar avisos', ph: 'Buscar por título ou texto', count: '{n} avisos', empty: 'Nenhum aviso corresponde. Tente outra busca ou veja todos os avisos.', clear: 'Limpar busca', group: 'Categorias de avisos', unread: 'Não lidos', markAll: 'Marcar tudo como lido', read: 'Lido', allRead: 'Você está em dia.' },
+    ar: { search: 'بحث في الإشعارات', ph: 'ابحث بالعنوان أو النص', count: '{n} إشعار', empty: 'لا توجد إشعارات مطابقة. جرّب بحثًا آخر أو اعرض كل الإشعارات.', clear: 'مسح البحث', group: 'فئات الإشعارات', unread: 'غير مقروء', markAll: 'تحديد الكل كمقروء', read: 'تمت قراءته', allRead: 'اطّلعت على كل الجديد.' }
   }
   NOTICE_UI['zh-TW'] = NOTICE_UI['zh-Hant']
   function noticeUi() { return NOTICE_UI[curLang()] || NOTICE_UI.en }
+
+  // 33턴 읽음 상태: 최근 7일 공지 중 안 연 것만 새 공지(배지 모듈과 같은 규칙·키)
+  var READ_KEY = 'omg-notice-read-v1'
+  function readSet() {
+    try { var a = JSON.parse(localStorage.getItem(READ_KEY) || '[]'), o = {}
+      if (Array.isArray(a)) a.forEach(function (x) { if (typeof x === 'string') o[x] = 1 })
+      return o } catch (e) { return {} }
+  }
+  function isUnreadNotice(n, set) {
+    if (!n || !n.id || !n.from || (set || readSet())[n.id]) return false
+    var t = Date.parse(n.from + 'T00:00:00+09:00'), now = Date.now()
+    return isFinite(t) && now >= t && now - t < 7 * 86400000
+  }
+  function unreadCount() { var set = readSet(); return noticeItems.filter(function (n) { return isUnreadNotice(n, set) }).length }
+  var filterUnread = false, justMarkedAll = false
 
   // 페이지에 미리 넣어 둔 정적 목록을 데이터로 읽는다.
   // 앱 공지 파일이 정적 목록보다 낡아 최신 공지가 사라지던 문제를 막기 위해 둘을 합친다.
@@ -237,6 +252,7 @@
     var q = filterQ.trim().toLowerCase(), shown = 0
     Array.prototype.forEach.call(ul.querySelectorAll('li[data-cat]'), function (li) {
       var ok = (filterCat === 'all' || li.getAttribute('data-cat') === filterCat) &&
+        (!filterUnread || li.getAttribute('data-unread') === '1') &&
         (!q || (li.getAttribute('data-search') || '').indexOf(q) >= 0)
       li.hidden = !ok
       if (ok) shown++
@@ -246,10 +262,12 @@
     var clearBtn = document.getElementById('notice-clear')
     if (clearBtn) clearBtn.hidden = !filterQ
     var count = document.getElementById('notice-count')
-    if (count) count.textContent = noticeUi().count.replace('{n}', shown)
+    if (count) count.textContent = justMarkedAll ? noticeUi().allRead : noticeUi().count.replace('{n}', shown)
     Array.prototype.forEach.call(tools.querySelectorAll('[data-cat-btn]'), function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-cat-btn') === filterCat ? 'true' : 'false')
     })
+    var ub = tools.querySelector('[data-unread-btn]')
+    if (ub) ub.setAttribute('aria-pressed', filterUnread ? 'true' : 'false')
   }
   function buildTools() {
     if (!tools) return
@@ -266,9 +284,30 @@
         b.setAttribute('aria-pressed', cat === filterCat ? 'true' : 'false')
         b.textContent = catLabel(cat) + ' '
         var s = document.createElement('span'); s.className = 'notice-chip-n'; s.textContent = n; b.appendChild(s)
-        b.addEventListener('click', function () { filterCat = cat; syncUrl(); lists.forEach(applyFilter) })
+        b.addEventListener('click', function () { filterCat = cat; justMarkedAll = false; syncUrl(); lists.forEach(applyFilter) })
         group.appendChild(b)
       })
+      var uc = unreadCount()
+      var ub2 = document.createElement('button')
+      ub2.type = 'button'; ub2.className = 'notice-chip'; ub2.setAttribute('data-unread-btn', '1')
+      ub2.setAttribute('aria-pressed', filterUnread ? 'true' : 'false')
+      ub2.textContent = ui.unread + ' '
+      var us = document.createElement('span'); us.className = 'notice-chip-n'; us.textContent = uc; ub2.appendChild(us)
+      ub2.addEventListener('click', function () { filterUnread = !filterUnread; justMarkedAll = false; lists.forEach(applyFilter) })
+      group.appendChild(ub2)
+      if (uc > 0) {
+        var mb = document.createElement('button')
+        mb.type = 'button'; mb.className = 'notice-chip'; mb.setAttribute('data-markall-btn', '1')
+        mb.textContent = ui.markAll
+        mb.addEventListener('click', function () {
+          if (window.OMG_NOTICE_READ) window.OMG_NOTICE_READ.markAll()
+          else { var set = readSet(); noticeItems.forEach(function (n) { if (n.id) set[n.id] = 1 })
+            try { localStorage.setItem(READ_KEY, JSON.stringify(Object.keys(set))) } catch (e) {} }
+          filterUnread = false; justMarkedAll = true
+          buildTools(); lists.forEach(function (ul) { render(ul, noticeItems) })
+        })
+        group.appendChild(mb)
+      }
       if (!group.dataset.bound) { group.dataset.bound = '1'
       group.addEventListener('keydown', function (e) {
         var btns = Array.prototype.slice.call(group.querySelectorAll('[data-cat-btn]'))
@@ -295,7 +334,7 @@
         var timer = null
         input.addEventListener('input', function () {
           clearTimeout(timer)
-          timer = setTimeout(function () { filterQ = input.value; syncUrl(); lists.forEach(applyFilter) }, 160)
+          timer = setTimeout(function () { filterQ = input.value; justMarkedAll = false; syncUrl(); lists.forEach(applyFilter) }, 160)
         })
         input.addEventListener('keydown', function (e) {
           if (e.key === 'Escape' && input.value) { input.value = ''; filterQ = ''; syncUrl(); lists.forEach(applyFilter) }
@@ -349,6 +388,18 @@
       buildTools()
       lists.forEach(function (ul) { render(ul, noticeItems) })
     })
+    lists.forEach(function (ul) {
+      ul.addEventListener('click', function (e) {
+        var a = e.target.closest ? e.target.closest('a[href^="/notice/"]') : null
+        if (!a) return
+        var mm = a.getAttribute('href').match(/^\/notice\/([a-z0-9-]+)\//)
+        if (mm && window.OMG_NOTICE_READ) window.OMG_NOTICE_READ.mark(mm[1])
+      })
+    })
+    document.addEventListener('omg:noticeread', function () {
+      buildTools()
+      lists.forEach(function (ul) { render(ul, noticeItems) })
+    })
   }
   function noticeMoreText() { var l = curLang(); return NOTICE_MORE[l] || NOTICE_MORE.ko }
   function render(ul, items) {
@@ -361,17 +412,21 @@
       return
     }
     var todayMs = Date.now() + 9 * 3600 * 1000
+    var rset = readSet()
     ul.textContent = ''
     shown.forEach(function (n) {
       var li = document.createElement('li')
       if (n.id) li.id = n.id
       li.setAttribute('data-cat', noticeCat(n))
+      if (isUnreadNotice(n, rset)) li.setAttribute('data-unread', '1')
       var title = locNotice(n, 'title'), body = locNotice(n, 'body')
       li.setAttribute('data-search', (title + ' ' + body + ' ' + (n.from || '') + ' ' + (n.id || '')).toLowerCase())
       var meta = document.createElement('p'); meta.className = 'notice-meta'
       var badge = document.createElement('span'); badge.className = 'n-badge n-cat-' + noticeCat(n); badge.textContent = catLabel(noticeCat(n)); meta.appendChild(badge)
-      if (n.from && todayMs - Date.parse(n.from + 'T00:00:00+09:00') < 7 * 86400000 && todayMs >= Date.parse(n.from + 'T00:00:00+09:00')) {
+      if (isUnreadNotice(n, rset)) {
         var nb = document.createElement('span'); nb.className = 'n-badge n-new'; nb.textContent = 'NEW'; meta.appendChild(nb)
+      } else if (n.id && rset[n.id] && n.from && Date.now() - Date.parse(n.from + 'T00:00:00+09:00') < 7 * 86400000 && Date.now() >= Date.parse(n.from + 'T00:00:00+09:00')) {
+        var rb = document.createElement('span'); rb.className = 'n-badge n-read'; rb.textContent = noticeUi().read; meta.appendChild(rb)
       }
       if (n.from) { var t = document.createElement('time'); t.setAttribute('datetime', n.from); t.textContent = n.from; meta.appendChild(t) }
       li.appendChild(meta)
