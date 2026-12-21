@@ -415,3 +415,20 @@ html.gl-failed .panel-menu{background:#02030a}
 .panel-menu h2{font-weight:600;letter-spacing:.28em;color:rgba(157,180,216,.6)}
 .panel-menu .row a{font-weight:500;color:rgba(216,222,238,.88)}
 @media(min-width:761px){.panel-menu nav>a,.panel-menu nav>button.menu-top{font-size:34px;padding:8px 0}}
+
+/* 다운로드 배지 잘림·선명도 (2026-12-22): 메뉴 03·04 게임 아래 배지가
+   좁은 화면에서 컨테이너를 넘겨 양끝이 잘리고, drop-shadow 필터와
+   left:50%+translateX(-50%) 소수점 위치 때문에 Safari에서 흐릿했음.
+   - 좌우 0 + margin auto로 정수 위치, 아래 여백을 늘려 홈 인디케이터/
+     브라우저 툴바에 닿지 않게 함
+   - 각 버튼이 컨테이너 절반 안에서만 줄어들게(min-width:0) 해 어떤
+     폭에서도 양끝이 화면 밖으로 나가지 않음
+   - 필터 제거, 그림자는 링크 box-shadow로 (이미지 자체는 무필터 원본) */
+.btns{left:0;right:0;margin-inline:auto;bottom:calc(36px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));transform:translateY(18px)}
+.btns.on{transform:none}
+.btns[data-gamebtn="0"] .btn,.btns[data-gamebtn="1"] .btn{flex:1 1 0;min-width:0;border-radius:7px;box-shadow:0 14px 22px rgba(0,0,12,.8)}
+.btns[data-gamebtn="0"] .btn img,.btns[data-gamebtn="1"] .btn img{width:min(100%,176px);height:auto;max-width:100%;filter:none}
+@media(max-width:760px){
+ .btns[data-gamebtn="0"] .btn img,.btns[data-gamebtn="1"] .btn img{width:min(100%,168px)}
+}
+@media print{.btns[data-gamebtn="0"] .btn,.btns[data-gamebtn="1"] .btn{box-shadow:none}}
