@@ -133,28 +133,224 @@
     }
     return (n[field] && (n[field].ko || n[field].en)) || ''
   }
+  function curLang() { return document.documentElement.lang || 'ko' }
 
+  // 공지 분류: id 기준. 새 공지는 기본값 game, 붐힐/스튜디오 소식은 여기 추가한다.
+  var NOTICE_CAT = {
+    'boomhill-android': 'boomhill', 'boomhill-launch': 'boomhill',
+    'nvidia-inception': 'studio', 'reddit-gotd': 'studio', 'grok-builders': 'studio',
+    'sail-startups': 'studio', 'cloud9-jetbrains': 'studio', 'verse8-tripothon': 'studio'
+  }
+  function noticeCat(n) { return NOTICE_CAT[n.id] || 'game' }
+  function catLabel(cat) {
+    if (cat === 'boomhill') return tr('nav.boomhill', '붐힐마을 인형뽑기')
+    if (cat === 'studio') return 'NJ Studio'
+    if (cat === 'all') return tr('nav.allNotices', '전체 공지')
+    return tr('nav.game', '한 판 더! 인형뽑기')
+  }
+  // 앱 공지 파일(notice.json)의 낡은 영문 발췌 교정. 한국어 원문은 페이지 정적 목록이 우선한다.
+  var NOTICE_FIX_EN = {
+    'jan5-event': { title: 'Play by Jan 10 for limited items!', body: 'Play by January 10 to receive Christmas-season limited items. Check in every day so you do not miss them.' },
+    'reddit-gotd': { body: 'We ported One More Grab to a Reddit Devvit version and entered it in the Game of the Day Hackathon. The results announcement has been moved to January 13, 2027 (Korea time).' },
+    'verse8-tripothon': { title: 'Entered in Tripothon S1.5', body: 'We applied to the Tripothon S1.5 game jam. Submissions open on January 1.' },
+    'boomhill-launch': { body: 'Boomhill Village claw game launched on iPhone on December 8. Play 10 Boomhill stages with 12 dolls including Dao and Bazzi in a real-physics claw machine. It is now on Android too.' }
+  }
+  var NOTICE_UI = {
+    ko: { search: '공지 검색', ph: '제목·내용으로 검색', count: '{n}건', empty: '조건에 맞는 공지가 없어요. 검색어를 바꾸거나 전체 공지를 보세요.', clear: '검색 지우기', group: '공지 분류' },
+    en: { search: 'Search notices', ph: 'Search by title or text', count: '{n} notices', empty: 'No notices match. Try another search, or view all notices.', clear: 'Clear search', group: 'Notice categories' },
+    ja: { search: 'お知らせを検索', ph: 'タイトル・本文で検索', count: '{n}件', empty: '条件に合うお知らせがありません。検索語を変えるか、すべて表示してください。', clear: '検索をクリア', group: 'お知らせの分類' },
+    'zh-Hant': { search: '搜尋公告', ph: '以標題或內容搜尋', count: '{n} 則', empty: '沒有符合條件的公告。請換個關鍵字，或查看全部公告。', clear: '清除搜尋', group: '公告分類' },
+    es: { search: 'Buscar avisos', ph: 'Buscar por título o texto', count: '{n} avisos', empty: 'Ningún aviso coincide. Prueba otra búsqueda o mira todos los avisos.', clear: 'Borrar búsqueda', group: 'Categorías de avisos' },
+    pt: { search: 'Buscar avisos', ph: 'Buscar por título ou texto', count: '{n} avisos', empty: 'Nenhum aviso corresponde. Tente outra busca ou veja todos os avisos.', clear: 'Limpar busca', group: 'Categorias de avisos' },
+    ar: { search: 'بحث في الإشعارات', ph: 'ابحث بالعنوان أو النص', count: '{n} إشعار', empty: 'لا توجد إشعارات مطابقة. جرّب بحثًا آخر أو اعرض كل الإشعارات.', clear: 'مسح البحث', group: 'فئات الإشعارات' }
+  }
+  NOTICE_UI['zh-TW'] = NOTICE_UI['zh-Hant']
+  function noticeUi() { return NOTICE_UI[curLang()] || NOTICE_UI.en }
+
+  // 페이지에 미리 넣어 둔 정적 목록을 데이터로 읽는다.
+  // 앱 공지 파일이 정적 목록보다 낡아 최신 공지가 사라지던 문제를 막기 위해 둘을 합친다.
+  function staticItems(ul) {
+    var out = []
+    Array.prototype.forEach.call(ul.querySelectorAll('li[id]'), function (li) {
+      var h = li.querySelector('h3')
+      var t = li.querySelector('time')
+      var body = ''
+      Array.prototype.forEach.call(li.querySelectorAll('p'), function (p) {
+        if (!body && !p.classList.contains('notice-more')) body = p.textContent.trim()
+      })
+      if (h) out.push({ id: li.id, from: t ? t.getAttribute('datetime') : '', title: { ko: h.textContent.trim() }, body: { ko: body } })
+    })
+    return out
+  }
+  function mergeNotices(fetched, statics) {
+    var byId = {}, out = []
+    fetched.forEach(function (n) { if (n.id) byId[n.id] = n; out.push(n) })
+    statics.forEach(function (st) {
+      var hit = byId[st.id]
+      if (!hit) { out.push(st); return }
+      // 정적 목록의 한국어 제목·발췌가 더 최신이므로 우선하고, 영문은 파일 것을 살린다.
+      hit.title = Object.assign({}, hit.title, { ko: st.title.ko })
+      if (st.body.ko) hit.body = Object.assign({}, hit.body, { ko: st.body.ko })
+      if (!hit.from && st.from) hit.from = st.from
+    })
+    out.forEach(function (n) {
+      var fix = NOTICE_FIX_EN[n.id]
+      if (fix) {
+        if (fix.title) n.title = Object.assign({}, n.title, { en: fix.title })
+        if (fix.body) n.body = Object.assign({}, n.body, { en: fix.body })
+      }
+    })
+    return out.sort(function (x, y) { return String(y.from || '').localeCompare(String(x.from || '')) })
+  }
+
+  var NOTICE_MORE = {ko:'자세히 보기 \u2192',en:'Read more \u2192',ja:'\u8a73\u3057\u304f\u898b\u308b \u2192','zh-Hant':'\u67e5\u770b\u8a73\u60c5 \u2192','zh-TW':'\u67e5\u770b\u8a73\u60c5 \u2192',es:'Leer m\u00e1s \u2192',pt:'Leia mais \u2192',ar:'\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0632\u064a\u062f \u2190'}
   var lists = [document.getElementById('home-notices'), document.getElementById('notice-list')].filter(Boolean)
+  var staticsByList = lists.map(staticItems)
+  var allStatics = []
+  staticsByList.forEach(function (arr) { arr.forEach(function (n) { if (!allStatics.some(function (m) { return m.id === n.id })) allStatics.push(n) }) })
+  noticeItems = mergeNotices([], allStatics)
+
+  // 분류·검색 도구 (공지 목록 페이지에만 있다)
+  var tools = document.getElementById('notice-tools')
+  var filterCat = 'all', filterQ = ''
+  if (tools) {
+    try {
+      var qp = new URLSearchParams(location.search)
+      if (['game', 'boomhill', 'studio'].indexOf(qp.get('cat')) >= 0) filterCat = qp.get('cat')
+      filterQ = qp.get('q') || ''
+      // 특정 공지로 바로 걸어 왔으면 그 공지가 가려지지 않게 필터를 푼다.
+      var hashId = decodeURIComponent((location.hash || '').slice(1))
+      if (hashId && allStatics.some(function (n) { return n.id === hashId })) { filterCat = 'all'; filterQ = '' }
+    } catch (e) {}
+  }
+  function syncUrl() {
+    if (!tools) return
+    try {
+      var u = new URL(location.href)
+      if (filterCat === 'all') u.searchParams.delete('cat'); else u.searchParams.set('cat', filterCat)
+      if (filterQ) u.searchParams.set('q', filterQ); else u.searchParams.delete('q')
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash)
+    } catch (e) {}
+  }
+  function applyFilter(ul) {
+    if (!tools || ul.id !== 'notice-list') return
+    var q = filterQ.trim().toLowerCase(), shown = 0
+    Array.prototype.forEach.call(ul.querySelectorAll('li[data-cat]'), function (li) {
+      var ok = (filterCat === 'all' || li.getAttribute('data-cat') === filterCat) &&
+        (!q || (li.getAttribute('data-search') || '').indexOf(q) >= 0)
+      li.hidden = !ok
+      if (ok) shown++
+    })
+    var empty = ul.querySelector('li.notice-empty')
+    if (empty) empty.hidden = shown > 0
+    var clearBtn = document.getElementById('notice-clear')
+    if (clearBtn) clearBtn.hidden = !filterQ
+    var count = document.getElementById('notice-count')
+    if (count) count.textContent = noticeUi().count.replace('{n}', shown)
+    Array.prototype.forEach.call(tools.querySelectorAll('[data-cat-btn]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-cat-btn') === filterCat ? 'true' : 'false')
+    })
+  }
+  function buildTools() {
+    if (!tools) return
+    var ui = noticeUi()
+    tools.hidden = false
+    var group = tools.querySelector('[data-cat-group]')
+    if (group) {
+      group.setAttribute('aria-label', ui.group)
+      group.textContent = ''
+      ;['all', 'game', 'boomhill', 'studio'].forEach(function (cat) {
+        var n = cat === 'all' ? noticeItems.length : noticeItems.filter(function (x) { return noticeCat(x) === cat }).length
+        var b = document.createElement('button')
+        b.type = 'button'; b.className = 'notice-chip'; b.setAttribute('data-cat-btn', cat)
+        b.setAttribute('aria-pressed', cat === filterCat ? 'true' : 'false')
+        b.textContent = catLabel(cat) + ' '
+        var s = document.createElement('span'); s.className = 'notice-chip-n'; s.textContent = n; b.appendChild(s)
+        b.addEventListener('click', function () { filterCat = cat; syncUrl(); lists.forEach(applyFilter) })
+        group.appendChild(b)
+      })
+      if (!group.dataset.bound) { group.dataset.bound = '1'
+      group.addEventListener('keydown', function (e) {
+        var btns = Array.prototype.slice.call(group.querySelectorAll('[data-cat-btn]'))
+        var i = btns.indexOf(document.activeElement)
+        if (i < 0) return
+        var rtl = document.documentElement.dir === 'rtl', next = -1
+        if (e.key === 'ArrowRight') next = i + (rtl ? -1 : 1)
+        else if (e.key === 'ArrowLeft') next = i + (rtl ? 1 : -1)
+        else if (e.key === 'Home') next = 0
+        else if (e.key === 'End') next = btns.length - 1
+        else return
+        e.preventDefault()
+        btns[(next + btns.length) % btns.length].focus()
+      })
+      }
+    }
+    var input = tools.querySelector('#notice-search')
+    if (input) {
+      input.setAttribute('aria-label', ui.search)
+      input.setAttribute('placeholder', ui.ph)
+      if (document.activeElement !== input) input.value = filterQ
+      if (!input.dataset.bound) {
+        input.dataset.bound = '1'
+        var timer = null
+        input.addEventListener('input', function () {
+          clearTimeout(timer)
+          timer = setTimeout(function () { filterQ = input.value; syncUrl(); lists.forEach(applyFilter) }, 160)
+        })
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && input.value) { input.value = ''; filterQ = ''; syncUrl(); lists.forEach(applyFilter) }
+        })
+      }
+    }
+    var clear = tools.querySelector('#notice-clear')
+    if (clear) {
+      clear.textContent = ui.clear
+      clear.hidden = !filterQ
+      if (!clear.dataset.bound) {
+        clear.dataset.bound = '1'
+        clear.addEventListener('click', function () {
+          filterQ = ''
+          var inp = tools.querySelector('#notice-search'); if (inp) { inp.value = ''; inp.focus() }
+          syncUrl(); lists.forEach(applyFilter)
+        })
+      }
+    }
+  }
+
   if (lists.length) {
     var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
+    // 정적 목록만으로 먼저 그려 분류·검색이 바로 동작하게 하고, 파일이 오면 합쳐 다시 그린다.
+    buildTools()
+    lists.forEach(function (ul) { render(ul, noticeItems) })
     fetch('/omg-policy/notice.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json() })
       .then(function (data) {
-        noticeItems = (data && Array.isArray(data.notices) ? data.notices : []).filter(function (n) {
+        var fetched = (data && Array.isArray(data.notices) ? data.notices : []).filter(function (n) {
           return n && n.title && (n.title.ko || n.title.en) && (!n.from || n.from <= today) && (!n.until || n.until >= today)
-        }).sort(function (x, y) { return String(y.from || '').localeCompare(String(x.from || '')) })
+        })
+        noticeItems = mergeNotices(fetched, allStatics)
+        buildTools()
         lists.forEach(function (ul) { render(ul, noticeItems) })
       })
       .catch(function () {
-        // 파일을 못 읽어도 페이지에 미리 넣어 둔 기본 공지는 지우지 않는다(빈 화면 방지)
+        // 파일을 못 읽어도 정적 목록으로 그린 공지는 그대로 둔다(빈 화면 방지)
       })
     // 언어를 바꾸면 불러온 공지를 그 언어로 다시 그린다
+    window.addEventListener('hashchange', function () {
+      var hid = ''
+      try { hid = decodeURIComponent((location.hash || '').slice(1)) } catch (e) {}
+      if (tools && hid && noticeItems.some(function (n) { return n.id === hid }) && (filterCat !== 'all' || filterQ)) {
+        filterCat = 'all'; filterQ = ''
+        var inp = tools.querySelector('#notice-search'); if (inp) inp.value = ''
+        syncUrl(); lists.forEach(applyFilter)
+      }
+    })
     document.addEventListener('omg:langchange', function () {
-      if (noticeItems.length) lists.forEach(function (ul) { render(ul, noticeItems) })
+      buildTools()
+      lists.forEach(function (ul) { render(ul, noticeItems) })
     })
   }
-  var NOTICE_MORE = {ko:'자세히 보기 \u2192',en:'Read more \u2192',ja:'\u8a73\u3057\u304f\u898b\u308b \u2192','zh-Hant':'\u67e5\u770b\u8a73\u60c5 \u2192','zh-TW':'\u67e5\u770b\u8a73\u60c5 \u2192',es:'Leer m\u00e1s \u2192',pt:'Leia mais \u2192',ar:'\u0627\u0642\u0631\u0623 \u0627\u0644\u0645\u0632\u064a\u062f \u2190'}
-  function noticeMoreText() { var l = document.documentElement.lang || 'ko'; return NOTICE_MORE[l] || NOTICE_MORE.ko }
+  function noticeMoreText() { var l = curLang(); return NOTICE_MORE[l] || NOTICE_MORE.ko }
   function render(ul, items) {
     var limit = parseInt(ul.getAttribute('data-limit') || '0', 10)
     var shown = limit > 0 ? items.slice(0, limit) : items
@@ -164,19 +360,34 @@
       var e0 = document.createElement('li'); e0.className = 'muted'; e0.textContent = tr('notice.empty', '지금 새로 알려 드릴 공지는 없어요.'); ul.appendChild(e0)
       return
     }
+    var todayMs = Date.now() + 9 * 3600 * 1000
     ul.textContent = ''
     shown.forEach(function (n) {
       var li = document.createElement('li')
       if (n.id) li.id = n.id
+      li.setAttribute('data-cat', noticeCat(n))
+      var title = locNotice(n, 'title'), body = locNotice(n, 'body')
+      li.setAttribute('data-search', (title + ' ' + body + ' ' + (n.from || '') + ' ' + (n.id || '')).toLowerCase())
+      var meta = document.createElement('p'); meta.className = 'notice-meta'
+      var badge = document.createElement('span'); badge.className = 'n-badge n-cat-' + noticeCat(n); badge.textContent = catLabel(noticeCat(n)); meta.appendChild(badge)
+      if (n.from && todayMs - Date.parse(n.from + 'T00:00:00+09:00') < 7 * 86400000 && todayMs >= Date.parse(n.from + 'T00:00:00+09:00')) {
+        var nb = document.createElement('span'); nb.className = 'n-badge n-new'; nb.textContent = 'NEW'; meta.appendChild(nb)
+      }
+      if (n.from) { var t = document.createElement('time'); t.setAttribute('datetime', n.from); t.textContent = n.from; meta.appendChild(t) }
+      li.appendChild(meta)
       var h = document.createElement('h3')
-      if (n.id) { var ha = document.createElement('a'); ha.href = '/notice/' + n.id + '/'; ha.textContent = locNotice(n, 'title'); h.appendChild(ha) } else { h.textContent = locNotice(n, 'title') }
+      if (n.id) { var ha = document.createElement('a'); ha.href = '/notice/' + n.id + '/'; ha.textContent = title; h.appendChild(ha) } else { h.textContent = title }
       li.appendChild(h)
-      if (n.from) { var t = document.createElement('time'); t.setAttribute('datetime', n.from); t.textContent = n.from; li.appendChild(t) }
-      var body = locNotice(n, 'body')
       if (body) { var p = document.createElement('p'); p.textContent = body; li.appendChild(p) }
-      if (n.id) { var mp = document.createElement('p'); var ma = document.createElement('a'); ma.href = '/notice/' + n.id + '/'; ma.textContent = noticeMoreText(); mp.appendChild(ma); li.appendChild(mp) }
+      if (n.id) { var mp = document.createElement('p'); mp.className = 'notice-more'; var ma = document.createElement('a'); ma.href = '/notice/' + n.id + '/'; ma.textContent = noticeMoreText(); mp.appendChild(ma); li.appendChild(mp) }
       ul.appendChild(li)
     })
+    if (tools && ul.id === 'notice-list') {
+      var empty = document.createElement('li')
+      empty.className = 'muted notice-empty'; empty.hidden = true; empty.textContent = noticeUi().empty
+      ul.appendChild(empty)
+    }
+    applyFilter(ul)
   }
 
   // QR 코드 모달 동작

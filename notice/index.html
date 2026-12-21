@@ -43,6 +43,35 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"></noscript>
 <link rel="stylesheet" href="/pv-site/assets/portal.css?v=d3613ed2"><link rel="stylesheet" href="/assets/sub-touch.css?v=b410335e"><link rel="stylesheet" href="/assets/topbar.css?v=fb359b97"><style>.notices>li{position:relative}.notice-more a::after{content:"";position:absolute;inset:0}@media(hover:hover){.notices>li{transition:border-color .2s}.notices>li:hover{border-color:#3B82F6}}</style>
 <style>.notices{max-width:760px;margin:0 auto}.notices .notice-more a{color:var(--accent-main);font-weight:800}.notices .notice-more a:hover{color:var(--gold)}</style>
+<style>
+.notice-tools{max-width:760px;margin:0 auto 18px}
+.notice-tools[hidden]{display:none}
+.notice-chips{display:flex;flex-wrap:wrap;gap:8px}
+.notice-chip{min-height:44px;padding:9px 14px;border:1px solid #C6CEDD;border-radius:999px;background:#fff;color:#111318;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.notice-chip:hover{border-color:#3B82F6}
+.notice-chip[aria-pressed="true"]{background:#0057ff;border-color:#0057ff;color:#fff}
+.notice-chip-n{opacity:.65;font-weight:700;margin-inline-start:2px}
+.notice-search-row{display:flex;gap:8px;align-items:center;margin-top:10px}
+.notice-search-row input{flex:1;min-width:0;min-height:44px;padding:10px 14px;border:1px solid #C6CEDD;border-radius:8px;background:#fff;color:#111318;font:inherit;font-size:15px}
+.notice-search-row input:focus-visible{outline:2px solid #0057ff;outline-offset:2px}
+#notice-clear{min-height:44px;padding:9px 14px;border:1px solid #C6CEDD;border-radius:8px;background:#fff;color:#111318;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+#notice-count{margin:10px 2px 0;font-size:13px;font-weight:700;color:#9CA3B5}
+.notices>li[hidden]{display:none}
+.notices .notice-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.notices .notice-meta time{margin:0}
+.notices>li .n-badge{margin:0;border-radius:4px}
+.notices>li .n-cat-game{background:#0057ff}
+.notices>li .n-cat-boomhill{background:#007a33}
+.notices>li .n-cat-studio{background:#b80085}
+.notices>li .n-new{background:#0A0B0D}
+.notices>li[data-cat="boomhill"]{border-inline-start:3px solid #007a33}
+.notices>li[data-cat="studio"]{border-inline-start:3px solid #b80085}
+.notices>li[data-cat="game"]{border-inline-start:3px solid #0057ff}
+[dir="rtl"] .notices>li[data-cat]{border-right:0}
+@media (prefers-reduced-motion:reduce){.notices>li{transition:none}}
+@media (forced-colors:active){.notice-chip,#notice-clear,.notice-search-row input{border:1px solid ButtonText}.notice-chip[aria-pressed="true"]{outline:2px solid Highlight}.notices>li .n-badge{border:1px solid CanvasText}}
+@media print{.notice-tools{display:none}.notices>li[hidden]{display:block}}
+</style>
 </head>
 <body class="page-shell" data-page="notice">
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -82,7 +111,15 @@
 
   <section class="sec-paper">
     <div class="wrap">
-      <ul class="notices" id="notice-list" data-limit="0" aria-live="polite">
+      <div class="notice-tools" id="notice-tools" hidden>
+        <div class="notice-chips" data-cat-group role="group" aria-label="공지 분류"></div>
+        <div class="notice-search-row">
+          <input type="search" id="notice-search" aria-label="공지 검색" placeholder="제목·내용으로 검색" autocomplete="off">
+          <button type="button" id="notice-clear" hidden>검색 지우기</button>
+        </div>
+        <p id="notice-count" role="status" aria-live="polite"></p>
+      </div>
+      <ul class="notices" id="notice-list" data-limit="0">
         <li id="boomhill-android">
           <h3>한 판 더! 붐힐마을 인형뽑기, Google Play 출시</h3>
           <time datetime="2026-12-21">2026-12-21</time>
@@ -110,7 +147,7 @@
         <li id="reddit-gotd">
           <h3>Reddit Game of the Day 해커톤 출품</h3>
           <time datetime="2026-12-11">2026-12-11</time>
-          <p>한 판 더! 인형뽑기를 Reddit Devvit 버전으로 만들어 Game of the Day 해커톤에 출품했어요. 심사는 12월 9일부터 16일까지, 결과는 12월 18일경 발표돼요.</p>
+          <p>한 판 더! 인형뽑기를 Reddit Devvit 버전으로 만들어 Game of the Day 해커톤에 출품했어요. 결과 발표는 2027년 1월 13일(한국 시간)로 연기됐어요.</p>
           <p class="notice-more"><a href="/notice/reddit-gotd/">자세히 보기 &rarr;</a></p>
         </li>
         <li id="grok-builders">
@@ -134,13 +171,13 @@
         <li id="verse8-tripothon">
           <h3>Tripothon S1.5 출품</h3>
           <time datetime="2026-12-11">2026-12-11</time>
-          <p>Tripothon S1.5 게임잼(1월 1일 제출 오픈)에 출품해요.</p>
+          <p>Tripothon S1.5 게임잼에 참가 신청했어요. 작품 제출은 1월 1일에 열려요.</p>
           <p class="notice-more"><a href="/notice/verse8-tripothon/">자세히 보기 &rarr;</a></p>
         </li>
         <li id="boomhill-launch">
           <h3>붐힐마을 인형뽑기 iPhone 출시</h3>
           <time datetime="2026-12-08">2026-12-08</time>
-          <p>붐힐마을 인형뽑기가 12월 8일 iPhone에 출시됐어요. 다오, 배찌 등 공식 캐릭터 7종과 붐힐마을 10개 스테이지를 3D 물리 인형뽑기로 즐길 수 있어요. App Store에서 지금 바로 받을 수 있고, Android는 준비 중이에요.</p>
+          <p>붐힐마을 인형뽑기가 12월 8일 iPhone에 출시됐어요. 다오, 배찌 등 인형 12종과 붐힐마을 10개 스테이지를 3D 물리 인형뽑기로 즐길 수 있어요. 지금은 Android에서도 받을 수 있어요.</p>
           <p class="notice-more"><a href="/notice/boomhill-launch/">자세히 보기 &rarr;</a></p>
         </li>
         <li id="v1010">
@@ -245,7 +282,7 @@
 
 <script src="/assets/topbar.js?v=3957e49b" defer></script><script src="/assets/i18n.js?v=6bddd9f6" defer></script>
 <script src="/pv-site/assets/portal.js?v=6a7961c0" defer></script>
-<script src="/assets/site.js?v=ba4d0f6c" defer></script>
+<script src="/assets/site.js?v=a6275ecb" defer></script>
 
 </body>
 </html>
