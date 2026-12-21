@@ -66,3 +66,39 @@
   .legal-doc table { display: table; overflow: visible; }
   .legal-doc tr, .article-more li { break-inside: avoid; }
 }
+
+/* 스티키 다운로드 바(게임·붐힐 상세): 히어로 배지가 지나가면 아래에 붙고
+   하단 다운로드·푸터에서는 물러난다. 숨은 동안은 visibility로 포커스도 닿지 않는다. */
+.sticky-dl {
+  position: fixed; left: 50%; z-index: 60;
+  bottom: calc(14px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 140%);
+  display: flex; gap: 10px; align-items: center;
+  padding: 10px 12px; border-radius: 18px;
+  background: rgba(10, 11, 13, .82);
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .5);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  visibility: hidden;
+  transition: transform .34s cubic-bezier(.22, 1, .36, 1), visibility 0s .34s;
+}
+.sticky-dl.is-on {
+  transform: translate(-50%, 0); visibility: visible;
+  transition: transform .34s cubic-bezier(.22, 1, .36, 1);
+}
+.sticky-dl a { display: block; line-height: 0; border-radius: 10px; }
+.sticky-dl img { height: 44px; width: auto; display: block; }
+.sticky-dl a:focus-visible { outline: 3px solid #3B82F6; outline-offset: 3px; }
+@media (max-width: 480px) {
+  .sticky-dl { gap: 8px; padding: 8px 10px; border-radius: 16px; max-width: calc(100vw - 24px); }
+  .sticky-dl img { height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticky-dl, .sticky-dl.is-on { transition: none; }
+}
+@media (forced-colors: active) {
+  .sticky-dl { border: 1px solid ButtonText; background: Canvas; }
+}
+@media print {
+  .sticky-dl { display: none !important; }
+}

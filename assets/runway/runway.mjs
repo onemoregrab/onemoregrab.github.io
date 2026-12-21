@@ -390,7 +390,7 @@ for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
   const pil=new THREE.Mesh(new THREE.PlaneGeometry(1.5,8.6),pillarMat);
   pil.position.set(px,2.35,-.1);g.add(pil);});
  g.position.set(0,0,-5.4-(cyc*3+gi)*10.5);
- g.userData={mat,lab,labMats,gi,pillarMat};
+ g.userData={mat,lab,labMats,gi,pillarMat,labY:6.14};
  scene.add(g);gates.push(g);
 }
 
@@ -402,7 +402,7 @@ const claw=new THREE.Group();
 const clawMetal=new THREE.MeshPhysicalMaterial({color:0xd9e1ec,metalness:.92,roughness:.26,envMapIntensity:1.5});
 const clawDark=new THREE.MeshPhysicalMaterial({color:0x2a3342,metalness:.85,roughness:.38,envMapIntensity:1.1});
 const clawAccent=new THREE.MeshBasicMaterial({color:0x2f7bff});
-const cable=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1,8),new THREE.MeshBasicMaterial({color:0x8fa8c4,transparent:true,opacity:.8}));
+const cable=new THREE.Mesh(new THREE.CylinderGeometry(.042,.042,1,8),new THREE.MeshBasicMaterial({color:0xc7d8ee,transparent:true,opacity:.95}));
 claw.add(cable);
 const hub=new THREE.Group();claw.add(hub);
 const hubBody=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,.42,24),clawMetal);hub.add(hubBody);
@@ -519,7 +519,7 @@ function updateClaw(dt,t,camZ,nearest,dist,phaseVel){
  clawSt.drop+=(dropT-clawSt.drop)*k;
  clawSt.grip+=(gripT-clawSt.grip)*Math.min(1,dt*9);
  const mobScale=camera.aspect<0.8?.78:1;
- const hubY=(5.18-clawSt.drop*.78+(1-enterE)*2.6)* (camera.aspect<0.8?1.04:1);
+ const hubY=(5.18-clawSt.drop*.78+(1-enterE)*2.6)*(camera.aspect<0.8?1.04:.93); // 데스크톱은 허브 상단이 잘리지 않게 한 단 낮게
  claw.scale.setScalar(mobScale);
  claw.position.set(clawSt.x,0,camZ-8.55);
  hub.position.y=hubY;
@@ -651,6 +651,10 @@ function resize(){
  panels.forEach(p=>{p.userData.baseScale=s;p.position.x=p.userData.baseX*xs;p.scale.setScalar(s*(1+p.userData.hs*.045));});
  const gs=Math.min(1,Math.max(.6,camera.aspect/1.4));
  gates.forEach(g=>g.scale.set(gs,1,1));
+ // 제목 안전 영역: 세로 FOV가 좁은 데스크톱에서는 간판 상단이 화면 위로 잘려(1440x900 실측)
+ // 간판을 줄이고 내려 패널과 겹치지 않는 선에서 전부 보이게 한다. 모바일은 기존 크기 유지.
+ const labK=camera.aspect<0.8?1:camera.aspect<1.2?.88:.82;
+ gates.forEach(g=>{g.userData.lab.scale.setScalar(labK);g.userData.labY=camera.aspect<0.8?6.14:5.86;});
 }
 addEventListener("resize",resize);resize();
 
@@ -820,7 +824,7 @@ function frame(){
   g.userData.pillarMat.opacity=.5*ga*go*(.93+.07*Math.sin(t*1.7+i*1.3));
   g.userData.labMats.forEach(o=>o.m.opacity=o.base*go);
   const lab=g.userData.lab;
-  lab.position.y=6.14+Math.sin(t*1.15+i*1.9)*.09; // 간판 부유
+  lab.position.y=g.userData.labY+Math.sin(t*1.15+i*1.9)*.07; // 간판 부유(기준 높이는 resize가 화면비로 정함)
   lab.rotation.y=Math.sin(t*.55+i*2.3)*.07+mx*.12;
   lab.rotation.x=-.06+Math.sin(t*.8+i)*.025;
   g.visible=go>0.01;});

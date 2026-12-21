@@ -166,4 +166,56 @@
       if (a && window.OMG_I18N) setMenu(false)
     })
   }
+
+  // 스티키 다운로드 바: 긴 상세 페이지(게임·붐힐)에서 히어로 배지가 사라지면
+  // 화면 아래에 작은 배지 바가 따라오고, 하단 다운로드 섹션·푸터가 보이면 물러난다.
+  // 배지는 히어로 배지를 복제하므로 언어별 배지 교체(페이지 인라인 스크립트)와 alt 번역이 그대로 적용된다.
+  try {
+    var badgeGroups = document.querySelectorAll('.game-badges')
+    if (badgeGroups.length && 'IntersectionObserver' in window) {
+      var bar = document.createElement('div')
+      bar.className = 'sticky-dl'
+      Array.prototype.forEach.call(badgeGroups[0].querySelectorAll('a'), function (a) {
+        var c = a.cloneNode(true)
+        // 유입 구분: 스티키 바에서 눌린 클릭을 따로 셀 수 있게 표시만 바꾼다
+        c.href = c.href.replace('utm_content%3Dhero', 'utm_content%3Dsticky')
+                       .replace('utm_content%3Dgame', 'utm_content%3Dsticky')
+                       .replace(/(ct=omgweb_[a-z]+)_ko/, '$1_sticky_ko')
+        c.tabIndex = -1
+        var img = c.querySelector('img')
+        if (img) img.removeAttribute('loading')
+        bar.appendChild(c)
+      })
+      document.body.appendChild(bar)
+      var heroVisible = true, endVisible = false
+      var syncBar = function () {
+        var show = !heroVisible && !endVisible &&
+          !(panel && panel.classList.contains('open'))
+        bar.classList.toggle('is-on', show)
+        Array.prototype.forEach.call(bar.querySelectorAll('a'), function (a) {
+          a.tabIndex = show ? 0 : -1
+        })
+        window.__stickyDl = show
+      }
+      new IntersectionObserver(function (es) {
+        heroVisible = es[0].isIntersecting; syncBar()
+      }, { rootMargin: '-64px 0px 0px 0px' }).observe(badgeGroups[0])
+      var endTargets = [badgeGroups[badgeGroups.length - 1], document.querySelector('footer.foot')]
+      var endCount = 0
+      endTargets.forEach(function (t) {
+        if (!t) return
+        new IntersectionObserver(function (es) {
+          endCount += es[0].isIntersecting ? 1 : -1
+          if (endCount < 0) endCount = 0
+          endVisible = endCount > 0; syncBar()
+        }).observe(t)
+      })
+      if (panel && 'MutationObserver' in window) {
+        new MutationObserver(syncBar).observe(panel, { attributes: true, attributeFilter: ['class'] })
+      }
+      syncBar()
+    }
+  } catch (e) {
+    if (window.console && window.console.warn) window.console.warn('[sticky-dl]', e)
+  }
 })()
