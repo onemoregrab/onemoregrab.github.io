@@ -118,12 +118,7 @@
  @keyframes nj-vt-in{from{opacity:0;transform:scale(.992)}}
 }
 
-/* 33턴: 새 공지 배지(메뉴 버튼 점+개수, 패널 공지 항목 알약) */
 #menuBtn{position:relative}
-.notice-dot{position:absolute;top:2px;inset-inline-end:0;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#FF4D6D;color:#fff;font-size:11px;font-weight:900;line-height:18px;text-align:center;pointer-events:none}
-.notice-pill{display:inline-block;vertical-align:middle;margin-inline-start:10px;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#FF4D6D;color:#fff;font-size:13px;font-weight:900;line-height:24px;text-align:center}
-@media (forced-colors:active){.notice-dot,.notice-pill{border:1px solid ButtonText;forced-color-adjust:none;background:Highlight;color:HighlightText}}
-@media print{.notice-dot,.notice-pill{display:none!important}}
 
 /* 메뉴 타이포 리프레시(2026-12-22): 굵고 진한 800 → 가볍고 힙한 에디토리얼 톤 */
 .panel-menu{color:#e9edf8}

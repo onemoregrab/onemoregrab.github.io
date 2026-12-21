@@ -187,9 +187,21 @@
         bar.appendChild(c)
       })
       document.body.appendChild(bar)
-      var heroVisible = true, endVisible = false
+      // 최상단 중복 방지: 히어로 배지가 화면 안에 있거나 아직 지나치지 않았으면
+      // 하단 바를 절대 띄우지 않는다. IO 콜백만 믿으면 Safari 툴바·복원 스크롤에서
+      // 히어로 배지와 하단 바가 같이 보이는 경우가 있어, 실제 위치(rect)로 판정한다.
       var syncBar = function () {
-        var show = !heroVisible && !endVisible &&
+        var vh = window.innerHeight || document.documentElement.clientHeight || 0
+        var heroRect = badgeGroups[0].getBoundingClientRect()
+        var heroPassed = heroRect.bottom <= 80
+        var anyBadgeVisible = Array.prototype.some.call(badgeGroups, function (g) {
+          var r = g.getBoundingClientRect()
+          return r.bottom > 0 && r.top < vh
+        })
+        var foot = document.querySelector('footer.foot')
+        var footRect = foot ? foot.getBoundingClientRect() : null
+        var endVisible = !!(footRect && footRect.top < vh && footRect.bottom > 0)
+        var show = heroPassed && !anyBadgeVisible && !endVisible &&
           !(panel && panel.classList.contains('open'))
         bar.classList.toggle('is-on', show)
         Array.prototype.forEach.call(bar.querySelectorAll('a'), function (a) {
@@ -197,19 +209,25 @@
         })
         window.__stickyDl = show
       }
-      new IntersectionObserver(function (es) {
-        heroVisible = es[0].isIntersecting; syncBar()
-      }, { rootMargin: '-64px 0px 0px 0px' }).observe(badgeGroups[0])
-      var endTargets = [badgeGroups[badgeGroups.length - 1], document.querySelector('footer.foot')]
-      var endCount = 0
-      endTargets.forEach(function (t) {
-        if (!t) return
-        new IntersectionObserver(function (es) {
-          endCount += es[0].isIntersecting ? 1 : -1
-          if (endCount < 0) endCount = 0
-          endVisible = endCount > 0; syncBar()
-        }).observe(t)
-      })
+      var ticking = false
+      var requestSync = function () {
+        if (ticking) return
+        ticking = true
+        requestAnimationFrame(function () { ticking = false; syncBar() })
+      }
+      window.addEventListener('scroll', requestSync, { passive: true })
+      window.addEventListener('resize', requestSync)
+      window.addEventListener('orientationchange', requestSync)
+      window.addEventListener('pageshow', requestSync)
+      window.addEventListener('load', requestSync)
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(requestSync)
+        Array.prototype.forEach.call(badgeGroups, function (g) { io.observe(g) })
+        var footEl = document.querySelector('footer.foot')
+        if (footEl) io.observe(footEl)
+      }
+      setTimeout(requestSync, 120)
+      setTimeout(requestSync, 600)
       if (panel && 'MutationObserver' in window) {
         new MutationObserver(syncBar).observe(panel, { attributes: true, attributeFilter: ['class'] })
       }
@@ -255,8 +273,6 @@
 /* 7시간 개선 20턴: 전역 퀵 서치 지연 로드(상단바 버튼+Ctrl/Cmd+K) */
 ;(function(){var s=document.createElement('script');s.src='/assets/search.js?v=dd882721';s.defer=true;document.head.appendChild(s)})()
 
-/* 33턴: 새 공지 배지 지연 로드 */
-;(function(){var s=document.createElement('script');s.src='/assets/notice-badge.js?v=3c53bb96';s.defer=true;document.head.appendChild(s)})()
 
 /* 34턴: 오프라인/PWA 서비스 워커 등록(로드 후 유휴 시점, 프리렌더 문서 제외) */
 ;(function(){try{if(!('serviceWorker' in navigator)||document.prerendering)return;var go=function(){navigator.serviceWorker.register('/sw.js').catch(function(){})};if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',function(){setTimeout(go,1200)})}catch(e){}})()
