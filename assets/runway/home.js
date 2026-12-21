@@ -1,5 +1,8 @@
 ;(function(){"use strict";
 var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function glFailed(){return document.documentElement.classList.contains("gl-failed");}
+function staticMode(){return reduced||glFailed();}
+var GAME_HREFS=["/game/","/boomhill/","/notice/"];
 var intro=document.getElementById("intro"),done=false;
 function endIntro(){if(done)return;done=true;if(intro){intro.classList.add("done");setTimeout(function(){intro.remove();},600);}}
 var seen=false;try{seen=sessionStorage.getItem("nj-intro")==="1";sessionStorage.setItem("nj-intro","1");}catch(e){}
@@ -30,6 +33,7 @@ if(!reduced){
  jumpTo(loop.cyclePx); // 중간 사이클에서 시작해 위로도 무한 스크롤
  var lastW=innerWidth,lastH=innerHeight;
  addEventListener("resize",function(){
+  if(glFailed())return;
   // 모바일 주소창 접힘/펼침(폭 동일·높이만 소폭)은 간격을 다시 잡지 않음(스크롤 중 점프 방지)
   if(innerWidth===lastW&&Math.abs(innerHeight-lastH)<140&&matchMedia("(pointer:coarse)").matches)return;
   lastW=innerWidth;lastH=innerHeight;
@@ -40,7 +44,7 @@ if(!reduced){
  addEventListener("touchmove",function(){loop.scrolled=true;},{passive:true});
  (function wrap(){
   requestAnimationFrame(wrap);
-  if(window.__transitioning||paging||snapping)return;
+  if(staticMode()||window.__transitioning||paging||snapping)return;
   var y=scrollY,c=loop.cyclePx;
   if(y>=c*2)jumpTo(y-c);
   else if(y<c)jumpTo(y+c);
@@ -54,6 +58,7 @@ function rebase(target){return target;}
 function normalizeY(){var c=loop.cyclePx,y=scrollY;if(y>=c*2-2||y<c){var idx=Math.round(y/loop.spacingPx);jumpTo(c+((idx%3)+3)%3*loop.spacingPx);}}
 loop.rebase=rebase;
 loop.goGame=function(i,instant){
+ if(staticMode()){if(!instant&&GAME_HREFS[i])location.href=GAME_HREFS[i];return;}
  var c=loop.cyclePx,y=scrollY,ph=loop.phase();
  var d=((i-ph)%3+3)%3; if(d>1.5)d-=3;
  if(Math.abs(d)<0.04&&!instant)return;
@@ -75,7 +80,7 @@ function pageTo(target,duration){
 }
 // 한 번 스크롤 = 다음/이전 태블릿 하나에 딱 멈춤(형님 지시 2026-12-21)
 loop.step=function(dir){
- if(paging||reduced||window.__transitioning)return false;
+ if(paging||staticMode()||window.__transitioning)return false;
  var idx=Math.round(scrollY/loop.spacingPx);
  pageTo(rebase((idx+dir)*loop.spacingPx),.95);
  return true;
@@ -83,7 +88,7 @@ loop.step=function(dir){
 loop.next=function(){return loop.step(1);};
 var snapT=null,snapping=false,snapY=null;
 function armSnap(){
- if(reduced||paging)return;
+ if(staticMode()||paging)return;
  clearTimeout(snapT);snapY=null;
  snapT=setTimeout(function check(){
   if(window.__transitioning)return;
@@ -104,7 +109,8 @@ function armSnap(){
 var wheelAcc=0,wheelQuietT=null,needWheelQuiet=false,lastWheelAt=0;
 function menuOpen(){var pm=document.getElementById("panelMenu");return pm&&!pm.hidden;}
 addEventListener("wheel",function(e){
- if(reduced||menuOpen()||window.__transitioning)return;
+ if(e.ctrlKey)return; // Ctrl+휠/트랙패드 핀치는 브라우저 줌에 맡김
+ if(staticMode()||menuOpen()||window.__transitioning)return;
  if(e.target&&e.target.closest&&e.target.closest("#langSwitch"))return;
  e.preventDefault();loop.scrolled=true;
  var now=performance.now();
@@ -127,22 +133,23 @@ addEventListener("wheel",function(e){
 // 터치 스와이프 한 번 = 태블릿 한 칸
 var touchY=null,touchSwiped=false,touchLastY=null;
 addEventListener("touchstart",function(e){
- if(reduced||menuOpen()||(e.target&&e.target.closest&&e.target.closest("#langSwitch"))){touchY=null;return;}
+ if(e.touches.length>1){touchY=null;touchLastY=null;return;} // 두 손가락 핀치: 스와이프 취소
+ if(staticMode()||menuOpen()||(e.target&&e.target.closest&&e.target.closest("a,button,#langSwitch,.btns"))){touchY=null;return;}
  touchY=touchLastY=e.touches[0].clientY;touchSwiped=false;
 },{passive:true});
 addEventListener("touchmove",function(e){
- if(reduced||touchY===null||menuOpen()||window.__transitioning)return;
+ if(e.touches.length>1){touchY=null;touchLastY=null;return;} // 핀치 시작 시 진행 중 스와이프 취소
+ if(staticMode()||touchY===null||menuOpen()||window.__transitioning)return;
  e.preventDefault();loop.scrolled=true;
  touchLastY=e.touches[0].clientY;
  if(touchSwiped)return;
- if(paging){touchY=touchLastY;return;} // 이동 중 스와이프는 기준점만 갱신해 끝나면 바로 다음 칸 가능
  var dy=touchY-touchLastY;
- if(Math.abs(dy)>=42){touchSwiped=true;loop.step(dy>0?1:-1);}
+ if(Math.abs(dy)>=42){touchSwiped=true;if(paging)pendingDir=dy>0?1:-1;else loop.step(dy>0?1:-1);} // 이동 중 두 번째 스와이프는 한 칸 큐잉
 },{passive:false});
 function touchDone(){
- if(touchY!==null&&!touchSwiped&&!paging&&touchLastY!==null){
+ if(touchY!==null&&!touchSwiped&&touchLastY!==null&&!staticMode()){
   var dy=touchY-touchLastY;
-  if(Math.abs(dy)>=26)loop.step(dy>0?1:-1); // 짧은 플릭도 한 칸
+  if(Math.abs(dy)>=26){if(paging)pendingDir=dy>0?1:-1;else loop.step(dy>0?1:-1);} // 짧은 플릭도 한 칸, 이동 중이면 큐잉
  }
  touchY=null;touchLastY=null;armSnap();
 }
@@ -158,17 +165,19 @@ document.addEventListener("click",function(e){
 var hint=document.getElementById("hint");
 if(hint)hint.addEventListener("click",function(){loop.next();});
 document.querySelectorAll("#dots button").forEach(function(b){b.addEventListener("click",function(){loop.goGame(parseInt(b.getAttribute("data-dot"),10));});});
-addEventListener("pageshow",function(e){if(!e.persisted)return;window.__transitioning=false;var fd=document.getElementById("fade");if(fd)fd.style.opacity="0";if(window.__lenis)window.__lenis.start();});
+addEventListener("pageshow",function(e){if(!e.persisted)return;window.__transitioning=false;paging=false;pendingDir=0;endIntro();var fd=document.getElementById("fade");if(fd)fd.style.opacity="0";if(window.__resetTransition)window.__resetTransition();if(window.__lenis&&!glFailed()&&!menuOpen())window.__lenis.start();});
 })();
 
 ;(function(){"use strict";
 var btn=document.getElementById("menuBtn"),panel=document.getElementById("panelMenu"),close=document.getElementById("menuClose");
 function setMenu(open){
  if(!panel)return;
+ // 메뉴 뒤 배경은 inert로 포커스·클릭 차단(모달 다이얼로그)
+ document.querySelectorAll(".topbar,main,#dots,#hint,.sr-links,.fallback").forEach(function(el){if("inert" in el)el.inert=open;});
  panel.hidden=!open;
  requestAnimationFrame(function(){panel.classList.toggle("open",open);if(open&&close)close.focus();});
  if(btn)btn.setAttribute("aria-expanded",String(open));
- if(window.__lenis){open?window.__lenis.stop():window.__lenis.start();}
+ if(window.__lenis){if(open||document.documentElement.classList.contains("gl-failed"))window.__lenis.stop();else window.__lenis.start();}
  if(!open&&btn)btn.focus();
 }
 if(btn)btn.addEventListener("click",function(){setMenu(panel.hidden);});
@@ -177,6 +186,7 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Tab"&&panel&&!panel.hidden){var els=panel.querySelectorAll("a[href],button:not([disabled]),summary,[tabindex]:not([tabindex='-1'])");var vis=[].filter.call(els,function(el){return el.getClientRects().length>0;});if(vis.length){var first=vis[0],last=vis[vis.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
  if(e.key==="Escape"&&panel&&!panel.hidden)setMenu(false);
  if(panel&&!panel.hidden)return;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.contains("gl-failed"))return;
  var ls=document.getElementById("langSwitch");if(ls&&ls.classList.contains("is-open"))return;
  var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName||"")))return;
  if((e.key==="ArrowDown"||e.key==="PageDown"||(e.key===" "&&!/^(BUTTON|A)$/.test(tg.tagName||"")))&&window.__loop){e.preventDefault();window.__loop.next();}
@@ -230,14 +240,24 @@ function goHash(){
  else if(location.hash==="#news")location.href="/notice/";
 }
 if(location.hash)setTimeout(goHash,60);
-// WebGL 실패 폴백: 3.5초 안에 캔버스가 그려지지 않으면 정적 목록 표시
+// WebGL 실패 폴백: 정적 목록으로 통일 전환(lenis 정지, .btns 정적화는 CSS gl-failed 규칙)
+window.__activateGlFailed=function(){
+ if(document.documentElement.classList.contains("gl-failed"))return;
+ document.documentElement.classList.add("gl-failed");
+ window.__transitioning=false;
+ var fd=document.getElementById("fade");if(fd)fd.style.opacity="0";
+ var introEl=document.getElementById("intro");if(introEl)introEl.remove();
+ document.querySelectorAll(".fallback").forEach(function(el){el.style.display="block";el.hidden=false;});
+ var sp=document.getElementById("spacer");if(sp)sp.style.display="none";
+ document.querySelectorAll(".btns").forEach(function(el){el.classList.add("on");el.removeAttribute("style");});
+ if(window.__lenis){window.__lenis.destroy();window.__lenis=null;} // stop은 휠을 계속 막으므로 폴백 스크롤을 위해 해제
+ var pm=document.getElementById("panelMenu");
+ if(!pm||pm.hidden)scrollTo(0,0);
+};
+// 3.5초 안에 캔버스가 그려지지 않으면 폴백
 setTimeout(function(){
  var c=document.getElementById("gl");
- if(c&&!window.__glReady){document.documentElement.classList.add("gl-failed");
-   document.querySelectorAll(".fallback").forEach(function(el){el.style.display="block";el.hidden=false;});
-   var sp=document.getElementById("spacer");if(sp)sp.style.display="none";
-   document.querySelectorAll(".btns").forEach(function(el){el.classList.add("on");el.style.position="static";el.style.transform="none";el.style.margin="0 auto 14px";});
- }
+ if(c&&!window.__glReady)window.__activateGlFailed();
 },3500);
 })();
 
@@ -249,10 +269,11 @@ var items=[].slice.call(wrap.querySelectorAll(".lang-menu a"));
 function setOpen(open,focus){
  wrap.classList.toggle("is-open",open);
  btn.setAttribute("aria-expanded",String(open));
- if(open&&focus){var cur=wrap.querySelector('[aria-selected="true"]')||items[0];if(cur)cur.focus();}
+ if(open&&focus){var cur=wrap.querySelector('[aria-current="page"]')||items[0];if(cur)cur.focus();}
 }
 btn.addEventListener("click",function(e){e.stopPropagation();setOpen(!wrap.classList.contains("is-open"),false);});
 document.addEventListener("click",function(e){if(!wrap.contains(e.target))setOpen(false);});
+wrap.addEventListener("focusout",function(e){if(!wrap.contains(e.relatedTarget))setOpen(false);});
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape"&&wrap.classList.contains("is-open")){setOpen(false);btn.focus();}
 });

@@ -1,7 +1,8 @@
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!reduced){const THREE=await import("three");
 const canvas=document.getElementById("gl");
-canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});canvas.style.display="none";});
+let glLost=false,trans=null,transTimer=null;
+canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();glLost=true;trans=null;window.__transitioning=false;canvas.style.display="none";if(window.__activateGlFailed)window.__activateGlFailed();else{document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});}});
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!matchMedia("(max-width:760px)").matches,stencil:false,alpha:false,powerPreference:"low-power"});
 const isMobile=matchMedia('(max-width:760px)').matches;
 renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.75:2));
@@ -13,7 +14,7 @@ const camera=new THREE.PerspectiveCamera(58,1,.1,160);
 camera.position.set(0,1.75,6);
 // 기기 목업 재질용 조명·환경 반사(Three.js RoomEnvironment, MIT)
 const pmrem=new THREE.PMREMGenerator(renderer);
-scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),.04).texture;
+scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),.04).texture;pmrem.dispose();
 const keyLight=new THREE.DirectionalLight(0xffffff,1.6);keyLight.position.set(6,10,8);scene.add(keyLight);
 const rimLight=new THREE.PointLight(0x3B82F6,60,60,1.8);rimLight.position.set(-9,4,-6);scene.add(rimLight);
 
@@ -66,7 +67,20 @@ scene.add(particles);
 // 스피커 홀, 안테나 라인, 소프트 그림자(방사형 그라데이션 텍스처)
 const loader=new THREE.TextureLoader();
 const panels=[];
-const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());const texCache={};
+const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());const texCache={},texUsers={};
+function configTex(tex){tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=true;return tex;}
+function texFailAll(src){(texUsers[src]||[]).forEach(u=>{u.userData.texFailed=true;u.userData.texFade=1;const m=u.userData.imgMat;if(m){m.map=null;m.color.set(0x0a0f1c);m.needsUpdate=true;}});}
+function panelTexture(src,g){
+ if(texCache[src]){(texUsers[src]=texUsers[src]||[]).push(g);return texCache[src];}
+ const tex=loader.load(src,undefined,undefined,()=>{
+  const alt=src.includes("-hq.webp")?src.replace("-hq.webp","-m.webp"):src.includes("-m.webp")?src.replace("-m.webp","-hq.webp"):src;
+  if(alt===src){texFailAll(src);return;}
+  loader.load(alt,t2=>{configTex(t2);texCache[src]=t2;
+   (texUsers[src]||[]).forEach(u=>{u.userData.tex=t2;const m=u.userData.imgMat;if(m){m.map=t2;m.needsUpdate=true;}});
+  },undefined,()=>texFailAll(src));
+ });
+ configTex(tex);texCache[src]=tex;texUsers[src]=[g];return tex;
+}
 function roundedRectGeo(w,h,r){
  const x=-w/2,y=-h/2,sh=new THREE.Shape();
  sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);
@@ -98,7 +112,7 @@ const TABLET_COLORS=[
 function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
  const C=TABLET_COLORS[ci%3];
  const g=new THREE.Group();
- const tex=texCache[src]||(texCache[src]=loader.load(src));tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=true;
+ const tex=panelTexture(src,g);
  const h=w/ar,bz=Math.max(.17,w*.038),depth=.24,mats=[];
  const reg=(m,base=1)=>{m.transparent=true;m.userData.base=base;mats.push(m);return m;};
  const BW=w+bz*2,BH=h+bz*2;
@@ -163,7 +177,10 @@ function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(w*1.28,w*.42),
    new THREE.MeshBasicMaterial({map:softShadowTex(),transparent:true,opacity:.55,depthWrite:false}));
  sh.rotation.x=-Math.PI/2;sh.position.set(0,-BH/2-.62,.55);g.add(sh);
- g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,hs:0,baseScale:1,mats,shadow:sh.material,tex:tex,texFade:0};
+ const detail=[back,glass,gloss,camRing,lens,lensDot,home,topBtn,ant,...g.children.filter(c=>c.geometry&&c.geometry.type==="CircleGeometry")];
+ // 측면 버튼(본체와 같은 그룹 자식 중 RoundedBox 소형)도 디테일로
+ g.children.forEach(c=>{if(c!==body&&c!==bezel&&c!==img&&c!==sh&&!detail.includes(c))detail.push(c);});
+ g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,hs:0,baseScale:1,mats,shadow:sh.material,tex:tex,texFade:0,texFailed:false,imgMat:img.material,detail,detailOn:true};
  [body,bezel,img,glass].forEach(m=>m.userData.panel=g);
  scene.add(g);panels.push(g);return g;
 }
@@ -198,7 +215,6 @@ canvas.addEventListener("pointermove",e=>{
   canvas.title=hovered?hovered.userData.label:"";});
 },{passive:true});
 canvas.addEventListener("pointerdown",e=>{downAt={x:e.clientX,y:e.clientY,t:performance.now()};hovered=pick(e.clientX,e.clientY);},{passive:true});
-let trans=null;
 const fadeEl=document.getElementById("fade");
 canvas.addEventListener("pointerup",e=>{
  if(!downAt||trans)return;
@@ -215,6 +231,8 @@ canvas.addEventListener("pointerup",e=>{
    fromPos:camera.position.clone(),fromFov:camera.fov};
  window.__transitioning=true;
  if(window.__lenis)window.__lenis.stop();
+ clearTimeout(transTimer);
+ transTimer=setTimeout(()=>{if(trans)completeTransition();},1600); // 전환 실패 시 블랙아웃 방지 안전 타이머
 },{passive:true});
 
 function resize(){
@@ -239,8 +257,31 @@ function wrapZ(obj,camZ){
  while(obj.position.z>camZ+2.5)obj.position.z-=63;
  while(obj.position.z<camZ-60.5)obj.position.z+=63;
 }
+function resetCamera(){
+ camera.fov=innerWidth<innerHeight?62:52;camera.updateProjectionMatrix();
+ camera.position.set(0,1.75,curZ);
+ panels.forEach(p=>p.scale.setScalar(p.userData.baseScale));
+ if(fadeEl)fadeEl.style.opacity="0";
+}
+function completeTransition(){
+ if(!trans)return;
+ const href=trans.href;trans=null;clearTimeout(transTimer);window.__transitioning=false;
+ if(href.indexOf("scroll:")===0){
+  resetCamera();
+  if(window.__lenis&&!document.documentElement.classList.contains("gl-failed"))window.__lenis.start();
+  if(window.__loop)window.__loop.goGame(parseInt(href.slice(7),10));
+ }else{
+  location.href=href;
+ }
+}
+// bfcache 뒤로가기: 돌진 FOV/카메라/페이드 잔류 리셋
+window.__resetTransition=function(){
+ trans=null;clearTimeout(transTimer);window.__transitioning=false;resetCamera();
+};
+addEventListener("pageshow",e=>{if(e.persisted)window.__resetTransition();});
 function frame(){
  requestAnimationFrame(frame);
+ if(glLost)return;
  if(panelMenuEl&&!panelMenuEl.hidden&&!trans){clock.getDelta();return;}
  const rawDt=clock.getDelta();const dt=Math.min(rawDt,.1),t=clock.elapsedTime;
  if(rawDt>.034&&dprLevel>1){if(++slowFrames>90){dprLevel=Math.max(1,dprLevel-.25);renderer.setPixelRatio(dprLevel);slowFrames=0;}}else if(slowFrames>0)slowFrames--;
@@ -261,17 +302,7 @@ function frame(){
   camera.fov=trans.fromFov+(46-trans.fromFov)*e;camera.updateProjectionMatrix();
   p.scale.setScalar(p.userData.baseScale*(1+e*.18));
   if(fadeEl)fadeEl.style.opacity=String(Math.max(0,(k-.55)/.45));
-  if(k>=1){
-   const href=trans.href;trans=null;window.__transitioning=false;
-   if(href.indexOf("scroll:")===0){
-    if(fadeEl)fadeEl.style.opacity="0";
-    camera.fov=innerWidth<innerHeight?62:52;camera.updateProjectionMatrix();
-    if(window.__lenis)window.__lenis.start();
-    if(loop)loop.goGame(parseInt(href.slice(7),10));
-   }else{
-    location.href=href;
-   }
-  }
+  if(k>=1)completeTransition();
   renderer.render(scene,camera);
   return;
  }
@@ -290,7 +321,10 @@ function frame(){
    p.userData.hs+=(((hovered===p)?1:0)-p.userData.hs)*(1-Math.exp(-dt*7.5));
    p.scale.setScalar(p.userData.baseScale*(1+p.userData.hs*.045));
    const fo=THREE.MathUtils.clamp((d-1.1)/2.4,0,1);
-   p.userData.texFade+=(((p.userData.tex.image)?1:0)-p.userData.texFade)*Math.min(1,dt*5);
+   if(p.userData.texFailed)p.userData.texFade=1;
+   else p.userData.texFade+=(((p.userData.tex.image)?1:0)-p.userData.texFade)*Math.min(1,dt*5);
+   const detailOn=d<=18; // 먼 패널 디테일 LOD
+   if(detailOn!==p.userData.detailOn){p.userData.detailOn=detailOn;p.userData.detail.forEach(m=>m.visible=detailOn);}
    p.userData.mats.forEach(m=>{m.opacity=fo*m.userData.base*(m.map?p.userData.texFade:1);});
    p.userData.shadow.opacity=.5*fo;
    p.visible=fo>0.01;
