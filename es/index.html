@@ -494,7 +494,7 @@ const floorMat=new THREE.ShaderMaterial({
   vec3 c=zone(vW.z);
   float edge=smoothstep(8.6,6.8,abs(vW.x));
   vec2 g=abs(fract(vec2(vW.x,vW.z)/1.)-.5);
-  float line=smoothstep(.46,.5,max(g.x,g.y))*.13;
+  float line=smoothstep(.46,.5,max(g.x,g.y))*.09;
   float glow=exp(-abs(vW.x)*.16)*.35;
   float dist=clamp(1.-(uCam-vW.z)/78.,0.,1.);
   vec3 col=(c*(.78+glow*.5)+line)*edge*dist;
@@ -547,7 +547,7 @@ const GAMES=[
  ["/assets/runway/minigames-icon-hq.webp",-1.2,2.4,W*.62,1,"scroll:2","Minijuegos"]];
 for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const g=GAMES[gi];
- panel(g[0],g[1],g[2],-3.6-(cyc*3+gi)*10.5,g[3],g[4],-.30,g[5],g[6]);
+ panel(g[0],g[1],g[2],-3.6-(cyc*3+gi)*10.5,g[3],g[4],-.18,g[5],g[6]);
 }
 
 let mx=0,my=0;
@@ -591,7 +591,7 @@ function resize(){
  renderer.setSize(w,h);camera.aspect=w/h;
  camera.fov=w<h?62:52;camera.updateProjectionMatrix();
  const visW=2*Math.tan(camera.fov*Math.PI/360)*9.6*camera.aspect;
- const s=Math.min(1,visW/10.8);
+ const s=Math.min(1,visW/10.1);
  const xs=Math.min(1.55,Math.max(.3,camera.aspect/1.25));
  panels.forEach(p=>{p.userData.baseScale=s;p.position.x=p.userData.baseX*xs;p.scale.setScalar(s*(1+p.userData.hs*.045));});
 }
