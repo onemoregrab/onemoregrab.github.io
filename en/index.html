@@ -28,10 +28,14 @@
 <meta property="og:image" content="https://onemoregrab.com/pv-site/assets/img/og-njstudio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NJ Studio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="NJ Studio — One More Grab · Boomhill Village">
 <meta name="twitter:description" content="NJ Studio makes 100% real-time 3D physics claw machine games. Meet One More Grab (11 countries, 190 stages, 66 dolls) and Boomhill Village (a Nexon Replay derivative).">
 <meta name="twitter:image" content="https://onemoregrab.com/pv-site/assets/img/og-njstudio.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="/assets/runway/vendor/three.module.min.js">
+<link rel="preload" as="image" fetchpriority="high" href="/assets/runway/product-onemoregrab-hq.webp">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -61,6 +65,7 @@ a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @keyframes letterIn{from{transform:translateY(58px);opacity:0}to{transform:none;opacity:1}}
 main{position:relative;z-index:2;pointer-events:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+section.sr-only:focus-within{position:fixed;left:16px;right:16px;top:76px;width:auto;height:auto;clip:auto;overflow:auto;max-height:70vh;background:#0A0B0D;color:#f4f6ff;border:1px solid #3B82F6;border-radius:14px;padding:18px;z-index:90;line-height:1.6}section.sr-only:focus-within a{color:#7db1ff;text-decoration:underline}
 .spacer{height:400svh}
 .btns{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,18px);z-index:40;display:flex;gap:10px;width:min(560px,calc(100% - 44px));opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,18px);transition:opacity .45s,transform .45s,visibility .45s}
 .btns.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
@@ -69,13 +74,19 @@ main{position:relative;z-index:2;pointer-events:none}
 .btn{display:flex;align-items:center;justify-content:center}
 .btn img{height:52px;width:auto;max-width:100%;display:block;filter:drop-shadow(0 14px 22px rgba(0,0,12,.8))}
 .chip{color:#f4f6ff;justify-content:center;text-align:center;cursor:pointer;padding:15px 18px;min-height:52px;border:1px dashed rgba(220,235,255,.6);border-radius:4px;font-size:14px;font-weight:800;background:rgba(0,0,10,.45)}
-.legal{pointer-events:none;opacity:0;background:rgba(0,0,12,.62);padding:10px 14px;border-radius:4px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .45s;position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:calc(100% - 44px);max-width:560px;font-size:11px;line-height:1.7;color:rgba(210,224,250,.75);text-align:center;word-break:keep-all}
+.legal{pointer-events:none;opacity:0;background:rgba(0,0,12,.62);padding:10px 14px;border-radius:4px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .45s;position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:calc(100% - 44px);max-width:560px;font-size:12px;line-height:1.7;color:rgba(210,224,250,.75);text-align:center;word-break:keep-all}
 .fallback{display:none}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:90}
-.hint{position:fixed;left:50%;bottom:calc(102px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:52px;height:52px;border:0;background:transparent;cursor:pointer;opacity:.9;transition:opacity .4s}
+.hint{position:fixed;left:50%;bottom:calc(128px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:52px;height:52px;border:0;background:transparent;cursor:pointer;opacity:.9;transition:opacity .4s}
 .hint::before{content:"";position:absolute;left:50%;top:14px;width:16px;height:16px;border-right:3px solid #f4f6ff;border-bottom:3px solid #f4f6ff;transform:translateX(-50%) rotate(45deg);animation:hintBob 1.8s ease-in-out infinite}
 @keyframes hintBob{0%,100%{margin-top:0;opacity:.55}50%{margin-top:9px;opacity:1}}
-.hint.off{opacity:0;pointer-events:none}
+.hint.off{opacity:0;pointer-events:none;visibility:hidden}
+.dots{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:41;display:flex;gap:2px}
+.dots button{width:44px;height:44px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(244,246,255,.35);transition:all .3s}
+.dots button.on::before{background:#3B82F6;width:22px;border-radius:4px}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.dots{display:none}}
 .sr-links{position:fixed;left:12px;top:-80px;z-index:200;display:flex;gap:8px;transition:top .2s}
 .sr-links:focus-within{top:12px}
 .sr-links a{background:#f7f9ff;color:#0a0e24;padding:12px 14px;border-radius:4px;font-weight:800;font-size:14px}
@@ -103,7 +114,7 @@ main{position:relative;z-index:2;pointer-events:none}
 .panel-menu h2{font-size:12px;letter-spacing:.18em;opacity:.55;margin:30px 0 10px;text-transform:uppercase}
 .panel-menu .row{display:flex;flex-wrap:wrap;gap:8px}
 .panel-menu .row a{border:1px solid rgba(220,235,255,.3);border-radius:4px;padding:11px 14px;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:700}
-.panel-menu .row a[aria-current]{background:#3B82F6;border-color:#3B82F6}
+.panel-menu .row a[aria-current]{background:#2563EB;border-color:#2563EB}
 .foot-legal{max-width:560px;margin:34px auto 0;font-size:12.5px;line-height:1.8;color:rgba(210,224,250,.78)}
 .foot-legal details{margin-top:14px}
 .foot-legal summary{cursor:pointer;font-weight:800;color:#f4f6ff;min-height:44px;display:flex;align-items:center}
@@ -125,7 +136,7 @@ main{position:relative;z-index:2;pointer-events:none}
 .topbar nav{gap:0}
 .menu-tabs{display:flex;gap:8px;max-width:560px;margin:0 auto 26px}
 .menu-tabs [role=tab]{flex:1;min-height:48px;border:1px solid rgba(220,235,255,.3);background:transparent;color:#f4f6ff;border-radius:4px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;opacity:.6;transition:opacity .25s,background .25s,border-color .25s}
-.menu-tabs [role=tab][aria-selected=true]{opacity:1;background:#3B82F6;border-color:#3B82F6}
+.menu-tabs [role=tab][aria-selected=true]{opacity:1;background:#2563EB;border-color:#2563EB}
 .menu-tabs [role=tab]:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .biz-panel{max-width:560px;margin:0 auto}
 .biz-panel h2{font-size:12px;letter-spacing:.18em;opacity:.55;margin:6px 0 10px;text-transform:uppercase}
@@ -135,8 +146,67 @@ main{position:relative;z-index:2;pointer-events:none}
 .biz-panel .biz-h{font-size:17px;letter-spacing:0;opacity:1;text-transform:none;margin:22px 0 8px;color:#f4f6ff}
 .panel-menu nav>a.active{color:#7db1ff}
 
-</style><link rel="icon" type="image/png" href="/pv-site/assets/img/njstudio-mark-192.png">
+</style><noscript><style>.intro,#gl,.vignette,.hint,.dots{display:none}.spacer{display:none}.fallback{display:block;padding:90px 22px 0;max-width:640px;margin:0 auto}.fallback img{width:100%;margin-bottom:22px}.btns{position:static;opacity:1;visibility:visible;pointer-events:auto;transform:none;margin:0 auto 14px}.legal{position:static;opacity:1;transform:none;margin:0 auto 30px}</style></noscript><link rel="icon" type="image/png" href="/pv-site/assets/img/njstudio-mark-192.png">
 <link rel="apple-touch-icon" href="/pv-site/assets/img/njstudio-mark-512.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://onemoregrab.com/#organization",
+   "name": "NJ Studio",
+   "url": "https://onemoregrab.com/",
+   "logo": "https://onemoregrab.com/pv-site/assets/img/njstudio-mark-512.png",
+   "description": "NJ Studio makes 100% real-time 3D physics claw machine games. Meet One More Grab (11 countries, 190 stages, 66 dolls) and Boomhill Village (a Nexon Replay derivative).",
+   "sameAs": [
+    "https://www.instagram.com/njstudio.official.kr/",
+    "https://www.youtube.com/@onemoregrab",
+    "https://www.tiktok.com/@njstudio_official",
+    "https://x.com/njstudio_kr",
+    "https://blog.naver.com/njstudio_official",
+    "https://www.threads.net/@njstudio.official.kr"
+   ]
+  },
+  {
+   "@type": "VideoGame",
+   "name": "One More Grab",
+   "url": "https://onemoregrab.com/game/",
+   "description": "One More Grab is a 100% real-time 3D physics claw game with no rigged odds: 190 stages across 11 countries and 66 dolls to collect.",
+   "image": "https://onemoregrab.com/assets/runway/product-onemoregrab-hq.webp",
+   "gamePlatform": [
+    "iOS",
+    "Android"
+   ],
+   "publisher": {
+    "@id": "https://onemoregrab.com/#organization"
+   },
+   "sameAs": [
+    "https://apps.apple.com/app/id6832755431",
+    "https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame"
+   ]
+  },
+  {
+   "@type": "VideoGame",
+   "name": "Boomhill Village",
+   "url": "https://onemoregrab.com/boomhill/",
+   "description": "Boomhill Village Claw Game is a fan-made work licensed through NEXON REPLAY, with 10 stages across 5 areas and 12 dolls.",
+   "image": "https://onemoregrab.com/assets/runway/product-boomhill-hq.webp",
+   "gamePlatform": [
+    "iOS",
+    "Android"
+   ],
+   "publisher": {
+    "@id": "https://onemoregrab.com/#organization"
+   },
+   "sameAs": [
+    "https://apps.apple.com/kr/app/id6843220475",
+    "https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill"
+   ]
+  }
+ ]
+}
+</script>
 </head><body>
 <canvas id="gl" aria-hidden="true"></canvas><div class="vignette" aria-hidden="true"></div>
 <div class="intro" id="intro" aria-hidden="true">
@@ -196,14 +266,25 @@ main{position:relative;z-index:2;pointer-events:none}
  <a href="/boomhill/" target="_blank" rel="noopener" aria-label="Boomhill Village"><img src="/assets/runway/product-boomhill-en-16x9.webp" alt="Boomhill Village"></a>
  <a href="/notice/" target="_blank" rel="noopener" aria-label="One More Mini Game — Coming to iOS · See news"><img src="/assets/runway/minigames-icon-hq.webp" alt="One More Mini Game"></a>
 </div>
-<nav class="sr-links" aria-label="게임 바로가기">
+<nav class="sr-links" aria-label="Game shortcuts">
  <a href="/game/" target="_blank" rel="noopener">One More Grab</a>
  <a href="/boomhill/" target="_blank" rel="noopener">Boomhill Village</a>
  <a href="#game-2" data-game="2">One More Mini Game</a>
 </nav>
 <button class="hint" id="hint" type="button" aria-label="Scroll down to see games"></button>
+<div class="dots" id="dots"><button type="button" data-dot="0" aria-label="One More Grab"></button><button type="button" data-dot="1" aria-label="Boomhill Village"></button><button type="button" data-dot="2" aria-label="One More Mini Game"></button></div>
 <div id="fade" aria-hidden="true"></div>
 <main id="top"><h1 class="sr-only">NJ Studio — One More Grab · Boomhill Village</h1>
+ <section class="sr-only" aria-label="About NJ Studio and its games">
+  <h2>About NJ Studio</h2>
+  <p>NJ Studio makes mobile claw machine games.</p>
+  <h2>One More Grab</h2>
+  <p>One More Grab is a 100% real-time 3D physics claw game with no rigged odds: 190 stages across 11 countries and 66 dolls to collect. <a href="/game/">Learn more about One More Grab</a></p>
+  <h2>Boomhill Village</h2>
+  <p>Boomhill Village Claw Game is a fan-made work licensed through NEXON REPLAY, with 10 stages across 5 areas and 12 dolls. <a href="/boomhill/">Learn more about Boomhill Village</a></p>
+  <h2>One More Mini Game</h2>
+  <p>One More Mini Game is a set of 8 turn-based mini games played from the lock screen, coming soon to iOS. <a href="/notice/">See news about One More Mini Game</a></p>
+ </section>
  <div class="spacer" id="spacer" aria-hidden="true"></div>
  <div class="btns" data-gamebtn="0">
   <a class="btn" aria-label="One More Grab — App Store" href="https://apps.apple.com/app/id6832755431?mt=8&ct=omgweb_runway_en" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-en.svg" alt="App Store"></a>
@@ -211,8 +292,8 @@ main{position:relative;z-index:2;pointer-events:none}
  <div class="btns" data-gamebtn="1">
   <a class="btn" aria-label="Boomhill Village — App Store" href="https://apps.apple.com/kr/app/id6843220475" target="_blank" rel="noopener"><img src="/pv-site/assets/img/app-store-badge-en.svg" alt="App Store"></a>
   <a class="btn" aria-label="Boomhill Village — Google Play" href="https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill&referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Den%26utm_content%3Drunway" target="_blank" rel="noopener"><img src="/pv-site/assets/img/google-play-badge-en.png" alt="Google Play"></a></div>
- <p class="legal" id="legal">붐힐마을 © NEXON Korea Corporation. All Rights Reserved. 이 게임은 NEXON REPLAY를 통해 이용 허락을 받은 2차 창작 콘텐츠입니다. 콘텐츠 고유번호 RL-26G-BH-PN1RT-A</p>
- <div class="btns" data-gamebtn="2"><a class="chip btn" href="/notice/" target="_blank" rel="noopener" aria-label="한 판 더! 미니게임 iOS 준비 중, 공지 보기">Coming to iOS · See news</a></div>
+ <p class="legal" id="legal" lang="ko">붐힐마을 © NEXON Korea Corporation. All Rights Reserved. 이 게임은 NEXON REPLAY를 통해 이용 허락을 받은 2차 창작 콘텐츠입니다. 콘텐츠 고유번호 RL-26G-BH-PN1RT-A</p>
+ <div class="btns" data-gamebtn="2"><a class="chip btn" href="/notice/" target="_blank" rel="noopener" aria-label="One More Mini Game — Coming to iOS · See news">Coming to iOS · See news</a></div>
 </main>
 <script src="/assets/runway/vendor/lenis.min.js"></script>
 <script type="importmap">{"imports":{"three":"/assets/runway/vendor/three.module.min.js"}}</script>
@@ -223,7 +304,7 @@ var intro=document.getElementById("intro"),done=false;
 function endIntro(){if(done)return;done=true;if(intro){intro.classList.add("done");setTimeout(function(){intro.remove();},600);}}
 var seen=false;try{seen=sessionStorage.getItem("nj-intro")==="1";sessionStorage.setItem("nj-intro","1");}catch(e){}
 if(reduced||location.hash||seen){done=true;if(intro)intro.remove();}
-else{setTimeout(endIntro,2450);intro.addEventListener("click",endIntro);addEventListener("touchmove",endIntro,{once:true,passive:true});}
+else{setTimeout(endIntro,2450);intro.addEventListener("click",endIntro);addEventListener("touchmove",endIntro,{once:true,passive:true});addEventListener("wheel",endIntro,{once:true,passive:true});addEventListener("keydown",endIntro,{once:true});}
 // 무한 루프: 게임 3종이 한 사이클, 스크롤 위치를 사이클 단위로 감아 끝없이 순환
 var SPACING_WORLD=10.5;
 var loop={spacingPx:innerHeight*1.05,cyclePx:0,scrolled:false};
@@ -265,13 +346,14 @@ if(!reduced){
 loop.phase=function(){ // 0~3, 정수 지점이 각 게임 정중앙
  var v=(scrollY/loop.spacingPx)%3;return v<0?v+3:v;
 };
-loop.goGame=function(i){
- var c=loop.cyclePx,y=scrollY;
- var base=Math.floor(y/c)*c,target=base+i*loop.spacingPx;
- while(target<y+40)target+=c;
- while(target>y+c-40)target-=c;
+loop.goGame=function(i,instant){
+ var c=loop.cyclePx,y=scrollY,ph=loop.phase();
+ var d=((i-ph)%3+3)%3; if(d>1.5)d-=3;
+ if(Math.abs(d)<0.04&&!instant)return;
+ var target=y+d*loop.spacingPx;
  loop.scrolled=true;
- if(lenis)lenis.scrollTo(target,{duration:1.5});
+ if(instant){jumpTo(loop.cyclePx+i*loop.spacingPx);return;}
+ if(lenis)lenis.scrollTo(target,{duration:Math.max(.5,Math.abs(d)*.9)});
  else scrollTo({top:target,behavior:"smooth"});
 };
 loop.next=function(){
@@ -286,6 +368,7 @@ document.addEventListener("click",function(e){
 });
 var hint=document.getElementById("hint");
 if(hint)hint.addEventListener("click",function(){loop.next();});
+document.querySelectorAll("#dots button").forEach(function(b){b.addEventListener("click",function(){loop.goGame(parseInt(b.getAttribute("data-dot"),10));});});
 })();
 
 ;(function(){"use strict";
@@ -301,7 +384,9 @@ function setMenu(open){
 if(btn)btn.addEventListener("click",function(){setMenu(panel.hidden);});
 if(close)close.addEventListener("click",function(){setMenu(false);});
 document.addEventListener("keydown",function(e){
+ if(e.key==="Tab"&&panel&&!panel.hidden){var els=panel.querySelectorAll("a[href],button:not([disabled]),summary,[tabindex]:not([tabindex='-1'])");var vis=[].filter.call(els,function(el){return el.offsetParent!==null;});if(vis.length){var first=vis[0],last=vis[vis.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
  if(e.key==="Escape"&&panel&&!panel.hidden)setMenu(false);
+ if(panel&&!panel.hidden)return;
  if(e.key==="ArrowDown"&&window.__loop)window.__loop.next();
  if(e.key==="ArrowUp"&&window.__loop){var l=window.__loop,t=(Math.ceil(scrollY/l.spacingPx)-1)*l.spacingPx;
    if(window.__lenis)window.__lenis.scrollTo(t,{duration:1.2});else scrollTo({top:t,behavior:"smooth"});}
@@ -344,8 +429,8 @@ var m=location.hash.match(/^#game-([0-2])$/);
 var alias={"#collection":0,"#start":0,"#games":0,"#physics":0,"#products":0,"#trailer":0,"#boomhill":1,"#minigames":2};
 function goHash(){
  if(!window.__loop)return;
- if(m)window.__loop.goGame(parseInt(m[1],10));
- else if(location.hash in alias)window.__loop.goGame(alias[location.hash]);
+ if(m)window.__loop.goGame(parseInt(m[1],10),true);
+ else if(location.hash in alias)window.__loop.goGame(alias[location.hash],true);
  else if(location.hash==="#news")location.href="/notice/";
 }
 if(location.hash)setTimeout(goHash,60);
@@ -562,7 +647,8 @@ function frame(){
  const dist=Math.abs(phase-Math.round(phase));
  btnGroups.forEach((b,i)=>b.classList.toggle("on",i===nearest&&dist<.34));
  navGames.forEach((a,i)=>a.classList.toggle("active",i===nearest));
- if(legalEl)legalEl.style.opacity=(nearest===1&&dist<.34)?"1":"0";
+ if(legalEl)legalEl.style.opacity=(nearest===1&&dist<.55)?"1":"0";
+ document.querySelectorAll("#dots button").forEach((b,i)=>{b.classList.toggle("on",i===nearest);b.setAttribute("aria-current",i===nearest?"true":"false");});
  if(hintEl)hintEl.classList.toggle("off",!!(loop&&loop.scrolled));
  renderer.render(scene,camera);
 }
