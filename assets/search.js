@@ -40,6 +40,7 @@
     ['try', 'page', '/game/#try', ['웹에서 한 번 뽑아보기', 'Try one grab on the web', 'ウェブで一回つかんでみる', '在網頁上先抓一次', 'Prueba una garra en la web', 'Teste uma garra na web', 'جرّب قبضة واحدة على الويب'], 'claw try mini game 체험 뽑기 집게 claw machine'],
     ['dex', 'dex', '/game/#collection', ['인형 도감 66종', 'Doll dex — all 66', '人形図鑑 全66種', '娃娃圖鑑 全部66種', 'Colección — 66 muñecos', 'Coleção — 66 bonecos', 'مجموعة الدمى — 66'], 'doll collection dex 도감 인형 보스 boss'],
     ['boomhill', 'page', '/boomhill/', ['붐힐마을 인형뽑기', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village'], 'boomhill nexon 붐힐 넥슨'],
+    ['areas', 'page', '/boomhill/#areas', ['붐힐마을 여정 지도', 'Boomhill journey map', 'Boomhill 旅マップ', 'Boomhill 旅程地圖', 'Mapa de viaje de Boomhill', 'Mapa da jornada de Boomhill', 'خريطة رحلة Boomhill'], 'boomhill areas journey map stamp boss lodumani 지역 여정 지도 도장 보스 로두마니'],
     ['shots', 'page', '/boomhill/#shots', ['붐힐마을 게임 화면', 'Boomhill screenshots', 'Boomhill ゲーム画面', 'Boomhill 遊戲畫面', 'Capturas de Boomhill', 'Capturas de Boomhill', 'لقطات Boomhill'], 'screenshot 스크린샷 화면'],
     ['notice', 'notice', '/notice/', ['공지 전체', 'All notices', 'お知らせ一覧', '全部公告', 'Todos los avisos', 'Todos os avisos', 'كل الإعلانات'], 'notice news 공지 소식'],
     ['support', 'help', '/support/', ['고객센터 · 자주 묻는 질문', 'Support · FAQ', 'サポート · よくある質問', '客服 · 常見問題', 'Soporte · Preguntas frecuentes', 'Suporte · Perguntas frequentes', 'الدعم · الأسئلة الشائعة'], 'support faq help 고객센터 문의 도움말'],
