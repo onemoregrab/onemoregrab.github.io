@@ -1,12 +1,18 @@
 /* 하위 페이지 보정 레이어 (pv-site portal.css는 건드리지 않음)
-   R25: 모바일 터치 타깃 / 2차 루프: safe-area·인쇄·forced-colors·터치 타깃 추가 */
+   R25: 모바일 터치 타깃 / 2차 루프: safe-area·인쇄·forced-colors·터치 타깃 추가
+   5차 루프: SNS 한 글자 링크(X) 너비, 법적 표 모바일 가로 스크롤 */
 @media (max-width: 760px) {
   .mob-toggle { min-width: 44px; min-height: 44px; }
   .bar-btn-cta { min-height: 44px; display: inline-flex; align-items: center; }
   .brand-logo-link { min-height: 44px; display: inline-flex; align-items: center; }
   .lang-btn { min-height: 44px; }
   .foot-links a, .foot-sns a, .mob-sns-links a {
-    display: inline-flex; align-items: center; min-height: 40px; padding-top: 6px; padding-bottom: 6px;
+    display: inline-flex; align-items: center; min-height: 40px; padding: 6px 8px;
+  }
+  /* 법적 문서 표: 좁은 화면에서 3번째 열이 잘려 닿지 않던 문제 — 표 자체를 가로 스크롤 */
+  body .legal-doc table {
+    display: block; max-width: 100%; overflow-x: auto;
+    -webkit-overflow-scrolling: touch; scrollbar-width: thin;
   }
   .foot-biz-details summary { min-height: 44px; display: flex; align-items: center; }
   /* 2차 루프: 법적 문서 탭·공지 더보기·푸터/404 마크 링크 터치 타깃
