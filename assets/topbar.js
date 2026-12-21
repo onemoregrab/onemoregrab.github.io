@@ -257,3 +257,6 @@
 
 /* 33턴: 새 공지 배지 지연 로드 */
 ;(function(){var s=document.createElement('script');s.src='/assets/notice-badge.js?v=3c53bb96';s.defer=true;document.head.appendChild(s)})()
+
+/* 34턴: 오프라인/PWA 서비스 워커 등록(로드 후 유휴 시점, 프리렌더 문서 제외) */
+;(function(){try{if(!('serviceWorker' in navigator)||document.prerendering)return;var go=function(){navigator.serviceWorker.register('/sw.js').catch(function(){})};if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',function(){setTimeout(go,1200)})}catch(e){}})()

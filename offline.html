@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오프라인이에요 — NJ Studio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="icon" type="image/png" href="/pv-site/assets/img/njstudio-mark-192.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:28px 20px;
+ background:radial-gradient(120% 90% at 50% 0%,#123a9e 0%,#0a1f5c 46%,#05070f 100%);color:#fff;
+ font-family:Pretendard,-apple-system,"Segoe UI","Noto Sans KR","Hiragino Sans","PingFang TC","Noto Sans Arabic",sans-serif;
+ word-break:keep-all}
+.card{max-width:520px;width:100%;text-align:center}
+.card img{width:72px;height:72px;object-fit:contain;margin-bottom:22px}
+.kicker{font-size:11px;letter-spacing:.22em;opacity:.75;margin:0 0 12px;text-transform:uppercase}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.16;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+p.lead{font-size:16px;line-height:1.65;opacity:.88;margin:0 0 8px}
+p.note{font-size:13.5px;line-height:1.6;opacity:.68;margin:0 0 28px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;
+ border-radius:999px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;
+ border:1.5px solid rgba(255,255,255,.55);color:#fff;background:transparent;font-family:inherit}
+a.btn.primary,button.btn.primary{background:#fff;color:#0a1f5c;border-color:#fff}
+a.btn:focus-visible,button.btn:focus-visible{outline:3px solid #7aa2ff;outline-offset:3px}
+[dir="rtl"] body{word-break:normal}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (forced-colors:active){a.btn,button.btn{border-color:ButtonText}}
+@media print{.row{display:none}}
+</style>
+</head>
+<body>
+<main class="card">
+<img src="/assets/runway/logo-symbol.svg" alt="NJ Studio" width="72" height="72">
+<p class="kicker">NJ Studio · Offline</p>
+<h1 id="t-title">지금은 오프라인이에요</h1>
+<p class="lead" id="t-lead">연결이 끊겨서 이 페이지를 불러오지 못했어요. 연결이 돌아오면 자동으로 다시 열립니다.</p>
+<p class="note" id="t-note">내 도감·도장·월드컵 같은 기록은 이 기기에 그대로 저장돼 있어요. 이미 열어 본 페이지는 오프라인에서도 열립니다.</p>
+<div class="row">
+<button class="btn primary" id="t-retry" type="button">다시 시도</button>
+<a class="btn" id="t-home" href="/">처음 화면</a>
+<a class="btn" id="t-record" href="/studio/?lang=ko#record">내 기록</a>
+</div>
+</main>
+<script>
+(function(){
+'use strict'
+var L={
+ko:{t:'지금은 오프라인이에요',l:'연결이 끊겨서 이 페이지를 불러오지 못했어요. 연결이 돌아오면 자동으로 다시 열립니다.',n:'내 도감·도장·월드컵 같은 기록은 이 기기에 그대로 저장돼 있어요. 이미 열어 본 페이지는 오프라인에서도 열립니다.',r:'다시 시도',h:'처음 화면',m:'내 기록',doc:'오프라인이에요 — NJ Studio'},
+en:{t:'You are offline',l:'The connection dropped, so this page could not load. It will reopen automatically when you are back online.',n:'Your collection, stamps and World Cup records stay saved on this device. Pages you already opened still work offline.',r:'Try again',h:'Home',m:'My record',doc:'Offline — NJ Studio'},
+ja:{t:'オフラインです',l:'接続が切れたため、このページを読み込めませんでした。接続が戻ると自動で開き直します。',n:'図鑑・スタンプ・ワールドカップの記録はこの端末にそのまま保存されています。開いたことのあるページはオフラインでも開けます。',r:'もう一度試す',h:'トップへ',m:'マイ記録',doc:'オフライン — NJ Studio'},
+'zh-tw':{t:'目前離線中',l:'連線中斷，這個頁面無法載入。連線恢復後會自動重新開啟。',n:'圖鑑、蓋章、世界盃等紀錄都還保存在這台裝置上。打開過的頁面離線也能看。',r:'再試一次',h:'回首頁',m:'我的紀錄',doc:'離線中 — NJ Studio'},
+es:{t:'Estás sin conexión',l:'Se cortó la conexión y esta página no pudo cargar. Se abrirá sola cuando vuelvas a estar en línea.',n:'Tu colección, sellos y récords del Mundial siguen guardados en este dispositivo. Las páginas que ya abriste funcionan sin conexión.',r:'Reintentar',h:'Inicio',m:'Mi registro',doc:'Sin conexión — NJ Studio'},
+pt:{t:'Você está offline',l:'A conexão caiu e esta página não carregou. Ela reabre sozinha quando você voltar a ficar online.',n:'Sua coleção, carimbos e recordes da Copa continuam salvos neste aparelho. Páginas já abertas funcionam offline.',r:'Tentar de novo',h:'Início',m:'Meu registro',doc:'Offline — NJ Studio'},
+ar:{t:'أنت غير متصل الآن',l:'انقطع الاتصال فتعذّر تحميل هذه الصفحة. ستُفتح تلقائيًا عند عودة الاتصال.',n:'سجلات المجموعة والأختام وكأس العالم محفوظة على هذا الجهاز كما هي. والصفحات التي فتحتها من قبل تعمل دون اتصال.',r:'حاول مجددًا',h:'الرئيسية',m:'سجلي',doc:'غير متصل — NJ Studio'}
+}
+function norm(v){v=String(v||'').toLowerCase();if(v.indexOf('zh')===0)return'zh-tw';return L[v]?v:null}
+var lang=null
+try{lang=norm(new URLSearchParams(location.search).get('lang'))}catch(e){}
+if(!lang){try{lang=norm(localStorage.getItem('omg-lang'))}catch(e){}}
+if(!lang)lang=norm((navigator.language||'').slice(0,2))||'ko'
+var d=L[lang]
+document.documentElement.lang=lang==='zh-tw'?'zh-TW':lang
+if(lang==='ar')document.documentElement.dir='rtl'
+document.title=d.doc
+document.getElementById('t-title').textContent=d.t
+document.getElementById('t-lead').textContent=d.l
+document.getElementById('t-note').textContent=d.n
+document.getElementById('t-retry').textContent=d.r
+var home=document.getElementById('t-home');home.textContent=d.h
+home.href=lang==='ko'?'/':'/'+lang+'/'
+var rec=document.getElementById('t-record');rec.textContent=d.m
+rec.href='/studio/?lang='+lang+'#record'
+document.getElementById('t-retry').addEventListener('click',function(){location.reload()})
+window.addEventListener('online',function(){location.reload()})
+})()
+</script>
+</body>
+</html>
