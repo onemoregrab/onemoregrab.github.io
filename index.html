@@ -364,6 +364,23 @@ loop.next=function(){
  if(lenis)lenis.scrollTo(target,{duration:1.2});
  else scrollTo({top:target,behavior:"smooth"});
 };
+var snapT=null,snapping=false;
+function armSnap(){
+ if(reduced)return;
+ clearTimeout(snapT);
+ snapT=setTimeout(function(){
+  if(window.__transitioning)return;
+  var pm=document.getElementById("panelMenu");if(pm&&!pm.hidden)return;
+  var ph=loop.phase(),nearest=Math.round(ph),dist=Math.abs(ph-nearest);
+  if(dist<0.06||dist>0.42)return;
+  snapping=true;
+  var target=scrollY+(nearest-ph)*loop.spacingPx;
+  if(lenis)lenis.scrollTo(target,{duration:.55,onComplete:function(){snapping=false;}});
+  else{scrollTo({top:target,behavior:"smooth"});snapping=false;}
+ },160);
+}
+addEventListener("wheel",armSnap,{passive:true});
+addEventListener("touchend",armSnap,{passive:true});
 document.addEventListener("click",function(e){
  var a=e.target.closest?e.target.closest("a[data-game]"):null;if(!a)return;
  e.preventDefault();loop.goGame(parseInt(a.getAttribute("data-game"),10));
@@ -508,10 +525,10 @@ scene.add(particles);
 // 썸네일 플레인
 const loader=new THREE.TextureLoader();
 const panels=[];
-const maxAniso=renderer.capabilities.getMaxAnisotropy();
+const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());const texCache={};
 function panel(src,x,y,z,w,ar,tilt,href,label){
  const g=new THREE.Group();
- const tex=loader.load(src);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=true;
+ const tex=texCache[src]||(texCache[src]=loader.load(src));tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=true;
  const back=new THREE.Mesh(new THREE.PlaneGeometry(w+.14,w/ar+.14),
    new THREE.MeshBasicMaterial({color:0xf7f9ff,transparent:true}));
  back.position.z=-.03;g.add(back);
@@ -592,6 +609,8 @@ function wrapZ(obj,camZ){
 }
 function frame(){
  requestAnimationFrame(frame);
+ const pm=document.getElementById("panelMenu");
+ if(pm&&!pm.hidden&&!trans){clock.getDelta();return;}
  const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;
  const loop=window.__loop;
  const phase=loop?loop.phase():0;
@@ -633,7 +652,7 @@ function frame(){
  panels.forEach((p,i)=>{
    wrapZ(p,camZ);
    const d=camZ-p.position.z;
-   p.position.y=p.userData.baseY+Math.sin(t*.8+i*1.7)*.07;
+   p.position.y=p.userData.baseY+Math.sin(t*.8+i*1.7)*.035;
    p.rotation.x=p.userData.tilt+THREE.MathUtils.clamp((d-11)*.006,-.1,.14);
    p.rotation.y=mx*.08*(i%2?-1:1);
    p.userData.hs+=(((hovered===p)?1:0)-p.userData.hs)*.12;
