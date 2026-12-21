@@ -46,11 +46,41 @@ floor.rotation.x=-Math.PI/2;floor.position.set(0,-1.85,-42);scene.add(floor);
 // 와이어프레임 타워
 const towerMat=new THREE.LineBasicMaterial({color:0x6fa8ff,transparent:true,opacity:.42});
 const towers=[];
+// 타워 세로 라벨 텍스처(상단 빈 공간 밀도)
+function towerLabelTex(){
+ const c=document.createElement("canvas");c.width=128;c.height=512;
+ const x=c.getContext("2d");x.clearRect(0,0,128,512);
+ x.translate(64,256);x.rotate(-Math.PI/2);
+ x.font="800 44px system-ui,sans-serif";x.textAlign="center";x.textBaseline="middle";
+ x.fillStyle="rgba(157,192,255,.9)";x.fillText("N J   S T U D I O",0,0);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+const towerLabel=towerLabelTex();
 for(let i=0;i<14;i++){
  const h=10+((i*37)%11),w=2.6+((i*13)%3);
  const geo=new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,w,1,Math.round(h/1.6),1));
  const t=new THREE.LineSegments(geo,towerMat);
- t.position.set((i%2?1:-1)*(8.2+(i%3)*1.6),h/2-1.85,-3-i*4.5);
+ const side=i%2?1:-1;
+ t.position.set(side*(8.2+(i%3)*1.6),h/2-1.85,-3-i*4.5);
+ // 창문 불빛: 안쪽 면 격자 점(켜진 창만)
+ const wp=[],wc=[];
+ for(let ry=-h/2+1.1;ry<h/2-.5;ry+=1.05)for(let rz=-w/2+.45;rz<w/2-.2;rz+=.78){
+  const seed=Math.sin(i*91.7+ry*13.3+rz*47.1)*43758.5;
+  if(seed-Math.floor(seed)<.48)continue;
+  wp.push(-side*(w/2+.02),ry,rz);
+  const warm=(seed*7)%1>.72;
+  wc.push(...(warm?[1,.78,.45]:[.55,.75,1]));
+ }
+ const wgeo=new THREE.BufferGeometry();
+ wgeo.setAttribute("position",new THREE.Float32BufferAttribute(wp,3));
+ wgeo.setAttribute("color",new THREE.Float32BufferAttribute(wc,3));
+ t.add(new THREE.Points(wgeo,new THREE.PointsMaterial({size:.1,vertexColors:true,transparent:true,opacity:.8,sizeAttenuation:true})));
+ if(i%3===0){
+  const lab=new THREE.Mesh(new THREE.PlaneGeometry(.72,2.9),
+   new THREE.MeshBasicMaterial({map:towerLabel,transparent:true,opacity:.4,depthWrite:false,side:2}));
+  lab.position.set(-side*(w/2+.04),h/2-2.6,0);lab.rotation.y=side>0?-Math.PI/2:Math.PI/2;
+  t.add(lab);
+ }
  scene.add(t);towers.push(t);
 }
 
@@ -70,16 +100,20 @@ const panels=[];
 const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());const texCache={},texUsers={};
 function configTex(tex){tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=true;return tex;}
 function texFailAll(src){(texUsers[src]||[]).forEach(u=>{u.userData.texFailed=true;u.userData.texFade=1;const m=u.userData.imgMat;if(m){m.map=null;m.color.set(0x0a0f1c);m.needsUpdate=true;}});}
-function panelTexture(src,g){
+function panelTexture(src,g,delay=0){
  if(texCache[src]){(texUsers[src]=texUsers[src]||[]).push(g);return texCache[src];}
- const tex=loader.load(src,undefined,undefined,()=>{
+ // 첫 화면 패널만 즉시, 나머지는 load 후 지연 로드해 초기 자산 총량을 줄임
+ const tex=configTex(new THREE.CanvasTexture(document.createElement("canvas")));
+ texCache[src]=tex;texUsers[src]=[g];
+ const apply=t=>{configTex(t);t.userData.ready=true;
+  (texUsers[src]||[]).forEach(u=>{u.userData.tex=t;const m=u.userData.imgMat;if(m){m.map=t;m.needsUpdate=true;}});};
+ const start=()=>loader.load(src,apply,undefined,()=>{
   const alt=src.includes("-hq.webp")?src.replace("-hq.webp","-m.webp"):src.includes("-m.webp")?src.replace("-m.webp","-hq.webp"):src;
   if(alt===src){texFailAll(src);return;}
-  loader.load(alt,t2=>{configTex(t2);texCache[src]=t2;
-   (texUsers[src]||[]).forEach(u=>{u.userData.tex=t2;const m=u.userData.imgMat;if(m){m.map=t2;m.needsUpdate=true;}});
-  },undefined,()=>texFailAll(src));
+  loader.load(alt,apply,undefined,()=>texFailAll(src));
  });
- configTex(tex);texCache[src]=tex;texUsers[src]=[g];return tex;
+ if(delay>0)setTimeout(start,delay);else start();
+ return tex;
 }
 function roundedRectGeo(w,h,r){
  const x=-w/2,y=-h/2,sh=new THREE.Shape();
@@ -112,7 +146,8 @@ const TABLET_COLORS=[
 function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
  const C=TABLET_COLORS[ci%3];
  const g=new THREE.Group();
- const tex=panelTexture(src,g);
+ const initGi=(location.hash.match(/^#game-([0-2])$/)||[])[1];
+ const tex=panelTexture(src,g,ci===+(initGi||0)?0:ci===1?700:1500);
  const h=w/ar,bz=Math.max(.17,w*.038),depth=.24,mats=[];
  const reg=(m,base=1)=>{m.transparent=true;m.userData.base=base;mats.push(m);return m;};
  const BW=w+bz*2,BH=h+bz*2;
@@ -180,7 +215,7 @@ function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
  const detail=[back,glass,gloss,camRing,lens,lensDot,home,topBtn,ant,...g.children.filter(c=>c.geometry&&c.geometry.type==="CircleGeometry")];
  // 측면 버튼(본체와 같은 그룹 자식 중 RoundedBox 소형)도 디테일로
  g.children.forEach(c=>{if(c!==body&&c!==bezel&&c!==img&&c!==sh&&!detail.includes(c))detail.push(c);});
- g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,hs:0,baseScale:1,mats,shadow:sh.material,tex:tex,texFade:0,texFailed:false,imgMat:img.material,detail,detailOn:true};
+ g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,gi:ci,hs:0,baseScale:1,mats,shadow:sh.material,tex:tex,texFade:0,texFailed:false,imgMat:img.material,detail,detailOn:true};
  [body,bezel,img,glass].forEach(m=>m.userData.panel=g);
  scene.add(g);panels.push(g);return g;
 }
@@ -189,6 +224,39 @@ const GAMES=window.__GAMES;
 for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const g=GAMES[gi];
  panel(texSrc(g[0]),g[1],g[2],-3.6-(cyc*3+gi)*10.5,g[3],g[4],-.18,g[5],g[6],gi);
+}
+
+// 게임별 게이트: 패널 뒤 아치 프레임 + 상단 라벨(상단 빈 검정 공간 밀도·다음 게임 예고)
+const gates=[];
+const GATE_COLORS=[0x2f7bff,0x2fe07a,0xff3fc4];
+function gateLabelTex(gi,label){
+ const c=document.createElement("canvas");c.width=1024;c.height=128;
+ const x=c.getContext("2d");
+ x.fillStyle="rgba(2,6,20,.62)";
+ x.beginPath();x.roundRect(112,18,800,92,46);x.fill();
+ x.strokeStyle="rgba(157,192,255,.55)";x.lineWidth=3;x.stroke();
+ x.font="800 56px system-ui,sans-serif";x.textAlign="center";x.textBaseline="middle";
+ x.fillStyle="#eaf2ff";
+ const txt="0"+(gi+1)+"  "+label;
+ x.fillText(txt,512,66,760);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
+ const g=new THREE.Group();
+ const mat=new THREE.LineBasicMaterial({color:GATE_COLORS[gi],transparent:true,opacity:.5});
+ const pts=[];
+ const frame=(hw,top,z)=>{pts.push(-hw,-1.85,z,-hw,top,z, -hw,top,z,hw,top,z, hw,top,z,hw,-1.85,z);};
+ frame(7.6,6.6,0);frame(7.25,6.3,.4);
+ pts.push(-7.6,6.6,0,-7.25,6.3,.4, 7.6,6.6,0,7.25,6.3,.4, -7.6,-1.85,0,-7.25,-1.85,.4, 7.6,-1.85,0,7.25,-1.85,.4);
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));
+ g.add(new THREE.LineSegments(geo,mat));
+ const labMat=new THREE.MeshBasicMaterial({map:gateLabelTex(gi,GAMES[gi][6]),transparent:true,opacity:.92,depthWrite:false});
+ const lab=new THREE.Mesh(new THREE.PlaneGeometry(6.4,.8),labMat);
+ lab.position.set(0,6.02,.2);g.add(lab);
+ g.position.set(0,0,-5.4-(cyc*3+gi)*10.5);
+ g.userData={mat,labMat};
+ scene.add(g);gates.push(g);
 }
 
 let mx=0,my=0;
@@ -201,7 +269,7 @@ let hovered=null,downAt=null;
 function pick(cx,cy){
  ndc.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);
  ray.setFromCamera(ndc,camera);
- const hits=ray.intersectObjects(hitMeshes,false).filter(h=>{const d=camera.position.z-h.object.userData.panel.position.z;return d>2&&d<17&&h.object.userData.panel.visible;});
+ const hits=ray.intersectObjects(hitMeshes,false).filter(h=>{const d=camera.position.z-h.object.userData.panel.position.z;return d>2&&d<26&&h.object.userData.panel.visible;});
  return hits.length?hits[0].object.userData.panel:null;
 }
 let pickQueued=false,pickX=0,pickY=0;
@@ -219,15 +287,20 @@ canvas.addEventListener("pointerleave",clearHover,{passive:true});
 addEventListener("wheel",clearHover,{passive:true});
 addEventListener("touchstart",clearHover,{passive:true});
 addEventListener("blur",clearHover);
-canvas.addEventListener("pointerdown",e=>{downAt={x:e.clientX,y:e.clientY,t:performance.now()};hovered=pick(e.clientX,e.clientY);},{passive:true});
+canvas.addEventListener("pointerdown",e=>{downAt={x:e.clientX,y:e.clientY,t:e.timeStamp};hovered=pick(e.clientX,e.clientY);},{passive:true}); // t는 이벤트 시각(핸들러 지연과 무관하게 탭 판정)
 const fadeEl=document.getElementById("fade");
 canvas.addEventListener("pointerup",e=>{
  if(!downAt||trans)return;
- const dx=e.clientX-downAt.x,dy=e.clientY-downAt.y,dt=performance.now()-downAt.t;
+ const dx=e.clientX-downAt.x,dy=e.clientY-downAt.y,dt=e.timeStamp-downAt.t;
  downAt=null;
- if(dx*dx+dy*dy>100||dt>600)return; // 스크롤/드래그면 무시
+ if(dx*dx+dy*dy>100||dt>2500)return; // 스크롤/드래그면 무시(느린 프레임의 핸들러 지연 감안)
  const p=pick(e.clientX,e.clientY);
  if(!p||!p.userData.href)return;
+ // 다음(먼) 태블릿 클릭: 무반응이 아니라 해당 게임으로 이동해 정중앙에 멈춤
+ if(camera.position.z-p.position.z>13.5){
+  if(window.__loop)window.__loop.goGame(p.userData.gi);
+  return;
+ }
  // 이미 보고 있는 게임의 패널(scroll:N 자기 자신)은 돌진 후 제자리로 튀므로 무시
  if(p.userData.href.indexOf("scroll:")===0&&window.__loop&&
     parseInt(p.userData.href.slice(7),10)===((Math.round(window.__loop.phase())%3)+3)%3)return;
@@ -248,6 +321,8 @@ function resize(){
  const s=Math.min(1,visW/(10.1)); // R17: 세로 화면에서 패널 확대(빈 상하 공간 축소)
  const xs=Math.min(1.85,Math.max(.3,camera.aspect/1.25));
  panels.forEach(p=>{p.userData.baseScale=s;p.position.x=p.userData.baseX*xs;p.scale.setScalar(s*(1+p.userData.hs*.045));});
+ const gs=Math.min(1,Math.max(.6,camera.aspect/1.4));
+ gates.forEach(g=>g.scale.set(gs,1,1));
 }
 addEventListener("resize",resize);resize();
 
@@ -337,18 +412,20 @@ function frame(){
  camera.lookAt(mx*2,camera.aspect<0.8?1.88:1.2,camZ-14); // R17: 세로 화면에서 패널을 아래로 내려 빈 공간 축소
  floor.position.z=camZ-42;
  floorMat.uniforms.uCam.value=camZ;
- if(hovered){const hd=camZ-hovered.position.z;if(!hovered.visible||hd<=2||hd>=17)clearHover();}
+ if(hovered){const hd=camZ-hovered.position.z;if(!hovered.visible||hd<=2||hd>=26)clearHover();}
  panels.forEach((p,i)=>{
    wrapZ(p,camZ);
    const d=camZ-p.position.z;
+   const farK=THREE.MathUtils.clamp((d-10)/10,0,1);
+   p.position.x=p.userData.baseX*Math.min(1.85,Math.max(.3,camera.aspect/1.25))+Math.sign(p.userData.baseX)*farK*.3; // 다음 패널을 바깥으로 벌려 미리보기·클릭 영역 확보
    p.position.y=p.userData.baseY+Math.sin(t*.8+i*1.7)*.035;
    p.rotation.x=p.userData.tilt+THREE.MathUtils.clamp((d-11)*.006,-.1,.14);
    p.rotation.y=(i%2?-1:1)*.15+mx*.1*(i%2?-1:1);
    p.userData.hs+=(((hovered===p)?1:0)-p.userData.hs)*(1-Math.exp(-dt*7.5));
-   p.scale.setScalar(p.userData.baseScale*(1+p.userData.hs*.045));
+   p.scale.setScalar(p.userData.baseScale*(1+farK*.18)*(1+p.userData.hs*(d>13.5?.1:.045))); // 먼(다음) 패널을 키워 미리보기·클릭 영역 확보
    const fo=THREE.MathUtils.clamp((d-1.1)/2.4,0,1);
    if(p.userData.texFailed)p.userData.texFade=1;
-   else p.userData.texFade+=(((p.userData.tex.image)?1:0)-p.userData.texFade)*Math.min(1,dt*5);
+   else p.userData.texFade+=(((p.userData.tex.userData.ready)?1:0)-p.userData.texFade)*Math.min(1,dt*5);
    const detailOn=d<=18; // 먼 패널 디테일 LOD
    if(detailOn!==p.userData.detailOn){p.userData.detailOn=detailOn;p.userData.detail.forEach(m=>m.visible=detailOn);}
    p.userData.mats.forEach(m=>{m.opacity=fo*m.userData.base*(m.map?p.userData.texFade:1);});
@@ -356,6 +433,10 @@ function frame(){
    p.visible=fo>0.01;
  });
  towers.forEach(tw=>wrapZ(tw,camZ));
+ gates.forEach(g=>{wrapZ(g,camZ);
+  const gd=camZ-g.position.z;
+  const go=THREE.MathUtils.clamp((gd-2.2)/3.5,0,1);
+  g.userData.mat.opacity=.42*go;g.userData.labMat.opacity=.92*go;g.visible=go>0.01;});
  particles.position.z=camZ-6-((camZ%1)+1)%1;
  const nearest=((Math.round(phase)%3)+3)%3;
  const dist=Math.abs(phase-Math.round(phase));
