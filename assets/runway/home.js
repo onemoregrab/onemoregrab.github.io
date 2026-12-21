@@ -115,6 +115,7 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Tab"&&panel&&!panel.hidden){var els=panel.querySelectorAll("a[href],button:not([disabled]),summary,[tabindex]:not([tabindex='-1'])");var vis=[].filter.call(els,function(el){return el.getClientRects().length>0;});if(vis.length){var first=vis[0],last=vis[vis.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}
  if(e.key==="Escape"&&panel&&!panel.hidden)setMenu(false);
  if(panel&&!panel.hidden)return;
+ var ls=document.getElementById("langSwitch");if(ls&&ls.classList.contains("is-open"))return;
  var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName||"")))return;
  if((e.key==="ArrowDown"||e.key==="PageDown"||(e.key===" "&&!/^(BUTTON|A)$/.test(tg.tagName||"")))&&window.__loop){e.preventDefault();window.__loop.next();}
  if((e.key==="ArrowUp"||e.key==="PageUp")&&window.__loop){e.preventDefault();var l=window.__loop,t=l.rebase((Math.ceil(scrollY/l.spacingPx)-1)*l.spacingPx);
@@ -177,4 +178,30 @@ setTimeout(function(){
    document.querySelectorAll(".btns").forEach(function(el){el.classList.add("on");el.style.position="static";el.style.transform="none";el.style.margin="0 auto 14px";});
  }
 },3500);
+})();
+
+// 언어 드롭다운(메뉴 버튼 왼쪽): 열기/닫기, 바깥 클릭·Esc·방향키
+;(function(){"use strict";
+var wrap=document.getElementById("langSwitch"),btn=document.getElementById("langBtn");
+if(!wrap||!btn)return;
+var items=[].slice.call(wrap.querySelectorAll(".lang-menu a"));
+function setOpen(open,focus){
+ wrap.classList.toggle("is-open",open);
+ btn.setAttribute("aria-expanded",String(open));
+ if(open&&focus){var cur=wrap.querySelector('[aria-selected="true"]')||items[0];if(cur)cur.focus();}
+}
+btn.addEventListener("click",function(e){e.stopPropagation();setOpen(!wrap.classList.contains("is-open"),false);});
+document.addEventListener("click",function(e){if(!wrap.contains(e.target))setOpen(false);});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&wrap.classList.contains("is-open")){setOpen(false);btn.focus();}
+});
+wrap.addEventListener("keydown",function(e){
+ var i=items.indexOf(document.activeElement);
+ if(e.key==="ArrowDown"){e.preventDefault();if(!wrap.classList.contains("is-open"))setOpen(true,true);else if(items[i+1])items[i+1].focus();}
+ else if(e.key==="ArrowUp"){e.preventDefault();if(i>0)items[i-1].focus();else btn.focus();}
+ else if(e.key==="Home"&&i>=0){e.preventDefault();items[0].focus();}
+ else if(e.key==="End"&&i>=0){e.preventDefault();items[items.length-1].focus();}
+});
+var menuBtn=document.getElementById("menuBtn");
+if(menuBtn)menuBtn.addEventListener("click",function(){setOpen(false);});
 })();

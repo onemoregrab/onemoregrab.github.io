@@ -11,6 +11,11 @@ scene.background=new THREE.Color(0x000000);
 scene.fog=new THREE.Fog(0x000000,34,88);
 const camera=new THREE.PerspectiveCamera(58,1,.1,160);
 camera.position.set(0,1.75,6);
+// 기기 목업 재질용 조명·환경 반사(Three.js RoomEnvironment, MIT)
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),.04).texture;
+const keyLight=new THREE.DirectionalLight(0xffffff,1.6);keyLight.position.set(6,10,8);scene.add(keyLight);
+const rimLight=new THREE.PointLight(0x3B82F6,60,60,1.8);rimLight.position.set(-9,4,-6);scene.add(rimLight);
 
 // 바닥: 색 구간 + 그리드 셰이더
 const floorMat=new THREE.ShaderMaterial({
@@ -55,49 +60,103 @@ pGeo.setAttribute("position",new THREE.Float32BufferAttribute(pPos,3));
 const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x9fc2ff,size:.055,transparent:true,opacity:.55,sizeAttenuation:true}));
 scene.add(particles);
 
-// 썸네일 플레인
+// 썸네일 플레인 — 고퀄 3D 태블릿 목업
+// 본체: RoundedBoxGeometry(three/examples, MIT) + MeshPhysicalMaterial(아노다이즈드 메탈)
+// 전면: 검은 유리 베젤 + 라운드 화면 + 클리어코트 유리 반사, 카메라 렌즈 링, 측면/상단 버튼,
+// 스피커 홀, 안테나 라인, 소프트 그림자(방사형 그라데이션 텍스처)
 const loader=new THREE.TextureLoader();
 const panels=[];
 const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());const texCache={};
+function roundedRectGeo(w,h,r){
+ const x=-w/2,y=-h/2,sh=new THREE.Shape();
+ sh.moveTo(x+r,y);sh.lineTo(x+w-r,y);sh.quadraticCurveTo(x+w,y,x+w,y+r);
+ sh.lineTo(x+w,y+h-r);sh.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ sh.lineTo(x+r,y+h);sh.quadraticCurveTo(x,y+h,x,y+h-r);
+ sh.lineTo(x,y+r);sh.quadraticCurveTo(x,y,x+r,y);
+ const geo=new THREE.ShapeGeometry(sh,24);
+ const pos=geo.attributes.position,uv=geo.attributes.uv;
+ for(let i=0;i<pos.count;i++)uv.setXY(i,(pos.getX(i)+w/2)/w,(pos.getY(i)+h/2)/h);
+ return geo;
+}
+let shadowTex=null;
+function softShadowTex(){
+ if(shadowTex)return shadowTex;
+ const c=document.createElement("canvas");c.width=c.height=256;
+ const ctx=c.getContext("2d");
+ const gr=ctx.createRadialGradient(128,128,10,128,128,126);
+ gr.addColorStop(0,"rgba(0,0,10,.85)");gr.addColorStop(.55,"rgba(0,0,10,.45)");gr.addColorStop(1,"rgba(0,0,10,0)");
+ ctx.fillStyle=gr;ctx.fillRect(0,0,256,256);
+ shadowTex=new THREE.CanvasTexture(c);return shadowTex;
+}
 function panel(src,x,y,z,w,ar,tilt,href,label){
  const g=new THREE.Group();
  const tex=texCache[src]||(texCache[src]=loader.load(src));tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=true;
- const h=w/ar,bz=Math.max(.16,w*.035),depth=.17,mats=[];
- const mat=(opts,base=1)=>{const m=new THREE.MeshBasicMaterial({transparent:true,...opts});m.userData.base=base;mats.push(m);return m;};
- // 태블릿 목업: 본체(두께 있는 박스) + 베젤 + 화면 + 카메라/버튼/홈바
- const body=new THREE.Mesh(new THREE.BoxGeometry(w+bz*2,h+bz*2,depth),
-   mat({color:0x14161d}));
+ const h=w/ar,bz=Math.max(.17,w*.038),depth=.24,mats=[];
+ const reg=(m,base=1)=>{m.transparent=true;m.userData.base=base;mats.push(m);return m;};
+ const BW=w+bz*2,BH=h+bz*2;
+ // 본체: 라운드 코너 + 두께, 아노다이즈드 알루미늄
+ const body=new THREE.Mesh(
+   new THREE.RoundedBoxGeometry(BW,BH,depth,5,.1),
+   reg(new THREE.MeshPhysicalMaterial({color:0x151a23,metalness:.8,roughness:.42,clearcoat:.35,clearcoatRoughness:.45,envMapIntensity:.4})));
  g.add(body);
- const rim=new THREE.LineSegments(
-   new THREE.EdgesGeometry(body.geometry),
-   mat({color:0x9db4d8},.75));
- rim.position.z=.002;g.add(rim);
- const bezel=new THREE.Mesh(new THREE.PlaneGeometry(w+bz*.9,h+bz*.9),
-   mat({color:0x05060a}));
- bezel.position.z=depth/2+.004;g.add(bezel);
- const img=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
-   mat({map:tex}));
- img.position.z=depth/2+.01;g.add(img);
- // 화면 유리 반사(대각선 광택 띠, 화면 안에만)
- const gloss=new THREE.Mesh(new THREE.PlaneGeometry(w*.26,h*.94),
-   mat({color:0xffffff,depthWrite:false},.055));
- gloss.position.set(-w*.3,0,depth/2+.016);gloss.rotation.z=.5;g.add(gloss);
- const cam=new THREE.Mesh(new THREE.PlaneGeometry(.075,.075),
-   mat({color:0x2c3e5e}));
- cam.position.set(0,h/2+bz*.52,depth/2+.01);cam.rotation.z=Math.PI/4;g.add(cam);
- const home=new THREE.Mesh(new THREE.PlaneGeometry(w*.16,.045),
-   mat({color:0x8fa3c7},.85));
- home.position.set(0,-h/2-bz*.52,depth/2+.01);g.add(home);
- // 측면 버튼(전원/볼륨)
- const btnMat=mat({color:0x2a2e3a});
- [[w/2+bz+.02,h*.28,.5],[w/2+bz+.02,h*.05,.34]].forEach(([bx,by,bh])=>{
-   const b=new THREE.Mesh(new THREE.BoxGeometry(.045,bh,depth*.55),btnMat);
+ // 후면 패널(살짝 밝은 메탈, 가장자리에서 두께감)
+ const back=new THREE.Mesh(roundedRectGeo(BW-.06,BH-.06,.09),
+   reg(new THREE.MeshPhysicalMaterial({color:0x262c38,metalness:.85,roughness:.45,envMapIntensity:.55})));
+ back.position.z=-depth/2-.002;back.rotation.y=Math.PI;g.add(back);
+ // 전면 검은 유리 베젤
+ const bezel=new THREE.Mesh(roundedRectGeo(BW-.05,BH-.05,.085),
+   reg(new THREE.MeshBasicMaterial({color:0x05070c})));
+ bezel.position.z=depth/2+.003;g.add(bezel);
+ // 화면(라운드 코너, 자체 발광처럼 선명하게)
+ const img=new THREE.Mesh(roundedRectGeo(w,h,.045),
+   reg(new THREE.MeshBasicMaterial({map:tex})));
+ img.position.z=depth/2+.009;g.add(img);
+ // 화면 유리: 클리어코트 반사층
+ const glass=new THREE.Mesh(roundedRectGeo(BW-.05,BH-.05,.085),
+   reg(new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.05,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.55,depthWrite:false}),.02));
+ glass.position.z=depth/2+.014;g.add(glass);
+ // 대각선 광택 띠(유리 반사 보조)
+ const gloss=new THREE.Mesh(new THREE.PlaneGeometry(w*.22,h*1.05),
+   reg(new THREE.MeshBasicMaterial({color:0xdfeaff,depthWrite:false}),.035));
+ gloss.position.set(-w*.32,0,depth/2+.017);gloss.rotation.z=.48;g.add(gloss);
+ // 전면 카메라: 렌즈 링 + 렌즈 + 하이라이트
+ const camY=BH/2-bz*.5;
+ const camRing=new THREE.Mesh(new THREE.TorusGeometry(.042,.014,12,32),
+   reg(new THREE.MeshPhysicalMaterial({color:0x59637a,metalness:.95,roughness:.25,envMapIntensity:1.4})));
+ camRing.position.set(0,camY,depth/2+.012);g.add(camRing);
+ const lens=new THREE.Mesh(new THREE.CircleGeometry(.04,32),
+   reg(new THREE.MeshPhysicalMaterial({color:0x0a1626,metalness:.1,roughness:.05,clearcoat:1,envMapIntensity:2})));
+ lens.position.set(0,camY,depth/2+.013);g.add(lens);
+ const lensDot=new THREE.Mesh(new THREE.CircleGeometry(.013,16),
+   reg(new THREE.MeshBasicMaterial({color:0x7db1ff}),.9));
+ lensDot.position.set(.014,camY+.014,depth/2+.015);g.add(lensDot);
+ // 홈 인디케이터 바
+ const home=new THREE.Mesh(new THREE.RoundedBoxGeometry(w*.15,.05,.02,3,.024),
+   reg(new THREE.MeshBasicMaterial({color:0xaebdd6}),.9));
+ home.position.set(0,-BH/2+bz*.5,depth/2+.01);g.add(home);
+ // 측면 버튼(전원·볼륨) + 상단 버튼: 메탈 재질, 본체에서 살짝 돌출
+ const btnMat=reg(new THREE.MeshPhysicalMaterial({color:0x454e63,metalness:.95,roughness:.28,envMapIntensity:1.3}));
+ [[BW/2+.018,h*.3,.52],[BW/2+.018,h*.06,.36]].forEach(([bx,by,bh])=>{
+   const b=new THREE.Mesh(new THREE.RoundedBoxGeometry(.05,bh,depth*.5,3,.02),btnMat);
    b.position.set(bx,by,0);g.add(b);});
- const sh=new THREE.Mesh(new THREE.PlaneGeometry(w*1.05,w*.24),
-   new THREE.MeshBasicMaterial({color:0x000008,transparent:true,opacity:.5,depthWrite:false}));
- sh.rotation.x=-Math.PI/2;sh.position.set(0,-h/2-bz-.55,.4);g.add(sh);
+ const topBtn=new THREE.Mesh(new THREE.RoundedBoxGeometry(.62,.05,depth*.5,3,.02),btnMat);
+ topBtn.position.set(-BW/2+1.1,BH/2+.018,0);g.add(topBtn);
+ // 스피커 홀(하단 베젤 양쪽 점열)
+ const holeMat=reg(new THREE.MeshBasicMaterial({color:0x0b0e16}),.95);
+ const holeGeo=new THREE.CircleGeometry(.016,10);
+ [-1,1].forEach(side=>{for(let i=0;i<6;i++){
+   const hole=new THREE.Mesh(holeGeo,holeMat);
+   hole.position.set(side*(w*.3+i*.075),-BH/2+bz*.5,depth/2+.011);g.add(hole);}});
+ // 안테나 라인(상단 가장자리 얇은 띠)
+ const ant=new THREE.Mesh(new THREE.BoxGeometry(BW*.92,.018,depth*.7),
+   reg(new THREE.MeshBasicMaterial({color:0x6b7690}),.55));
+ ant.position.set(0,BH/2-.012,0);g.add(ant);
+ // 소프트 그림자
+ const sh=new THREE.Mesh(new THREE.PlaneGeometry(w*1.28,w*.42),
+   new THREE.MeshBasicMaterial({map:softShadowTex(),transparent:true,opacity:.55,depthWrite:false}));
+ sh.rotation.x=-Math.PI/2;sh.position.set(0,-BH/2-.62,.55);g.add(sh);
  g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,hs:0,baseScale:1,mats,shadow:sh.material,tex:tex,texFade:0};
- [body,bezel,img].forEach(m=>m.userData.panel=g);
+ [body,bezel,img,glass].forEach(m=>m.userData.panel=g);
  scene.add(g);panels.push(g);return g;
 }
 const W=8.6;const MOB=matchMedia("(max-width:760px)").matches;const texSrc=u=>MOB?u.replace("-hq.webp","-m.webp"):u;
@@ -219,7 +278,7 @@ function frame(){
    const d=camZ-p.position.z;
    p.position.y=p.userData.baseY+Math.sin(t*.8+i*1.7)*.035;
    p.rotation.x=p.userData.tilt+THREE.MathUtils.clamp((d-11)*.006,-.1,.14);
-   p.rotation.y=(i%2?-1:1)*.07+mx*.08*(i%2?-1:1);
+   p.rotation.y=(i%2?-1:1)*.15+mx*.1*(i%2?-1:1);
    p.userData.hs+=(((hovered===p)?1:0)-p.userData.hs)*(1-Math.exp(-dt*7.5));
    p.scale.setScalar(p.userData.baseScale*(1+p.userData.hs*.045));
    const fo=THREE.MathUtils.clamp((d-1.1)/2.4,0,1);

@@ -143,18 +143,46 @@ html.gl-failed .spacer{display:none}
 
 /* R23: 메뉴 버튼 테두리 제거 + 왼쪽 언어 레일 + 폴백 태블릿 프레임 */
 .menu-btn{border:0;background:transparent;font-size:22px}
-.lang-rail{position:fixed;left:calc(6px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column}
-.lang-rail a{display:flex;align-items:center;min-height:34px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.14em;color:rgba(244,246,255,.45);text-shadow:0 1px 8px rgba(0,0,10,.9);transition:color .25s}
-.lang-rail a:hover{color:#f4f6ff}
-.lang-rail a[aria-current]{color:#fff}
-.lang-rail a[aria-current]::before{content:"";width:14px;height:2px;background:#3B82F6;margin-right:7px}
-@media(min-width:761px){.lang-rail{left:calc(14px + env(safe-area-inset-left))}.lang-rail a{font-size:12px;min-height:38px}}
-@media(max-height:500px){.lang-rail a{min-height:28px}}
 .fallback img{border:10px solid #14161d;border-radius:18px;box-shadow:0 24px 48px rgba(0,0,12,.75),inset 0 0 0 1px rgba(157,180,216,.35);background:#05060a}
-@media(forced-colors:active){.lang-rail a{color:ButtonText}.lang-rail a[aria-current]{color:Highlight}}
 
 /* R26: 모바일 언어 레일이 패널 키아트 위에 겹쳐 읽히지 않음 -> 배경 필 */
 @media(max-width:760px){
- .lang-rail{background:rgba(0,0,10,.55);border:1px solid rgba(220,235,255,.14);border-radius:14px;padding:6px 2px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
- .lang-rail a{color:rgba(244,246,255,.62)}
-}
+  }
+
+/* R27: 메뉴 왼쪽 언어 드롭다운(저번 버전 방식: 지구본+코드+▾) + 메뉴 폰트 개선 */
+.topbar nav{display:flex;align-items:center;gap:4px}
+.lang-switch{position:relative;display:inline-flex;align-items:center}
+.lang-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 12px;border-radius:999px;background:rgba(0,0,10,.35);border:1px solid rgba(255,255,255,.24);font:inherit;font-size:12px;font-weight:800;letter-spacing:.1em;color:#fff;cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
+.lang-btn:hover,.lang-switch.is-open .lang-btn{border-color:#3B82F6;background:rgba(0,0,10,.55)}
+.lang-btn .globe{width:15px;height:15px;flex:none;color:#C9CEDA}
+.lang-btn .caret{font-size:9px;line-height:1;color:rgba(244,246,255,.6);transition:transform .2s}
+.lang-switch.is-open .lang-btn .caret{transform:rotate(180deg)}
+.lang-menu{display:none;position:absolute;top:calc(100% + 10px);inset-inline-end:0;min-width:176px;padding:6px;background:rgba(14,17,28,.97);border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 24px 48px rgba(0,0,12,.65);z-index:120;flex-direction:column;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.lang-switch.is-open .lang-menu{display:flex;animation:langIn .18s ease-out}
+@keyframes langIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.lang-menu a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:9px 12px;border-radius:9px;font-size:14px;font-weight:600;letter-spacing:-.01em;color:#D8DCE8}
+.lang-menu a:hover{background:#2563EB;color:#fff}
+.lang-menu a .code{font-size:10px;font-weight:800;letter-spacing:.12em;color:rgba(216,220,232,.55)}
+.lang-menu a:hover .code{color:rgba(255,255,255,.8)}
+.lang-menu a[aria-selected="true"]{background:rgba(37,99,235,.28);color:#fff}
+.lang-menu a[aria-selected="true"] .code{color:#7db1ff}
+.lang-menu a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+@media(prefers-reduced-motion:reduce){.lang-switch.is-open .lang-menu{animation:none}.lang-btn .caret{transition:none}}
+@media(forced-colors:active){.lang-btn,.lang-menu{border:1px solid ButtonText}.lang-menu a[aria-selected="true"]{background:Highlight;color:HighlightText}}
+
+/* 메뉴 폰트: 위계·자간·행간·번호 */
+.panel-menu{font-feature-settings:"ss01" on}
+.panel-menu nav,.menu-tabs,.biz-panel{max-width:600px}
+.panel-menu nav{counter-reset:menuitem;gap:2px}
+.panel-menu nav>a{display:flex;align-items:baseline;gap:16px;font-size:clamp(27px,6.2vw,40px);font-weight:800;letter-spacing:-.025em;line-height:1.18;padding:11px 0}
+.panel-menu nav>a::before{counter-increment:menuitem;content:counter(menuitem,decimal-leading-zero);font-size:12px;font-weight:800;letter-spacing:.14em;color:#3B82F6;flex:none;transform:translateY(-2px)}
+.panel-menu nav>a.active{color:#7db1ff}
+.panel-menu h2,.biz-panel h2{font-size:11px;font-weight:800;letter-spacing:.24em;color:rgba(157,180,216,.75);opacity:1;margin:38px 0 14px;padding-top:26px;border-top:1px solid rgba(220,235,255,.12)}
+.biz-panel h2:first-child{border-top:0;padding-top:0;margin-top:2px}
+.panel-menu .row,.biz-panel .row{gap:10px}
+.panel-menu .row a,.biz-panel .row a{border-color:rgba(220,235,255,.22);border-radius:999px;padding:11px 17px;font-size:15px;font-weight:600;letter-spacing:-.01em;transition:border-color .2s,background .2s}
+@media(hover:hover){.panel-menu .row a:hover,.biz-panel .row a:hover{border-color:#3B82F6;background:rgba(37,99,235,.18)}}
+.menu-tabs [role=tab]{font-size:16px;font-weight:700;letter-spacing:-.01em;border-radius:999px}
+.foot-legal{font-size:13.5px;line-height:1.9;letter-spacing:-.005em;color:rgba(210,224,250,.82)}
+.biz-panel .biz-h{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:26px 0 10px;padding-top:24px;border-top:1px solid rgba(220,235,255,.12)}
+@media(min-width:761px){.panel-menu nav>a{font-size:42px;padding:10px 0}}
