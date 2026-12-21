@@ -434,7 +434,29 @@ const clawPoolMat=new THREE.MeshBasicMaterial({map:glowTex(),color:0x2f7bff,tran
 const clawPool=new THREE.Mesh(new THREE.PlaneGeometry(3.4,3.4),clawPoolMat);
 clawPool.rotation.x=-Math.PI/2;clawPool.position.y=-1.82;scene.add(clawPool);
 scene.add(claw);
-const clawSt={x:innerWidth<innerHeight?-1.55:3.6,entered:false,vx:0,drop:0,grip:0,swing:0,parked:true,dipping:false,down:false,pressBtn:false,touchUntil:0,focusX:null,kbd:false,lastInput:performance.now()};
+// 경품 캡슐: 집게가 움켜쥐면 실제로 집어 올리고, 놓으면 떨어져 한 번 튄 뒤 사라진다(시그니처 완성 동작)
+function sphereGeo(r,t0,t1){ // 슬림 번들에 SphereGeometry가 없어 직접 생성
+ const W=28,H=14,pos=[],nor=[],idx=[];
+ for(let j=0;j<=H;j++){const th=t0+(t1-t0)*j/H,st=Math.sin(th),ct=Math.cos(th);
+  for(let i=0;i<=W;i++){const ph=i/W*Math.PI*2,x=-r*Math.cos(ph)*st,y=r*ct,z=r*Math.sin(ph)*st;
+   pos.push(x,y,z);nor.push(x/r,y/r,z/r);}}
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const a=j*(W+1)+i,b=a+W+1;idx.push(a,b,a+1,b,b+1,a+1);}
+ const g=new THREE.BufferGeometry();
+ g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+ g.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+ g.setIndex(idx);return g;
+}
+const prizeTopMat=new THREE.MeshPhysicalMaterial({color:0x2f7bff,roughness:.32,metalness:.05,clearcoat:.7,transparent:true});
+const prizeBotMat=new THREE.MeshPhysicalMaterial({color:0xf4f7fc,roughness:.4,metalness:.02,clearcoat:.5,transparent:true});
+const prizeBandMat=new THREE.MeshBasicMaterial({color:0x2f7bff,transparent:true});
+const prize=new THREE.Group();
+const prizeTop=new THREE.Mesh(sphereGeo(.27,0,Math.PI/2),prizeTopMat);prize.add(prizeTop);
+const prizeBot=new THREE.Mesh(sphereGeo(.27,Math.PI/2,Math.PI),prizeBotMat);prize.add(prizeBot);
+const prizeBand=new THREE.Mesh(new THREE.TorusGeometry(.265,.03,10,36),prizeBandMat);prizeBand.rotation.x=Math.PI/2;prize.add(prizeBand);
+const prizeBtn=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.05,16),prizeBandMat);prizeBtn.position.y=.28;prize.add(prizeBtn);
+prize.visible=false;scene.add(prize);
+const prizeSt={state:"hidden",vy:0,vx:0,pop:0,rest:0,x:0,y:0,rot:0};
+const clawSt={x:innerWidth<innerHeight?-1.55:3.6,entered:false,vx:0,drop:0,grip:0,swing:0,parked:true,dipping:false,down:false,pressBtn:false,touchUntil:0,focusX:null,kbd:false,lastInput:performance.now(),prizeState:"hidden",prizeY:0};
 window.__claw=clawSt;
 window.__clawForceIdle=()=>{clawSt.lastInput=performance.now()-13000;};
 function clawInput(){clawSt.lastInput=performance.now();}
@@ -519,6 +541,46 @@ function updateClaw(dt,t,camZ,nearest,dist,phaseVel){
  clawPool.scale.set(poolS,poolS,1);
  clawPoolMat.opacity=(.13+clawSt.drop*.2)*(enterE>.02&&!menuOpen?1:0);
  claw.visible=enterE>.02&&!menuOpen;
+ // 경품 캡슐 상태 기계: 움켜쥠(시범 하강·배지 press·패널 press·전환)에서 집히고, 풀리면 낙하→바운스→휴식→소멸
+ const wantHeld=clawSt.grip>.6&&(clawSt.dipping||clawSt.pressBtn||clawSt.down||!!trans);
+ if(wantHeld&&prizeSt.state==="hidden"){prizeSt.state="held";prizeSt.pop=0;prizeSt.vy=0;} // 낙하·휴식 중에는 다시 집히지 않음
+ if(prizeSt.state==="held"){
+  if(!wantHeld&&clawSt.grip<.35&&!trans&&!clawSt.dipping&&!clawSt.pressBtn&&!clawSt.down){prizeSt.state="falling";prizeSt.vy=0;prizeSt.vx=clawSt.vx*.35;}
+  else{
+   prizeSt.pop=Math.min(1,prizeSt.pop+dt*5);
+   const popE=1+Math.sin(prizeSt.pop*Math.PI)*.22*(1-prizeSt.pop); // 집히는 순간 살짝 부풀었다 가라앉음
+   const squash=1-.16*clawSt.grip;
+   prize.scale.set(mobScale*popE*(2-squash)*.92,mobScale*popE*squash,mobScale*popE*(2-squash)*.92);
+   prizeSt.x=clawSt.x-Math.sin(clawSt.swing)*.55; // 진자보다 늦게 끌려오는 무게감
+   prizeSt.y=hubY*mobScale-1.04*mobScale;
+   prize.position.set(prizeSt.x,prizeSt.y,camZ-8.55);
+   prize.rotation.z=-clawSt.swing*1.35+Math.sin(t*2.2)*.05;
+   prize.rotation.y+=dt*.7;
+   prize.visible=enterE>.02&&!menuOpen;
+  }
+ }
+ if(prizeSt.state==="falling"||prizeSt.state==="rest"){
+  const floorY=-1.82+.27*mobScale;
+  if(prizeSt.state==="falling"){
+   prizeSt.vy-=15*dt;prizeSt.y+=prizeSt.vy*dt;prizeSt.x+=prizeSt.vx*dt;
+   prizeSt.rot+=prizeSt.vx*dt*2.4;
+   if(prizeSt.y<=floorY){prizeSt.y=floorY;
+    if(Math.abs(prizeSt.vy)>1.6){prizeSt.vy*=-.42;prizeSt.vx*=.6;} // 한 번만 통통
+    else{prizeSt.state="rest";prizeSt.rest=0;}}
+   prize.scale.setScalar(mobScale);
+  }else{
+   prizeSt.rest+=dt;
+   const fade=prizeSt.rest<1.5?1:Math.max(0,1-(prizeSt.rest-1.5)/.7);
+   prizeTopMat.opacity=prizeBotMat.opacity=prizeBandMat.opacity=fade;
+   if(fade<=0){prizeSt.state="hidden";prize.visible=false;prizeTopMat.opacity=prizeBotMat.opacity=prizeBandMat.opacity=1;}
+  }
+  prize.position.set(prizeSt.x,prizeSt.y,camZ-8.55);
+  prize.rotation.z*=.92;prize.rotation.x=prizeSt.rot;
+  if(prizeSt.state!=="hidden")prize.visible=enterE>.02&&!menuOpen;
+ }
+ if(prizeSt.state==="held"){prizeTopMat.opacity=prizeBotMat.opacity=prizeBandMat.opacity=1;}
+ prizeTopMat.color.copy(edgeMat.color);prizeBandMat.color.copy(edgeMat.color);
+ clawSt.prizeState=prizeSt.state;clawSt.prizeY=+prizeSt.y.toFixed(3);
  clawSt.hubY=+hubY.toFixed(3);clawSt.targetX=+targetX.toFixed(3);
 }
 
@@ -788,7 +850,7 @@ function frame(){
  renderer.render(scene,camera);
 }
 frame();window.__glReady=true;window.__sceneReady=true;dispatchEvent(new CustomEvent("nj:scene-ready"));
-}catch(e){// three 로드/WebGL 초기화 실패 시 3.5초 기다리지 않고 즉시 정적 폴백
+}catch(e){window.__glError=String(e&&e.stack||e);// three 로드/WebGL 초기화 실패 시 3.5초 기다리지 않고 즉시 정적 폴백
  if(window.__activateGlFailed)window.__activateGlFailed();
  else{document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});}
 }}
