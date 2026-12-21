@@ -91,6 +91,32 @@ pGeo.setAttribute("position",new THREE.Float32BufferAttribute(pPos,3));
 const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x9fc2ff,size:.055,transparent:true,opacity:.55,sizeAttenuation:true}));
 scene.add(particles);
 
+// 공간 속에 있다는 느낌: 구간 색이 배경·안개·가장자리 빛까지 스며듦
+const ZONE_TINT=[new THREE.Color(0x000a24),new THREE.Color(0x001a0e),new THREE.Color(0x1c0016)];
+const ZONE_EDGE=[new THREE.Color(0x2f7bff),new THREE.Color(0x2fe07a),new THREE.Color(0xff3fc4)];
+const edgeMat=new THREE.MeshBasicMaterial({color:0x2f7bff,transparent:true,opacity:.38});
+const edgeStrips=[-1,1].map(side=>{
+ const m=new THREE.Mesh(new THREE.BoxGeometry(.09,.09,110),edgeMat);
+ m.position.set(side*8.55,-1.8,-42);scene.add(m);return m;
+});
+// 근거리 먼지: 카메라 가까이 떠다녀 깊이감(먼 파티클과 속도 차)
+const dustGeo=new THREE.BufferGeometry();const dustPos=[];
+for(let i=0;i<170;i++){dustPos.push((Math.sin(i*71.3)*.5)*15,Math.abs(Math.sin(i*197.9))*6.5-1.4,-(i%34)-1);}
+dustGeo.setAttribute("position",new THREE.Float32BufferAttribute(dustPos,3));
+const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xcfe2ff,size:.06,transparent:true,opacity:.42,sizeAttenuation:true}));
+scene.add(dust);
+// 속도 스트릭: 전진 속도에 비례해 길어지는 빛줄기(진입·페이징 때 공간을 가르는 느낌)
+const STREAKS=110,streakPos=new Float32Array(STREAKS*6),streakSeed=[];
+for(let i=0;i<STREAKS;i++){
+ const a=i*2.39996,r=3.2+(i%7)*.95;
+ streakSeed.push({x:Math.cos(a)*r,y:1.6+Math.sin(a)*r*.62,z:-((i*37)%62)});
+}
+const streakGeo=new THREE.BufferGeometry();
+streakGeo.setAttribute("position",new THREE.Float32BufferAttribute(streakPos,3));
+const streakMat=new THREE.LineBasicMaterial({color:0xa9c9ff,transparent:true,opacity:0});
+const streaks=new THREE.LineSegments(streakGeo,streakMat);
+streaks.frustumCulled=false;scene.add(streaks);
+
 // 썸네일 플레인 — 고퀄 3D 태블릿 목업
 // 본체: RoundedBoxGeometry(three/examples, MIT) + MeshPhysicalMaterial(아노다이즈드 메탈)
 // 전면: 검은 유리 베젤 + 라운드 화면 + 클리어코트 유리 반사, 카메라 렌즈 링, 측면/상단 버튼,
@@ -317,7 +343,7 @@ canvas.addEventListener("pointerup",e=>{
 function resize(){
  const w=innerWidth,h=innerHeight;
  renderer.setSize(w,h);camera.aspect=w/h;
- camera.fov=w<h?62:52;camera.updateProjectionMatrix();
+ camera.updateProjectionMatrix(); // FOV는 프레임 루프가 진입 진행도까지 포함해 설정
  const visW=2*Math.tan(camera.fov*Math.PI/360)*9.6*camera.aspect;
  const s=Math.min(1,visW/(10.1)); // R17: 세로 화면에서 패널 확대(빈 상하 공간 축소)
  const xs=camera.aspect<0.8?.16:Math.min(1.85,Math.max(.3,camera.aspect/1.25)); // 세로 화면은 패널을 중앙에 가깝게(프레임 가장자리 잘림 방지)
@@ -362,6 +388,7 @@ window.__resetTransition=function(){
 };
 addEventListener("pageshow",e=>{if(e.persisted)window.__resetTransition();});
 let lastRenderAt=0,pendingDt=0,lastPhase=null,lastMx=0,lastMy=0,idleSince=performance.now();
+let prevCamZ=null,camVel=0,enterE=window.__enterPending?0:1;
 function focusDot(i){const b=dotBtns[i];if(b)b.focus({preventScroll:true});}
 function frame(){
  requestAnimationFrame(frame);
@@ -372,7 +399,7 @@ function frame(){
  const loop=window.__loop;
  const phase=loop?loop.phase():0;
  // 유휴 판정: 스크롤/전환/마우스/카메라 정착/호버 애니메이션이 없을 때만 30fps로 캡
- const active=!!trans||lastPhase===null||Math.abs(phase-lastPhase)>0.0004||
+ const active=!!trans||enterE<1||lastPhase===null||Math.abs(phase-lastPhase)>0.0004||
   Math.abs(mx-lastMx)+Math.abs(my-lastMy)>0.0004||
   Math.abs((6-phase*10.5)-curZ)>0.02||Math.abs(mx*1.5-camera.position.x)>0.01||
   panels.some(p=>Math.abs(((hovered===p)?1:0)-p.userData.hs)>0.01);
@@ -407,12 +434,47 @@ function frame(){
   renderer.render(scene,camera);
   return;
  }
- camera.position.z=camZ;
- camera.position.x+=((mx*1.5)-camera.position.x)*(1-Math.exp(-dt*3));
- camera.position.y+=((1.75-my*.7)-camera.position.y)*(1-Math.exp(-dt*3));
- camera.lookAt(mx*2,camera.aspect<0.8?1.88:1.2,camZ-14); // R17: 세로 화면에서 패널을 아래로 내려 빈 공간 축소
- floor.position.z=camZ-42;
+ // 공간 진입: 인트로가 걷히는 동안 카메라가 공간 밖에서 런웨이 안으로 돌진해 들어옴
+ if(window.__enterStart){
+  const k=Math.min(1,(performance.now()-window.__enterStart)/1750);
+  enterE=1-Math.pow(1-k,3); // easeOutCubic: 빠르게 들어와 부드럽게 안착
+  if(k>=1){window.__enterStart=0;window.__enterPending=false;}
+ }else if(window.__enterPending)enterE=0;
+ const enterOff=(1-enterE)*15;
+ const baseFov=camera.aspect<1?62:52;
+ const wantFov=baseFov+(1-enterE)*15;
+ if(Math.abs(camera.fov-wantFov)>.02){camera.fov=wantFov;camera.updateProjectionMatrix();}
+ // 전진 속도(스트릭·먼지 반응용)
+ if(prevCamZ!==null&&dt>0)camVel+=(Math.abs(camZ-prevCamZ)/dt-camVel)*Math.min(1,dt*6);
+ prevCamZ=camZ;
+ const driftX=Math.sin(t*.23)*.13,driftY=Math.sin(t*.31)*.055; // 가만히 있어도 공간에 떠 있는 미세한 부유
+ camera.position.z=camZ+enterOff;
+ camera.position.x+=((mx*1.5*enterE+driftX)-camera.position.x)*(1-Math.exp(-dt*3));
+ camera.position.y+=((1.75-my*.7*enterE+(1-enterE)*.85+driftY)-camera.position.y)*(1-Math.exp(-dt*3));
+ camera.lookAt(mx*2*enterE+driftX*.6,camera.aspect<0.8?1.88:1.2,camZ-14); // R17: 세로 화면에서 패널을 아래로 내려 빈 공간 축소
+ floor.position.z=camZ-42+enterOff*.55;
  floorMat.uniforms.uCam.value=camZ;
+ // 구간 색이 공간 전체에 스며듦(배경·안개·가장자리 빛이 다음 구간 색으로 서서히 전이)
+ const zf=((phase%3)+3)%3,zi=Math.floor(zf),zk=zf-zi;
+ const tint=ZONE_TINT[zi].clone().lerp(ZONE_TINT[(zi+1)%3],zk);
+ scene.background.copy(tint);scene.fog.color.copy(tint);
+ edgeMat.color.copy(ZONE_EDGE[zi]).lerp(ZONE_EDGE[(zi+1)%3],zk);
+ edgeStrips.forEach(m=>m.position.z=camZ-42+enterOff*.55);
+ dust.position.z=camZ-4-(((camZ*1.6)%1)+1)%1;
+ dust.position.x=Math.sin(t*.17)*.3;
+ // 속도 스트릭: 빠를수록 길고 밝게(진입 돌진 때 가장 강함)
+ const streakK=Math.min(1,camVel/9+(1-enterE)*.85);
+ streakMat.opacity=streakK*.55;
+ if(streakK>.02){
+  const len=.35+streakK*2.6;
+  for(let i=0;i<STREAKS;i++){
+   const sd=streakSeed[i];
+   let rz=sd.z-((camZ%62)+62)%62; if(rz>4)rz-=62;
+   streakPos.set([sd.x,sd.y,camZ+rz,sd.x,sd.y,camZ+rz+len],i*6);
+  }
+  streakGeo.attributes.position.needsUpdate=true;
+  streaks.visible=true;
+ }else streaks.visible=false;
  if(hovered){const hd=camZ-hovered.position.z;if(!hovered.visible||hd<=2||hd>=26)clearHover();}
  const xsF=camera.aspect<0.8?.16:Math.min(1.85,Math.max(.3,camera.aspect/1.25));
  panels.forEach((p,i)=>{
@@ -464,7 +526,7 @@ function frame(){
  renderer.render(scene,camera);
 }
 frame();window.__glReady=true;
-}catch(e){ // three 로드/WebGL 초기화 실패 시 3.5초 기다리지 않고 즉시 정적 폴백
+}catch(e){// three 로드/WebGL 초기화 실패 시 3.5초 기다리지 않고 즉시 정적 폴백
  if(window.__activateGlFailed)window.__activateGlFailed();
  else{document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});}
 }}

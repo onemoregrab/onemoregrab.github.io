@@ -4,10 +4,10 @@ function glFailed(){return document.documentElement.classList.contains("gl-faile
 function staticMode(){return reduced||glFailed();}
 var GAME_HREFS=["/game/","/boomhill/","/notice/"];
 var intro=document.getElementById("intro"),done=false;
-function endIntro(){if(done)return;done=true;if(intro){intro.classList.add("done");setTimeout(function(){intro.remove();},600);}}
+function endIntro(){if(done)return;done=true;window.__enterStart=performance.now();document.documentElement.classList.add("entering");setTimeout(function(){document.documentElement.classList.remove("entering");},2400);if(intro){intro.classList.add("done");setTimeout(function(){intro.remove();},1050);}}
 var seen=false;try{seen=sessionStorage.getItem("nj-intro")==="1";sessionStorage.setItem("nj-intro","1");}catch(e){}
 if(reduced||location.hash||seen){done=true;if(intro)intro.remove();}
-else if(intro){setTimeout(endIntro,1800);intro.addEventListener("click",endIntro);addEventListener("touchmove",endIntro,{once:true,passive:true});addEventListener("wheel",endIntro,{once:true,passive:true});addEventListener("keydown",endIntro,{once:true});}
+else if(intro){window.__enterPending=true;setTimeout(endIntro,1550);intro.addEventListener("click",endIntro);addEventListener("touchmove",endIntro,{once:true,passive:true});addEventListener("wheel",endIntro,{once:true,passive:true});addEventListener("keydown",endIntro,{once:true});}
 // 무한 루프: 게임 3종이 한 사이클, 스크롤 위치를 사이클 단위로 감아 끝없이 순환
 var SPACING_WORLD=10.5;
 var loop={spacingPx:innerHeight*1.05,cyclePx:0,scrolled:false};

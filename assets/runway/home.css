@@ -254,3 +254,15 @@ section.sr-only:focus-within{left:calc(16px + env(safe-area-inset-left));right:c
 @media(prefers-reduced-motion:reduce){.panel-menu nav>button.menu-top,.panel-menu nav>button.menu-top .chev{transition:none}}
 
 .biz-details{margin-top:14px}.biz-details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:800;letter-spacing:.08em;color:rgba(220,235,255,.85);list-style:none}.biz-details summary::-webkit-details-marker{display:none}.biz-details summary::after{content:'▾';margin-inline-start:8px;opacity:.6;transition:transform .25s}.biz-details[open] summary::after{transform:rotate(180deg)}.biz-details summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ===== 공간 진입: 인트로 → 런웨이 ===== */
+.intro{background:radial-gradient(90% 75% at 50% 46%,rgba(10,11,13,.82),#0A0B0D 72%);transition:opacity .95s cubic-bezier(.22,1,.36,1),visibility .95s}
+.intro .lockup{transition:transform .95s cubic-bezier(.22,1,.36,1),filter .95s ease,opacity .65s ease;will-change:transform,filter}
+.intro.done .lockup{transform:scale(1.24);filter:blur(10px);opacity:0}
+html.entering .topbar{animation:enterChrome 1.15s cubic-bezier(.22,1,.36,1) .4s both}
+html.entering .dots,html.entering .hint{animation:enterChrome 1.15s cubic-bezier(.22,1,.36,1) .65s both}
+html.entering .btns{transition-delay:.6s}
+@keyframes enterChrome{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+html.entering .dots{animation-name:enterChromeDots}
+@keyframes enterChromeDots{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.intro .lockup{transition:none}html.entering .topbar,html.entering .dots,html.entering .hint{animation:none}}
