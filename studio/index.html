@@ -187,6 +187,37 @@ footer{background:rgba(2,3,10,.55);backdrop-filter:blur(6px)}
 @media(prefers-reduced-motion:reduce){.hero-sub{opacity:1;animation:none}.gcard,.gcard .thumb img,.hero-cta a{transition:none}.gcard:hover{transform:none}.gcard:hover .thumb img{transform:none}}
 @media(forced-colors:active){.gcard,.press,.stats{border-color:ButtonText}.chip{border-color:ButtonText;color:CanvasText}.hero-cta a,.press button,.press .row a,.gcard .go a{border-color:ButtonText}}
 @media print{.hero-cta,.press .row{display:none}.stats div,.gcard,.press{background:#fff}.stats b,.gcard h3,.press h3{color:#111}.stats span,.gcard p,.press p{color:#333}.gcard,.press,.stats{border-color:#ccc}}
+
+/* 내 게임 찾기 퀴즈 (25턴) */
+.find{margin-top:26px;border:1px solid rgba(125,177,255,.4);border-radius:20px;padding:26px;background:linear-gradient(135deg,rgba(0,87,255,.22),rgba(4,8,24,.72));backdrop-filter:blur(8px)}
+.find [hidden]{display:none!important}
+.find h3{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.find .fsub{margin-top:6px;font-size:14.5px;color:#aebfe0}
+.find .fprog{margin-top:18px;height:8px;border-radius:99px;background:rgba(220,235,255,.16);overflow:hidden}
+.find .fprog i{display:block;height:100%;width:0;background:#3B82F6;border-radius:99px;transition:width .35s}
+.find .fstep{margin-top:8px;font-size:12.5px;font-weight:800;letter-spacing:.05em;color:#7db1ff}
+.find fieldset{border:0;margin-top:16px}
+.find legend{font-size:18px;font-weight:900;padding:0}
+.find .fopts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+@media(max-width:760px){.find .fopts{grid-template-columns:1fr}.find{padding:20px}}
+.find .fopt{display:flex;gap:10px;align-items:flex-start;min-height:56px;padding:14px 16px;border:1px solid rgba(220,235,255,.3);border-radius:14px;cursor:pointer;font-weight:700;font-size:15px;line-height:1.5;background:rgba(2,6,20,.5)}
+.find .fopt:hover{border-color:#7db1ff}
+.find .fopt input{margin-top:3px;width:20px;height:20px;accent-color:#3B82F6;flex:none}
+.find .fopt:has(input:checked){border-color:#3B82F6;background:rgba(59,130,246,.25)}
+.find .fopt:has(input:focus-visible){outline:2px solid #fff;outline-offset:3px}
+.find .frow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.find button,.find .fcta{min-height:48px;display:inline-flex;align-items:center;padding:12px 22px;border-radius:999px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;border:1px solid rgba(220,235,255,.4);background:transparent;color:#f4f6ff}
+.find .fnext,.find .fcta{background:#3B82F6;border-color:#3B82F6;color:#fff}
+.find button[disabled]{opacity:.4;cursor:not-allowed}
+.find .fresult{margin-top:6px}
+.find .fresult .fname{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1.2;margin-top:8px}
+.find .fresult .freason{margin-top:10px;font-size:15.5px;color:#c6d6f5;line-height:1.75;max-width:44em}
+.find .frunner{margin-top:14px;font-size:14px;color:#aebfe0}
+.find .frunner a{color:#7db1ff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.find .fmsg{font-size:13.5px;font-weight:800;color:#5eeaa0}
+@media(prefers-reduced-motion:reduce){.find .fprog i{transition:none}}
+@media(forced-colors:active){.find,.find .fopt{border-color:ButtonText}.find .fopt:has(input:checked){outline:2px solid Highlight}.find .fprog{border:1px solid ButtonText}.find .fprog i{background:Highlight}}
+@media print{.find .frow,.find fieldset,.find .fprog,.find .fstep{display:none}.find{background:#fff;border-color:#ccc}.find h3,.find .fname{color:#111}.find .fsub,.find .freason{color:#333}}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -261,6 +292,29 @@ footer{background:rgba(2,3,10,.55);backdrop-filter:blur(6px)}
     <p class="facts" data-i18n="c3f">iOS · 턴제 미니게임 8종</p>
     <p class="go"><a href="#history"><span data-i18n="tlH">연혁</span> →</a></p></div>
    </article>
+  </div>
+  <div class="find" id="find" hidden>
+   <h3 id="findTitle"></h3>
+   <p class="fsub" id="findSub"></p>
+   <div class="fprog" id="findProg" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i id="findBar"></i></div>
+   <p class="fstep" id="findStep"></p>
+   <form id="findForm" novalidate>
+    <fieldset id="findFs"><legend id="findQ" tabindex="-1"></legend><div class="fopts" id="findOpts"></div></fieldset>
+    <div class="fresult" id="findResult" hidden>
+     <p class="fstep" id="findRec"></p>
+     <p class="fname" id="findName" tabindex="-1"></p>
+     <p class="freason" id="findReason"></p>
+     <p class="frunner" id="findRunner"></p>
+    </div>
+    <div class="frow">
+     <button type="button" id="findBack"></button>
+     <button type="button" class="fnext" id="findNext" disabled></button>
+     <a class="fcta" id="findCta" href="/game/" hidden></a>
+     <button type="button" id="findShare" hidden></button>
+     <button type="button" id="findAgain" hidden></button>
+     <span class="fmsg" id="findMsg" role="status"></span>
+    </div>
+   </form>
   </div>
  </div>
 </section>
@@ -411,6 +465,86 @@ apply(curLang());
  start();
 })();
 </script>
-<script src="/assets/topbar.js?v=b40ff76c" defer></script><script src="/assets/config.js?v=20261115i" defer></script><script src="/assets/analytics.js?v=20261221r29" defer></script>
+<script src="/assets/topbar.js?v=db6b6fef" defer></script><script src="/assets/config.js?v=20261115i" defer></script><script src="/assets/analytics.js?v=20261221r29" defer></script>
+<script>
+/* 내 게임 찾기 (25턴): 3문항으로 게임 3종 중 맞는 것을 추천. 기록은 이 기기에만. */
+;(function(){
+'use strict';
+var box=document.getElementById('find');if(!box)return;
+var T={
+ko:{t:'내 게임 찾기',s:'세 가지만 답하면, 지금 맞는 게임을 골라드려요.',step:function(n){return n+' / 3'},back:'이전',next:'다음',done:'추천 보기',again:'다시 하기',share:'결과 공유',copied:'복사했어요',rec:'추천 게임',last:'지난번 추천',runner:'그다음으로는',q:['어떤 플레이가 끌려요?','광고와 언어는요?','기기와 시간은요?'],o:[['세계 11개국을 돌며 인형 수집','마을 지역을 공략하고 보스와 대결','잠금화면에서 짧게 한 판'],['광고 없이, 한국어면 충분해요','iPhone 잠금화면이면 충분해요','내 언어로 편하게 하고 싶어요'],['iPhone으로 틈날 때 1분씩','iOS·Android로 오래 모아갈래요','iOS·Android로 10스테이지 완주']],r:{omg:'11개국 190스테이지, 인형 66종을 모으는 본편이에요. 7개 언어로 iOS와 Android에서 지금 바로 할 수 있어요.',boom:'다오·배찌 등 인형 12종과 5개 지역 10스테이지, 최종 보스 로두마니가 있어요. 광고 없이 한국어로 즐길 수 있어요.',mini:'잠금화면 음악 박스의 이전·재생·다음 버튼으로 하는 턴제 미니게임 8종이에요. iOS 출시를 준비하고 있어요.'},c:{omg:'게임 보러 가기',boom:'게임 보러 가기',mini:'출시 소식 보기'}},
+en:{t:'Find your game',s:'Answer three questions and we will pick the game that fits you now.',step:function(n){return n+' / 3'},back:'Back',next:'Next',done:'See my pick',again:'Start over',share:'Share result',copied:'Copied',rec:'Your pick',last:'Your last pick',runner:'Runner-up:',q:['What kind of play pulls you in?','Ads and language?','Your device and time?'],o:[['Tour 11 countries collecting dolls','Clear village areas and face the boss','A quick round on the lock screen'],['No ads; Korean is fine for me','My iPhone lock screen is enough','I want to play in my own language'],['iPhone, a minute at a time','iOS or Android, collecting for the long run','iOS or Android, clear all 10 stages']],r:{omg:'The main game: 190 stages across 11 countries and 66 dolls to collect, in 7 languages on iOS and Android, out now.',boom:'12 dolls including Dao and Bazzi, 5 areas, 10 stages and the final boss Lodumani. No ads, in Korean.',mini:'Eight turn-based mini games played with the previous, play/pause and next buttons of the lock-screen music box. Coming to iOS.'},c:{omg:'See the game',boom:'See the game',mini:'See release news'}},
+ja:{t:'自分に合うゲーム探し',s:'3つの質問に答えると、今のあなたに合うゲームを選びます。',step:function(n){return n+' / 3'},back:'戻る',next:'次へ',done:'おすすめを見る',again:'もう一度',share:'結果を共有',copied:'コピーしました',rec:'おすすめ',last:'前回のおすすめ',runner:'次点：',q:['どんな遊びに惹かれますか？','広告と言語は？','端末と時間は？'],o:[['11か国を巡ってぬいぐるみ集め','村のエリア攻略とボス対決','ロック画面で短く一回'],['広告なし、韓国語で大丈夫','iPhoneのロック画面で十分','自分の言語で遊びたい'],['iPhoneで合間に1分ずつ','iOS・Androidで長く集めたい','iOS・Androidで10ステージ制覇']],r:{omg:'11か国190ステージ、ぬいぐるみ66種を集める本編です。7言語対応、iOSとAndroidで配信中です。',boom:'ダオやベッチなどぬいぐるみ12種、5エリア10ステージ、最終ボスのロドゥマニ。広告なし、韓国語です。',mini:'ロック画面の音楽ボックスの前へ・再生・次へボタンで遊ぶターン制ミニゲーム8種。iOS版を準備中です。'},c:{omg:'ゲームを見る',boom:'ゲームを見る',mini:'発売情報を見る'}},
+'zh-tw':{t:'找到適合你的遊戲',s:'回答三個問題，我們幫你挑現在最適合的遊戲。',step:function(n){return n+' / 3'},back:'上一步',next:'下一步',done:'看推薦',again:'重新開始',share:'分享結果',copied:'已複製',rec:'推薦遊戲',last:'上次的推薦',runner:'第二選擇：',q:['你喜歡哪種玩法？','廣告和語言呢？','裝置和時間呢？'],o:[['巡迴11個國家收集娃娃','攻略村莊地區、挑戰魔王','在鎖定畫面快速玩一局'],['沒有廣告，韓文就可以','iPhone鎖定畫面就夠了','想用自己的語言玩'],['iPhone，空檔時玩一分鐘','iOS・Android，長期收集','iOS・Android，通關10個關卡']],r:{omg:'本傳：11個國家190個關卡、66種娃娃可收集，支援7種語言，iOS與Android已上架。',boom:'包含多益、寶寶等12種娃娃，5個地區10個關卡與最終魔王。沒有廣告，韓文版。',mini:'用鎖定畫面音樂盒的上一首、播放、下一首按鈕玩的回合制小遊戲8種，iOS版準備中。'},c:{omg:'看遊戲',boom:'看遊戲',mini:'看上市消息'}},
+es:{t:'Encuentra tu juego',s:'Responde tres preguntas y elegimos el juego que te va ahora.',step:function(n){return n+' / 3'},back:'Atrás',next:'Siguiente',done:'Ver mi juego',again:'Empezar de nuevo',share:'Compartir resultado',copied:'Copiado',rec:'Tu juego',last:'Tu elección anterior',runner:'Segunda opción:',q:['¿Qué tipo de juego te atrae?','¿Anuncios e idioma?','¿Tu dispositivo y tu tiempo?'],o:[['Recorrer 11 países coleccionando muñecos','Superar zonas del pueblo y enfrentar al jefe','Una partida rápida en la pantalla de bloqueo'],['Sin anuncios; el coreano me vale','Me basta la pantalla de bloqueo del iPhone','Quiero jugar en mi idioma'],['iPhone, un minuto cada vez','iOS o Android, coleccionar a largo plazo','iOS o Android, completar 10 niveles']],r:{omg:'El juego principal: 190 niveles en 11 países y 66 muñecos por coleccionar, en 7 idiomas para iOS y Android, ya disponible.',boom:'12 muñecos, 5 zonas, 10 niveles y el jefe final. Sin anuncios, en coreano.',mini:'Ocho minijuegos por turnos con los botones anterior, reproducir/pausa y siguiente de la caja de música de la pantalla de bloqueo. En camino a iOS.'},c:{omg:'Ver el juego',boom:'Ver el juego',mini:'Ver novedades'}},
+pt:{t:'Encontre seu jogo',s:'Responda três perguntas e escolhemos o jogo ideal para você agora.',step:function(n){return n+' / 3'},back:'Voltar',next:'Próximo',done:'Ver minha escolha',again:'Recomeçar',share:'Compartilhar resultado',copied:'Copiado',rec:'Sua escolha',last:'Sua escolha anterior',runner:'Segunda opção:',q:['Que tipo de jogo te atrai?','Anúncios e idioma?','Seu aparelho e seu tempo?'],o:[['Viajar por 11 países colecionando bonecos','Vencer áreas da vila e enfrentar o chefe','Uma partida rápida na tela de bloqueio'],['Sem anúncios; coreano está ótimo','A tela de bloqueio do iPhone basta','Quero jogar no meu idioma'],['iPhone, um minuto de cada vez','iOS ou Android, colecionar a longo prazo','iOS ou Android, zerar 10 fases']],r:{omg:'O jogo principal: 190 fases em 11 países e 66 bonecos para colecionar, em 7 idiomas no iOS e Android, já disponível.',boom:'12 bonecos, 5 áreas, 10 fases e o chefe final. Sem anúncios, em coreano.',mini:'Oito minijogos por turnos com os botões anterior, reproduzir/pausar e próximo da caixa de música da tela de bloqueio. A caminho do iOS.'},c:{omg:'Ver o jogo',boom:'Ver o jogo',mini:'Ver novidades'}},
+ar:{t:'اعثر على لعبتك',s:'أجب عن ثلاثة أسئلة وسنختار اللعبة المناسبة لك الآن.',step:function(n){return n+' / 3'},back:'السابق',next:'التالي',done:'عرض النتيجة',again:'البدء من جديد',share:'مشاركة النتيجة',copied:'تم النسخ',rec:'اختيارك',last:'اختيارك السابق',runner:'الخيار الثاني:',q:['ما نوع اللعب الذي يجذبك؟','الإعلانات واللغة؟','جهازك ووقتك؟'],o:[['جولة في 11 دولة لجمع الدمى','تجاوز مناطق القرية ومواجهة الزعيم','جولة سريعة على شاشة القفل'],['بدون إعلانات؛ الكورية مناسبة لي','تكفيني شاشة قفل iPhone','أريد اللعب بلغتي'],['iPhone، دقيقة في كل مرة','iOS أو Android، جمع على المدى الطويل','iOS أو Android، إكمال 10 مراحل']],r:{omg:'اللعبة الرئيسية: 190 مرحلة في 11 دولة و66 دمية للجمع، بسبع لغات على iOS وAndroid، متاحة الآن.',boom:'12 دمية و5 مناطق و10 مراحل والزعيم الأخير. بدون إعلانات، بالكورية.',mini:'ثماني ألعاب مصغّرة بنظام الأدوار بأزرار السابق والتشغيل/الإيقاف والتالي في صندوق الموسيقى على شاشة القفل. قادمة إلى iOS.'},c:{omg:'عرض اللعبة',boom:'عرض اللعبة',mini:'عرض أخبار الإصدار'}}
+};
+var ORDER=[['omg','boom','mini'],['boom','mini','omg'],['mini','omg','boom']];
+var LINKS={omg:'/game/',boom:'/boomhill/',mini:'#history'};
+function lang(){try{var q=new URLSearchParams(location.search).get('lang');if(q){q=q.toLowerCase();if(T[q])return q;}var s=(localStorage.getItem('omg-lang')||'').toLowerCase();if(T[s])return s;}catch(e){}var h=(document.documentElement.lang||'ko').toLowerCase().replace('zh-hant','zh-tw');return T[h]?h:'ko';}
+var L=T[lang()];
+var $=function(id){return document.getElementById(id)};
+var step=0,answers=[null,null,null],result=null;
+$('findTitle').textContent=L.t;$('findSub').textContent=L.s;
+$('findBack').textContent=L.back;$('findShare').textContent=L.share;$('findAgain').textContent=L.again;
+function gameName(k){var key={omg:'mGame',boom:'mBoom',mini:'mMini'}[k];var el=document.querySelector('[data-i18n="'+key+'"]');return el?el.textContent.trim():k;}
+function render(focus){
+  var done=step>=3;
+  $('findFs').hidden=done;$('findResult').hidden=!done;
+  $('findCta').hidden=!done;$('findShare').hidden=!done;$('findAgain').hidden=!done;
+  $('findNext').hidden=done;$('findBack').hidden=step===0||done;
+  $('findBar').style.width=(Math.min(step,3)/3*100)+'%';
+  $('findProg').setAttribute('aria-valuenow',Math.min(step,3));
+  $('findProg').setAttribute('aria-label',L.t+' '+L.step(Math.min(step+1,3)));
+  if(done){showResult(focus);return;}
+  $('findStep').textContent=L.step(step+1);
+  $('findQ').textContent=L.q[step];
+  var opts=$('findOpts');opts.innerHTML='';
+  ORDER[step].forEach(function(k,i){
+    var lab=document.createElement('label');lab.className='fopt';
+    var inp=document.createElement('input');inp.type='radio';inp.name='find-q';inp.value=k;
+    inp.checked=answers[step]===k;
+    inp.addEventListener('change',function(){answers[step]=k;$('findNext').disabled=false;});
+    var sp=document.createElement('span');sp.textContent=L.o[step][i];
+    lab.appendChild(inp);lab.appendChild(sp);opts.appendChild(lab);
+  });
+  $('findNext').textContent=step===2?L.done:L.next;
+  $('findNext').disabled=!answers[step];
+  if(focus)$('findQ').focus();
+}
+function score(){var sc={omg:0,boom:0,mini:0};answers.forEach(function(a){if(a)sc[a]++});return sc;}
+function showResult(focus){
+  var sc=score(),keys=['omg','boom','mini'].sort(function(a,b){return sc[b]-sc[a]});
+  result=keys[0];
+  $('findStep').textContent='';$('findRec').textContent=L.rec;
+  $('findName').textContent=gameName(result);
+  $('findReason').textContent=L.r[result];
+  var run=$('findRunner');run.innerHTML='';
+  run.appendChild(document.createTextNode(L.runner+' '));
+  var a=document.createElement('a');a.href=LINKS[keys[1]];a.textContent=gameName(keys[1]);run.appendChild(a);
+  var cta=$('findCta');cta.href=LINKS[result];cta.textContent=L.c[result]+' →';
+  try{localStorage.setItem('omg-find-v1',JSON.stringify({g:result,a:answers}))}catch(e){}
+  if(focus)$('findName').focus();
+}
+$('findNext').addEventListener('click',function(){if(!answers[step])return;step++;render(true);});
+$('findBack').addEventListener('click',function(){if(step>0){step--;render(true);}});
+$('findAgain').addEventListener('click',function(){step=0;answers=[null,null,null];$('findMsg').textContent='';render(true);});
+$('findShare').addEventListener('click',function(){
+  var text=L.t+': '+gameName(result)+' — '+location.origin+'/studio/#find';
+  function copied(){$('findMsg').textContent=L.copied;}
+  if(navigator.share){navigator.share({title:L.t,text:text}).catch(function(){});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(copied).catch(function(){});}
+});
+box.hidden=false;
+try{
+  var saved=JSON.parse(localStorage.getItem('omg-find-v1')||'null');
+  if(saved&&saved.g&&saved.a&&saved.a.length===3&&saved.a.every(function(a){return a})){
+    answers=saved.a;step=3;render(false);
+    $('findRec').textContent=L.last;
+  }else render(false);
+}catch(e){render(false);}
+})();
+</script>
 </body>
 </html>
