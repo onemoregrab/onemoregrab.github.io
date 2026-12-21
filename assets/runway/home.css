@@ -252,3 +252,5 @@ section.sr-only:focus-within{left:calc(16px + env(safe-area-inset-left));right:c
 .panel-menu .sub-menu a.sub:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(hover:hover){.panel-menu .sub-menu a.sub:hover{color:#7db1ff}}
 @media(prefers-reduced-motion:reduce){.panel-menu nav>button.menu-top,.panel-menu nav>button.menu-top .chev{transition:none}}
+
+.biz-details{margin-top:14px}.biz-details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:13px;font-weight:800;letter-spacing:.08em;color:rgba(220,235,255,.85);list-style:none}.biz-details summary::-webkit-details-marker{display:none}.biz-details summary::after{content:'▾';margin-inline-start:8px;opacity:.6;transition:transform .25s}.biz-details[open] summary::after{transform:rotate(180deg)}
