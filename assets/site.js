@@ -139,7 +139,7 @@
   var NOTICE_CAT = {
     'boomhill-android': 'boomhill', 'boomhill-launch': 'boomhill',
     'nvidia-inception': 'studio', 'reddit-gotd': 'studio', 'grok-builders': 'studio',
-    'sail-startups': 'studio', 'cloud9-jetbrains': 'studio', 'verse8-tripothon': 'studio'
+    'sail-startups': 'studio', 'cloud9-jetbrains': 'studio', 'verse8-tripothon': 'studio', 'privacy-ga4': 'studio'
   }
   // 공지 썸네일: 상세 페이지 대표 이미지 재사용
   var NOTICE_THUMB = {
@@ -157,6 +157,7 @@
     'v109-christmas': '/pv-site/assets/img/product-onemoregrab-16x9.webp',
     'v105': '/pv-site/assets/img/play-korea.webp',
     'terms': '/pv-site/assets/img/og-njstudio.jpg',
+    'privacy-ga4': '/pv-site/assets/img/og-njstudio.jpg',
     'worldtour': '/pv-site/assets/img/worldmap.webp',
     'trophy': '/pv-site/assets/img/collection.webp',
     'launch': '/pv-site/assets/img/hero-video-poster.jpg'

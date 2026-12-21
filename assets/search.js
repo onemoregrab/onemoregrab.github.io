@@ -51,6 +51,7 @@
     ['delete', 'legal', '/legal/delete-request/', ['데이터 삭제 요청', 'Data deletion request', 'データ削除リクエスト', '資料刪除申請', 'Solicitud de eliminación de datos', 'Solicitação de exclusão de dados', 'طلب حذف البيانات'], 'delete data 삭제 데이터 계정']
   ]
   var NOTICES = [
+    ['privacy-ga4', '개인정보처리방침 개정 안내 (시행일 2027년 1월 21일)', 'Privacy Policy revision (effective January 21, 2027)'],
     ['boomhill-android', '붐힐마을 인형뽑기, Google Play 출시', 'Boomhill Village now on Google Play'],
     ['nvidia-inception', 'NVIDIA Inception 승인', 'Approved for NVIDIA Inception'],
     ['v1011', '본편 v1.0.11 업데이트', 'One More Grab v1.0.11 update'],
