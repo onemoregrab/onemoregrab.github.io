@@ -380,3 +380,20 @@ html.gl-failed .panel-menu{background:#02030a}
    본문이 밀렸음(실측 1256px). 하위 페이지(topbar.css)와 동일하게 고정 오버레이로
    두고 움직임만 끈다(전이 제거는 4턴 블록). */
 @media(prefers-reduced-motion:reduce){.panel-menu{position:fixed;inset:0}}
+
+/* ===== 7시간 개선 12턴: 페이지 간 공간 연속성 (뷰 트랜지션) =====
+   홈↔하위 페이지 이동이 순간이동이라 런웨이에서 들어간 공간이 끊겼음.
+   양쪽 문서가 같은 규칙으로 옵트인해야 동작하므로 home.css/topbar.css에 동일 블록.
+   상단바는 이름(nj-topbar)을 공유해 제자리에 남고, 본문만 공간으로 밀려 들어가는
+   줌 페이드(돌진 전환과 같은 방향감). reduced-motion에서는 옵트인 자체를 하지 않아
+   즉시 이동. 미지원 브라우저는 기존 이동 그대로. */
+@media(prefers-reduced-motion:no-preference){
+ @view-transition{navigation:auto}
+ .topbar{view-transition-name:nj-topbar}
+ ::view-transition-group(root),::view-transition-group(nj-topbar){animation-duration:.24s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+ ::view-transition-old(root){animation:nj-vt-out .2s ease-in both}
+ ::view-transition-new(root){animation:nj-vt-in .24s cubic-bezier(.22,1,.36,1) both}
+ ::view-transition-old(nj-topbar),::view-transition-new(nj-topbar){animation:none;mix-blend-mode:normal}
+ @keyframes nj-vt-out{to{opacity:0;transform:scale(1.015)}}
+ @keyframes nj-vt-in{from{opacity:0;transform:scale(.992)}}
+}

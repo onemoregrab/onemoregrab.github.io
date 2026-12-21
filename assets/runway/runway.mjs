@@ -735,8 +735,8 @@ function frame(){
   camera.fov=trans.fromFov+(46-trans.fromFov)*e;camera.updateProjectionMatrix();
   p.scale.setScalar(p.userData.baseScale*(1+e*.18));
   if(fadeEl)fadeEl.style.opacity=String(Math.max(0,(k-.45)/.55));
-  if(k>=1)completeTransition();
-  updateClaw(dt,t,curZ,trans.panel.userData.gi,0,0);
+  if(k>=1)completeTransition(); // trans가 비워지므로 아래에서는 p를 쓴다 (12턴: 돌진 완료 프레임 예외 수정)
+  updateClaw(dt,t,curZ,p.userData.gi,0,0);
   renderer.render(scene,camera);
   return;
  }

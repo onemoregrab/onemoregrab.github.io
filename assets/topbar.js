@@ -219,3 +219,35 @@
     if (window.console && window.console.warn) window.console.warn('[sticky-dl]', e)
   }
 })()
+
+/* ===== 7시간 개선 12턴: 다음 페이지 프리렌더/프리페치 (home.js와 동일 규칙) =====
+   호버/터치다운 신호(moderate)가 있을 때만 다음 페이지를 미리 렌더해 클릭 즉시
+   전환+뷰 트랜지션이 이어지게 한다. 홈은 WebGL·인트로 때문에 프리페치만,
+   /install/(스토어 리다이렉트)·/pv-site/·/agent/ 제외, /legal/은 프리페치만,
+   외부·mailto·해시·download·새 탭 제외. Save-Data/2G·프리렌더 중 문서에서는
+   주입하지 않는다. GA4 gtag는 프리렌더 중 page_view를 자체 지연한다. */
+;(function () {
+  'use strict'
+  try {
+    if (document.prerendering) return
+    if (!(window.HTMLScriptElement && HTMLScriptElement.supports &&
+      HTMLScriptElement.supports('speculationrules'))) return
+    var c = navigator.connection
+    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return
+    var sel = 'a[href^="/"]:not([download]):not([target="_blank"]),' +
+      'a[href^="?"]:not([target="_blank"]),' +
+      'a[href^="https://onemoregrab.com/"]:not([target="_blank"])'
+    var home = ['/', '/en/', '/ja/', '/zh-tw/', '/es/', '/pt/', '/ar/']
+    var rules = {
+      prerender: [{ where: { and: [{ href_matches: '/*' },
+        { not: { href_matches: ['/install/*', '/pv-site/*', '/agent/*', '/legal/*'].concat(home) } },
+        { selector_matches: sel }] }, eagerness: 'moderate' }],
+      prefetch: [{ where: { and: [{ href_matches: home.concat(['/legal/*']) },
+        { selector_matches: sel }] }, eagerness: 'moderate' }]
+    }
+    var s = document.createElement('script')
+    s.type = 'speculationrules'
+    s.textContent = JSON.stringify(rules)
+    document.head.appendChild(s)
+  } catch (e) {}
+})()

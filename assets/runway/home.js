@@ -534,3 +534,32 @@ function frame(){
 }
 requestAnimationFrame(frame);
 })();
+
+/* ===== 7시간 개선 12턴: 다음 페이지 프리렌더/프리페치 (topbar.js와 동일 규칙) =====
+   메뉴·카드 링크에 호버/터치다운 신호가 있을 때만(moderate) 다음 페이지를 미리
+   렌더해 클릭 즉시 전환+뷰 트랜지션이 매끄럽게 이어지게 한다.
+   제외: 홈(WebGL·인트로라 프리렌더하면 숨은 탭에서 인트로가 소진됨 → 프리페치만),
+   /install/(스토어 리다이렉트 실행 방지), /pv-site/·/agent/(무변경 구역),
+   /legal/(프리페치만), 외부·mailto·해시·download·새 탭 링크.
+   Save-Data/2G에서는 주입 자체를 하지 않고, 프리렌더 중인 문서에서는 연쇄 주입 금지.
+   GA4 gtag는 프리렌더 중 page_view를 자체 지연하므로 유령 조회수 없음. */
+;(function(){
+ try{
+  if(document.prerendering)return;
+  if(!(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports("speculationrules")))return;
+  var c=navigator.connection;
+  if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")))return;
+  var sel='a[href^="/"]:not([download]):not([target="_blank"]),a[href^="?"]:not([target="_blank"]),a[href^="https://onemoregrab.com/"]:not([target="_blank"])';
+  var home=["/","/en/","/ja/","/zh-tw/","/es/","/pt/","/ar/"];
+  var rules={
+   prerender:[{where:{and:[{href_matches:"/*"},
+     {not:{href_matches:["/install/*","/pv-site/*","/agent/*","/legal/*"].concat(home)}},
+     {selector_matches:sel}]},eagerness:"moderate"}],
+   prefetch:[{where:{and:[{href_matches:home.concat(["/legal/*"])},
+     {selector_matches:sel}]},eagerness:"moderate"}]
+  };
+  var s=document.createElement("script");
+  s.type="speculationrules";s.textContent=JSON.stringify(rules);
+  document.head.appendChild(s);
+ }catch(e){}
+})();
