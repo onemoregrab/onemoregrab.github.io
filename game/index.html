@@ -233,6 +233,46 @@
   }
   @media print { .dex-pass-cell { break-inside: avoid; } }
 
+
+  /* 32턴: 인형 상세 시트 — 카드 클릭·#doll- 딥링크·보유/오늘/월드컵 연동 */
+  .dex-open { position: absolute; inset: 0; z-index: 1; border: 0; background: transparent; cursor: pointer; border-radius: inherit; font: inherit; }
+  .dex-open::after { content: attr(data-hint); position: absolute; inset-inline: 0; bottom: 62px; margin: 0 auto; width: max-content; max-width: 92%; padding: 4px 11px; border-radius: 999px; background: rgba(10,11,13,.82); color: #fff; font-size: 11.5px; font-weight: 900; opacity: 0; transform: translateY(4px); transition: opacity .18s, transform .18s; pointer-events: none; }
+  .dex-card:hover .dex-open::after, .dex-open:focus-visible::after { opacity: 1; transform: none; }
+  .dex-open:focus-visible { outline: 3px solid #3B82F6; outline-offset: -3px; }
+  .dex-got { position: relative; z-index: 2; }
+  .dex-badge, .dex-check { z-index: 2; pointer-events: none; }
+  .doll-dlg { border: 0; padding: 0; background: transparent; width: min(440px, calc(100vw - 24px)); max-height: 92dvh; margin: auto; color: #F2F1EC; overflow: visible; }
+  .doll-dlg::backdrop { background: rgba(2,3,10,.74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .doll-sheet { position: relative; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; background: rgba(12,15,26,.99); border: 1px solid rgba(242,241,236,.18); border-radius: 20px; box-shadow: 0 32px 80px rgba(0,0,20,.7); padding: 18px 20px 16px; text-align: center; animation: dollIn .2s cubic-bezier(.22,1,.36,1); }
+  @keyframes dollIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+  .doll-close { position: absolute; top: 10px; inset-inline-end: 10px; z-index: 2; min-width: 44px; min-height: 44px; border: 1px solid rgba(242,241,236,.2); border-radius: 12px; background: rgba(242,241,236,.07); color: #F2F1EC; font-size: 16px; cursor: pointer; font-family: inherit; }
+  .doll-close:hover { border-color: #3B82F6; }
+  .doll-close:focus-visible, .doll-act:focus-visible, .doll-nav-btn:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
+  .doll-stage { position: relative; border-radius: 16px; background: radial-gradient(120% 120% at 50% 18%, rgba(59,130,246,.42), rgba(59,130,246,.08) 58%, rgba(242,241,236,.04)); border: 1px solid rgba(59,130,246,.35); padding: 10px; }
+  .doll-stage img { display: block; width: min(272px, 72vw); height: auto; aspect-ratio: 1; object-fit: contain; margin: 0 auto; transform: scale(1.14); }
+  .doll-boss { position: absolute; top: 12px; inset-inline-start: 12px; padding: 4px 11px; border-radius: 999px; background: #B8860B; color: #fff; font-size: 12px; font-weight: 900; }
+  .doll-boss[hidden], .doll-chip[hidden] { display: none; }
+  .doll-no { margin: 14px 0 0; font-size: 11px; font-weight: 800; letter-spacing: .16em; color: var(--ink-muted); }
+  .doll-name { margin: 4px 0 0; font-size: 27px; font-weight: 900; line-height: 1.25; word-break: keep-all; }
+  .doll-meta { margin: 5px 0 0; font-size: 13.5px; font-weight: 700; color: var(--ink-muted); }
+  .doll-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 13px; }
+  .doll-chip { padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(242,241,236,.24); font-size: 12.5px; font-weight: 800; color: #D8DCE8; font-variant-numeric: tabular-nums; }
+  .doll-chip.is-on { background: #3B82F6; border-color: #3B82F6; color: #fff; }
+  .doll-chip.is-gold { border-color: rgba(227,179,65,.7); color: #E3B341; }
+  .doll-actions { display: flex; gap: 8px; margin-top: 15px; }
+  .doll-act { flex: 1; font: inherit; font-size: 14px; font-weight: 900; min-height: 52px; padding: 10px 12px; border-radius: 999px; border: 1px solid rgba(242,241,236,.28); background: rgba(242,241,236,.06); color: #F2F1EC; cursor: pointer; transition: background .18s, border-color .18s; }
+  .doll-act:hover { border-color: #3B82F6; }
+  .doll-act.is-on { background: #3B82F6; border-color: #3B82F6; color: #fff; }
+  .doll-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+  .doll-nav-btn { font: inherit; font-size: 13px; font-weight: 800; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(242,241,236,.2); background: transparent; color: #D8DCE8; cursor: pointer; }
+  .doll-nav-btn:hover { border-color: #3B82F6; color: #fff; }
+  .doll-pos { font-size: 12.5px; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; direction: ltr; }
+  .doll-msg { margin: 8px 0 0; font-size: 13px; font-weight: 800; color: #7AA2FF; min-height: 1.2em; }
+  .doll-msg:empty { margin: 0; min-height: 0; }
+  @media (prefers-reduced-motion: reduce) { .doll-sheet { animation: none; } .dex-open::after, .doll-act { transition: none; } }
+  @media (forced-colors: active) { .doll-sheet, .doll-close, .doll-act, .doll-nav-btn, .doll-chip, .doll-stage { border: 1px solid ButtonText; } .doll-chip.is-on, .doll-act.is-on { background: Highlight; color: HighlightText; } }
+  @media print { .doll-dlg, .dex-open { display: none !important; } }
+
   /* 22턴: 웹 미니 뽑기 체험 — 실제 인형 렌더 8종, 집게 위치 판정(확률 없음) */
   #try { scroll-margin-top: 84px; }
   .try-box { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr); gap: 22px; margin-top: 26px; align-items: stretch; }
@@ -761,7 +801,7 @@
 
 
 
-<script src="/assets/topbar.js?v=3a3485d3" defer></script><script src="/assets/i18n.js?v=688dc9c0" defer></script>
+<script src="/assets/topbar.js?v=8d4379b6" defer></script><script src="/assets/i18n.js?v=688dc9c0" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -1132,6 +1172,217 @@
   initMine();
   if (!fromHash(true)) apply(false);
 })();
+</script>
+
+<script>
+  /* 32턴: 인형 상세 시트.
+     - 도감 카드(사진·이름)를 누르면 네이티브 dialog로 큰 렌더와 상태를 보여준다:
+       뽑았는지(21턴 보유와 동기화), 오늘의 인형인지(26턴 날짜 공식),
+       월드컵 우승 횟수(29턴 기록), 나라 도감 진행(24턴 여권과 같은 계산).
+     - #doll-<슬러그> 딥링크와 공유(Web Share/클립보드)로 특정 인형을 바로 보낼 수 있고,
+       이전/다음·방향키로 지금 보이는 목록 안에서 넘겨 본다. 새 기록은 만들지 않는다. */
+  (function () {
+    'use strict';
+    var grid = document.querySelector('.dex-grid');
+    if (!grid || !('showModal' in document.createElement('dialog'))) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.dex-card'));
+    if (cards.length !== 66) return;
+    var STR = {
+      ko: { hint: '상세 보기', open: function (n) { return n + ' 상세 보기'; }, close: '닫기', prev: '← 이전 인형', next: '다음 인형 →', share: '이 인형 공유', copied: '공유 문구를 복사했어요.', got: '✓ 뽑았어요', notYet: '뽑았어요로 표시', chipGot: '✓ 내 도감에 있어요', chipMissing: '아직 못 뽑았어요', today: '오늘의 인형', champ: function (n) { return '월드컵 우승 ' + n + '회'; }, prog: function (c, n) { return c + ' 도감 ' + n + '/6'; }, shareText: function (no, n, c) { return '한 판 더! 인형뽑기 ' + no + ' ' + n + ' (' + c + ')'; } },
+      en: { hint: 'View details', open: function (n) { return 'View ' + n + ' details'; }, close: 'Close', prev: '← Previous doll', next: 'Next doll →', share: 'Share this doll', copied: 'Share text copied.', got: '✓ Got it', notYet: 'Mark as got', chipGot: '✓ In my collection', chipMissing: 'Not grabbed yet', today: "Today's doll", champ: function (n) { return 'World Cup champion ×' + n; }, prog: function (c, n) { return c + ' dex ' + n + '/6'; }, shareText: function (no, n, c) { return 'One More Grab ' + no + ' ' + n + ' (' + c + ')'; } },
+      ja: { hint: '詳細を見る', open: function (n) { return n + 'の詳細を見る'; }, close: '閉じる', prev: '← 前の人形', next: '次の人形 →', share: 'この人形をシェア', copied: 'シェア文をコピーしました。', got: '✓ 取れた！', notYet: '取れたことに印', chipGot: '✓ マイ図鑑にあります', chipMissing: 'まだ取れていません', today: '今日の人形', champ: function (n) { return 'ワールドカップ優勝 ' + n + '回'; }, prog: function (c, n) { return c + ' 図鑑 ' + n + '/6'; }, shareText: function (no, n, c) { return 'もう一回！クレーンゲーム ' + no + ' ' + n + '（' + c + '）'; } },
+      'zh-tw': { hint: '查看詳情', open: function (n) { return '查看' + n + '詳情'; }, close: '關閉', prev: '← 上一隻娃娃', next: '下一隻娃娃 →', share: '分享這隻娃娃', copied: '已複製分享文字。', got: '✓ 抓到了', notYet: '標記為已抓到', chipGot: '✓ 已在我的圖鑑', chipMissing: '還沒抓到', today: '今日娃娃', champ: function (n) { return '世界盃冠軍 ' + n + ' 次'; }, prog: function (c, n) { return c + ' 圖鑑 ' + n + '/6'; }, shareText: function (no, n, c) { return '再來一次！夾娃娃機 ' + no + ' ' + n + '（' + c + '）'; } },
+      es: { hint: 'Ver detalles', open: function (n) { return 'Ver detalles de ' + n; }, close: 'Cerrar', prev: '← Muñeco anterior', next: 'Muñeco siguiente →', share: 'Compartir este muñeco', copied: 'Texto para compartir copiado.', got: '✓ ¡Lo tengo!', notYet: 'Marcar como conseguido', chipGot: '✓ En mi colección', chipMissing: 'Aún no lo agarraste', today: 'Muñeco de hoy', champ: function (n) { return 'Campeón de la Copa ×' + n; }, prog: function (c, n) { return 'Colección ' + c + ' ' + n + '/6'; }, shareText: function (no, n, c) { return '¡Una más! ' + no + ' ' + n + ' (' + c + ')'; } },
+      pt: { hint: 'Ver detalhes', open: function (n) { return 'Ver detalhes de ' + n; }, close: 'Fechar', prev: '← Boneco anterior', next: 'Próximo boneco →', share: 'Compartilhar este boneco', copied: 'Texto de compartilhamento copiado.', got: '✓ Peguei!', notYet: 'Marcar como pego', chipGot: '✓ Na minha coleção', chipMissing: 'Você ainda não pegou', today: 'Boneco de hoje', champ: function (n) { return 'Campeão da Copa ×' + n; }, prog: function (c, n) { return 'Coleção ' + c + ' ' + n + '/6'; }, shareText: function (no, n, c) { return 'Mais uma! ' + no + ' ' + n + ' (' + c + ')'; } },
+      ar: { hint: 'عرض التفاصيل', open: function (n) { return 'عرض تفاصيل ' + n; }, close: 'إغلاق', prev: 'الدمية السابقة →', next: '← الدمية التالية', share: 'شارك هذه الدمية', copied: 'تم نسخ نص المشاركة.', got: '✓ حصلت عليها', notYet: 'وضع علامة كمُحصّلة', chipGot: '✓ في مجموعتي', chipMissing: 'لم تحصل عليها بعد', today: 'دمية اليوم', champ: function (n) { return 'بطل كأس العالم ×' + n; }, prog: function (c, n) { return 'مجموعة ' + c + ' ' + n + '/6'; }, shareText: function (no, n, c) { return 'مرة أخرى! ' + no + ' ' + n + ' (' + c + ')'; } }
+    };
+    function langKey() {
+      var l = (document.documentElement.lang || 'ko').toLowerCase();
+      if (l === 'zh-hant' || l.indexOf('zh') === 0) return 'zh-tw';
+      return STR[l] ? l : 'ko';
+    }
+    function T() { return STR[langKey()]; }
+    function slugOf(card) {
+      if (card.getAttribute('data-doll')) return card.getAttribute('data-doll');
+      var img = card.querySelector('img');
+      var m = img ? /dolls\/([a-z0-9_]+)\.webp/.exec(img.getAttribute('src') || '') : null;
+      return m ? m[1] : null;
+    }
+    function nameOf(card) { var n = card.querySelector('.dex-name'); return n ? n.textContent : ''; }
+    function todayIndex() {
+      var d = new Date();
+      var num = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+      return ((num * 37 + 11) % 66 + 66) % 66;
+    }
+    function cupWins(slug) {
+      try {
+        var raw = JSON.parse(localStorage.getItem('omg-cup-v1') || 'null');
+        var v = raw && raw.champs ? raw.champs[slug] : 0;
+        return (typeof v === 'number' && v > 0) ? Math.min(Math.floor(v), 100000) : 0;
+      } catch (e) { return 0; }
+    }
+
+    var dlg = document.createElement('dialog');
+    dlg.className = 'doll-dlg';
+    dlg.setAttribute('aria-labelledby', 'doll-dlg-name');
+    dlg.innerHTML =
+      '<div class="doll-sheet">' +
+      '<button type="button" class="doll-close" id="doll-close">✕</button>' +
+      '<div class="doll-stage"><img id="doll-img" width="448" height="448" alt=""><span class="doll-boss" id="doll-boss" hidden></span></div>' +
+      '<p class="doll-no" id="doll-no"></p>' +
+      '<h3 class="doll-name" id="doll-dlg-name"></h3>' +
+      '<p class="doll-meta" id="doll-meta"></p>' +
+      '<div class="doll-chips"><span class="doll-chip" id="doll-chip-owned"></span>' +
+      '<span class="doll-chip is-gold" id="doll-chip-today" hidden></span>' +
+      '<span class="doll-chip is-gold" id="doll-chip-champ" hidden></span>' +
+      '<span class="doll-chip" id="doll-chip-prog"></span></div>' +
+      '<div class="doll-actions"><button type="button" class="doll-act" id="doll-toggle" aria-pressed="false"></button>' +
+      '<button type="button" class="doll-act" id="doll-share"></button></div>' +
+      '<div class="doll-nav"><button type="button" class="doll-nav-btn" id="doll-prev"></button>' +
+      '<span class="doll-pos" id="doll-pos"></span>' +
+      '<button type="button" class="doll-nav-btn" id="doll-next"></button></div>' +
+      '<p class="doll-msg" id="doll-msg" role="status" aria-live="polite"></p>' +
+      '</div>';
+    document.body.appendChild(dlg);
+    var el = {};
+    ['close', 'img', 'boss', 'no', 'meta', 'chip-owned', 'chip-today', 'chip-champ', 'chip-prog', 'toggle', 'share', 'prev', 'next', 'pos', 'msg'].forEach(function (k) {
+      el[k] = dlg.querySelector('#doll-' + k);
+    });
+    var nameEl = dlg.querySelector('#doll-dlg-name');
+    var current = -1, lastOpener = null, keepHash = false;
+
+    function visibleList() {
+      var vis = cards.filter(function (c) { return !c.hidden; });
+      return (vis.length && vis.indexOf(cards[current]) >= 0) ? vis : cards;
+    }
+    function render() {
+      if (current < 0) return;
+      var t = T(), card = cards[current], slug = slugOf(card);
+      var img = card.querySelector('img'), badge = card.querySelector('.dex-badge');
+      var no = card.querySelector('.dex-no'), meta = card.querySelector('.dex-meta');
+      var owned = card.classList.contains('is-owned');
+      el.img.src = img ? img.getAttribute('src') : '';
+      el.img.alt = nameOf(card);
+      el.boss.hidden = !badge;
+      if (badge) el.boss.textContent = badge.textContent;
+      el.no.textContent = no ? no.textContent : '';
+      nameEl.textContent = nameOf(card);
+      el.meta.textContent = meta ? meta.textContent.trim() : '';
+      el['chip-owned'].textContent = owned ? t.chipGot : t.chipMissing;
+      el['chip-owned'].classList.toggle('is-on', owned);
+      el['chip-today'].hidden = current !== todayIndex();
+      el['chip-today'].textContent = t.today;
+      var wins = slug ? cupWins(slug) : 0;
+      el['chip-champ'].hidden = wins === 0;
+      el['chip-champ'].textContent = t.champ(wins);
+      var ctry = card.getAttribute('data-country');
+      var inCountry = cards.filter(function (c) { return c.getAttribute('data-country') === ctry; });
+      var gotN = inCountry.filter(function (c) { return c.classList.contains('is-owned'); }).length;
+      el['chip-prog'].textContent = t.prog(meta ? meta.textContent.trim() : ctry, gotN);
+      el.toggle.textContent = owned ? t.got : t.notYet;
+      el.toggle.classList.toggle('is-on', owned);
+      el.toggle.setAttribute('aria-pressed', owned ? 'true' : 'false');
+      el.share.textContent = t.share;
+      el.prev.textContent = t.prev;
+      el.next.textContent = t.next;
+      el.close.setAttribute('aria-label', t.close);
+      var list = visibleList();
+      el.pos.textContent = (list.indexOf(card) + 1) + ' / ' + list.length;
+    }
+    function setHash(slug) {
+      try { history.replaceState(null, '', location.pathname + location.search + '#doll-' + slug); } catch (e) {}
+    }
+    function open(i, opener) {
+      if (i < 0 || i >= cards.length) return;
+      current = i;
+      if (opener) lastOpener = opener;
+      el.msg.textContent = '';
+      render();
+      setHash(slugOf(cards[i]));
+      if (!dlg.open) {
+        dlg.showModal();
+        el.close.focus();
+      }
+    }
+    function step(dir) {
+      var list = visibleList();
+      var i = list.indexOf(cards[current]);
+      var nextCard = list[(i + dir + list.length) % list.length];
+      open(cards.indexOf(nextCard));
+    }
+    function labelOpeners() {
+      var t = T();
+      cards.forEach(function (card) {
+        var b = card.querySelector('.dex-open');
+        if (!b) return;
+        b.setAttribute('aria-label', t.open(nameOf(card)));
+        b.setAttribute('data-hint', t.hint);
+      });
+    }
+    cards.forEach(function (card, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'dex-open'; b.setAttribute('aria-haspopup', 'dialog');
+      b.addEventListener('click', function () { open(i, b); });
+      card.appendChild(b);
+    });
+    labelOpeners();
+
+    el.close.addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () {
+      if (!keepHash && /^#doll-/.test(location.hash || '')) {
+        try { history.replaceState(null, '', location.pathname + location.search + '#collection'); } catch (e) {}
+      }
+      keepHash = false;
+      if (lastOpener && !cards[current].hidden) lastOpener.focus();
+      lastOpener = null;
+    });
+    el.prev.addEventListener('click', function () { step(-1); });
+    el.next.addEventListener('click', function () { step(1); });
+    dlg.addEventListener('keydown', function (e) {
+      var rtl = document.documentElement.dir === 'rtl';
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(rtl ? -1 : 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); step(rtl ? 1 : -1); }
+    });
+    el.toggle.addEventListener('click', function () {
+      var got = cards[current].querySelector('.dex-got');
+      if (got) got.click();
+      render();
+    });
+    el.share.addEventListener('click', function () {
+      var t = T(), card = cards[current];
+      var no = card.querySelector('.dex-no'), meta = card.querySelector('.dex-meta');
+      var text = t.shareText(no ? no.textContent : '', nameOf(card), meta ? meta.textContent.trim() : '');
+      var url = 'https://onemoregrab.com/game/?lang=' + langKey() + '#doll-' + slugOf(card);
+      if (navigator.share) {
+        navigator.share({ title: nameOf(card), text: text, url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text + ' ' + url).then(function () { el.msg.textContent = t.copied; }, function () { el.msg.textContent = text + ' ' + url; });
+      } else el.msg.textContent = text + ' ' + url;
+    });
+    function fromHash() {
+      var m = /^#doll-([a-z0-9_]+)$/.exec(location.hash || '');
+      if (m) {
+        var i = cards.findIndex(function (c) { return slugOf(c) === m[1]; });
+        if (i >= 0) {
+          if (!dlg.open) {
+            var sec = document.getElementById('collection');
+            if (sec) sec.scrollIntoView();
+          }
+          open(i, cards[i].querySelector('.dex-open'));
+          return true;
+        }
+      }
+      if (dlg.open) { keepHash = true; dlg.close(); }
+      return false;
+    }
+    window.addEventListener('hashchange', fromHash);
+    document.addEventListener('omg:langchange', function () {
+      labelOpeners();
+      if (dlg.open) render();
+    });
+    fromHash();
+  })();
 </script>
 <script>
   /* 16턴: 트레일러 인라인 재생(파사드 패턴).
