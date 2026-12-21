@@ -218,6 +218,46 @@ footer{background:rgba(2,3,10,.55);backdrop-filter:blur(6px)}
 @media(prefers-reduced-motion:reduce){.find .fprog i{transition:none}}
 @media(forced-colors:active){.find,.find .fopt{border-color:ButtonText}.find .fopt:has(input:checked){outline:2px solid Highlight}.find .fprog{border:1px solid ButtonText}.find .fprog i{background:Highlight}}
 @media print{.find .frow,.find fieldset,.find .fprog,.find .fstep{display:none}.find{background:#fff;border-color:#ccc}.find h3,.find .fname{color:#111}.find .fsub,.find .freason{color:#333}}
+
+/* 내 NJ Studio 기록 (27턴): 흩어진 기기 기록을 한 선반에 모음 */
+.record{scroll-margin-top:96px;margin-top:26px;border:1px solid rgba(125,177,255,.4);border-radius:20px;padding:26px;background:linear-gradient(135deg,rgba(0,184,74,.14),rgba(4,8,24,.72));backdrop-filter:blur(8px)}
+.record [hidden]{display:none!important}
+.record h3{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.record .rsub{margin-top:6px;font-size:14.5px;color:#aebfe0;line-height:1.7}
+.record .rhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;margin-top:18px}
+.record .rlevel{font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:-.02em}
+.record .rbadges{font-size:13px;font-weight:800;letter-spacing:.05em;color:#7db1ff}
+.record .rprog{margin-top:10px;height:8px;border-radius:99px;background:rgba(220,235,255,.16);overflow:hidden}
+.record .rprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3B82F6,#5eeaa0);border-radius:99px;transition:width .5s}
+.record .rnext{margin-top:10px;font-size:14.5px;color:#c6d6f5}
+.record .rnext a{color:#7db1ff;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.record .rcards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:20px}
+@media(max-width:900px){.record .rcards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.record{padding:20px}.record .rcards{grid-template-columns:1fr}}
+.record .rcard{border:1px solid rgba(220,235,255,.22);border-radius:16px;padding:16px;background:rgba(2,6,20,.55);display:flex;flex-direction:column;gap:6px}
+.record .rcard .rlab{font-size:12px;font-weight:900;letter-spacing:.08em;color:#7db1ff}
+.record .rcard .rval{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.15}
+.record .rcard .rdet{font-size:13px;color:#aebfe0;line-height:1.6}
+.record .rcard .rbar{height:6px;border-radius:99px;background:rgba(220,235,255,.16);overflow:hidden;margin-top:2px}
+.record .rcard .rbar i{display:block;height:100%;background:#3B82F6;border-radius:99px}
+.record .rcard a{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;min-height:44px;font-size:13.5px;font-weight:800;color:#7db1ff}
+.record .rcard a:hover{text-decoration:underline;text-underline-offset:3px}
+.record .rtitle{margin-top:24px;font-size:15px;font-weight:900;letter-spacing:.04em}
+.record .rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px;list-style:none}
+@media(max-width:900px){.record .rgrid{grid-template-columns:repeat(2,1fr)}}
+.record .rbadge{border:1px solid rgba(220,235,255,.18);border-radius:16px;padding:16px;background:rgba(2,6,20,.45);opacity:.62}
+.record .rbadge.on{opacity:1;border-color:rgba(94,234,160,.6);background:rgba(0,184,74,.14)}
+.record .rbadge .ric{font-size:26px;line-height:1}
+.record .rbadge .rname{margin-top:8px;font-size:15px;font-weight:900;line-height:1.35}
+.record .rbadge .rcond{margin-top:4px;font-size:12.5px;color:#aebfe0;line-height:1.55}
+.record .rbadge .rfrac{margin-top:6px;font-size:12px;font-weight:800;color:#7db1ff}
+.record .rbadge.on .rfrac{color:#5eeaa0}
+.record .rrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.record button{min-height:48px;display:inline-flex;align-items:center;padding:12px 22px;border-radius:999px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;border:1px solid #3B82F6;background:#3B82F6;color:#fff}
+.record .rmsg{font-size:13.5px;font-weight:800;color:#5eeaa0}
+@media(prefers-reduced-motion:reduce){.record .rprog i{transition:none}}
+@media(forced-colors:active){.record,.record .rcard,.record .rbadge{border-color:ButtonText}.record .rbadge{opacity:1}.record .rbadge.on{outline:2px solid Highlight}.record .rprog,.record .rcard .rbar{border:1px solid ButtonText}.record .rprog i,.record .rcard .rbar i{background:Highlight}}
+@media print{.record .rrow{display:none}.record{background:#fff;border-color:#ccc}.record h3,.record .rlevel,.record .rcard .rval,.record .rbadge .rname{color:#111}.record .rsub,.record .rcard .rdet,.record .rbadge .rcond{color:#333}.record .rcard,.record .rbadge{border-color:#ccc;background:#fff}}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -315,6 +355,18 @@ footer{background:rgba(2,3,10,.55);backdrop-filter:blur(6px)}
      <span class="fmsg" id="findMsg" role="status"></span>
     </div>
    </form>
+  </div>
+
+  <div class="record" id="record" hidden>
+   <h3 id="recTitle"></h3>
+   <p class="rsub" id="recSub"></p>
+   <div class="rhead"><span class="rlevel" id="recLevel"></span><span class="rbadges" id="recBadges"></span></div>
+   <div class="rprog" id="recProg" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i id="recBar"></i></div>
+   <p class="rnext" id="recNext" role="status"></p>
+   <div class="rcards" id="recCards"></div>
+   <p class="rtitle" id="recTrophy"></p>
+   <ul class="rgrid" id="recGrid"></ul>
+   <div class="rrow"><button type="button" id="recShare"></button><span class="rmsg" id="recMsg" role="status"></span></div>
   </div>
  </div>
 </section>
@@ -465,7 +517,7 @@ apply(curLang());
  start();
 })();
 </script>
-<script src="/assets/topbar.js?v=3b8d2fd7" defer></script><script src="/assets/config.js?v=20261115i" defer></script><script src="/assets/analytics.js?v=20261221r29" defer></script>
+<script src="/assets/topbar.js?v=e50c8578" defer></script><script src="/assets/config.js?v=20261115i" defer></script><script src="/assets/analytics.js?v=20261221r29" defer></script>
 <script>
 /* 내 게임 찾기 (25턴): 3문항으로 게임 3종 중 맞는 것을 추천. 기록은 이 기기에만. */
 ;(function(){
@@ -544,6 +596,119 @@ try{
     $('findRec').textContent=L.last;
   }else render(false);
 }catch(e){render(false);}
+})();
+</script>
+
+<script>
+/* 내 NJ Studio 기록 (27턴): 도감·오늘의 인형·웹 뽑기·붐힐 여정·퀴즈의 기기 기록을
+   읽기만 해서 한 선반에 모은다. 새 기록을 만들지 않고, 계정 연동인 척하지 않는다. */
+(function(){
+"use strict";
+var box=document.getElementById("record");if(!box)return;
+var BOSS=["tiger","neko","macatower","eagle","parrot","kangaroo","kiwibird","logbeaver","pinata","komodo","eagle_ph"];
+var GROUPS=[["mongle","songpyeon","rabbit","magpie","bokju","tiger"],["mochi","daruma","fox","tanuki","koi","neko"],["macaron","croissant","baguette","rooster","bulldog","macatower"],["hotdog","popcorn","bison","baseball","astrobear","eagle"],["soccerball","pineapple","toucan","sloth","capybara","parrot"],["koala","wombat","quokka","kookaburra","platypus","kangaroo"],["sheep","kiwifruit","penguin","tuatara","kakapo","kiwibird"],["poutine","chickadee","maplesyrup","moose","polarbear","logbeaver"],["avocado","cactus","alebrije","axolotl","monarch","pinata"],["sate","orangutan","elephant","rhino","hornbill","komodo"],["halohalo","mango","tarsier","carabao","jeepney","eagle_ph"]];
+var STR={
+ko:{t:"내 NJ Studio 기록",sub:"이 기기에서 모은 기록을 한곳에 모았어요. 게임 계정과는 연동되지 않고, 이 기기에만 저장돼요.",levels:["새싹 수집가","집게 입문자","인형 수집가","월드투어 여행자","NJ Studio 마스터"],badges:"트로피 {n}/8",next:"다음 목표: {name} — {cond} ({frac})",all:"트로피를 전부 모았어요. 대단해요!",empty:"아직 기록이 없어요. 아래에서 하나 골라 시작해 보세요.",trophy:"트로피 선반",share:"내 기록 공유",copied:"복사했어요",go:"보러 가기",cards:["인형 도감","오늘의 인형","웹 뽑기 체험","붐힐 여정","내 게임 찾기"],dex:"보스 {b}/11 · 여권 도장 {p}/11",daily:"도장 {n}개 · 연속 {s}일 · 최고 {best}일",dailyToday:"오늘 도장 완료",dailyNo:"오늘 아직 안 찍었어요",tryd:"시도 {a} · 성공 {g} · 연속 {s}",journey:"정거장 {n}/6",quizNone:"아직 안 골랐어요",quizRec:"추천: {name}",bnames:["첫 집게","수집가","보스 사냥꾼","월드투어","매일 도장 7일","붐힐 완주","집게 달인","도감 완성"],cond:{try:"웹 뽑기에서 인형 {n}종 성공",dex:"도감에 인형 {n}종 표시",boss:"보스 인형 {n}종 표시",pass:"나라 {n}곳 완성",streak:"오늘의 인형 {n}일 연속 도장",journey:"붐힐 정거장 {n}곳 방문"},shareText:"내 NJ Studio 기록: {level} · 트로피 {n}/8 · 도감 {d}/66 · 오늘의 인형 연속 {s}일"},
+en:{t:"My NJ Studio record",sub:"Your records from this device, gathered in one place. They live only on this device and are not linked to a game account.",levels:["Sprout collector","Claw beginner","Doll collector","World tour traveler","NJ Studio master"],badges:"Trophies {n}/8",next:"Next goal: {name} — {cond} ({frac})",all:"You have every trophy. Amazing!",empty:"No records yet. Pick one below to get started.",trophy:"Trophy shelf",share:"Share my record",copied:"Copied",go:"Open",cards:["Doll dex","Today's doll","Web claw try-out","Boomhill journey","Find your game"],dex:"Bosses {b}/11 · Passport stamps {p}/11",daily:"{n} stamps · {s}-day streak · best {best}",dailyToday:"Stamped today",dailyNo:"Not stamped today yet",tryd:"{a} tries · {g} grabs · streak {s}",journey:"Stops {n}/6",quizNone:"Not picked yet",quizRec:"Recommended: {name}",bnames:["First claw","Collector","Boss hunter","World tour","7-day stamp streak","Boomhill complete","Claw master","Dex complete"],cond:{try:"Grab {n} doll(s) in the web try-out",dex:"Mark {n} dolls in the dex",boss:"Mark {n} boss dolls",pass:"Complete {n} countries",streak:"Stamp Today's doll {n} days in a row",journey:"Visit {n} Boomhill stops"},shareText:"My NJ Studio record: {level} · Trophies {n}/8 · Dex {d}/66 · Today's doll streak {s} days"},
+ja:{t:"私のNJ Studio記録",sub:"この端末で集めた記録を一か所にまとめました。ゲームアカウントとは連携せず、この端末にのみ保存されます。",levels:["新芽コレクター","クレーン入門者","人形コレクター","ワールドツアー旅行者","NJ Studioマスター"],badges:"トロフィー {n}/8",next:"次の目標：{name} — {cond}（{frac}）",all:"トロフィーを全部集めました。すごい！",empty:"まだ記録がありません。下から一つ選んで始めましょう。",trophy:"トロフィー棚",share:"記録をシェア",copied:"コピーしました",go:"開く",cards:["人形図鑑","今日の人形","ウェブで一回つかむ","Boomhillの旅","自分に合うゲーム探し"],dex:"ボス {b}/11 · パスポートスタンプ {p}/11",daily:"スタンプ{n}個 · 連続{s}日 · 最高{best}日",dailyToday:"今日のスタンプ完了",dailyNo:"今日はまだです",tryd:"挑戦{a} · 成功{g} · 連続{s}",journey:"停留所 {n}/6",quizNone:"まだ選んでいません",quizRec:"おすすめ：{name}",bnames:["初めてのクレーン","コレクター","ボスハンター","ワールドツアー","毎日スタンプ7日","Boomhill完走","クレーン達人","図鑑完成"],cond:{try:"ウェブ体験で人形を{n}個つかむ",dex:"図鑑に人形を{n}種マーク",boss:"ボス人形を{n}種マーク",pass:"国を{n}か所完成",streak:"今日の人形を{n}日連続スタンプ",journey:"Boomhillの停留所を{n}か所訪問"},shareText:"私のNJ Studio記録：{level} · トロフィー{n}/8 · 図鑑{d}/66 · 今日の人形 連続{s}日"},
+"zh-tw":{t:"我的 NJ Studio 紀錄",sub:"把這台裝置上的紀錄整理在一起。只保存在這台裝置，不會與遊戲帳號連動。",levels:["新芽收藏家","夾娃娃新手","娃娃收藏家","世界巡迴旅人","NJ Studio 大師"],badges:"獎盃 {n}/8",next:"下一個目標：{name} — {cond}（{frac}）",all:"獎盃全部收集到了，太厲害了！",empty:"還沒有紀錄，從下面選一個開始吧。",trophy:"獎盃架",share:"分享我的紀錄",copied:"已複製",go:"開啟",cards:["娃娃圖鑑","今日娃娃","網頁夾娃娃體驗","Boomhill 旅程","找到適合你的遊戲"],dex:"Boss {b}/11 · 護照章 {p}/11",daily:"章 {n} 個 · 連續 {s} 天 · 最高 {best} 天",dailyToday:"今天已蓋章",dailyNo:"今天還沒蓋章",tryd:"嘗試 {a} · 成功 {g} · 連續 {s}",journey:"站點 {n}/6",quizNone:"還沒選",quizRec:"推薦：{name}",bnames:["第一爪","收藏家","Boss 獵人","世界巡迴","連續蓋章 7 天","Boomhill 完走","夾娃娃達人","圖鑑完成"],cond:{try:"在網頁體驗夾到 {n} 隻娃娃",dex:"在圖鑑標記 {n} 種娃娃",boss:"標記 {n} 種 Boss 娃娃",pass:"完成 {n} 個國家",streak:"今日娃娃連續蓋章 {n} 天",journey:"造訪 {n} 個 Boomhill 站點"},shareText:"我的 NJ Studio 紀錄：{level} · 獎盃 {n}/8 · 圖鑑 {d}/66 · 今日娃娃連續 {s} 天"},
+es:{t:"Mi registro de NJ Studio",sub:"Tus registros de este dispositivo, reunidos en un solo lugar. Solo viven en este dispositivo y no se vinculan a una cuenta del juego.",levels:["Coleccionista brote","Principiante de garra","Coleccionista de muñecos","Viajero de la gira mundial","Maestro de NJ Studio"],badges:"Trofeos {n}/8",next:"Siguiente meta: {name} — {cond} ({frac})",all:"Tienes todos los trofeos. ¡Increíble!",empty:"Aún no hay registros. Elige uno abajo para empezar.",trophy:"Estante de trofeos",share:"Compartir mi registro",copied:"Copiado",go:"Abrir",cards:["Colección","Muñeco de hoy","Prueba la garra web","Viaje Boomhill","Encuentra tu juego"],dex:"Jefes {b}/11 · Sellos del pasaporte {p}/11",daily:"{n} sellos · racha de {s} días · mejor {best}",dailyToday:"Sellado hoy",dailyNo:"Aún sin sello hoy",tryd:"{a} intentos · {g} capturas · racha {s}",journey:"Paradas {n}/6",quizNone:"Aún sin elegir",quizRec:"Recomendado: {name}",bnames:["Primera garra","Coleccionista","Cazajefes","Gira mundial","Racha de 7 días","Boomhill completo","Maestro de garra","Colección completa"],cond:{try:"Atrapa {n} muñeco(s) en la prueba web",dex:"Marca {n} muñecos en la colección",boss:"Marca {n} muñecos jefe",pass:"Completa {n} países",streak:"Sella el muñeco de hoy {n} días seguidos",journey:"Visita {n} paradas de Boomhill"},shareText:"Mi registro de NJ Studio: {level} · Trofeos {n}/8 · Colección {d}/66 · Racha del muñeco de hoy {s} días"},
+pt:{t:"Meu registro NJ Studio",sub:"Seus registros deste aparelho, reunidos em um só lugar. Eles ficam só neste aparelho e não se ligam a uma conta do jogo.",levels:["Colecionador broto","Iniciante da garra","Colecionador de bonecos","Viajante da turnê mundial","Mestre NJ Studio"],badges:"Troféus {n}/8",next:"Próxima meta: {name} — {cond} ({frac})",all:"Você tem todos os troféus. Incrível!",empty:"Ainda sem registros. Escolha um abaixo para começar.",trophy:"Prateleira de troféus",share:"Compartilhar meu registro",copied:"Copiado",go:"Abrir",cards:["Coleção","Boneco de hoje","Teste a garra web","Jornada Boomhill","Encontre seu jogo"],dex:"Chefões {b}/11 · Carimbos do passaporte {p}/11",daily:"{n} carimbos · sequência de {s} dias · melhor {best}",dailyToday:"Carimbado hoje",dailyNo:"Ainda sem carimbo hoje",tryd:"{a} tentativas · {g} capturas · sequência {s}",journey:"Paradas {n}/6",quizNone:"Ainda não escolheu",quizRec:"Recomendado: {name}",bnames:["Primeira garra","Colecionador","Caçador de chefões","Turnê mundial","Sequência de 7 dias","Boomhill completo","Mestre da garra","Coleção completa"],cond:{try:"Pegue {n} boneco(s) no teste web",dex:"Marque {n} bonecos na coleção",boss:"Marque {n} bonecos chefões",pass:"Complete {n} países",streak:"Carimbe o boneco de hoje por {n} dias seguidos",journey:"Visite {n} paradas de Boomhill"},shareText:"Meu registro NJ Studio: {level} · Troféus {n}/8 · Coleção {d}/66 · Sequência do boneco de hoje {s} dias"},
+ar:{t:"سجلّي في NJ Studio",sub:"سجلّاتك على هذا الجهاز مجمّعة في مكان واحد. تبقى على هذا الجهاز فقط ولا ترتبط بحساب اللعبة.",levels:["جامع ناشئ","مبتدئ المخلب","جامع الدمى","مسافر الجولة العالمية","خبير NJ Studio"],badges:"الكؤوس {n}/8",next:"الهدف التالي: {name} — {cond} ({frac})",all:"جمعت كل الكؤوس. رائع!",empty:"لا سجلّات بعد. اختر واحدًا بالأسفل للبدء.",trophy:"رفّ الكؤوس",share:"مشاركة سجلّي",copied:"تم النسخ",go:"فتح",cards:["مجموعة الدمى","دمية اليوم","تجربة المخلب على الويب","رحلة Boomhill","اعثر على لعبتك"],dex:"الزعماء {b}/11 · أختام الجواز {p}/11",daily:"{n} ختم · سلسلة {s} يوم · الأفضل {best}",dailyToday:"خُتم اليوم",dailyNo:"لم يُختم اليوم بعد",tryd:"{a} محاولة · {g} إمساك · سلسلة {s}",journey:"المحطات {n}/6",quizNone:"لم تختر بعد",quizRec:"الموصى به: {name}",bnames:["أول مخلب","الجامع","صياد الزعماء","الجولة العالمية","سلسلة ختم 7 أيام","إكمال Boomhill","خبير المخلب","إكمال المجموعة"],cond:{try:"أمسك {n} دمية في تجربة الويب",dex:"علّم {n} دمية في المجموعة",boss:"علّم {n} دمية زعيم",pass:"أكمل {n} دول",streak:"اختم دمية اليوم {n} أيام متتالية",journey:"زر {n} محطات Boomhill"},shareText:"سجلّي في NJ Studio: {level} · الكؤوس {n}/8 · المجموعة {d}/66 · سلسلة دمية اليوم {s} يوم"}
+};
+function lang(){try{return curLang()}catch(e){return "ko"}}
+function fill(s,o){return s.replace(/\{(\w+)\}/g,function(m,k){return o[k]!==undefined?o[k]:m})}
+function read(key,fb){try{var v=JSON.parse(localStorage.getItem(key)||"null");return v===null?fb:v}catch(e){return fb}}
+var ownedArr=read("omg-dex-owned-v1",[]);if(!Array.isArray(ownedArr))ownedArr=[];
+var owned={};ownedArr.forEach(function(id){if(typeof id==="string")owned[id]=1});
+var dexN=Object.keys(owned).filter(function(id){return GROUPS.some(function(g){return g.indexOf(id)>=0})}).length;
+var bossN=BOSS.filter(function(id){return owned[id]}).length;
+var passN=GROUPS.filter(function(g){return g.every(function(id){return owned[id]})}).length;
+var dailyArr=read("omg-daily-v1",[]);if(!Array.isArray(dailyArr))dailyArr=[];
+var seen={};dailyArr.forEach(function(k){if(typeof k==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(k))seen[k]=1});
+function keyOf(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+var todayDone=!!seen[keyOf(new Date())];
+var streak=(function(){var d=new Date();d.setHours(0,0,0,0);if(!seen[keyOf(d)])d.setDate(d.getDate()-1);var n=0;while(seen[keyOf(d)]){n++;d.setDate(d.getDate()-1)}return n})();
+var best=(function(){var keys=Object.keys(seen).sort(),run=0,top=0,prev=null;keys.forEach(function(k){var a=k.split("-"),num=Math.floor(Date.UTC(+a[0],+a[1]-1,+a[2])/86400000);run=(prev!==null&&num===prev+1)?run+1:1;if(run>top)top=run;prev=num});return top})();
+var dailyN=Object.keys(seen).length;
+var tr=read("omg-try-v1",null);var tryS={a:0,g:0,s:0};
+if(tr&&typeof tr.a==="number")tryS={a:tr.a|0,g:tr.g|0,s:tr.s|0};
+var jArr=read("omg-bh-journey-v1",[]);if(!Array.isArray(jArr))jArr=[];
+var jSet={};jArr.forEach(function(i){if(typeof i==="number"&&i>=0&&i<6)jSet[i]=1});
+var journeyN=Object.keys(jSet).length;
+var find=read("omg-find-v1",null);
+var quizGame=find&&["omg","boom","mini"].indexOf(find.g)>=0?find.g:null;
+var BADGES=[
+ {icon:"🪝",cur:tryS.g,max:1,cond:"try",href:"/game/#try"},
+ {icon:"🧸",cur:dexN,max:10,cond:"dex",href:"/game/#collection"},
+ {icon:"👑",cur:bossN,max:3,cond:"boss",href:"/game/#collection"},
+ {icon:"🌍",cur:passN,max:3,cond:"pass",href:"/game/#collection"},
+ {icon:"📅",cur:best,max:7,cond:"streak",href:"/game/#daily"},
+ {icon:"🏝️",cur:journeyN,max:6,cond:"journey",href:"/boomhill/#areas"},
+ {icon:"🎯",cur:tryS.g,max:10,cond:"try",href:"/game/#try"},
+ {icon:"🏆",cur:dexN,max:66,cond:"dex",href:"/game/#collection"}
+];
+var earned=BADGES.filter(function(b){return b.cur>=b.max}).length;
+function render(){
+ var L=STR[lang()]||STR.ko,lg=lang();
+ var d=(typeof I18N!=="undefined"&&I18N[lg])||{};
+ var gameNames={omg:d.mGame||"One More Grab",boom:d.mBoom||"Boomhill Village",mini:d.mMini||"One More Mini Game"};
+ document.getElementById("recTitle").textContent=L.t;
+ document.getElementById("recSub").textContent=L.sub;
+ var level=L.levels[earned===0?0:earned<=2?1:earned<=4?2:earned<=6?3:4];
+ document.getElementById("recLevel").textContent=level;
+ document.getElementById("recBadges").textContent=fill(L.badges,{n:earned});
+ var prog=document.getElementById("recProg");prog.setAttribute("aria-valuenow",earned);prog.setAttribute("aria-label",fill(L.badges,{n:earned}));
+ document.getElementById("recBar").style.width=(earned/8*100)+"%";
+ var any=dexN>0||dailyN>0||tryS.a>0||journeyN>0||quizGame;
+ var nextEl=document.getElementById("recNext");nextEl.innerHTML="";
+ if(earned===8){nextEl.textContent=L.all}
+ else{
+  var cand=BADGES.map(function(b,i){return{b:b,i:i,r:Math.min(1,b.cur/b.max)}}).filter(function(x){return x.b.cur<x.b.max}).sort(function(x,y){return y.r-x.r||x.i-y.i})[0];
+  var cond=fill(L.cond[cand.b.cond],{n:cand.b.max});
+  var txt=(any?"":" "+L.empty+" ")+fill(L.next,{name:L.bnames[cand.i],cond:cond,frac:Math.min(cand.b.cur,cand.b.max)+"/"+cand.b.max});
+  nextEl.appendChild(document.createTextNode(txt.trim()+" "));
+  var a=document.createElement("a");a.href=cand.b.href.replace("#","?lang="+lg+"#");a.textContent=L.go+" →";nextEl.appendChild(a);
+ }
+ var cards=[
+  {lab:L.cards[0],val:dexN+"/66",det:fill(L.dex,{b:bossN,p:passN}),pct:dexN/66,href:"/game/?lang="+lg+"#collection"},
+  {lab:L.cards[1],val:streak+"",det:fill(L.daily,{n:dailyN,s:streak,best:best})+" · "+(todayDone?L.dailyToday:L.dailyNo),pct:Math.min(1,best/7),href:"/game/?lang="+lg+"#daily"},
+  {lab:L.cards[2],val:tryS.g+"",det:fill(L.tryd,{a:tryS.a,g:tryS.g,s:tryS.s}),pct:Math.min(1,tryS.g/10),href:"/game/?lang="+lg+"#try"},
+  {lab:L.cards[3],val:journeyN+"/6",det:fill(L.journey,{n:journeyN}),pct:journeyN/6,href:"/boomhill/?lang="+lg+"#areas"},
+  {lab:L.cards[4],val:quizGame?gameNames[quizGame]:L.quizNone,det:"",pct:quizGame?1:0,href:"#find"}
+ ];
+ var wrap=document.getElementById("recCards");wrap.innerHTML="";
+ cards.forEach(function(c){
+  var el=document.createElement("div");el.className="rcard";
+  var lab=document.createElement("p");lab.className="rlab";lab.textContent=c.lab;el.appendChild(lab);
+  var val=document.createElement("p");val.className="rval";val.textContent=c.val;el.appendChild(val);
+  if(c.det){var det=document.createElement("p");det.className="rdet";det.textContent=c.det;el.appendChild(det)}
+  var bar=document.createElement("div");bar.className="rbar";bar.setAttribute("aria-hidden","true");
+  var fillEl=document.createElement("i");fillEl.style.width=Math.round(c.pct*100)+"%";bar.appendChild(fillEl);el.appendChild(bar);
+  var a=document.createElement("a");a.href=c.href;a.textContent=L.go+" →";a.setAttribute("aria-label",c.lab+" — "+L.go);el.appendChild(a);
+  wrap.appendChild(el);
+ });
+ document.getElementById("recTrophy").textContent=L.trophy;
+ var grid=document.getElementById("recGrid");grid.innerHTML="";
+ BADGES.forEach(function(b,i){
+  var on=b.cur>=b.max;
+  var li=document.createElement("li");li.className="rbadge"+(on?" on":"");
+  var ic=document.createElement("p");ic.className="ric";ic.setAttribute("aria-hidden","true");ic.textContent=b.icon;li.appendChild(ic);
+  var nm=document.createElement("p");nm.className="rname";nm.textContent=(on?"✓ ":"")+L.bnames[i];li.appendChild(nm);
+  var cd=document.createElement("p");cd.className="rcond";cd.textContent=fill(L.cond[b.cond],{n:b.max});li.appendChild(cd);
+  var fr=document.createElement("p");fr.className="rfrac";fr.textContent=Math.min(b.cur,b.max)+"/"+b.max;li.appendChild(fr);
+  grid.appendChild(li);
+ });
+ var share=document.getElementById("recShare");share.textContent=L.share;
+ share.onclick=function(){
+  var text=fill(L.shareText,{level:level,n:earned,d:dexN,s:streak})+" — "+location.origin+"/studio/?lang="+lg+"#record";
+  function copied(){document.getElementById("recMsg").textContent=L.copied}
+  if(navigator.share){navigator.share({title:L.t,text:text}).catch(function(){})}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(copied).catch(function(){})}
+ };
+ box.hidden=false;
+}
+render();
 })();
 </script>
 </body>
