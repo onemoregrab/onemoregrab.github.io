@@ -129,3 +129,6 @@ html.gl-failed .spacer{display:none}
 }
 
 .fallback img{height:auto;display:block}
+.foot-legal{word-break:keep-all}
+.panel-menu nav>a{transition:color .2s,transform .2s}
+@media(hover:hover){.panel-menu nav>a:hover{color:#7db1ff;transform:translateX(6px)}[dir=rtl] .panel-menu nav>a:hover{transform:translateX(-6px)}}
