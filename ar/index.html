@@ -155,7 +155,7 @@ html.gl-failed .fallback{display:block;position:relative;z-index:2;padding:90px 
 html.gl-failed .fallback img{width:100%;margin-bottom:22px;border-radius:4px}
 html.gl-failed .legal{position:static;opacity:1!important;transform:none;margin:0 auto 30px}
 html.gl-failed .spacer{display:none}
-.dots{left:auto;right:calc(6px + env(safe-area-inset-right));bottom:auto;top:50%;transform:translateY(-50%);flex-direction:column}
+.dots{left:auto;right:calc(8px + env(safe-area-inset-right));bottom:auto;top:calc(74px + env(safe-area-inset-top));transform:none;flex-direction:column}
 .dots button.on::before{width:8px;height:22px}
 @media(max-height:500px){.btn img{height:40px}.legal{font-size:11px;bottom:calc(84px + env(safe-area-inset-bottom))}.hint{display:none}}
 </style><noscript><style>.intro,#gl,.vignette,.hint,.dots{display:none}.spacer{display:none}.fallback{display:block;padding:90px 22px 0;max-width:640px;margin:0 auto}.fallback img{width:100%;margin-bottom:22px}.btns{position:static;opacity:1;visibility:visible;pointer-events:auto;transform:none;margin:0 auto 14px}.legal{position:static;opacity:1;transform:none;margin:0 auto 30px}</style></noscript><link rel="icon" type="image/svg+xml" href="/assets/runway/logo-symbol.svg"><link rel="icon" type="image/png" sizes="192x192" href="/pv-site/assets/img/njstudio-mark-192.png">
@@ -500,10 +500,10 @@ const floorMat=new THREE.ShaderMaterial({
  fragmentShader:`varying vec3 vW;uniform float uCam;
  vec3 zone(float z){
   float m=mod(-z+1.65,31.5);
-  vec3 c=vec3(0.,.11,.52);
-  c=mix(c,vec3(0.,.33,.17),smoothstep(8.5,12.5,m));
-  c=mix(c,vec3(.30,0.,.29),smoothstep(19.,23.,m));
-  c=mix(c,vec3(0.,.11,.52),smoothstep(29.5,31.5,m));
+  vec3 c=vec3(0.,.09,.44);
+  c=mix(c,vec3(0.,.27,.15),smoothstep(10.5,14.5,m));
+  c=mix(c,vec3(.25,0.,.25),smoothstep(20.5,24.5,m));
+  c=mix(c,vec3(0.,.09,.44),smoothstep(30.,31.5,m));
   return c;}
  void main(){
   vec3 c=zone(vW.z);
@@ -557,9 +557,9 @@ function panel(src,x,y,z,w,ar,tilt,href,label){
 }
 const W=8.6;const MOB=matchMedia("(max-width:760px)").matches;const texSrc=u=>MOB?u.replace("-hq.webp","-m.webp"):u;
 const GAMES=[
- ["/assets/runway/product-onemoregrab-hq.webp",-1.25,2.4,W*.86,16/9,"/game/","مرة أخرى!"],
- ["/assets/runway/product-boomhill-en-16x9.webp",1.3,2.25,W*.86,16/9,"/boomhill/","Boomhill Village"],
- ["/assets/runway/minigames-icon-hq.webp",-1.2,2.4,W*.62,1,"scroll:2","ألعاب مصغرة"]];
+ ["/assets/runway/product-onemoregrab-hq.webp",-1.25,2.62,W*.86,16/9,"/game/","مرة أخرى!"],
+ ["/assets/runway/product-boomhill-en-16x9.webp",1.3,2.47,W*.86,16/9,"/boomhill/","Boomhill Village"],
+ ["/assets/runway/minigames-icon-hq.webp",-1.2,2.62,W*.62,1,"scroll:2","ألعاب مصغرة"]];
 for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const g=GAMES[gi];
  panel(texSrc(g[0]),g[1],g[2],-3.6-(cyc*3+gi)*10.5,g[3],g[4],-.18,g[5],g[6]);
@@ -607,7 +607,7 @@ function resize(){
  camera.fov=w<h?62:52;camera.updateProjectionMatrix();
  const visW=2*Math.tan(camera.fov*Math.PI/360)*9.6*camera.aspect;
  const s=Math.min(1,visW/10.1);
- const xs=Math.min(1.55,Math.max(.3,camera.aspect/1.25));
+ const xs=Math.min(1.85,Math.max(.3,camera.aspect/1.25));
  panels.forEach(p=>{p.userData.baseScale=s;p.position.x=p.userData.baseX*xs;p.scale.setScalar(s*(1+p.userData.hs*.045));});
 }
 addEventListener("resize",resize);resize();
