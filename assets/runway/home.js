@@ -79,6 +79,7 @@ function pageTo(target,duration){
  setTimeout(finish,dur*1000+450);
 }
 // 한 번 스크롤 = 다음/이전 태블릿 하나에 딱 멈춤(형님 지시 2026-12-21)
+loop.isPaging=function(){return paging;};
 loop.step=function(dir){
  if(paging||staticMode()||window.__transitioning)return false;
  var idx=Math.round(scrollY/loop.spacingPx);
@@ -279,4 +280,100 @@ if(menuBtn)menuBtn.addEventListener("click",function(){setOpen(false);});
 // 스크롤 페이징·스와이프가 시작되면 언어 메뉴는 닫음(열린 채 패널만 바뀌는 어색함 방지)
 addEventListener("wheel",function(e){if(!e.ctrlKey&&wrap.classList.contains("is-open")&&!(e.target&&e.target.closest&&e.target.closest("#langSwitch")))setOpen(false);},{passive:true});
 addEventListener("touchstart",function(e){if(wrap.classList.contains("is-open")&&!wrap.contains(e.target))setOpen(false);},{passive:true});
+})();
+
+// 방향감 HUD(7시간 개선 1턴): GAME_01/03 코너 라벨 + 구간 진행 틱 + 다음/이전 예고 + 딥링크 해시 동기화
+// 게임 이름은 도트 aria-label에서 가져와 7개 언어가 자동으로 동기화됨(HTML 중복 없음). HUD 자체는 장식이라 aria-hidden.
+;(function(){"use strict";
+var dotBtns=[].slice.call(document.querySelectorAll("#dots button"));
+if(dotBtns.length!==3||!window.__loop)return;
+var names=dotBtns.map(function(b){return (b.getAttribute("aria-label")||"").replace(/\s*\(\d+\/3\)\s*$/,"");});
+// 언어 전환 시 현재 게임 딥링크(#game-N)를 유지
+document.addEventListener("click",function(e){
+ var a=e.target.closest?e.target.closest("a[data-lang]"):null;
+ if(!a||!/^#game-[0-2]$/.test(location.hash))return;
+ var href=a.getAttribute("href")||"";
+ if(href&&href.indexOf("#")===-1)a.setAttribute("href",href+location.hash);
+});
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var ZONE=["#2F7BFF","#2FE07A","#FF3FC4"]; // runway 구간 색과 동일
+var hud=document.createElement("div");
+hud.className="hud";hud.setAttribute("aria-hidden","true");
+hud.innerHTML='<div class="hud-label">GAME_<span class="hud-num">01</span><span class="hud-total"> /03</span></div>'+
+ '<div class="hud-name"></div>'+
+ '<div class="hud-ticks"><span class="hud-seg"><i></i></span><span class="hud-seg"><i></i></span><span class="hud-seg"><i></i></span></div>'+
+ '<div class="hud-next"><span class="hud-next-word">NEXT</span> <span class="hud-next-num">02</span> <span class="hud-next-name"></span> <span class="hud-arrow">↓</span></div>';
+document.body.appendChild(hud);
+var numEl=hud.querySelector(".hud-num"),nameEl=hud.querySelector(".hud-name"),
+ nextWord=hud.querySelector(".hud-next-word"),nextNum=hud.querySelector(".hud-next-num"),
+ nextName=hud.querySelector(".hud-next-name"),arrowEl=hud.querySelector(".hud-arrow"),
+ fills=[].slice.call(hud.querySelectorAll(".hud-seg i"));
+fills.forEach(function(f,i){f.style.background=ZONE[i];});
+// 딥링크: 해시로 들어왔거나(별칭 포함) 사용자가 스크롤한 뒤에만 안착 시 해시를 동기화(첫 화면 URL은 깨끗하게 유지)
+var ALIAS={"#collection":0,"#start":0,"#games":0,"#physics":0,"#products":0,"#trailer":0,"#boomhill":1,"#minigames":2};
+var hashArmed=/^#game-[0-2]$/.test(location.hash)||(location.hash in ALIAS);
+// 해시를 직접 바꾸거나 뒤로/앞으로 오면 해당 게임으로 이동
+addEventListener("hashchange",function(){
+ var m=location.hash.match(/^#game-([0-2])$/);
+ var target=m?parseInt(m[1],10):(location.hash in ALIAS?ALIAS[location.hash]:null);
+ if(target===null)return;
+ hashArmed=true;
+ var nearest=((Math.round(window.__loop.phase())%3)+3)%3;
+ // 브라우저 앵커 점프가 스크롤을 사이클 밖으로 빼냈을 수 있어 중간 사이클로 정규화한 뒤 이동
+ window.__loop.goGame(nearest,true);
+ if(target!==nearest)window.__loop.goGame(target);
+});
+var lastNearest=-1,lastNextKey="",prevPhase=null,dir=1,dirUntil=0,lastFill=[-1,-1,-1],wasArrived=null;
+function pad(n){return "0"+(n+1);}
+function frame(){
+ if(document.documentElement.classList.contains("gl-failed")){hud.remove();return;} // 정적 폴백에선 HUD·해시 동기화 중단
+ requestAnimationFrame(frame);
+ var loop=window.__loop,phase=loop.phase(),now=performance.now();
+ if(prevPhase!==null){
+  var d=phase-prevPhase;
+  if(d>1.5)d-=3;else if(d<-1.5)d+=3; // 사이클 경계 랩 보정
+  if(Math.abs(d)>0.0008){dir=d>0?1:-1;dirUntil=now+1400;}
+ }
+ prevPhase=phase;
+ var effDir=now<dirUntil?dir:1; // 유휴 시에는 전진(NEXT) 예고로 복귀
+ var nearest=((Math.round(phase)%3)+3)%3;
+ var dist=Math.abs(phase-Math.round(phase));
+ if(nearest!==lastNearest){
+  var travel=lastNearest===-1?1:(((nearest-lastNearest)%3)+3)%3; // 1=전진, 2=후진
+  lastNearest=nearest;
+  hud.style.setProperty("--hud-accent",ZONE[nearest]);
+  numEl.textContent=pad(nearest);
+  nameEl.textContent=names[nearest];
+  numEl.classList.remove("tick-fwd","tick-back");
+  void numEl.offsetWidth; // 애니메이션 재시작
+  numEl.classList.add(travel===2?"tick-back":"tick-fwd");
+ }
+ var target=((nearest+effDir)%3+3)%3;
+ var nextKey=nearest+"/"+effDir;
+ if(nextKey!==lastNextKey){
+  lastNextKey=nextKey;
+  nextWord.textContent=effDir>0?"NEXT":"PREV";
+  nextNum.textContent=pad(target);
+  nextName.textContent=names[target];
+  arrowEl.textContent=effDir>0?"↓":"↑";
+  arrowEl.style.color=ZONE[target];
+  hud.classList.toggle("hud-prev",effDir<0);
+ }
+ // 진행 틱: 지나온 구간은 가득, 현재 구간은 안착도에 따라 차오름(도착 보상), 앞 구간은 비어 있음
+ var arrival=Math.max(0,Math.min(1,1-dist*2));
+ for(var i=0;i<3;i++){
+  var v=i<nearest?1:i>nearest?0:arrival;
+  if(Math.abs(v-lastFill[i])>0.004){lastFill[i]=v;fills[i].style.transform="scaleX("+v+")";}
+ }
+ var arrived=dist<0.02;
+ if(arrived!==wasArrived){wasArrived=arrived;hud.classList.toggle("hud-arrived",arrived);}
+ // 해시 동기화: 패널에 안착했을 때만, 메뉴/전환 중에는 건드리지 않음
+ if(dist<0.2&&(hashArmed||loop.scrolled)&&!window.__transitioning&&!(loop.isPaging&&loop.isPaging())){
+  var pm=document.getElementById("panelMenu");
+  if((!pm||pm.hidden)&&location.hash!=="#game-"+nearest){
+   try{history.replaceState(null,"","#game-"+nearest);}catch(e){}
+  }
+ }
+}
+requestAnimationFrame(frame);
 })();

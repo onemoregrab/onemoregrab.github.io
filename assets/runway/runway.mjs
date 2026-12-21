@@ -442,7 +442,7 @@ const navGames=[...document.querySelectorAll(".panel-menu nav a[data-game]")];
 let curZ=6;const clock=new THREE.Clock();const dotBtns=[...document.querySelectorAll("#dots button")];let lastNearest=-1;const maxDpr=Math.min(devicePixelRatio,isMobile?1.75:2);let slowFrames=0,fastFrames=0,dprLevel=maxDpr,lastDprChangeAt=performance.now();
 const frameStats={renders:0,capped:0};window.__frameStats=frameStats;
 const panelMenuEl=document.getElementById("panelMenu");
-let lastBtnKey="",lastLegal=null,lastHintOff=null,lastHash="";
+let lastBtnKey="",lastLegal=null,lastHintOff=null;
 function wrapZ(obj,camZ){
  while(obj.position.z>camZ+2.5)obj.position.z-=63;
  while(obj.position.z<camZ-60.5)obj.position.z+=63;
@@ -602,9 +602,7 @@ function frame(){
   navGames.forEach((a,i)=>a.classList.toggle("active",i===nearest));
   dotBtns.forEach((b,i)=>{b.classList.toggle("on",i===nearest);if(i===nearest)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");});
  }
- // 해시는 패널에 안착했을 때 동기화(천천히 스크롤하면 nearest 전환 시점엔 dist가 커서 놓쳤음)
- if(dist<.2&&lastHash!=="#game-"+nearest){lastHash="#game-"+nearest;
-  try{history.replaceState(null,"",lastHash);}catch(e){}}
+ // 해시 동기화는 home.js HUD 루프가 담당(GL 실패 시에도 일관, 첫 화면 URL은 깨끗하게 유지)
  const legalOn=nearest===1&&dist<.38;
  if(legalEl&&legalOn!==lastLegal){lastLegal=legalOn;
   legalEl.style.opacity=legalOn?"1":"0";legalEl.setAttribute("aria-hidden",legalOn?"false":"true");}
