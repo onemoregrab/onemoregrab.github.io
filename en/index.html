@@ -467,6 +467,7 @@ import * as THREE from "three";
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!reduced){
 const canvas=document.getElementById("gl");
+canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});canvas.style.display="none";});
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 const isMobile=matchMedia('(max-width:760px)').matches;
 renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.75:2));
@@ -600,7 +601,7 @@ const btnGroups=[...document.querySelectorAll("[data-gamebtn]")];
 const legalEl=document.getElementById("legal");
 const hintEl=document.getElementById("hint");
 const navGames=[...document.querySelectorAll(".panel-menu nav a[data-game]")];
-let curZ=6;const clock=new THREE.Clock();
+let curZ=6;const clock=new THREE.Clock();let slowFrames=0,dprLevel=Math.min(devicePixelRatio,isMobile?1.75:2);
 function wrapZ(obj,camZ){
  while(obj.position.z>camZ+2.5)obj.position.z-=63;
  while(obj.position.z<camZ-60.5)obj.position.z+=63;
@@ -609,7 +610,8 @@ function frame(){
  requestAnimationFrame(frame);
  const pm=document.getElementById("panelMenu");
  if(pm&&!pm.hidden&&!trans){clock.getDelta();return;}
- const dt=Math.min(clock.getDelta(),.1),t=clock.elapsedTime;
+ const rawDt=clock.getDelta();const dt=Math.min(rawDt,.1),t=clock.elapsedTime;
+ if(rawDt>.034&&dprLevel>1){if(++slowFrames>90){dprLevel=Math.max(1,dprLevel-.25);renderer.setPixelRatio(dprLevel);slowFrames=0;}}else if(slowFrames>0)slowFrames--;
  const loop=window.__loop;
  const phase=loop?loop.phase():0;
  const targetZ=6-phase*10.5;
@@ -674,5 +676,6 @@ function frame(){
 frame();window.__glReady=true;
 }
 </script>
+<script>addEventListener("load",()=>{const pf=()=>["/game/","/boomhill/"].forEach(h=>{const l=document.createElement("link");l.rel="prefetch";l.href=h;document.head.appendChild(l);});("requestIdleCallback"in window)?requestIdleCallback(pf,{timeout:4000}):setTimeout(pf,2500);});</script>
 <script src="/assets/analytics.js?v=20261115i" defer></script>
 </body></html>
