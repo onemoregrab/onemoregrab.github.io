@@ -133,3 +133,13 @@
 .panel-menu h2{font-weight:600;letter-spacing:.28em;color:rgba(157,180,216,.6)}
 .panel-menu .row a{font-weight:500;color:rgba(216,222,238,.88)}
 @media(min-width:761px){.panel-menu nav>a,.panel-menu nav>button.menu-top{font-size:34px;padding:8px 0}}
+
+/* 맨 위로 버튼(2026-12-22): 스크롤 페이지 공통, topbar.js가 주입 */
+.to-top{position:fixed;z-index:190;inset-inline-end:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:999px;border:1px solid rgba(110,168,255,.45);background:rgba(10,14,26,.82);color:#dbe7ff;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,12,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .3s,transform .3s,visibility .3s,border-color .2s,color .2s}
+.to-top.is-show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{border-color:#3B82F6;color:#fff}
+.to-top:focus-visible{outline:2px solid #3B82F6;outline-offset:3px}
+.to-top svg{width:20px;height:20px;display:block}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none;transform:none}}
+@media (forced-colors:active){.to-top{border:1px solid ButtonText;background:Canvas;color:ButtonText;forced-color-adjust:none}}
+@media print{.to-top{display:none!important}}

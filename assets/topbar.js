@@ -260,3 +260,45 @@
 
 /* 34턴: 오프라인/PWA 서비스 워커 등록(로드 후 유휴 시점, 프리렌더 문서 제외) */
 ;(function(){try{if(!('serviceWorker' in navigator)||document.prerendering)return;var go=function(){navigator.serviceWorker.register('/sw.js').catch(function(){})};if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',function(){setTimeout(go,1200)})}catch(e){}})()
+
+/* 맨 위로 버튼(2026-12-22): 아래로 스크롤하는 전 페이지 공통.
+   홈 런웨이(페이징)·리다이렉트 페이지는 topbar.js를 안 써서 자연히 제외된다. */
+;(function () {
+  'use strict'
+  var LABEL = {
+    ko: '맨 위로 이동', en: 'Back to top', ja: 'トップへ戻る',
+    'zh-tw': '回到頂部', es: 'Volver arriba', pt: 'Voltar ao topo', ar: 'العودة إلى الأعلى'
+  }
+  function lang() {
+    var v = null
+    try { v = new URLSearchParams(location.search).get('lang') } catch (e) {}
+    if (!v) { try { v = localStorage.getItem('omg-lang') } catch (e) {} }
+    if (!v) v = document.documentElement.getAttribute('lang') || 'ko'
+    v = String(v).toLowerCase().replace('zh-hant', 'zh-tw')
+    return LABEL[v] ? v : 'ko'
+  }
+  var btn = document.createElement('button')
+  btn.type = 'button'
+  btn.className = 'to-top'
+  btn.setAttribute('aria-label', LABEL[lang()])
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>'
+  document.body.appendChild(btn)
+  document.addEventListener('omg:langchange', function (e) {
+    var v = e.detail && String(e.detail.lang).toLowerCase()
+    if (LABEL[v]) btn.setAttribute('aria-label', LABEL[v])
+  })
+  var ticking = false
+  function update() {
+    ticking = false
+    var y = window.scrollY || document.documentElement.scrollTop || 0
+    btn.classList.toggle('is-show', y > 600)
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update) }
+  }, { passive: true })
+  update()
+  btn.addEventListener('click', function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+  })
+})()
