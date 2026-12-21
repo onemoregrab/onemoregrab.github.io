@@ -616,6 +616,54 @@
     .sil-choice.is-wrong { outline: 3px dashed ButtonText; }
   }
   @media print { .sil-actions, .sil-choices { display: none !important; } .sil-box { break-inside: avoid; } }
+
+  /* 51턴: 인형 짝 맞추기 — 카드 12장(6쌍) 뒤집어 같은 인형 찾기 */
+  .mem-box { margin-top: 26px; padding: 24px; border: 1px solid rgba(59,130,246,.5); border-radius: 20px; background: radial-gradient(90% 130% at 50% 0%, rgba(59,130,246,.22), rgba(59,130,246,.04) 60%), rgba(242,241,236,.04); }
+  .mem-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; }
+  .mem-q { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 900; letter-spacing: -.02em; line-height: 1.25; }
+  .mem-q:focus { outline: none; }
+  .mem-score { margin: 0; font-size: 13px; font-weight: 900; letter-spacing: .04em; color: #7AA2FF; font-variant-numeric: tabular-nums; }
+  .mem-dots { display: flex; gap: 6px; margin-top: 14px; }
+  .mem-dots i { width: 22px; height: 6px; border-radius: 3px; background: rgba(242,241,236,.14); }
+  .mem-dots i.on { background: linear-gradient(90deg, #3B82F6, #B8860B); }
+  .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 640px; margin: 22px auto 0; }
+  .mem-card { font: inherit; padding: 0; border: 0; background: none; cursor: pointer; aspect-ratio: 3 / 4; perspective: 700px; -webkit-tap-highlight-color: transparent; }
+  .mem-card:focus-visible { outline: 3px solid #3B82F6; outline-offset: 3px; border-radius: 16px; }
+  .mem-card:disabled { cursor: default; }
+  .mem-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .45s ease; }
+  .mem-card.is-up .mem-inner { transform: rotateY(180deg); }
+  .mem-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 8px 6px; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+  .mem-back { border: 1px solid rgba(122,162,255,.55); background: radial-gradient(90% 90% at 50% 18%, rgba(122,162,255,.5), rgba(37,99,235,.28) 55%, rgba(10,11,13,.35)), linear-gradient(160deg, #1D4ED8, #0B1E4B); }
+  .mem-back img { width: 52%; height: auto; opacity: .92; pointer-events: none; }
+  .mem-back b { font-size: 11px; font-weight: 900; letter-spacing: .18em; color: rgba(220,235,255,.85); }
+  .mem-front { transform: rotateY(180deg); border: 1px solid var(--cream-line); background: radial-gradient(85% 70% at 50% 32%, rgba(122,162,255,.30), rgba(10,11,13,.10) 76%), rgba(242,241,236,.05); }
+  .mem-front img { width: 88%; height: auto; aspect-ratio: 1; object-fit: contain; pointer-events: none; }
+  .mem-front b { font-size: 12.5px; font-weight: 900; line-height: 1.25; text-align: center; word-break: keep-all; color: var(--ink-dark); }
+  .mem-card.is-matched .mem-front { border-color: rgba(184,134,11,.85); box-shadow: inset 0 0 0 1px rgba(184,134,11,.55), 0 8px 22px rgba(184,134,11,.22); }
+  .mem-card.is-matched .mem-front::after { content: "✓"; position: absolute; top: 6px; inset-inline-end: 8px; font-size: 15px; font-weight: 900; color: #E8C766; }
+  .mem-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; justify-content: center; }
+  .mem-msg { margin: 12px 0 0; font-size: 13.5px; font-weight: 800; color: #7AA2FF; min-height: 1.2em; text-align: center; }
+  .mem-msg:empty { margin: 0; min-height: 0; }
+  .mem-trophy { display: inline-block; margin-top: 14px; font-size: 14px; font-weight: 900; color: #E8C766; }
+  .mem-note { margin: 14px 0 0; font-size: 12px; line-height: 1.65; color: var(--ink-muted); }
+  .mem-idle { text-align: center; padding: 6px 0 2px; }
+  .mem-idle-cards { display: flex; justify-content: center; gap: 12px; margin: 4px auto 6px; }
+  .mem-idle-cards .mem-card { width: min(26vw, 120px); }
+  @media (max-width: 640px) {
+    .mem-box { padding: 18px 14px; }
+    .mem-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mem-front b { font-size: 11.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mem-inner { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .mem-box, .mem-face { border: 1px solid ButtonText; }
+    .mem-dots i { border: 1px solid ButtonText; }
+    .mem-dots i.on { background: Highlight; }
+    .mem-card.is-matched .mem-front { outline: 3px solid Highlight; }
+  }
+  @media print { .mem-actions { display: none !important; } .mem-box { break-inside: avoid; } }
   .game-links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .game-links a { font-size: 14px; font-weight: 800; color: var(--accent-main); text-decoration: none; }
   .game-links a:hover { text-decoration: underline; }
@@ -903,6 +951,15 @@
     </div>
   </section>
 
+  <section class="game-sec alt" id="memory" hidden>
+    <div class="wrap">
+      <h2 id="mem-title">인형 짝 맞추기</h2>
+      <p class="lead" id="mem-lead">카드 12장을 뒤집어 같은 인형 6쌍을 찾아 보세요. 시작하면 잠깐 전부 보여줘요.</p>
+      <div class="mem-box" id="mem-box"></div>
+      <p class="mem-note" id="mem-note">게임 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
+    </div>
+  </section>
+
   <section class="game-sec alt" id="collection">
     <div class="wrap">
       <h2 data-i18n="coll.title">11개국 66종 인형 도감</h2>
@@ -1107,7 +1164,7 @@
 
 
 
-<script src="/assets/topbar.js?v=f6aed3ae" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
+<script src="/assets/topbar.js?v=c1dfb0f4" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -3616,6 +3673,287 @@
   });
   document.addEventListener('omg:langchange', function () { setTimeout(function () { render(false); }, 0); });
   window.addEventListener('storage', function (e) { if (e.key === KEY) { load(); render(false); } });
+  render(false);
+})();
+</script>
+<script>
+/* 51턴: 인형 짝 맞추기 — 카드 12장(6쌍)을 뒤집어 같은 인형 찾기.
+   - 시작하면 2.5초 미리보기로 전부 보여준 뒤 가린다. 시도 횟수(2장=1번)와
+     시간을 재고, 기록(omg-memory-v1: games/bestTries/bestTime)은 이 기기에만 저장.
+   - 9번 이하 시도로 완성하면 스튜디오 15번째 트로피 '기억력 달인'과 연결된다.
+   - 가린 카드의 aria-label은 '카드 n'이라 스크린리더에도 스포일러가 없다.
+     미리보기 동안만 이름을 공개한다(미리보기 자체가 게임 규칙이라서). */
+(function () {
+  'use strict';
+  var sec = document.getElementById('memory');
+  var box = document.getElementById('mem-box');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.dex-card'));
+  if (!sec || !box || cards.length !== 66) return;
+  var STR = {
+    ko: { title: '인형 짝 맞추기', lead: '카드 12장을 뒤집어 같은 인형 6쌍을 찾아 보세요. 시작하면 잠깐 전부 보여줘요.', start: '게임 시작하기', preview: '잘 봐 두세요…', play: '같은 인형 두 장을 찾아 보세요', tries: function (n) { return '시도 ' + n + '번'; }, pairs: function (n) { return '짝 ' + n + '/6'; }, sec: function (n) { return n + '초'; }, best: function (t, s) { return '최고 기록 ' + t + '번 · ' + s + '초'; }, first: '아직 기록이 없어요. 첫 판을 시작해 보세요.', matched: function (n) { return '짝을 찾았어요: ' + n; }, missed: '아쉬워요. 위치를 기억해 두세요.', done: function (t, s) { return '완성! ' + t + '번 시도 · ' + s + '초'; }, newBest: '최고 기록 경신!', again: '새 판 하기', share: '기록 공유', copied: '공유 문구를 복사했어요.', trophy: '🃏 기억력 달인 트로피 획득! 트로피 선반 보기 →', trophyProg: function (n) { return '트로피 조건: 9번 이하로 완성 (최고 ' + n + '번)'; }, trophyGoal: '트로피 조건: 9번 이하 시도로 완성', note: '게임 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', shareText: function (t, s, g) { return '인형 짝 맞추기 최고 ' + t + '번 · ' + s + '초 (' + g + '판 완성) — 한 판 더! 인형뽑기'; }, cardDown: function (n) { return '카드 ' + n + ', 뒤집기'; }, cardUp: function (n) { return n; }, cardMatched: function (n) { return n + ', 짝 맞춤'; } },
+    en: { title: 'Doll memory match', lead: 'Flip 12 cards and find all 6 matching doll pairs. You get a quick look at every card first.', start: 'Start the game', preview: 'Take a good look…', play: 'Find two cards with the same doll', tries: function (n) { return n + (n === 1 ? ' try' : ' tries'); }, pairs: function (n) { return 'Pairs ' + n + '/6'; }, sec: function (n) { return n + 's'; }, best: function (t, s) { return 'Best ' + t + ' tries · ' + s + 's'; }, first: 'No record yet. Play your first round.', matched: function (n) { return 'Pair found: ' + n; }, missed: 'Not a pair. Remember those spots.', done: function (t, s) { return 'Complete! ' + t + ' tries · ' + s + 's'; }, newBest: 'New best record!', again: 'Play again', share: 'Share my record', copied: 'Share text copied.', trophy: '🃏 Memory master trophy earned! See the trophy shelf →', trophyProg: function (n) { return 'Trophy: finish in 9 tries or fewer (best ' + n + ')'; }, trophyGoal: 'Trophy: finish in 9 tries or fewer', note: 'Your game record stays on this device only and is not linked to your game account.', shareText: function (t, s, g) { return 'Doll memory match best ' + t + ' tries · ' + s + 's (' + g + ' rounds complete) — One More Grab'; }, cardDown: function (n) { return 'Card ' + n + ', flip'; }, cardUp: function (n) { return n; }, cardMatched: function (n) { return n + ', matched'; } },
+    ja: { title: '人形ペア合わせ', lead: 'カード12枚をめくって、同じ人形6ペアを見つけましょう。最初に全部を少しだけ見せます。', start: 'ゲームを始める', preview: 'よく見て覚えて…', play: '同じ人形のカードを2枚見つけましょう', tries: function (n) { return n + '回挑戦'; }, pairs: function (n) { return 'ペア ' + n + '/6'; }, sec: function (n) { return n + '秒'; }, best: function (t, s) { return '最高記録 ' + t + '回 · ' + s + '秒'; }, first: 'まだ記録がありません。最初の1回を始めましょう。', matched: function (n) { return 'ペア発見：' + n; }, missed: '惜しい。場所を覚えておきましょう。', done: function (t, s) { return '完成！' + t + '回 · ' + s + '秒'; }, newBest: '最高記録更新！', again: 'もう一回', share: '記録をシェア', copied: 'シェア文をコピーしました。', trophy: '🃏 記憶の達人トロフィー獲得！トロフィー棚を見る →', trophyProg: function (n) { return 'トロフィー条件：9回以内で完成（最高' + n + '回）'; }, trophyGoal: 'トロフィー条件：9回以内の挑戦で完成', note: 'ゲーム記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', shareText: function (t, s, g) { return '人形ペア合わせ最高' + t + '回 · ' + s + '秒（' + g + '回完成）— もう一回！クレーンゲーム'; }, cardDown: function (n) { return 'カード' + n + '、めくる'; }, cardUp: function (n) { return n; }, cardMatched: function (n) { return n + '、ペア成立'; } },
+    'zh-tw': { title: '娃娃配對', lead: '翻開 12 張卡片，找出 6 對相同的娃娃。開始時會先讓你看一下全部卡片。', start: '開始遊戲', preview: '仔細看好位置…', play: '找出兩張相同的娃娃卡片', tries: function (n) { return '嘗試 ' + n + ' 次'; }, pairs: function (n) { return '配對 ' + n + '/6'; }, sec: function (n) { return n + ' 秒'; }, best: function (t, s) { return '最佳紀錄 ' + t + ' 次 · ' + s + ' 秒'; }, first: '還沒有紀錄，來玩第一局吧。', matched: function (n) { return '找到配對：' + n; }, missed: '可惜，記住這兩個位置。', done: function (t, s) { return '完成！嘗試 ' + t + ' 次 · ' + s + ' 秒'; }, newBest: '刷新最佳紀錄！', again: '再玩一局', share: '分享我的紀錄', copied: '已複製分享文字。', trophy: '🃏 記憶大師獎盃到手！查看獎盃架 →', trophyProg: function (n) { return '獎盃條件：9 次以內完成（最佳 ' + n + ' 次）'; }, trophyGoal: '獎盃條件：9 次以內完成', note: '遊戲紀錄只保存在這台裝置上，不會與遊戲帳號連動。', shareText: function (t, s, g) { return '娃娃配對最佳 ' + t + ' 次 · ' + s + ' 秒（完成 ' + g + ' 局）— 再來一次！夾娃娃機'; }, cardDown: function (n) { return '卡片 ' + n + '，翻開'; }, cardUp: function (n) { return n; }, cardMatched: function (n) { return n + '，已配對'; } },
+    es: { title: 'Parejas de muñecos', lead: 'Voltea 12 cartas y encuentra las 6 parejas de muñecos iguales. Primero verás todas las cartas un momento.', start: 'Empezar el juego', preview: 'Mira bien y memoriza…', play: 'Encuentra dos cartas con el mismo muñeco', tries: function (n) { return n + (n === 1 ? ' intento' : ' intentos'); }, pairs: function (n) { return 'Parejas ' + n + '/6'; }, sec: function (n) { return n + ' s'; }, best: function (t, s) { return 'Récord ' + t + ' intentos · ' + s + ' s'; }, first: 'Aún no hay registro. Juega tu primera ronda.', matched: function (n) { return '¡Pareja! ' + n; }, missed: 'No es pareja. Recuerda esos lugares.', done: function (t, s) { return '¡Completo! ' + t + ' intentos · ' + s + ' s'; }, newBest: '¡Nuevo récord!', again: 'Jugar otra vez', share: 'Compartir mi registro', copied: 'Texto para compartir copiado.', trophy: '🃏 ¡Trofeo de maestro de memoria! Ver el estante →', trophyProg: function (n) { return 'Trofeo: termina en 9 intentos o menos (récord ' + n + ')'; }, trophyGoal: 'Trofeo: termina en 9 intentos o menos', note: 'Tu registro se guarda solo en este dispositivo y no se vincula con tu cuenta del juego.', shareText: function (t, s, g) { return 'Parejas de muñecos: récord ' + t + ' intentos · ' + s + ' s (' + g + ' rondas) — ¡Una más!'; }, cardDown: function (n) { return 'Carta ' + n + ', voltear'; }, cardUp: function (n) { return n; }, cardMatched: function (n) { return n + ', pareja encontrada'; } },
+    pt: { title: 'Pares de bonecos', lead: 'Vire 12 cartas e encontre os 6 pares de bonecos iguais. Primeiro você vê todas as cartas por um instante.', start: 'Começar o jogo', preview: 'Olhe bem e memorize…', play: 'Encontre duas cartas com o mesmo boneco', tries: function (n) { return n + (n === 1 ? ' tentativa' : ' tentativas'); }, pairs: function (n) { return 'Pares ' + n + '/6'; }, sec: function (n) { return n + ' s'; }, best: function (t, s) { return 'Recorde ' + t + ' tentativas · ' + s + ' s'; }, first: 'Ainda sem registro. Jogue a primeira rodada.', matched: function (n) { return 'Par encontrado: ' + n; }, missed: 'Não é par. Lembre desses lugares.', done: function (t, s) { return 'Completo! ' + t + ' tentativas · ' + s + ' s'; }, newBest: 'Novo recorde!', again: 'Jogar de novo', share: 'Compartilhar meu registro', copied: 'Texto de compartilhamento copiado.', trophy: '🃏 Troféu de mestre da memória! Ver a prateleira →', trophyProg: function (n) { return 'Troféu: termine em 9 tentativas ou menos (recorde ' + n + ')'; }, trophyGoal: 'Troféu: termine em 9 tentativas ou menos', note: 'Seu registro fica só neste aparelho e não se conecta à sua conta do jogo.', shareText: function (t, s, g) { return 'Pares de bonecos: recorde ' + t + ' tentativas · ' + s + ' s (' + g + ' rodadas) — Mais uma!'; }, cardDown: function (n) { return 'Carta ' + n + ', virar'; }, cardUp: function (n) { return n; }, cardMatched: function (n) { return n + ', par encontrado'; } },
+    ar: { title: 'مطابقة الدمى', lead: 'اقلب 12 بطاقة واعثر على 6 أزواج من الدمى المتطابقة. سترى كل البطاقات لحظة في البداية.', start: 'ابدأ اللعبة', preview: 'انظر جيدًا واحفظ الأماكن…', play: 'اعثر على بطاقتين للدمية نفسها', tries: function (n) { return n + ' محاولة'; }, pairs: function (n) { return 'الأزواج ' + n + '/6'; }, sec: function (n) { return n + ' ث'; }, best: function (t, s) { return 'الأفضل ' + t + ' محاولة · ' + s + ' ث'; }, first: 'لا سجلّ بعد. العب أول جولة.', matched: function (n) { return 'وجدت زوجًا: ' + n; }, missed: 'ليس زوجًا. تذكّر هذين المكانين.', done: function (t, s) { return 'اكتملت! ' + t + ' محاولة · ' + s + ' ث'; }, newBest: 'رقم قياسي جديد!', again: 'العب مرة أخرى', share: 'مشاركة سجلّي', copied: 'تم نسخ نص المشاركة.', trophy: '🃏 حصلت على كأس خبير الذاكرة! شاهد رفّ الكؤوس →', trophyProg: function (n) { return 'الكأس: أنهِ في 9 محاولات أو أقل (الأفضل ' + n + ')'; }, trophyGoal: 'الكأس: أنهِ في 9 محاولات أو أقل', note: 'يُحفظ سجلّ اللعبة على هذا الجهاز فقط ولا يرتبط بحساب اللعبة.', shareText: function (t, s, g) { return 'مطابقة الدمى: الأفضل ' + t + ' محاولة · ' + s + ' ث (' + g + ' جولة مكتملة) — مرة أخرى!'; }, cardDown: function (n) { return 'البطاقة ' + n + '، اقلب'; }, cardUp: function (n) { return n; }, cardMatched: function (n) { return n + '، تمت المطابقة'; } }
+  };
+  function langKey() {
+    var l = (document.documentElement.lang || 'ko').toLowerCase();
+    if (l === 'zh-hant' || l.indexOf('zh') === 0) return 'zh-tw';
+    return STR[l] ? l : 'ko';
+  }
+  function T() { return STR[langKey()]; }
+  function esc(s) { return String(s).replace(/[&<>\"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function nameOf(i) { var n = cards[i].querySelector('.dex-name'); return n ? n.textContent : ''; }
+  function srcOf(i) { var img = cards[i].querySelector('img'); return img ? img.getAttribute('src') : ''; }
+
+  var KEY = 'omg-memory-v1';
+  var record = { games: 0, bestTries: 0, bestTime: 0 };
+  function sanitize(raw) {
+    var o = { games: 0, bestTries: 0, bestTime: 0 };
+    if (raw && typeof raw === 'object') {
+      if (typeof raw.games === 'number' && isFinite(raw.games) && raw.games > 0) o.games = Math.min(Math.floor(raw.games), 100000);
+      if (typeof raw.bestTries === 'number' && isFinite(raw.bestTries) && raw.bestTries >= 6) o.bestTries = Math.min(Math.floor(raw.bestTries), 999);
+      if (typeof raw.bestTime === 'number' && isFinite(raw.bestTime) && raw.bestTime > 0) o.bestTime = Math.min(Math.floor(raw.bestTime), 36000);
+    }
+    if (o.games === 0) { o.bestTries = 0; o.bestTime = 0; }
+    if ((o.bestTries === 0) !== (o.bestTime === 0)) { o.bestTries = 0; o.bestTime = 0; }
+    return o;
+  }
+  function load() {
+    try { record = sanitize(JSON.parse(localStorage.getItem(KEY) || 'null')); }
+    catch (e) { record = sanitize(null); }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(record)); } catch (e) {} }
+  load();
+
+  var mode = 'idle'; /* idle | preview | play | done */
+  var deck = []; /* {doll, state: down|up|matched, el} */
+  var tries = 0, pairs = 0, firstPick = -1, lock = false, beatBest = false;
+  var startedAt = 0, elapsed = 0, timer = null, previewTimer = null, flipTimer = null;
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function clearTimers() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (previewTimer) { clearTimeout(previewTimer); previewTimer = null; }
+    if (flipTimer) { clearTimeout(flipTimer); flipTimer = null; }
+  }
+  function cardHtml(doll, t, pos) {
+    return '<button class="mem-card" type="button" data-mem-card="' + pos + '" aria-label="' + esc(t.cardDown(pos + 1)) + '">' +
+      '<span class="mem-inner">' +
+      '<span class="mem-face mem-back" aria-hidden="true"><img src="/assets/runway/logo-symbol.svg" alt="" width="790" height="514" decoding="async"><b>NJ STUDIO</b></span>' +
+      '<span class="mem-face mem-front" aria-hidden="true"><img src="' + esc(srcOf(doll)) + '" alt="" width="448" height="448" decoding="async"><b>' + esc(nameOf(doll)) + '</b></span>' +
+      '</span></button>';
+  }
+  function scoreLine(t) {
+    var parts = [];
+    if (mode !== 'idle') { parts.push(t.pairs(pairs)); parts.push(t.tries(tries)); parts.push(t.sec(elapsed)); }
+    if (record.bestTries > 0) parts.push(t.best(record.bestTries, record.bestTime));
+    return parts.join(' · ');
+  }
+  function dots() {
+    var out = '<div class="mem-dots" aria-hidden="true">';
+    for (var i = 0; i < 6; i++) out += '<i' + (i < pairs ? ' class="on"' : '') + '></i>';
+    return out + '</div>';
+  }
+  function trophyHtml(t) {
+    if (record.bestTries > 0 && record.bestTries <= 9) return '<a class="mem-trophy" href="/studio/?lang=' + langKey() + '#record">' + esc(t.trophy) + '</a>';
+    return '';
+  }
+  function headText(t) {
+    if (mode === 'preview') return t.preview;
+    if (mode === 'done') return t.done(tries, elapsed);
+    return t.play;
+  }
+  function render(focusHead) {
+    var t = T();
+    document.getElementById('mem-title').textContent = t.title;
+    document.getElementById('mem-lead').textContent = t.lead;
+    document.getElementById('mem-note').textContent = t.note;
+    var html = '';
+    if (mode === 'idle') {
+      html = '<div class="mem-idle">' +
+        '<div class="mem-idle-cards" aria-hidden="true">' + cardHtml(0, t, 0) + cardHtml(1, t, 1) + cardHtml(2, t, 2) + '</div>' +
+        '<p class="mem-msg" role="status">' + esc(record.games > 0 ? scoreLine(t) : t.first) + '</p>' +
+        '<div class="mem-actions"><button class="cup-main-btn" type="button" data-mem-start>' + esc(t.start) + '</button>' +
+        (record.games > 0 ? '<button class="cup-btn" type="button" data-mem-share>' + esc(t.share) + '</button>' : '') + '</div>' +
+        trophyHtml(t) + '</div>';
+      box.innerHTML = html;
+      Array.prototype.forEach.call(box.querySelectorAll('[data-mem-card]'), function (el) {
+        el.disabled = true; el.setAttribute('tabindex', '-1'); el.removeAttribute('aria-label');
+      });
+    } else {
+      html = '<div class="mem-head"><p class="mem-q" tabindex="-1" data-mem-q>' + esc(headText(t)) + '</p>' +
+        '<p class="mem-score" data-mem-score>' + esc(scoreLine(t)) + '</p></div>' + dots() +
+        '<div class="mem-grid" role="group" aria-label="' + esc(t.title) + '">' +
+        deck.map(function (d, pos) { return cardHtml(d.doll, t, pos); }).join('') + '</div>' +
+        '<div class="mem-actions">' +
+        (mode === 'done'
+          ? '<button class="cup-main-btn" type="button" data-mem-start>' + esc(t.again) + '</button>' +
+            '<button class="cup-btn" type="button" data-mem-share>' + esc(t.share) + '</button>'
+          : '<button class="cup-btn" type="button" data-mem-start>' + esc(t.again) + '</button>') +
+        '</div>' +
+        '<p class="mem-msg" role="status" aria-live="polite" data-mem-msg></p>' +
+        '<div data-mem-trophy>' + (mode === 'done' ? trophyHtml(t) : '') + '</div>';
+      box.innerHTML = html;
+      deck.forEach(function (d, pos) {
+        d.el = box.querySelector('[data-mem-card="' + pos + '"]');
+        syncCard(pos);
+      });
+    }
+    sec.hidden = false;
+    if (focusHead) { var q = box.querySelector('[data-mem-q]'); if (q) q.focus({ preventScroll: true }); }
+  }
+  function syncCard(pos) {
+    var t = T(), d = deck[pos];
+    if (!d || !d.el) return;
+    var up = d.state !== 'down' || mode === 'preview';
+    d.el.classList.toggle('is-up', up);
+    d.el.classList.toggle('is-matched', d.state === 'matched');
+    d.el.disabled = mode !== 'play' || d.state === 'matched';
+    d.el.setAttribute('aria-label',
+      d.state === 'matched' ? t.cardMatched(nameOf(d.doll))
+      : up ? t.cardUp(nameOf(d.doll))
+      : t.cardDown(pos + 1));
+  }
+  function syncScore() {
+    var el = box.querySelector('[data-mem-score]');
+    if (el) el.textContent = scoreLine(T());
+    var dotsEl = box.querySelector('.mem-dots');
+    if (dotsEl) dotsEl.innerHTML = dots().replace(/^<div[^>]*>|<\/div>$/g, '');
+  }
+  function setMsg(text) {
+    var el = box.querySelector('[data-mem-msg]');
+    if (el) el.textContent = text;
+  }
+  function newGame() {
+    clearTimers();
+    var pool = shuffle(cards.map(function (_, i) { return i; })).slice(0, 6);
+    deck = shuffle(pool.concat(pool)).map(function (doll) { return { doll: doll, state: 'down', el: null }; });
+    tries = 0; pairs = 0; firstPick = -1; lock = false; beatBest = false;
+    startedAt = 0; elapsed = 0;
+    mode = 'preview';
+    render(true);
+    previewTimer = setTimeout(function () {
+      previewTimer = null;
+      if (mode !== 'preview') return;
+      mode = 'play';
+      startedAt = Date.now();
+      var q = box.querySelector('[data-mem-q]');
+      if (q) q.textContent = T().play;
+      deck.forEach(function (_, pos) { syncCard(pos); });
+      timer = setInterval(function () {
+        if (mode !== 'play') return;
+        var now = Math.floor((Date.now() - startedAt) / 1000);
+        if (now !== elapsed) { elapsed = now; syncScore(); }
+      }, 250);
+    }, 2500);
+  }
+  function finish() {
+    mode = 'done';
+    clearTimers();
+    elapsed = Math.max(1, Math.floor((Date.now() - startedAt) / 1000));
+    record.games++;
+    if (record.bestTries === 0 || tries < record.bestTries) { record.bestTries = tries; beatBest = record.games > 1; }
+    if (record.bestTime === 0 || elapsed < record.bestTime) record.bestTime = elapsed;
+    save();
+    var t = T();
+    var q = box.querySelector('[data-mem-q]');
+    if (q) q.textContent = headText(t);
+    syncScore();
+    deck.forEach(function (_, pos) { syncCard(pos); });
+    var actions = box.querySelector('.mem-actions');
+    if (actions) actions.innerHTML =
+      '<button class="cup-main-btn" type="button" data-mem-start>' + esc(t.again) + '</button>' +
+      '<button class="cup-btn" type="button" data-mem-share>' + esc(t.share) + '</button>';
+    var trophyBox = box.querySelector('[data-mem-trophy]');
+    if (trophyBox) trophyBox.innerHTML = trophyHtml(t);
+    setMsg(beatBest ? t.newBest : (record.bestTries > 9 ? t.trophyProg(record.bestTries) : ''));
+    var again = box.querySelector('[data-mem-start]');
+    if (again) again.focus({ preventScroll: true });
+  }
+  function flip(pos) {
+    if (mode !== 'play' || lock) return;
+    var d = deck[pos];
+    if (!d || d.state !== 'down') return;
+    d.state = 'up';
+    syncCard(pos);
+    if (firstPick < 0) { firstPick = pos; return; }
+    var a = deck[firstPick], b = d;
+    tries++;
+    syncScore();
+    if (a.doll === b.doll) {
+      a.state = 'matched'; b.state = 'matched';
+      pairs++;
+      firstPick = -1;
+      syncCard(deck.indexOf(a)); syncCard(pos); syncScore();
+      setMsg(T().matched(nameOf(a.doll)));
+      if (pairs === 6) finish();
+    } else {
+      lock = true;
+      setMsg(T().missed);
+      var pa = firstPick;
+      firstPick = -1;
+      flipTimer = setTimeout(function () {
+        flipTimer = null;
+        a.state = 'down'; b.state = 'down';
+        syncCard(pa); syncCard(pos);
+        lock = false;
+      }, 900);
+    }
+  }
+  box.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-mem-start],[data-mem-card],[data-mem-share]') : null;
+    if (!el) return;
+    if (el.hasAttribute('data-mem-start')) newGame();
+    else if (el.hasAttribute('data-mem-card')) flip(parseInt(el.getAttribute('data-mem-card'), 10));
+    else if (el.hasAttribute('data-mem-share')) {
+      var t = T(), text = t.shareText(record.bestTries, record.bestTime, record.games), url = 'https://onemoregrab.com/game/#memory';
+      var msg = box.querySelector('.mem-msg');
+      if (navigator.share) { navigator.share({ title: t.title, text: text, url: url }).catch(function () {}); }
+      else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text + ' ' + url).then(function () { if (msg) msg.textContent = t.copied; }, function () { if (msg) msg.textContent = text + ' ' + url; });
+      } else if (msg) msg.textContent = text + ' ' + url;
+    }
+  });
+  document.addEventListener('omg:langchange', function () {
+    setTimeout(function () {
+      if (mode === 'idle') { render(false); return; }
+      /* 진행 중 판은 DOM을 다시 만들지 않고 문구만 바꾼다(뒤집힌 카드 상태 유지) */
+      var t = T();
+      document.getElementById('mem-title').textContent = t.title;
+      document.getElementById('mem-lead').textContent = t.lead;
+      document.getElementById('mem-note').textContent = t.note;
+      var q = box.querySelector('[data-mem-q]');
+      if (q) q.textContent = headText(t);
+      deck.forEach(function (d, pos) {
+        if (d.el) {
+          var b = d.el.querySelector('.mem-front b');
+          if (b) b.textContent = nameOf(d.doll);
+        }
+        syncCard(pos);
+      });
+      syncScore();
+      var start = box.querySelector('[data-mem-start]');
+      if (start) start.textContent = t.again;
+      var share = box.querySelector('[data-mem-share]');
+      if (share) share.textContent = t.share;
+      var trophyBox = box.querySelector('[data-mem-trophy]');
+      if (trophyBox && mode === 'done') trophyBox.innerHTML = trophyHtml(t);
+    }, 0);
+  });
+  window.addEventListener('storage', function (e) {
+    if (e.key !== KEY) return;
+    load();
+    if (mode === 'idle') render(false); else syncScore();
+  });
   render(false);
 })();
 </script>
