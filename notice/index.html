@@ -41,21 +41,20 @@
 <link rel="apple-touch-icon" href="/pv-site/assets/img/njstudio-mark-512.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"></noscript>
-<link rel="stylesheet" href="/pv-site/assets/portal.css?v=d3613ed2"><link rel="stylesheet" href="/assets/sub-touch.css?v=b410335e"><link rel="stylesheet" href="/assets/topbar.css?v=88076df9"><style>.notices>li{position:relative}.notice-more a::after{content:"";position:absolute;inset:0}@media(hover:hover){.notices>li{transition:border-color .2s}.notices>li:hover{border-color:#3B82F6}}</style>
-<style>.notices{max-width:760px;margin:0 auto}.notices .notice-more a{color:var(--accent-main);font-weight:800}.notices .notice-more a:hover{color:var(--gold)}</style>
+<link rel="stylesheet" href="/pv-site/assets/portal.css?v=d3613ed2"><link rel="stylesheet" href="/assets/sub-touch.css?v=b410335e"><link rel="stylesheet" href="/assets/topbar.css?v=88076df9"><style>.notices>li{position:relative}.notices>li h3 a::after{content:"";position:absolute;inset:0}@media(hover:hover){.notices>li{transition:border-color .2s}.notices>li:hover{border-color:#3B82F6}}</style>
 <style>
-/* 공지 카드: 컬러는 코발트 하나로 정리, 왼쪽 썸네일 + 오른쪽 글 */
+/* 공지 카드: 왼쪽 썸네일 + 오른쪽 제목·날짜만 (본문 없음) */
 .notices{max-width:860px}
-.notices>li{display:grid;grid-template-columns:176px minmax(0,1fr);gap:18px;align-items:start;border-inline-start:1px solid var(--cream-line)}
+.notices>li{display:grid;grid-template-columns:176px minmax(0,1fr);gap:18px;align-items:center;border-inline-start:1px solid var(--cream-line)}
 .notices>li .n-thumb{width:176px;aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:6px;background:rgba(242,241,236,.06)}
 .notices>li .n-text{min-width:0}
+.notices>li h3{margin:0}
+.notices>li h3 a{color:inherit;text-decoration:none}
 .notices .notice-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
 .notices .notice-meta time{margin:0;color:var(--muted-dim)}
 .notices>li .n-badge{margin:0;border-radius:4px;background:rgba(242,241,236,.08);color:var(--muted);border:1px solid var(--cream-line)}
 .notices>li .n-new{background:#3B82F6;color:#fff;border-color:#3B82F6}
 .notices>li .n-read{background:transparent;color:var(--muted-dim)}
-.notices .notice-more a{color:#3B82F6}
-.notices .notice-more a:hover{color:#F2F1EC}
 @media (max-width:600px){
   .notices>li{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:14px}
   .notices>li .n-thumb{width:104px;aspect-ratio:4/3}
@@ -104,154 +103,120 @@
         <li id="boomhill-android">
           <img class="n-thumb" src="/pv-site/assets/img/product-boomhill-16x9.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3>한 판 더! 붐힐마을 인형뽑기, Google Play 출시</h3>
+            <h3><a href="/notice/boomhill-android/">한 판 더! 붐힐마을 인형뽑기, Google Play 출시</a></h3>
             <time datetime="2026-12-21">2026-12-21</time>
-            <p>붐힐마을 인형뽑기가 Android에도 왔어요. Google Play에서 지금 바로 받을 수 있어요.</p>
-            <p class="notice-more"><a href="/notice/boomhill-android/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="nvidia-inception">
           <img class="n-thumb" src="/pv-site/assets/img/event-nvidia-inception.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3>NVIDIA Inception 승인</h3>
+            <h3><a href="/notice/nvidia-inception/">NVIDIA Inception 승인</a></h3>
             <time datetime="2026-12-15">2026-12-15</time>
-            <p>NJ Studio가 NVIDIA Inception 프로그램에 승인됐어요.</p>
-            <p class="notice-more"><a href="/notice/nvidia-inception/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="v1011">
           <img class="n-thumb" src="/pv-site/assets/img/collection-lineup.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3>본편 v1.0.11 업데이트</h3>
+            <h3><a href="/notice/v1011/">본편 v1.0.11 업데이트</a></h3>
             <time datetime="2026-12-14">2026-12-14</time>
-            <p>본편 v1.0.11 업데이트가 12월 14일 App Store에 배포됐어요. 버튼과 화면 디자인을 새로 다듬고, 멕시코·인도네시아·필리핀의 밀판 기계 스테이지를 추가했어요.</p>
-            <p class="notice-more"><a href="/notice/v1011/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="jan5-event">
           <img class="n-thumb" src="/pv-site/assets/img/product-onemoregrab-16x9.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3>1월 10일까지 접속하면 한정 아이템 증정!</h3>
+            <h3><a href="/notice/jan5-event/">1월 10일까지 접속하면 한정 아이템 증정!</a></h3>
             <time datetime="2026-12-11">2026-12-11</time>
-            <p>1월 10일까지 게임에 접속하면 크리스마스 시즌 한정 아이템을 받을 수 있어요. 매일 접속해서 한정 아이템을 놓치지 마세요.</p>
-            <p class="notice-more"><a href="/notice/jan5-event/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="reddit-gotd">
           <img class="n-thumb" src="/pv-site/assets/img/event-reddit-gotd.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3>Reddit Game of the Day 해커톤 출품</h3>
+            <h3><a href="/notice/reddit-gotd/">Reddit Game of the Day 해커톤 출품</a></h3>
             <time datetime="2026-12-11">2026-12-11</time>
-            <p>한 판 더! 인형뽑기를 Reddit Devvit 버전으로 만들어 Game of the Day 해커톤에 출품했어요. 결과 발표는 2027년 1월 13일(한국 시간)로 연기됐어요.</p>
-            <p class="notice-more"><a href="/notice/reddit-gotd/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="grok-builders">
           <img class="n-thumb" src="/pv-site/assets/img/event-grok-builders.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3>Grok for Builders 신청</h3>
+            <h3><a href="/notice/grok-builders/">Grok for Builders 신청</a></h3>
             <time datetime="2026-12-11">2026-12-11</time>
-            <p>Grok for Builders 프로그램에 신청했어요.</p>
-            <p class="notice-more"><a href="/notice/grok-builders/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="sail-startups">
           <img class="n-thumb" src="/pv-site/assets/img/event-sail-startups.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3>Sail for Startups 신청</h3>
+            <h3><a href="/notice/sail-startups/">Sail for Startups 신청</a></h3>
             <time datetime="2026-12-11">2026-12-11</time>
-            <p>Sail for Startups 크레딧 프로그램에 신청했어요.</p>
-            <p class="notice-more"><a href="/notice/sail-startups/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="cloud9-jetbrains">
           <img class="n-thumb" src="/pv-site/assets/img/event-cloud9-jetbrains.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3>Cloud9 x JetBrains 해커톤 참가</h3>
+            <h3><a href="/notice/cloud9-jetbrains/">Cloud9 x JetBrains 해커톤 참가</a></h3>
             <time datetime="2026-12-11">2026-12-11</time>
-            <p>Cloud9 x JetBrains 해커톤 'Sky's the Limit'에 등록했어요. JetBrains All Products Pack + AI Ultimate 2개월 무료 코드도 받았어요.</p>
-            <p class="notice-more"><a href="/notice/cloud9-jetbrains/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="verse8-tripothon">
           <img class="n-thumb" src="/pv-site/assets/img/event-tripothon-s15.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3>Tripothon S1.5 출품</h3>
+            <h3><a href="/notice/verse8-tripothon/">Tripothon S1.5 출품</a></h3>
             <time datetime="2026-12-11">2026-12-11</time>
-            <p>Tripothon S1.5 게임잼에 참가 신청했어요. 작품 제출은 1월 1일에 열려요.</p>
-            <p class="notice-more"><a href="/notice/verse8-tripothon/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="boomhill-launch">
           <img class="n-thumb" src="/pv-site/assets/img/product-boomhill-16x9.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3>붐힐마을 인형뽑기 iPhone 출시</h3>
+            <h3><a href="/notice/boomhill-launch/">붐힐마을 인형뽑기 iPhone 출시</a></h3>
             <time datetime="2026-12-08">2026-12-08</time>
-            <p>붐힐마을 인형뽑기가 12월 8일 iPhone에 출시됐어요. 다오, 배찌 등 인형 12종과 붐힐마을 10개 스테이지를 3D 물리 인형뽑기로 즐길 수 있어요. 지금은 Android에서도 받을 수 있어요.</p>
-            <p class="notice-more"><a href="/notice/boomhill-launch/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="v1010">
           <img class="n-thumb" src="/pv-site/assets/img/event-v1010-mexico.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3>본편 v1.0.10 업데이트 — 멕시코·인도네시아·필리핀 추가</h3>
+            <h3><a href="/notice/v1010/">본편 v1.0.10 업데이트 — 멕시코·인도네시아·필리핀 추가</a></h3>
             <time datetime="2026-12-08">2026-12-08</time>
-            <p>본편 업데이트가 App Store에는 1.0.10으로, Google Play에는 12월 7일에 배포됐어요. 세계 지도가 국기로 바뀌고, 멕시코·인도네시아·필리핀 3개 나라와 새 인형이 추가됐어요. 나라별 튀어오름·미끄러짐 기믹이 더 강해졌고, 상점·옷장은 큰 카드로, 우편함에는 일괄 수령과 받은 우편함 탭이 생겼어요.</p>
-            <p class="notice-more"><a href="/notice/v1010/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="v109-christmas">
           <img class="n-thumb" src="/pv-site/assets/img/product-onemoregrab-16x9.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3>본편 v1.0.9 크리스마스 시즌 업데이트</h3>
+            <h3><a href="/notice/v109-christmas/">본편 v1.0.9 크리스마스 시즌 업데이트</a></h3>
             <time datetime="2026-12-02">2026-12-02</time>
-            <p>본편 v1.0.9 크리스마스 시즌 업데이트가 12월 2일에 배포됐어요. 겨울 테마와 크리스마스 연출을 담았어요.</p>
-            <p class="notice-more"><a href="/notice/v109-christmas/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="v105">
           <img class="n-thumb" src="/pv-site/assets/img/play-korea.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3 data-i18n="notice.v105.title">v1.0.5 업데이트 배포 완료</h3>
+            <h3 data-i18n="notice.v105.title"><a href="/notice/v105/">v1.0.5 업데이트 배포 완료</a></h3>
             <time datetime="2026-11-18">2026-11-18</time>
-            <p data-i18n="notice.v105.body">iOS v1.0.5가 11월 18일 App Store에 배포됐어요. 인게임 물리 판정과 플레이 안정성, 화면 표시를 다듬었어요. 세계 지도는 한국·일본·프랑스·미국·브라질·호주·뉴질랜드·캐나다·멕시코·인도네시아·필리핀 11개국으로 이어지고, 나라마다 10~20스테이지가 있어요. 아이폰은 App Store에서 업데이트하면 바로 받을 수 있고, 안드로이드는 Google Play 심사를 거쳐 순차로 열려요.</p>
-            <p class="notice-more"><a href="/notice/v105/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="terms">
           <img class="n-thumb" src="/pv-site/assets/img/og-njstudio.jpg" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3 data-i18n="notice.terms.title">이용약관·환불정책·개인정보처리방침 개정 안내 (시행일 2026년 11월 26일)</h3>
+            <h3 data-i18n="notice.terms.title"><a href="/notice/terms/">이용약관·환불정책·개인정보처리방침 개정 안내 (시행일 2026년 11월 26일)</a></h3>
             <time datetime="2026-11-18">2026-11-18</time>
-            <p data-i18n="notice.terms.body">약관 제4조에 따라 개정 내용을 미리 알려 드려요. App Store 결제와 Apple 환불 절차, 지원 기기(iOS 15.0 이상), 서비스 제공 국가, 보상형 광고 코인 지급량(1회 50코인)을 문서에 반영합니다. 개정 약관은 2026년 11월 26일부터 시행하며, 그때까지 거부 의사를 밝히지 않고 계속 이용하면 개정 내용에 동의한 것으로 봅니다. 자세한 내용은 이용약관·환불정책·개인정보처리방침에서 볼 수 있어요.</p>
-            <p class="notice-more"><a href="/notice/terms/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="worldtour">
           <img class="n-thumb" src="/pv-site/assets/img/worldmap.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3 data-i18n="notice.worldtour.title">v1.0.1 업데이트 배포 완료와 글로벌 월드투어 안내</h3>
+            <h3 data-i18n="notice.worldtour.title"><a href="/notice/worldtour/">v1.0.1 업데이트 배포 완료와 글로벌 월드투어 안내</a></h3>
             <time datetime="2026-11-15">2026-11-15</time>
-            <p data-i18n="notice.worldtour.body">iOS v1.0.1 업데이트가 11월 15일 App Store에 배포됐어요. 결제와 광고 안정화, 화면 개선, 여러 버그 수정을 담았어요. 아이폰은 App Store에서 업데이트하면 바로 받을 수 있어요. 구글 플레이는 11월 14일 업데이트가 먼저 반영됐고, 다음 안드로이드 업데이트는 Google 심사를 거쳐 순차로 열려요. 세계 지도에는 한국부터 일본, 프랑스, 미국, 브라질, 호주, 뉴질랜드, 캐나다, 멕시코, 인도네시아, 필리핀까지 11개국 월드투어가 열려 있고, 나라마다 10~20스테이지와 마지막 보스 인형이 기다려요.</p>
-            <p class="notice-more"><a href="/notice/worldtour/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="trophy">
           <img class="n-thumb" src="/pv-site/assets/img/collection.webp" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3 data-i18n="notice.trophy.title">트로피 진열장과 트로피 모으기 안내</h3>
+            <h3 data-i18n="notice.trophy.title"><a href="/notice/trophy/">트로피 진열장과 트로피 모으기 안내</a></h3>
             <time datetime="2026-11-14" data-i18n="notice.trophy.time">상시 안내</time>
-            <p data-i18n="notice.trophy.body">구매와 후원 금액을 합친 금액이 1,000원, 5,000원, 10,000원, 100,000원에 닿을 때마다 동·은·금·다이아 트로피가 하나씩 생겨요. 세계 지도에서 트로피 진열장을 열면 지금까지 모은 트로피를 볼 수 있어요.</p>
-            <p class="notice-more"><a href="/notice/trophy/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
         <li id="launch">
           <img class="n-thumb" src="/pv-site/assets/img/hero-video-poster.jpg" alt="" loading="lazy" decoding="async">
           <div class="n-text">
-            <h3 data-i18n="notice.launch.title">양대 마켓 146개국 정식 출시 완료</h3>
+            <h3 data-i18n="notice.launch.title"><a href="/notice/launch/">양대 마켓 146개국 정식 출시 완료</a></h3>
             <time datetime="2026-11-13">2026-11-13</time>
-            <p data-i18n="notice.launch.body">App Store와 Google Play에 같은 날 정식 출시했어요. 로그인 없이 설치하면 바로 플레이할 수 있고, 146개국에 함께 열렸어요. 출시 때는 다섯 나라에서 시작했고, 지금은 호주·뉴질랜드·캐나다·멕시코·인도네시아·필리핀을 더해 11개국 190스테이지로 이어져요.</p>
-            <p class="notice-more"><a href="/notice/launch/">자세히 보기 &rarr;</a></p>
           </div>
         </li>
       </ul>
@@ -314,7 +279,7 @@
 
 <script src="/assets/topbar.js?v=2f7be506" defer></script><script src="/assets/i18n.js?v=8834cf76" defer></script>
 <script src="/pv-site/assets/portal.js?v=6a7961c0" defer></script>
-<script src="/assets/site.js?v=b2e20887" defer></script>
+<script src="/assets/site.js?v=707883bf" defer></script>
 
 </body>
 </html>

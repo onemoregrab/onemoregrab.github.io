@@ -283,14 +283,13 @@
       if (n.id) li.id = n.id
       li.setAttribute('data-cat', noticeCat(n))
       if (isUnreadNotice(n, rset)) li.setAttribute('data-unread', '1')
-      var title = locNotice(n, 'title'), body = locNotice(n, 'body')
+      var title = locNotice(n, 'title')
       if (n.id && NOTICE_THUMB[n.id]) {
         var th = document.createElement('img'); th.className = 'n-thumb'; th.src = NOTICE_THUMB[n.id]
         th.alt = ''; th.loading = 'lazy'; th.decoding = 'async'; li.appendChild(th)
       }
       var tx = document.createElement('div'); tx.className = 'n-text'; li.appendChild(tx)
       var meta = document.createElement('p'); meta.className = 'notice-meta'
-      var badge = document.createElement('span'); badge.className = 'n-badge n-cat-' + noticeCat(n); badge.textContent = catLabel(noticeCat(n)); meta.appendChild(badge)
       if (isUnreadNotice(n, rset)) {
         var nb = document.createElement('span'); nb.className = 'n-badge n-new'; nb.textContent = 'NEW'; meta.appendChild(nb)
       } else if (n.id && rset[n.id] && n.from && Date.now() - Date.parse(n.from + 'T00:00:00+09:00') < 7 * 86400000 && Date.now() >= Date.parse(n.from + 'T00:00:00+09:00')) {
@@ -301,8 +300,6 @@
       var h = document.createElement('h3')
       if (n.id) { var ha = document.createElement('a'); ha.href = '/notice/' + n.id + '/'; ha.textContent = title; h.appendChild(ha) } else { h.textContent = title }
       tx.appendChild(h)
-      if (body) { var p = document.createElement('p'); p.textContent = body; tx.appendChild(p) }
-      if (n.id) { var mp = document.createElement('p'); mp.className = 'notice-more'; var ma = document.createElement('a'); ma.href = '/notice/' + n.id + '/'; ma.textContent = noticeMoreText(); mp.appendChild(ma); tx.appendChild(mp) }
       ul.appendChild(li)
     })
   }
