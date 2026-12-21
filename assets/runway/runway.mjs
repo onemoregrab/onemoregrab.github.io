@@ -18,71 +18,526 @@ scene.environment=pmrem.fromScene(new THREE.RoomEnvironment(),.04).texture;pmrem
 const keyLight=new THREE.DirectionalLight(0xffffff,1.6);keyLight.position.set(6,10,8);scene.add(keyLight);
 const rimLight=new THREE.PointLight(0x3B82F6,60,60,1.8);rimLight.position.set(-9,4,-6);scene.add(rimLight);
 
-// 바닥: 색 구간 + 그리드 셰이더
+// ── 사이버 시티 배경 ─────────────────────────────────────────────
+// 레퍼런스: NOCTURNE(인스턴싱+셰이더 창문+젖은 바닥), Neon District(절차적 타워·네온 간판·
+// 호버 교통), CyberCityThreeJS(구간 스트리밍+인스턴스 1드로우). 슬림 번들에는 InstancedMesh가
+// 없어 같은 원리를 병합 지오메트리(구간당 1드로우)+커스텀 셰이더로 구현한다.
+// 도시 구간 6개(각 10.5, 합 63)가 패널 사이클과 같은 주기로 랩되어 무한히 이어진다.
+const cityUniforms={uTime:{value:0},uZone:{value:new THREE.Color(0x2f7bff)},uFog:{value:new THREE.Color(0x000a24)}};
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const NEON=[[.16,.85,1],[1,.16,.72],[1,.52,.1],[.18,1,.52],[.55,.34,1],[1,.84,.22],[.14,.46,1],[1,.3,.3]];
+
+// 바닥: 젖은 아스팔트 대로 — 네온 반사 스트릭·물웅덩이·차선·연석, 구간 색은 반사에 스며듦
 const floorMat=new THREE.ShaderMaterial({
- uniforms:{uCam:{value:0}},
+ uniforms:{uCam:{value:0},uTime:cityUniforms.uTime,uZone:cityUniforms.uZone},
  vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
- fragmentShader:`varying vec3 vW;uniform float uCam;
+ fragmentShader:`varying vec3 vW;uniform float uCam;uniform float uTime;uniform vec3 uZone;
+ float hash(float n){return fract(sin(n)*43758.5453);}
+ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+  return mix(mix(hash(i.x+i.y*57.),hash(i.x+1.+i.y*57.),f.x),
+             mix(hash(i.x+(i.y+1.)*57.),hash(i.x+1.+(i.y+1.)*57.),f.x),f.y);}
  vec3 zone(float z){
   float m=mod(-z+1.65,31.5);
-  vec3 c=vec3(0.,.09,.44);
-  c=mix(c,vec3(0.,.27,.15),smoothstep(10.5,14.5,m));
-  c=mix(c,vec3(.25,0.,.25),smoothstep(20.5,24.5,m));
-  c=mix(c,vec3(0.,.09,.44),smoothstep(30.,31.5,m));
+  vec3 c=vec3(.05,.3,1.);
+  c=mix(c,vec3(.05,.95,.42),smoothstep(10.5,14.5,m));
+  c=mix(c,vec3(1.,.12,.72),smoothstep(20.5,24.5,m));
+  c=mix(c,vec3(.05,.3,1.),smoothstep(30.,31.5,m));
   return c;}
  void main(){
-  vec3 c=zone(vW.z);
-  float edge=1.-smoothstep(6.8,8.6,abs(vW.x));
-  vec2 g=abs(fract(vec2(vW.x,vW.z)/1.)-.5);
-  float line=smoothstep(.46,.5,max(g.x,g.y))*.09;
-  float glow=exp(-abs(vW.x)*.16)*.35;
-  float dist=clamp(1.-(uCam-vW.z)/78.,0.,1.);
-  vec3 col=(c*(.78+glow*.5)+line)*edge*dist;
+  float ax=abs(vW.x);
+  float ahead=uCam-vW.z;
+  vec3 zc=zone(vW.z);
+  // 아스팔트 베이스: 거의 검정, 구간 색이 은은히 배어 나옴
+  vec3 col=mix(vec3(.006,.008,.016),zc*.045,.7);
+  float puddle=smoothstep(.42,.72,noise(vec2(vW.x*.5,vW.z*.13)));
+  // 네온 반사 스트릭: 세로로 길게 번지는 빛기둥(간판이 젖은 노면에 비친 모습)
+  float lane=floor((vW.x+10.5)/1.35);
+  float lh=hash(lane*3.17);
+  float sx=abs(fract((vW.x+10.5)/1.35)-.5);
+  float streak=exp(-sx*sx*30.)*step(.38,lh);
+  streak*= .3+.7*noise(vec2(lane*9.1,vW.z*.16-uTime*.12));
+  vec3 neon=mix(vec3(.1,.8,1.),vec3(1.,.15,.7),step(.55,lh));
+  neon=mix(neon,vec3(1.,.55,.12),step(.82,lh));
+  neon=mix(neon,zc,.45);
+  float edgeBoost=.58+.42*smoothstep(2.2,8.4,ax);
+  col+=neon*streak*edgeBoost*(.2+.72*puddle)*smoothstep(9.2,7.6,ax)*(.75+.55*exp(-max(ahead,0.)*.06));
+  col+=zc*exp(-ax*.16)*(.028+.05*puddle);
+  // 차선 대시 + 중앙 유도선
+  float dash=step(fract(vW.z/3.2),.52)*exp(-pow((ax-2.9)*7.,2.));
+  col+=vec3(.55,.68,.85)*dash*.22;
+  col+=zc*exp(-pow(ax*10.,2.))*.1;
+  // 연석 네온 라인 + 인도
+  col+=uZone*exp(-pow((ax-8.55)*13.,2.))*.85;
+  float walk=smoothstep(8.6,9.1,ax)*smoothstep(11.6,10.6,ax);
+  col=mix(col,vec3(.02,.024,.04)+zc*.02,walk*.8);
+  col+=vec3(.3,.42,.6)*walk*smoothstep(.47,.5,abs(fract(vW.z/1.6)-.5))*.12;
+  // 건물 너머 도시 지면: 블록 가로등 격자 점광
+  float beyond=smoothstep(11.4,13.,ax);
+  vec2 bg=abs(fract(vec2(vW.x/7.,vW.z/10.5))-.5);
+  col=mix(col,vec3(.004,.006,.012)+zc*.012,beyond);
+  col+=neon*beyond*smoothstep(.46,.5,max(bg.x,bg.y))*.05;
+  // 거리: 멀수록 안개·지평선 글로우로 녹음
+  float dist=clamp(1.-ahead/86.,0.,1.);
+  col*= .3+.7*dist;
+  col+=uZone*smoothstep(42.,82.,ahead)*.1;
   gl_FragColor=vec4(col,1.);}`
 });
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(17.5,110),floorMat);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(78,125),floorMat);
 floor.rotation.x=-Math.PI/2;floor.position.set(0,-1.85,-42);scene.add(floor);
 
-// 와이어프레임 타워
-const towerMat=new THREE.LineBasicMaterial({color:0x6fa8ff,transparent:true,opacity:.42});
-const towers=[];
-// 타워 세로 라벨 텍스처(상단 빈 공간 밀도)
-function towerLabelTex(){
- const c=document.createElement("canvas");c.width=128;c.height=512;
- const x=c.getContext("2d");x.clearRect(0,0,128,512);
- x.translate(64,256);x.rotate(-Math.PI/2);
- x.font="800 44px system-ui,sans-serif";x.textAlign="center";x.textBaseline="middle";
- x.fillStyle="rgba(157,192,255,.9)";x.fillText("N J   S T U D I O",0,0);
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
-}
-const towerLabel=towerLabelTex();
-for(let i=0;i<14;i++){
- const h=10+((i*37)%11),w=2.6+((i*13)%3);
- const geo=new THREE.EdgesGeometry(new THREE.BoxGeometry(w,h,w,1,Math.round(h/1.6),1));
- const t=new THREE.LineSegments(geo,towerMat);
- const side=i%2?1:-1;
- t.position.set(side*(8.2+(i%3)*1.6),h/2-1.85,-3-i*4.5);
- // 창문 불빛: 안쪽 면 격자 점(켜진 창만)
- const wp=[],wc=[];
- for(let ry=-h/2+1.1;ry<h/2-.5;ry+=1.05)for(let rz=-w/2+.45;rz<w/2-.2;rz+=.78){
-  const seed=Math.sin(i*91.7+ry*13.3+rz*47.1)*43758.5;
-  if(seed-Math.floor(seed)<.48)continue;
-  wp.push(-side*(w/2+.02),ry,rz);
-  const warm=(seed*7)%1>.72;
-  wc.push(...(warm?[1,.78,.45]:[.55,.75,1]));
+// 하늘: 그라데이션 + 별 + 달 + 홀로그램 링(구간 색)
+const skyMat=new THREE.ShaderMaterial({
+ uniforms:{uTime:cityUniforms.uTime,uZone:cityUniforms.uZone},
+ depthWrite:false,
+ vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying vec2 vUv;uniform float uTime;uniform vec3 uZone;
+ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ void main(){
+  vec3 col=mix(vec3(.012,.02,.05),vec3(.002,.003,.012),smoothstep(.18,.85,vUv.y));
+  col+=uZone*exp(-abs(vUv.y-.335)*7.)*.16;              // 지평선 구간 글로우
+  col+=vec3(.32,.1,.5)*exp(-abs(vUv.y-.43)*4.5)*.1;   // 보랏빛 스모그 밴드
+  vec2 g=vUv*vec2(320.,160.);
+  vec2 cell=floor(g);
+  float star=step(.997,hash(cell))*smoothstep(.42,.62,vUv.y);
+  star*= .6+.4*sin(uTime*2.+hash(cell+7.)*40.);
+  col+=vec3(.75,.85,1.)*star*(1.-smoothstep(.05,.28,length(fract(g)-.5)));
+  vec2 p=(vUv-vec2(.5,.5))*vec2(2.15,1.);
+  float r=length(p);
+  float ang=atan(p.y,p.x);
+  float ring=exp(-pow((r-.135)*130.,2.))*(.55+.45*sin(ang*24.-uTime*.7));
+  col+=uZone*ring*.32;                                  // 홀로그램 링
+  col+=uZone*exp(-pow((r-.16)*200.,2.))*.14;
+  vec2 mp=(vUv-vec2(.72,.66))*vec2(2.15,1.);
+  float moon=1.-smoothstep(.026,.03,length(mp));
+  col+=vec3(.82,.88,1.)*moon*.8+vec3(.4,.55,.9)*exp(-length(mp)*16.)*.16;
+  gl_FragColor=vec4(col,1.);}`
+});
+const sky=new THREE.Mesh(new THREE.PlaneGeometry(290,135),skyMat);
+sky.renderOrder=-10;sky.frustumCulled=false;scene.add(sky);
+
+// 건물 셰이더: 셰이더 창문 격자 + 1층 네온 상점가 + 모서리 네온 트림 + 옥상 비콘
+const buildingMat=new THREE.ShaderMaterial({
+ uniforms:{uTime:cityUniforms.uTime,uZone:cityUniforms.uZone,uFog:cityUniforms.uFog},
+ vertexShader:`
+ attribute vec3 aLocal;attribute vec3 aDims;attribute float aSeed;attribute vec3 aNeon;
+ varying vec3 vLocal;varying vec3 vDims;varying vec3 vNormal;varying vec3 vWorld;
+ varying float vSeed;varying vec3 vNeon;varying float vDist;
+ void main(){
+  vLocal=aLocal;vDims=aDims;vNormal=normal;vSeed=aSeed;vNeon=aNeon;
+  vec4 w=modelMatrix*vec4(position,1.);vWorld=w.xyz;
+  vDist=distance(cameraPosition,w.xyz);
+  gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`
+ varying vec3 vLocal;varying vec3 vDims;varying vec3 vNormal;varying vec3 vWorld;
+ varying float vSeed;varying vec3 vNeon;varying float vDist;
+ uniform float uTime;uniform vec3 uZone;uniform vec3 uFog;
+ float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ void main(){
+  float v=vLocal.y;
+  vec3 col;
+  if(abs(vNormal.y)>.5){
+   // 옥상: 어두운 슬래브 + 가장자리 파라펫 글로우 + 가끔 비콘
+   col=vec3(.008,.01,.02);
+   float edge=max(abs(vLocal.x)/(vDims.x*.5),abs(vLocal.z)/(vDims.z*.5));
+   col+=vNeon*smoothstep(.9,.99,edge)*.35;
+   float beacon=step(.72,fract(vSeed*7.31))*smoothstep(.3,.05,length(vLocal.xz));
+   col+=vec3(1.,.12,.12)*beacon*(.4+.6*pow(.5+.5*sin(uTime*2.2+vSeed*40.),3.));
+  }else{
+   float u=abs(vNormal.x)>.5?vLocal.z:vLocal.x;
+   float faceW=abs(vNormal.x)>.5?vDims.z:vDims.x;
+   // 파사드 베이스: 층마다 어둡고 위로 갈수록 살짝 밝음, 건물별 색조
+   float tint=fract(vSeed*3.7);
+   col=mix(vec3(.012,.016,.03),vec3(.03,.026,.045),tint);
+   col*= .65+.5*clamp(v/vDims.y,0.,1.);
+   col+=uZone*.012;
+   // 패널 이음선·층 슬래브
+   col*= .82+.18*smoothstep(.02,.06,abs(fract(u/1.86)-.5)*1.86);
+   col*= .85+.15*smoothstep(.015,.05,abs(fract(v/.78)-.5)*.78);
+   // 창문 격자(해시로 점등, 따뜻함/차가움/구간 색)
+   vec2 cell=vec2(floor(u/.62),floor((v-1.95)/.78));
+   vec2 f=vec2(fract(u/.62),fract((v-1.95)/.78));
+   float win=smoothstep(.2,.28,f.x)*smoothstep(.8,.72,f.x)
+            *smoothstep(.24,.34,f.y)*smoothstep(.78,.68,f.y)
+            *step(1.95,v)*step(v,vDims.y-.45);
+   float h=hash(cell+vec2(vSeed*61.7,floor(abs(vNormal.x)*2.+abs(vNormal.z))*17.));
+   float lit=step(.62,h);
+   float flick=step(.985,hash(cell+floor(uTime*.5)))*.6;
+   vec3 warm=vec3(1.,.68,.36),cool=vec3(.5,.82,1.);
+   vec3 wc=mix(warm,cool,step(.42,fract(h*13.7)));
+   wc=mix(wc,uZone,step(.9,fract(h*29.3))*.8);
+   float bright=(.26+.68*fract(h*7.9))*(1.-flick);
+   col+=wc*win*lit*bright*exp(-vDist*.008);
+   col+=vec3(.1,.16,.26)*win*(1.-lit)*.34;   // 꺼진 창 유리 반사
+   // 1층 네온 상점가: 구간 분할 + 간판 띠
+   float shop=step(.12,v)*step(v,1.7);
+   float seg=floor(u/1.15);
+   float sh=hash(vec2(seg,vSeed*41.));
+   float shopOn=step(.22,sh);
+   float mull=smoothstep(.03,.1,abs(fract(u/1.15)-.5)*1.15);
+   vec3 shopCol=mix(vNeon,uZone,.25);
+   col+=shopCol*shop*shopOn*mull*(.34+.4*smoothstep(1.7,.4,v))*.62;
+   col+=vec3(1.)*shop*shopOn*mull*smoothstep(1.45,1.62,v)*step(v,1.7)*.32;
+   // 모서리 네온 트림(일부 건물) + 상단 림
+   float trim=step(.5,fract(vSeed*5.13));
+   float edgeLine=exp(-pow((abs(u)-(faceW*.5-.07))*16.,2.));
+   col+=vNeon*edgeLine*trim*.55*step(1.7,v);
+   col+=vNeon*smoothstep(vDims.y-.16,vDims.y-.04,v)*trim*.55;
+  }
+  float fogF=smoothstep(30.,94.,vDist);
+  col=mix(col,uFog,fogF*.92);
+  gl_FragColor=vec4(col,1.);}`
+});
+
+// 병합 지오메트리 헬퍼(구간당 1드로우)
+function mergeBoxes(list,mode){
+ const pos=[],nor=[],col=[],loc=[],dim=[],seed=[],neon=[],idx=[];let base=0;
+ for(const b of list){
+  const g=new THREE.BoxGeometry(b.w,b.h,b.d);
+  const p=g.attributes.position,n=g.attributes.normal,ix=g.index.array;
+  const c=Math.cos(b.ry||0),s=Math.sin(b.ry||0);
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+   pos.push(b.x+x*c+z*s,b.y+y,b.z-x*s+z*c);
+   nor.push(n.getX(i)*c+n.getZ(i)*s,n.getY(i),-n.getX(i)*s+n.getZ(i)*c);
+   if(mode==="dark")col.push(Math.pow(b.c[0],2.2),Math.pow(b.c[1],2.2),Math.pow(b.c[2],2.2));
+   else{loc.push(x,y+b.h/2,z);dim.push(b.w,b.h,b.d);seed.push(b.seed);neon.push(b.neon[0],b.neon[1],b.neon[2]);}
+  }
+  for(let i=0;i<ix.length;i++)idx.push(base+ix[i]);
+  base+=p.count;g.dispose();
  }
- const wgeo=new THREE.BufferGeometry();
- wgeo.setAttribute("position",new THREE.Float32BufferAttribute(wp,3));
- wgeo.setAttribute("color",new THREE.Float32BufferAttribute(wc,3));
- t.add(new THREE.Points(wgeo,new THREE.PointsMaterial({size:.1,vertexColors:true,transparent:true,opacity:.8,sizeAttenuation:true})));
- if(i%3===0){
-  const lab=new THREE.Mesh(new THREE.PlaneGeometry(.72,2.9),
-   new THREE.MeshBasicMaterial({map:towerLabel,transparent:true,opacity:.4,depthWrite:false,side:2}));
-  lab.position.set(-side*(w/2+.04),h/2-2.6,0);lab.rotation.y=side>0?-Math.PI/2:Math.PI/2;
-  t.add(lab);
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+ geo.setAttribute("normal",new THREE.Float32BufferAttribute(nor,3));
+ if(mode==="dark")geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+ else{
+  geo.setAttribute("aLocal",new THREE.Float32BufferAttribute(loc,3));
+  geo.setAttribute("aDims",new THREE.Float32BufferAttribute(dim,3));
+  geo.setAttribute("aSeed",new THREE.Float32BufferAttribute(seed,1));
+  geo.setAttribute("aNeon",new THREE.Float32BufferAttribute(neon,3));
  }
- scene.add(t);towers.push(t);
+ geo.setIndex(idx);return geo;
 }
+const darkMat=new THREE.MeshBasicMaterial({vertexColors:true});
+
+// 네온 간판 아틀라스(캔버스, 흰 글자 → 셰이더에서 네온 틴트+깜빡임)
+function signAtlas(vertical){
+ const cols=vertical?4:2,rows=vertical?2:4;
+ const cw=vertical?128:512,ch=vertical?512:128;
+ const c=document.createElement("canvas");c.width=cols*cw;c.height=rows*ch;
+ const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);
+ const texts=vertical?["NJ","GAME","24H","PLAY","OPEN","ARCADE","HOTEL","RAMEN"]
+                     :["NJ STUDIO","ONE MORE","ARCADE","CYBER CITY","GAME ON","OPEN 24H","PLAY NOW","NEON DREAM"];
+ texts.forEach((t,i)=>{
+  const ox=(i%cols)*cw,oy=Math.floor(i/cols)*ch;
+  x.save();x.translate(ox,oy);
+  x.strokeStyle="rgba(255,255,255,.95)";x.lineWidth=5;
+  x.shadowColor="#fff";x.shadowBlur=14;
+  x.strokeRect(9,9,cw-18,ch-18);
+  x.fillStyle="#fff";x.textAlign="center";x.textBaseline="middle";
+  if(vertical){
+   const fs=t.length>4?52:66;
+   x.font="900 "+fs+"px Arial,system-ui,sans-serif";
+   const step=Math.min(78,(ch-70)/t.length);
+   [...t].forEach((ch2,k)=>x.fillText(ch2,cw/2,ch/2+(k-(t.length-1)/2)*step));
+  }else{
+   let fs=62;x.font="900 "+fs+"px Arial,system-ui,sans-serif";
+   while(x.measureText(t).width>cw-56&&fs>30){fs-=4;x.font="900 "+fs+"px Arial,system-ui,sans-serif";}
+   x.fillText(t,cw/2,ch/2-8);
+   x.shadowBlur=8;
+   for(let k=0;k<5;k++)x.fillRect(cw/2-90+k*40,ch-30,26,5);
+  }
+  x.restore();
+ });
+ const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+ return{tex,cols,rows};
+}
+function signMaterial(atlas){
+ return new THREE.ShaderMaterial({
+  uniforms:{uMap:{value:atlas.tex},uTime:cityUniforms.uTime},
+  transparent:true,depthWrite:false,blending:2,side:2,
+  vertexShader:`
+  attribute vec3 aTint;attribute float aSeed;
+  varying vec2 vUv;varying vec3 vTint;varying float vSeed;varying float vDist;
+  void main(){vUv=uv;vTint=aTint;vSeed=aSeed;
+   vec4 w=modelMatrix*vec4(position,1.);vDist=distance(cameraPosition,w.xyz);
+   gl_Position=projectionMatrix*viewMatrix*w;}`,
+  fragmentShader:`
+  varying vec2 vUv;varying vec3 vTint;varying float vSeed;varying float vDist;
+  uniform sampler2D uMap;uniform float uTime;
+  void main(){
+   vec3 t=texture2D(uMap,vUv).rgb;
+   float n=fract(sin(floor(uTime*11.+vSeed*97.)*12.9898)*43758.5453);
+   float fl=n>.965?.18:.9+.1*sin(uTime*36.+vSeed*80.);
+   vec3 col=t*vTint*1.55*fl*exp(-vDist*.013);
+   gl_FragColor=vec4(col,1.);}`});
+}
+const vAtlas=signAtlas(true),hAtlas=signAtlas(false);
+const vSignMat=signMaterial(vAtlas),hSignMat=signMaterial(hAtlas);
+function mergeSigns(list,atlas){
+ const pos=[],uv=[],tint=[],seed=[],idx=[];let base=0;
+ for(const b of list){
+  const g=new THREE.PlaneGeometry(b.w,b.h);
+  const p=g.attributes.position,u=g.attributes.uv,ix=g.index.array;
+  const c=Math.cos(b.ry||0),s=Math.sin(b.ry||0);
+  const col=b.cell%atlas.cols,row=Math.floor(b.cell/atlas.cols);
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i);
+   pos.push(b.x+x*c,b.y+y,b.z-x*s);
+   uv.push((col+u.getX(i))/atlas.cols,1-(row+1)/atlas.rows+u.getY(i)/atlas.rows);
+   tint.push(b.tint[0],b.tint[1],b.tint[2]);seed.push(b.seed);
+  }
+  for(let i=0;i<ix.length;i++)idx.push(base+ix[i]);
+  base+=p.count;g.dispose();
+ }
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+ geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+ geo.setAttribute("aTint",new THREE.Float32BufferAttribute(tint,3));
+ geo.setAttribute("aSeed",new THREE.Float32BufferAttribute(seed,1));
+ geo.setIndex(idx);return geo;
+}
+// 간판·가로등 글로우(방사형 텍스처, 정점 색)
+let cityGlowTexCache=null;
+function cityGlowTex(){
+ if(cityGlowTexCache)return cityGlowTexCache;
+ const c=document.createElement("canvas");c.width=c.height=128;
+ const ctx=c.getContext("2d");
+ const gr=ctx.createRadialGradient(64,64,2,64,64,62);
+ gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.4,"rgba(255,255,255,.4)");gr.addColorStop(1,"rgba(255,255,255,0)");
+ ctx.fillStyle=gr;ctx.fillRect(0,0,128,128);
+ cityGlowTexCache=new THREE.CanvasTexture(c);return cityGlowTexCache;
+}
+const glowMat=new THREE.MeshBasicMaterial({map:cityGlowTex(),transparent:true,opacity:.3,depthWrite:false,blending:2,vertexColors:true,side:2});
+function mergeGlows(list){
+ const pos=[],uv=[],col=[],idx=[];let base=0;
+ for(const b of list){
+  const g=new THREE.PlaneGeometry(b.w,b.h);
+  const p=g.attributes.position,u=g.attributes.uv,ix=g.index.array;
+  const c=Math.cos(b.ry||0),s=Math.sin(b.ry||0);
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i);
+   pos.push(b.x+x*c,b.y+y,b.z-x*s);uv.push(u.getX(i),u.getY(i));
+   col.push(b.c[0],b.c[1],b.c[2]);
+  }
+  for(let i=0;i<ix.length;i++)idx.push(base+ix[i]);
+  base+=p.count;g.dispose();
+ }
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+ geo.setAttribute("uv",new THREE.Float32BufferAttribute(uv,2));
+ geo.setAttribute("color",new THREE.Float32BufferAttribute(col,3));
+ geo.setIndex(idx);return geo;
+}
+
+// 도시 구간 생성(결정적 시드)
+const citySegments=[];let cityBuildingCount=0,citySignCount=0;
+const BASE_Y=-1.85;
+for(let seg=0;seg<6;seg++){
+ const rng=mulberry32(20261222+seg*7919);
+ const buildings=[],dark=[],vSigns=[],hSigns=[],glows=[],cablePts=[];
+ const addBuilding=(x,z,w,d,h,ry=0)=>{
+  const seed=rng()*100,neon=NEON[Math.floor(rng()*NEON.length)];
+  buildings.push({x,y:BASE_Y+h/2,z,w,h,d,ry,seed,neon});cityBuildingCount++;
+  if(rng()<.55){ // 셋백 상층부로 실루엣 다양화
+   const sh=1.4+rng()*3.2;
+   buildings.push({x,y:BASE_Y+h+sh/2,z,w:w*.6,h:sh,d:d*.6,ry,seed,neon});
+  }
+  if(rng()<.7)dark.push({x:x+(rng()-.5)*w*.4,y:BASE_Y+h+.35,z:z+(rng()-.5)*d*.4,w:w*.3,h:.7,d:d*.3,c:[.02,.025,.045],ry});
+  if(rng()<.45){const ah=1.6+rng()*2.6;
+   dark.push({x,y:BASE_Y+h+ah/2,z,w:.07,h:ah,d:.07,c:[.05,.06,.09]});
+   dark.push({x,y:BASE_Y+h+ah,z,w:.16,h:.16,d:.16,c:[.9,.1,.1]});}
+  return{seed,neon};
+ };
+ for(const side of[-1,1]){
+  // 근거리 행: 대로 양옆 상점가 타워
+  for(let slot=0;slot<3;slot++){
+   const z=-3.9+slot*3.9+(rng()-.5)*.8;
+   if(rng()<.1){ // 골목: 네온 빛이 새어 나오는 틈
+    dark.push({x:side*10.6,y:BASE_Y+1.1,z,w:.3,h:2.2,d:1.6,c:NEON[Math.floor(rng()*NEON.length)].map(v=>v*.5)});
+    continue;
+   }
+   const w=3.6+rng()*2.1,d=3.1+rng()*1.5,h=8.5+rng()*11.5;
+   const face=9.6+rng()*.9,x=side*(face+w/2);
+   const{neon}=addBuilding(x,z,w,d,h);
+   // 어닝 + 상점가 글로우
+   dark.push({x:side*(face-.32),y:.12,z,w:.68,h:.1,d:d*.82,c:neon.map(v=>v*.55)});
+   glows.push({x:side*(face-.5),y:-.7,z,w:d*.95,h:2.6,ry:side>0?-Math.PI/2:Math.PI/2,c:neon.map(v=>v*.5)});
+   if(rng()<.8){ // 돌출 세로 간판(카메라를 향해)
+    const sy=2.7+rng()*3.8,sh=2.7+rng()*1.2,sz=z+(rng()-.5)*1.6;
+    const tint=NEON[Math.floor(rng()*NEON.length)];
+    dark.push({x:side*8.95,y:sy,z:sz-.07,w:1.02,h:sh+.08,d:.09,c:[.015,.02,.04]});
+    vSigns.push({x:side*8.95,y:sy,z:sz,w:.95,h:sh,ry:0,cell:Math.floor(rng()*8),tint,seed:rng()*10});
+    glows.push({x:side*8.95,y:sy,z:sz-.12,w:2.4,h:sh+1.3,ry:0,c:tint.map(v=>v*.55)});
+    citySignCount++;
+   }
+   if(rng()<.55){ // 파사드 가로 간판(대로를 향해)
+    const sy=4.6+rng()*4.2,sw=d*.85,tint=NEON[Math.floor(rng()*NEON.length)];
+    dark.push({x:side*(face-.04),y:sy,z,w:.09,h:1.24,d:sw+.08,c:[.015,.02,.04]});
+    hSigns.push({x:side*(face-.11),y:sy,z,w:sw,h:1.16,ry:side>0?-Math.PI/2:Math.PI/2,cell:Math.floor(rng()*8),tint,seed:rng()*10});
+    citySignCount++;
+   }
+  }
+  // 중거리·원거리 행
+  for(let slot=0;slot<3;slot++){
+   const w=5+rng()*3.2,d=4+rng()*2.2,h=15+rng()*16;
+   const face=15.5+rng()*3.4,x=side*(face+w/2),z=-4.4+slot*4.4+(rng()-.5)*1.4;
+   addBuilding(x,z,w,d,h,(rng()-.5)*.05);
+   if(rng()<.4){
+    const tint=NEON[Math.floor(rng()*NEON.length)];
+    hSigns.push({x:side*(face-.12),y:6+rng()*7,z,w:d*.9,h:1.5,ry:side>0?-Math.PI/2:Math.PI/2,cell:Math.floor(rng()*8),tint,seed:rng()*10});
+    citySignCount++;
+   }
+  }
+  for(let slot=0;slot<2;slot++){
+   const w=7+rng()*4.5,d=5.5+rng()*3,h=22+rng()*21;
+   const face=25+rng()*7,x=side*(face+w/2),z=-2.8+slot*5.6+(rng()-.5)*2;
+   addBuilding(x,z,w,d,h,(rng()-.5)*.14);
+  }
+  // 가로등: 폴 + 암 + 램프 + 글로우
+  for(let k=0;k<2;k++){
+   const z=-2.7+k*5.25+(side>0?2.62:0);
+   dark.push({x:side*6.55,y:BASE_Y+2.3,z,w:.09,h:4.6,d:.09,c:[.04,.05,.08]});
+   dark.push({x:side*6.2,y:BASE_Y+4.58,z,w:.85,h:.07,d:.07,c:[.04,.05,.08]});
+   dark.push({x:side*5.85,y:BASE_Y+4.52,z,w:.42,h:.08,d:.18,c:[1,.78,.45]});
+   glows.push({x:side*5.85,y:BASE_Y+4.5,z,w:1.9,h:1.9,ry:0,c:[.9,.66,.34]});
+  }
+ }
+ // 건물 사이 케이블(처짐 곡선)
+ for(let k=0;k<2;k++){
+  const z=-4.6+rng()*9.2,y1=8.2+rng()*3,y2=8.2+rng()*3,sag=1.1+rng()*.9;
+  let px=-10.2,py=y1;
+  for(let i=1;i<=12;i++){
+   const fx=i/12,x=-10.2+fx*20.4,y=y1+(y2-y1)*fx-Math.sin(fx*Math.PI)*sag;
+   cablePts.push(px,py,z,x,y,z);px=x;py=y;
+  }
+ }
+ // 스카이브리지(구간마다 하나씩, 21유닛 간격)
+ if(seg%2===0){
+  const z=4.85,neon=NEON[[0,4,1][seg/2]];
+  dark.push({x:0,y:9.68,z,w:19.8,h:.26,d:1.75,c:[.025,.03,.055]});
+  dark.push({x:0,y:10.28,z,w:19.8,h:.92,d:1.5,c:[.05,.17,.27]});
+  dark.push({x:0,y:10.82,z,w:19.8,h:.14,d:1.7,c:[.03,.04,.07]});
+  for(let i=0;i<=8;i++)dark.push({x:-9.6+i*2.4,y:10.28,z:z+.78,w:.09,h:.92,d:.06,c:[.06,.08,.12]});
+  dark.push({x:0,y:9.5,z:z+.86,w:19.8,h:.07,d:.07,c:neon});
+  dark.push({x:0,y:9.5,z:z-.86,w:19.8,h:.07,d:.07,c:neon});
+  for(const side of[-1,1])dark.push({x:side*8.95,y:(BASE_Y+9.68)/2,z,w:.36,h:9.68-BASE_Y,d:.36,c:[.03,.04,.07]});
+  glows.push({x:0,y:10.28,z:z+.9,w:15,h:2.6,ry:0,c:[.1,.3,.45]});
+ }
+ const grp=new THREE.Group();
+ const add=(geo,mat)=>{if(!geo)return;const m=new THREE.Mesh(geo,mat);m.frustumCulled=false;grp.add(m);};
+ add(mergeBoxes(buildings,"building"),buildingMat);
+ add(mergeBoxes(dark,"dark"),darkMat);
+ if(vSigns.length)add(mergeSigns(vSigns,vAtlas),vSignMat);
+ if(hSigns.length)add(mergeSigns(hSigns,hAtlas),hSignMat);
+ if(glows.length)add(mergeGlows(glows),glowMat);
+ const cableGeo=new THREE.BufferGeometry();
+ cableGeo.setAttribute("position",new THREE.Float32BufferAttribute(cablePts,3));
+ const cables=new THREE.LineSegments(cableGeo,new THREE.LineBasicMaterial({color:0x7fa8e8,transparent:true,opacity:.3}));
+ cables.frustumCulled=false;grp.add(cables);
+ grp.position.z=-5.25-seg*10.5;
+ scene.add(grp);citySegments.push(grp);
+}
+
+// 원경 스카이라인: 대로 끝 지평선 + 탐조등
+const skyline=new THREE.Group();scene.add(skyline);
+{
+ const rng=mulberry32(777),buildings=[];
+ for(let x=-74;x<74;x+=4.5+rng()*5){
+  if(Math.abs(x)<7)continue; // 대로 소실점 개방
+  const w=5.5+rng()*7,d=6+rng()*5,h=13+rng()*27;
+  buildings.push({x,y:BASE_Y+h/2,z:-68-rng()*18,w,h,d,ry:(rng()-.5)*.2,seed:rng()*100,neon:NEON[Math.floor(rng()*NEON.length)]});
+  cityBuildingCount++;
+ }
+ for(const sx of[-19,21]){ // 랜드마크 스파이어
+  buildings.push({x:sx,y:BASE_Y+24,z:-76,w:7,h:48,d:7,ry:.1,seed:rng()*100,neon:[.16,.85,1]});
+  buildings.push({x:sx,y:BASE_Y+51,z:-76,w:1.2,h:7,d:1.2,ry:0,seed:rng()*100,neon:[1,.16,.72]});
+  cityBuildingCount+=2;
+ }
+ const m=new THREE.Mesh(mergeBoxes(buildings,"building"),buildingMat);
+ m.frustumCulled=false;skyline.add(m);
+}
+const searchPivots=[];
+[[-24,0x37d5ff],[27,0xff3fc4]].forEach(([x,color],i)=>{
+ const pivot=new THREE.Group();pivot.position.set(x,16,-70);
+ const cone=new THREE.Mesh(new THREE.CylinderGeometry(.25,3.4,34,18,1,true),
+  new THREE.MeshBasicMaterial({color,transparent:true,opacity:.05,depthWrite:false,blending:2,side:2}));
+ cone.position.y=17;pivot.add(cone);skyline.add(pivot);searchPivots.push(pivot);
+});
+
+// 교통: 지상 호버 차선 + 상공 비행 차선 빛줄기
+const TRAFFIC=isMobile?44:76;
+const trafficPos=new Float32Array(TRAFFIC*6),trafficCol=new Float32Array(TRAFFIC*6);
+const trafficHeadPos=new Float32Array(TRAFFIC*3),trafficHeadCol=new Float32Array(TRAFFIC*3);
+const trafficSeed=[];
+{
+ const rng=mulberry32(4242);
+ const lanes=[
+  {x:-5.7,y:-1.12,dir:1,sp:13,col:[1,.92,.78]},
+  {x:5.7,y:-1.12,dir:-1,sp:13,col:[1,.22,.22]},
+  {x:-7.9,y:6.9,dir:1,sp:21,col:[.3,.85,1]},
+  {x:7.9,y:8.7,dir:-1,sp:24,col:[1,.35,.85]},
+  {x:-4.6,y:10.6,dir:-1,sp:28,col:[.65,.5,1]},
+  {x:4.6,y:11.8,dir:1,sp:26,col:[.3,1,.75]},
+ ];
+ for(let i=0;i<TRAFFIC;i++){
+  const lane=lanes[i%lanes.length];
+  trafficSeed.push({x:lane.x+(rng()-.5)*.5,y:lane.y+(rng()-.5)*.3,dir:lane.dir,
+   sp:lane.sp*(.75+rng()*.6),z:rng()*88,len:(lane.y>0?2.2:1.3)+rng()*2.1,col:lane.col});
+ }
+}
+const trafficGeo=new THREE.BufferGeometry();
+trafficGeo.setAttribute("position",new THREE.Float32BufferAttribute(trafficPos,3));
+trafficGeo.setAttribute("color",new THREE.Float32BufferAttribute(trafficCol,3));
+const traffic=new THREE.LineSegments(trafficGeo,
+ new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.85,blending:2,depthWrite:false}));
+traffic.frustumCulled=false;scene.add(traffic);
+const trafficHeadGeo=new THREE.BufferGeometry();
+trafficHeadGeo.setAttribute("position",new THREE.Float32BufferAttribute(trafficHeadPos,3));
+trafficHeadGeo.setAttribute("color",new THREE.Float32BufferAttribute(trafficHeadCol,3));
+const trafficHeads=new THREE.Points(trafficHeadGeo,
+ new THREE.PointsMaterial({size:.36,vertexColors:true,transparent:true,opacity:.95,blending:2,depthWrite:false,sizeAttenuation:true}));
+trafficHeads.frustumCulled=false;scene.add(trafficHeads);
+
+// 비: 젖은 도시의 공기(카메라 주변 상자에서 순환)
+const RAIN=isMobile?150:280;
+const rainPos=new Float32Array(RAIN*6),rainSeed=[];
+{
+ const rng=mulberry32(9911);
+ for(let i=0;i<RAIN;i++)rainSeed.push({x:(rng()-.5)*30,y:rng()*15,z:-rng()*48,sp:11+rng()*7});
+}
+const rainGeo=new THREE.BufferGeometry();
+rainGeo.setAttribute("position",new THREE.Float32BufferAttribute(rainPos,3));
+const rain=new THREE.LineSegments(rainGeo,
+ new THREE.LineBasicMaterial({color:0x9fd4ff,transparent:true,opacity:.14,blending:2,depthWrite:false}));
+rain.frustumCulled=false;scene.add(rain);
+
+function updateCity(t,camZ){
+ cityUniforms.uTime.value=t;
+ sky.position.set(camera.position.x*.3,25,camZ-97);
+ skyline.position.set(camera.position.x*.16,0,camZ);
+ searchPivots.forEach((p,i)=>{p.rotation.z=Math.sin(t*.24+i*2.4)*.52;p.rotation.x=.16+Math.sin(t*.17+i)*.1;});
+ for(let i=0;i<TRAFFIC;i++){
+  const s=trafficSeed[i];
+  let rel=((s.z+s.dir*s.sp*t)%88+88)%88-74; // 카메라 기준 -74..14 순환
+  const z=camZ+rel;
+  trafficPos.set([s.x,s.y,z,s.x,s.y,z-s.dir*s.len],i*6);
+  trafficCol.set([s.col[0],s.col[1],s.col[2],s.col[0]*.05,s.col[1]*.05,s.col[2]*.05],i*6);
+  trafficHeadPos.set([s.x,s.y,z],i*3);
+  trafficHeadCol.set(s.col,i*3);
+ }
+ trafficGeo.attributes.position.needsUpdate=true;
+ trafficGeo.attributes.color.needsUpdate=true;
+ trafficHeadGeo.attributes.position.needsUpdate=true;
+ trafficHeadGeo.attributes.color.needsUpdate=true;
+ for(let i=0;i<RAIN;i++){
+  const s=rainSeed[i];
+  const y=((s.y-t*s.sp)%15+15)%15-1.8;
+  const x=camera.position.x+s.x;
+  rainPos.set([x,y,camZ+s.z,x+.09,y+.55,camZ+s.z],i*6);
+ }
+ rainGeo.attributes.position.needsUpdate=true;
+}
+window.__cityStats={buildings:cityBuildingCount,signs:citySignCount,segments:citySegments.length,traffic:TRAFFIC,rain:RAIN};
 
 // 상단 공간 파티클
 const pGeo=new THREE.BufferGeometry();const pPos=[];
@@ -742,6 +1197,7 @@ function frame(){
   p.scale.setScalar(p.userData.baseScale*(1+e*.18));
   if(fadeEl)fadeEl.style.opacity=String(Math.max(0,(k-.45)/.55));
   if(k>=1)completeTransition(); // trans가 비워지므로 아래에서는 p를 쓴다 (12턴: 돌진 완료 프레임 예외 수정)
+  updateCity(t,curZ);
   updateClaw(dt,t,curZ,p.userData.gi,0,0);
   renderer.render(scene,camera);
   return;
@@ -771,6 +1227,8 @@ function frame(){
  const tint=ZONE_TINT[zi].clone().lerp(ZONE_TINT[(zi+1)%3],zk);
  scene.background.copy(tint);scene.fog.color.copy(tint);
  edgeMat.color.copy(ZONE_EDGE[zi]).lerp(ZONE_EDGE[(zi+1)%3],zk);
+ cityUniforms.uZone.value.copy(edgeMat.color);cityUniforms.uFog.value.copy(tint);
+ updateCity(t,camZ);
  // 림 라이트가 카메라를 따라오며 구간 색으로 물들고, 안착하면 밝아짐(고정 위치면 스크롤 후 뒤에 남음)
  const settleK=Math.pow(Math.max(0,1-Math.min(zk,1-zk)*2),2);
  rimLight.position.set(-9,4,camZ-12);
@@ -821,7 +1279,7 @@ function frame(){
    (window.__arrivals=window.__arrivals||[])[i]=+p.userData.arrival.toFixed(3);
    p.visible=fo>0.01;
  });
- towers.forEach(tw=>wrapZ(tw,camZ));
+ citySegments.forEach(tw=>wrapZ(tw,camZ));
  gates.forEach((g,i)=>{wrapZ(g,camZ);
   const gd=camZ-g.position.z;
   const go=THREE.MathUtils.clamp((gd-2.2)/3.5,0,1);
