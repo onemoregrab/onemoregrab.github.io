@@ -203,8 +203,8 @@ function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
  const bezel=new THREE.Mesh(roundedRectGeo(BW-bz*1.15,BH-bz*1.15,.075),
    reg(new THREE.MeshBasicMaterial({color:0x05070c})));
  bezel.position.z=depth/2+.003;g.add(bezel);
- // 화면(라운드 코너, 자체 발광처럼 선명하게)
- const img=new THREE.Mesh(roundedRectGeo(w,h,.045),
+ // 화면(라운드 코너, 자체 발광처럼 선명하게) — 코너 반경을 줄여 썸네일 모서리 내용이 잘리지 않게
+ const img=new THREE.Mesh(roundedRectGeo(w,h,.028),
    reg(new THREE.MeshBasicMaterial({map:tex})));
  img.position.z=depth/2+.009;g.add(img);
  // 화면 유리: 클리어코트 반사층
@@ -212,9 +212,9 @@ function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
    reg(new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.05,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:.55,depthWrite:false}),.02));
  glass.position.z=depth/2+.014;g.add(glass);
  // 대각선 광택 띠(유리 반사 보조)
- const gloss=new THREE.Mesh(new THREE.PlaneGeometry(w*.22,h*1.05),
-   reg(new THREE.MeshBasicMaterial({color:0xdfeaff,depthWrite:false}),.035));
- gloss.position.set(-w*.32,0,depth/2+.017);gloss.rotation.z=.48;g.add(gloss);
+ const gloss=new THREE.Mesh(new THREE.PlaneGeometry(w*.2,h*.92),
+   reg(new THREE.MeshBasicMaterial({color:0xdfeaff,depthWrite:false}),.03));
+ gloss.position.set(-w*.3,0,depth/2+.017);gloss.rotation.z=.42;g.add(gloss); // 광택 띠가 화면 밖으로 삐져나와 가장자리를 가리지 않게 축소
  // 전면 카메라: 렌즈 링 + 렌즈 + 하이라이트
  const camY=BH/2-bz*.5;
  const camRing=new THREE.Mesh(new THREE.TorusGeometry(.042,.014,12,32),
@@ -456,7 +456,7 @@ const prizeBand=new THREE.Mesh(new THREE.TorusGeometry(.265,.03,10,36),prizeBand
 const prizeBtn=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.05,16),prizeBandMat);prizeBtn.position.y=.28;prize.add(prizeBtn);
 prize.visible=false;scene.add(prize);
 const prizeSt={state:"hidden",vy:0,vx:0,pop:0,rest:0,x:0,y:0,rot:0};
-const clawSt={x:innerWidth<innerHeight?-1.55:3.6,entered:false,vx:0,drop:0,grip:0,swing:0,parked:true,dipping:false,down:false,pressBtn:false,touchUntil:0,focusX:null,kbd:false,lastInput:performance.now(),prizeState:"hidden",prizeY:0};
+const clawSt={x:innerWidth<innerHeight?-2.08:3.6,entered:false,vx:0,drop:0,grip:0,swing:0,parked:true,dipping:false,down:false,pressBtn:false,touchUntil:0,focusX:null,kbd:false,lastInput:performance.now(),prizeState:"hidden",prizeY:0};
 window.__claw=clawSt;
 window.__clawForceIdle=()=>{clawSt.lastInput=performance.now()-13000;};
 function clawInput(){clawSt.lastInput=performance.now();}
@@ -499,7 +499,7 @@ function updateClaw(dt,t,camZ,nearest,dist,phaseVel){
  else if(clawSt.dipping&&curPanel)targetX=curPanel.position.x+1.15;
  else if(clawSt.kbd&&clawSt.focusX!=null&&!menuOpen){const lim=camera.aspect<0.8?1.7:3.8;targetX=Math.max(-lim,Math.min(lim,(clawSt.focusX/innerWidth-.5)*7.6));}
  else if(now<clawSt.touchUntil){const lim=camera.aspect<0.8?1.7:3.8;targetX=Math.max(-lim,Math.min(lim,mx*6.4));} // 터치/펜 드래그 중 손가락 x 추종, 놓은 뒤 2.6초 뒤 주차 복귀
- else if(clawSt.parked)targetX=camera.aspect<0.8?-1.55:(curPanel&&curPanel.position.x>0?-1:1)*3.6; // 모바일은 우상단 HUD와 겹치지 않게 왼쪽 주차
+ else if(clawSt.parked)targetX=camera.aspect<0.8?-2.08:(curPanel&&curPanel.position.x>0?-1:1)*3.6; // 모바일은 썸네일을 가리지 않게 왼쪽 가장자리로 주차
  else if(hoverFar)targetX=Math.sign(hovered.position.x||1)*(camera.aspect<0.8?1.5:3.4);
  else{const lim=camera.aspect<0.8?1.7:3.8;targetX=Math.max(-lim,Math.min(lim,mx*6.4));
   if(hoverCur)targetX=hovered.position.x*.72+targetX*.28;} // 패널 호버 시 패널 중심 쪽으로 모여 내려옴
@@ -645,9 +645,15 @@ function resize(){
  const w=innerWidth,h=innerHeight;
  renderer.setSize(w,h);camera.aspect=w/h;
  camera.updateProjectionMatrix(); // FOV는 프레임 루프가 진입 진행도까지 포함해 설정
- const visW=2*Math.tan(camera.fov*Math.PI/360)*9.6*camera.aspect;
- const s=Math.min(1,visW/(10.1)); // R17: 세로 화면에서 패널 확대(빈 상하 공간 축소)
+ // 썸네일 안전 영역: 현재 camera.fov는 인트로 중 +15까지 벌어져 있어 그대로 쓰면
+ // 리사이즈 시점에 따라 패널이 과대해져 가장자리가 잘린다. 안착 FOV 기준으로 계산하고,
+ // 패널 좌우 오프셋·호버 확대·패럴랙스 여유까지 빼서 정중앙 태블릿 전체가 항상 보이게 한다.
+ const baseFov=camera.aspect<1?62:52;
+ const visH=2*Math.tan(baseFov*Math.PI/360)*9.6,visW=visH*camera.aspect;
  const xs=camera.aspect<0.8?.16:Math.min(1.85,Math.max(.3,camera.aspect/1.25)); // 세로 화면은 패널을 중앙에 가깝게(프레임 가장자리 잘림 방지)
+ const fitW=(visW/2-.42-1.3*xs)/(3.98*1.06); // 가장 넓은 태블릿 반폭 3.98 + 호버/패럴랙스 여유
+ const fitH=(visH*.72)/(5.73*1.06); // 가장 높은 태블릿(미니게임 정사각) + 제목·배지 공간
+ const s=Math.max(.32,Math.min(1,visW/10.1,fitW,fitH));
  panels.forEach(p=>{p.userData.baseScale=s;p.position.x=p.userData.baseX*xs;p.scale.setScalar(s*(1+p.userData.hs*.045));});
  const gs=Math.min(1,Math.max(.6,camera.aspect/1.4));
  gates.forEach(g=>g.scale.set(gs,1,1));
