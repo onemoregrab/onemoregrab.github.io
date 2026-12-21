@@ -44,19 +44,6 @@
 <link rel="stylesheet" href="/pv-site/assets/portal.css?v=d3613ed2"><link rel="stylesheet" href="/assets/sub-touch.css?v=b410335e"><link rel="stylesheet" href="/assets/topbar.css?v=94d4b551"><style>.notices>li{position:relative}.notice-more a::after{content:"";position:absolute;inset:0}@media(hover:hover){.notices>li{transition:border-color .2s}.notices>li:hover{border-color:#3B82F6}}</style>
 <style>.notices{max-width:760px;margin:0 auto}.notices .notice-more a{color:var(--accent-main);font-weight:800}.notices .notice-more a:hover{color:var(--gold)}</style>
 <style>
-.notice-tools{max-width:760px;margin:0 auto 18px}
-.notice-tools[hidden]{display:none}
-.notice-chips{display:flex;flex-wrap:wrap;gap:8px}
-.notice-chip{min-height:44px;padding:9px 14px;border:1px solid #C6CEDD;border-radius:999px;background:#fff;color:#111318;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
-.notice-chip:hover{border-color:#3B82F6}
-.notice-chip[aria-pressed="true"]{background:#0057ff;border-color:#0057ff;color:#fff}
-.notice-chip-n{opacity:.65;font-weight:700;margin-inline-start:2px}
-.notice-search-row{display:flex;gap:8px;align-items:center;margin-top:10px}
-.notice-search-row input{flex:1;min-width:0;min-height:44px;padding:10px 14px;border:1px solid #C6CEDD;border-radius:8px;background:#fff;color:#111318;font:inherit;font-size:15px}
-.notice-search-row input:focus-visible{outline:2px solid #0057ff;outline-offset:2px}
-#notice-clear{min-height:44px;padding:9px 14px;border:1px solid #C6CEDD;border-radius:8px;background:#fff;color:#111318;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
-#notice-count{margin:10px 2px 0;font-size:13px;font-weight:700;color:#9CA3B5}
-.notices>li[hidden]{display:none}
 .notices .notice-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
 .notices .notice-meta time{margin:0}
 .notices>li .n-badge{margin:0;border-radius:4px}
@@ -69,8 +56,8 @@
 .notices>li[data-cat="game"]{border-inline-start:3px solid #0057ff}
 [dir="rtl"] .notices>li[data-cat]{border-right:0}
 @media (prefers-reduced-motion:reduce){.notices>li{transition:none}}
-@media (forced-colors:active){.notice-chip,#notice-clear,.notice-search-row input{border:1px solid ButtonText}.notice-chip[aria-pressed="true"]{outline:2px solid Highlight}.notices>li .n-badge{border:1px solid CanvasText}}
-@media print{.notice-tools{display:none}.notices>li[hidden]{display:block}}
+@media (forced-colors:active){.notices>li .n-badge{border:1px solid CanvasText}}
+
 </style>
 </head>
 <body class="page-shell" data-page="notice">
@@ -111,14 +98,6 @@
 
   <section class="sec-paper">
     <div class="wrap">
-      <div class="notice-tools" id="notice-tools" hidden>
-        <div class="notice-chips" data-cat-group role="group" aria-label="공지 분류"></div>
-        <div class="notice-search-row">
-          <input type="search" id="notice-search" aria-label="공지 검색" placeholder="제목·내용으로 검색" autocomplete="off">
-          <button type="button" id="notice-clear" hidden>검색 지우기</button>
-        </div>
-        <p id="notice-count" role="status" aria-live="polite"></p>
-      </div>
       <ul class="notices" id="notice-list" data-limit="0">
         <li id="boomhill-android">
           <h3>한 판 더! 붐힐마을 인형뽑기, Google Play 출시</h3>
@@ -280,9 +259,9 @@
 <script src="/assets/config.js?v=20261115i"></script><script src="/assets/analytics.js?v=20261221r29" defer></script>
 
 
-<script src="/assets/topbar.js?v=8eb438b6" defer></script><script src="/assets/i18n.js?v=c1ac751e" defer></script>
+<script src="/assets/topbar.js?v=8eb438b6" defer></script><script src="/assets/i18n.js?v=8834cf76" defer></script>
 <script src="/pv-site/assets/portal.js?v=6a7961c0" defer></script>
-<script src="/assets/site.js?v=497a3962" defer></script>
+<script src="/assets/site.js?v=842703d3" defer></script>
 
 </body>
 </html>
