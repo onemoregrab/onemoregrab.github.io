@@ -1,3 +1,4 @@
+@font-face{font-family:Michroma;font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/michroma.woff2) format("woff2")}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scrollbar-width:none}::-webkit-scrollbar{display:none}
 body{background:#000;color:#f4f6ff;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:hidden}

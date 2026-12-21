@@ -255,36 +255,56 @@ for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
 // 게임별 게이트: 패널 뒤 아치 프레임 + 상단 라벨(상단 빈 검정 공간 밀도·다음 게임 예고)
 const gates=[];
 const GATE_COLORS=[0x2f7bff,0x2fe07a,0xff3fc4];
-// 태블릿 위 게임 제목: 평면 알약 라벨 -> 3D 익스트루드 타이포(형님 지시 2026-12-21)
-// 캔버스 2048px 고해상도 페이스(그라데이션+굵은 아웃라인) + 실루엣 레이어를 z축으로 쌓아 실제 두께를 만들고,
-// 뒤에 구간 색 글로우, 부유·미세 회전으로 공간 속 간판처럼 띄움
-const GATE_HEX=["#2f7bff","#2fe07a","#ff3fc4"];
-const GATE_DARK=["#001a4d","#003d1c","#4d0038"];
+// 태블릿 위 게임 제목: 회사 로고(NJ STUDIO) 타이포와 같은 결로(형님 지시 2026-12-21)
+// 로고 원본 폰트는 Michroma(넓은 지오메트릭 산세리프, 대문자, 넓은 자간, 평면 오프화이트 #F2F1EC + 코발트 #3B82F6 심볼).
+// 라틴·숫자는 Michroma 자체를 쓰고, 한글·가나·한자·아랍어는 굵기 600 + 가로 확장 + 넓은 자간으로 같은 비율을 맞춘다.
+// 그라데이션·아웃라인·글로우·이탤릭은 로고 규정과 어긋나 전부 제거하고, 두께는 어두운 실루엣 레이어로만 만든다.
 function gateTitleTex(gi,label){
- const W=2048,H=384,txt="0"+(gi+1)+"  "+label;
+ const W=2048,H=384;
  const arabic=/[\u0600-\u06FF]/.test(label);
- const mk=draw=>{const c=document.createElement("canvas");c.width=W;c.height=H;
-  const x=c.getContext("2d");x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";
-  let fs=238;const setF=()=>{x.font=(arabic?"":"italic ")+"900 "+fs+"px Pretendard,system-ui,-apple-system,sans-serif";};
-  setF();while(x.measureText(txt).width>W-190&&fs>70){fs-=8;setF();}
-  x.save();x.translate(W/2,H/2+6);if(!arabic)x.transform(1,0,-.06,1,0,0);
-  draw(x,fs);x.restore();
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;return t;};
- // 측면(익스트루전) 실루엣: 어두운 구간 색 덩어리
- const side=mk((x,fs)=>{x.strokeStyle=GATE_DARK[gi];x.lineWidth=fs*.16;x.strokeText(txt,0,0);
-  x.fillStyle=GATE_DARK[gi];x.fillText(txt,0,0);});
- // 페이스: 흰→구간 색 그라데이션 + 진한 아웃라인 + 상단 하이라이트
- const face=mk((x,fs)=>{
-  x.strokeStyle="rgba(2,6,24,.96)";x.lineWidth=fs*.17;x.strokeText(txt,0,0);
-  x.strokeStyle=GATE_HEX[gi];x.lineWidth=fs*.075;x.strokeText(txt,0,0);
-  const gr=x.createLinearGradient(0,-fs*.55,0,fs*.55);
-  gr.addColorStop(0,"#ffffff");gr.addColorStop(.52,"#f2f7ff");gr.addColorStop(.78,GATE_HEX[gi]);gr.addColorStop(1,"#ffffff");
-  x.fillStyle=gr;x.fillText(txt,0,0);
-  x.save();x.beginPath();x.rect(-W/2,-H/2,W,H*.34);x.clip();
-  x.fillStyle="rgba(255,255,255,.55)";x.fillText(txt,0,-fs*.035);x.restore();});
- return{face,side};
+ // 라틴 구간과 비라틴 구간으로 나눠 각자 맞는 폰트를 쓴다
+ const runs=[];let cur="",curLatin=null;
+ for(const ch of label){const l=/[\x20-\xFF]/.test(ch);
+  if(curLatin===null||l===curLatin){cur+=ch;curLatin=l;}
+  else{runs.push({t:cur,latin:curLatin});cur=ch;curLatin=l;}}
+ if(cur)runs.push({t:cur,latin:curLatin});
+ const stack='"Pretendard Variable",Pretendard,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Kufi Arabic","Segoe UI",system-ui,sans-serif';
+ // 세그먼트: 번호(코발트, 로고 심볼 색) + 제목 구간들(오프화이트, 로고 워드마크 색)
+ const segs=[{t:"0"+(gi+1),latin:true,color:"#3B82F6",gap:.55}];
+ runs.forEach(r=>segs.push({t:r.latin?r.t.toUpperCase():r.t,latin:r.latin,color:"#F2F1EC",gap:/^[!¡]+$/.test(r.t.trim())?.02:.18}));
+ const fontOf=(seg,fs)=>seg.latin?fs+"px Michroma,"+stack:"600 "+fs+"px "+stack;
+ const tracking=(seg,fs)=>arabic?0:fs*(seg.latin?.10:.055);
+ const stretch=seg=>(seg.latin||arabic)?1:1.14; // 비라틴을 로고처럼 넓게
+ const segWidth=(x,seg,fs)=>{x.font=fontOf(seg,fs);const tr=tracking(seg,fs);
+  if(arabic&&!seg.latin)return x.measureText(seg.t).width;
+  let w=0;for(const ch of seg.t)w+=x.measureText(ch).width*stretch(seg)+tr;
+  return w-tr;};
+ const layout=(x,fs)=>{const ws=segs.map(seg=>segWidth(x,seg,fs));
+  const gaps=segs.slice(0,-1).reduce((a,seg)=>a+seg.gap,0);
+  return{ws,total:ws.reduce((a,w)=>a+w,0)+fs*gaps};};
+ const drawSeg=(x,seg,fs,left,cy,color)=>{
+  x.font=fontOf(seg,fs);x.fillStyle=color;x.textAlign="left";x.textBaseline="middle";
+  if(arabic&&!seg.latin){x.fillText(seg.t,left,cy);return;}
+  const tr=tracking(seg,fs),st=stretch(seg);let cx=left;
+  for(const ch of seg.t){x.save();x.translate(cx,cy);x.scale(st,1);x.fillText(ch,0,0);x.restore();
+   cx+=x.measureText(ch).width*st+tr;}};
+ const mk=side=>{const c=document.createElement("canvas");c.width=W;c.height=H;
+  const x=c.getContext("2d");const draw=()=>{x.clearRect(0,0,W,H);
+  let fs=208;while(layout(x,fs).total>W-170&&fs>64)fs-=6;
+  const{ws,total}=layout(x,fs);
+  // 아랍어는 번호가 오른쪽에 오도록 시각 순서를 뒤집는다
+  const order=arabic?[...segs.keys()].reverse():[...segs.keys()];
+  let left=(W-total)/2;const cy=H/2+4;
+  order.forEach((i,k)=>{drawSeg(x,segs[i],fs,left,cy,side?"#0B1226":segs[i].color);
+   if(k<order.length-1)left+=ws[i]+fs*(arabic?(order[k+1]===0?.55:segs[order[k+1]].gap):segs[i].gap);});};
+  draw();
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;
+  t.userData.redraw=()=>{draw();t.needsUpdate=true;};return t;};
+ return{face:mk(false),side:mk(true)};
 }
 const gateTitleTexes=[0,1,2].map(gi=>gateTitleTex(gi,GAMES[gi][6])); // 사이클 2벌이 같은 텍스처 공유
+if(document.fonts&&!document.fonts.check("100px Michroma"))
+ document.fonts.load("100px Michroma","01ONE").then(()=>gateTitleTexes.forEach(t=>{t.face.userData.redraw();t.side.userData.redraw();})).catch(()=>{});
 for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const g=new THREE.Group();
  const mat=new THREE.LineBasicMaterial({color:GATE_COLORS[gi],transparent:true,opacity:.5});
@@ -295,20 +315,15 @@ for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const geo=new THREE.BufferGeometry();
  geo.setAttribute("position",new THREE.Float32BufferAttribute(pts,3));
  g.add(new THREE.LineSegments(geo,mat));
- // 3D 타이틀: 글로우 + 익스트루전 레이어 12장 + 페이스
+ // 3D 타이틀: 어두운 실루엣 레이어 8장 + 평면 페이스(글로우 없음, 로고처럼 절제)
  const lab=new THREE.Group();
  const labMats=[];
  const TW=8.1,TH=TW*384/2048;
- const glowMat=new THREE.MeshBasicMaterial({map:gateTitleTexes[gi].side,transparent:true,opacity:.5,depthWrite:false,blending:2/*AdditiveBlending(슬림 번들 미포함)*/,color:GATE_COLORS[gi]});
- const glow=new THREE.Mesh(new THREE.PlaneGeometry(TW*1.07,TH*1.22),glowMat);
- glow.position.z=-.34;lab.add(glow);labMats.push({m:glowMat,base:.5});
- const LAYERS=12;
+ const LAYERS=8;
  for(let i=LAYERS;i>=1;i--){
-  const k=i/LAYERS;
-  const m=new THREE.MeshBasicMaterial({map:gateTitleTexes[gi].side,transparent:true,opacity:1,depthWrite:false,
-   color:new THREE.Color(0xffffff).lerp(new THREE.Color(GATE_COLORS[gi]),.25+.55*k)});
+  const m=new THREE.MeshBasicMaterial({map:gateTitleTexes[gi].side,transparent:true,opacity:1,depthWrite:false});
   const layer=new THREE.Mesh(new THREE.PlaneGeometry(TW,TH),m);
-  layer.position.set(.02*i,-.014*i,-.026*i); // 오른쪽 아래로 쌓여 두께가 보임
+  layer.position.set(.011*i,-.008*i,-.02*i); // 오른쪽 아래로 쌓여 두께가 보임
   lab.add(layer);labMats.push({m,base:1});
  }
  const faceMat=new THREE.MeshBasicMaterial({map:gateTitleTexes[gi].face,transparent:true,opacity:1,depthWrite:false});
