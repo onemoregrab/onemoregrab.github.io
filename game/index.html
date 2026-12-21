@@ -523,6 +523,56 @@
   @media (prefers-reduced-motion: reduce) { .dex-wish { transition: none; } .dex-wish.just-wished { animation: none; } .dex-wish:hover { transform: none; } }
   @media (forced-colors: active) { .dex-wish::before { border: 1px solid ButtonText; background: Canvas; } .dex-card.is-wished .dex-wish { color: Highlight; } .dex-mine-btn.is-wish[aria-pressed="true"], .doll-act.is-wish.is-on { background: Highlight; color: HighlightText; } }
   @media print { .dex-wish { display: none !important; } }
+
+  /* 38턴: 오늘의 한 판 코스 — 웹 뽑기·오늘 도장·목표 인형을 한 동선으로 연결 */
+  #course { scroll-margin-top: 84px; }
+  .course-box { margin-top: 26px; padding: 24px; border: 1px solid rgba(59,130,246,.5); border-radius: 20px; background: radial-gradient(90% 130% at 50% 0%, rgba(59,130,246,.20), rgba(59,130,246,.04) 62%), rgba(242,241,236,.04); }
+  .course-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; }
+  .course-progress { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 900; letter-spacing: -.02em; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .course-record { margin: 0; margin-inline-start: auto; font-size: 13px; font-weight: 900; color: #7AA2FF; }
+  .course-track { height: 8px; margin-top: 14px; border-radius: 4px; background: rgba(242,241,236,.14); overflow: hidden; }
+  .course-fill { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #3B82F6, #35C48D); transition: width .5s cubic-bezier(.22,1,.36,1); }
+  .course-list { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .course-list::before { content: ""; position: absolute; top: 27px; inset-inline: 12%; border-top: 2px dashed rgba(122,162,255,.42); }
+  .course-stop { position: relative; display: flex; flex-direction: column; min-height: 238px; padding: 18px; border: 1px solid var(--cream-line); border-radius: 18px; background: rgba(10,11,13,.34); }
+  .course-stop.is-next { border-color: #3B82F6; box-shadow: 0 14px 34px rgba(37,99,235,.22); }
+  .course-stop.is-done { border-color: rgba(53,196,141,.72); background: linear-gradient(160deg, rgba(53,196,141,.16), rgba(10,11,13,.30) 62%); }
+  .course-num { position: relative; z-index: 1; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 2px solid #3B82F6; background: #0A0B0D; color: #BFD6FF; font-size: 15px; font-weight: 900; }
+  .course-stop.is-done .course-num { border-color: #35C48D; background: #35C48D; color: #fff; }
+  .course-stop h3 { margin: 14px 0 0; font-size: 18px; font-weight: 900; line-height: 1.35; letter-spacing: -.02em; word-break: keep-all; }
+  .course-stop p { margin: 7px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-muted); word-break: keep-all; }
+  .course-target { display: flex; align-items: center; gap: 10px; margin-top: 12px; min-height: 58px; }
+  .course-target img { width: 58px; height: 58px; object-fit: contain; transform: scale(1.22); }
+  .course-target b { font-size: 14px; line-height: 1.4; word-break: keep-all; }
+  .course-target span { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 800; color: var(--ink-muted); }
+  .course-go { margin-top: auto; padding-top: 16px; }
+  .course-go button, .course-main, .course-share { font: inherit; font-weight: 900; border-radius: 999px; cursor: pointer; }
+  .course-go button { width: 100%; min-height: 48px; padding: 11px 16px; border: 1px solid rgba(122,162,255,.65); background: rgba(59,130,246,.16); color: var(--ink-dark); font-size: 14px; }
+  .course-stop.is-done .course-go button { border-color: rgba(53,196,141,.65); background: rgba(53,196,141,.14); }
+  .course-go button:hover, .course-share:hover { border-color: #7AA2FF; }
+  .course-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+  .course-main { min-height: 52px; padding: 12px 24px; border: 0; background: linear-gradient(180deg, #4C8DFF, #2563EB); color: #fff; font-size: 15px; box-shadow: 0 10px 26px rgba(37,99,235,.35); transition: transform .15s, filter .15s; }
+  .course-main:hover { filter: brightness(1.1); }
+  .course-main:active { transform: scale(.97); }
+  .course-share { min-height: 48px; padding: 11px 18px; border: 1px solid var(--cream-line); background: rgba(242,241,236,.06); color: var(--ink-dark); font-size: 13.5px; }
+  .course-share[hidden], .course-main[hidden] { display: none; }
+  .course-share.is-primary { border: 0; background: linear-gradient(180deg, #4C8DFF, #2563EB); color: #fff; box-shadow: 0 10px 26px rgba(37,99,235,.35); }
+  .course-go button:focus-visible, .course-main:focus-visible, .course-share:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
+  .course-msg { margin: 12px 0 0; min-height: 1.5em; font-size: 14px; font-weight: 900; color: #35C48D; }
+  .course-msg:empty { min-height: 0; margin-top: 0; }
+  .course-note { margin: 10px 0 0; font-size: 12px; line-height: 1.65; color: var(--ink-muted); }
+  @media (max-width: 760px) {
+    .course-box { padding: 18px; }
+    .course-record { margin-inline-start: 0; }
+    .course-list { grid-template-columns: 1fr; gap: 10px; }
+    .course-list::before { top: 8%; bottom: 8%; inset-inline: auto; inset-inline-start: 36px; border-top: 0; border-inline-start: 2px dashed rgba(122,162,255,.42); }
+    .course-stop { min-height: 0; padding-inline-start: 70px; }
+    .course-num { position: absolute; inset-inline-start: 17px; top: 18px; }
+    .course-stop h3 { margin-top: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .course-fill, .course-main { transition: none; } .course-main:active { transform: none; } }
+  @media (forced-colors: active) { .course-box, .course-stop, .course-go button, .course-share { border: 1px solid ButtonText; } .course-fill, .course-stop.is-done .course-num { background: Highlight; } .course-list::before { border-color: ButtonText; } }
+  @media print { .course-actions, .course-go { display: none !important; } .course-stop { break-inside: avoid; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "한 판 더! 인형뽑기", "alternateName": "One More Grab", "url": "https://onemoregrab.com/game/", "image": "https://onemoregrab.com/pv-site/assets/img/product-onemoregrab-16x9.webp", "description": "확률 조작 없는 100% 실시간 3D 물리 인형뽑기. 11개국 190스테이지, 66종 인형.", "gamePlatform": ["iOS", "Android"], "applicationCategory": "GameApplication", "operatingSystem": "iOS, Android", "inLanguage": ["ko", "en", "ja", "zh-TW", "es", "pt", "ar"], "author": {"@type": "Organization", "name": "NJ Studio", "url": "https://onemoregrab.com/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "sameAs": ["https://apps.apple.com/app/id6832755431", "https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame"]}</script></head>
 <body data-page="game">
@@ -603,6 +653,25 @@
             <button class="trailer-close" type="button" hidden data-i18n="trailer.close">닫기</button>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="game-sec alt" id="course" hidden>
+    <div class="wrap">
+      <h2 id="course-title">오늘의 한 판 코스</h2>
+      <p class="lead" id="course-lead">웹에서 한 번 뽑고, 오늘의 인형 도장을 찍고, 목표 인형까지 챙겨 보세요.</p>
+      <div class="course-box">
+        <div class="course-head"><p class="course-progress" id="course-progress"></p><p class="course-record" id="course-record"></p></div>
+        <div class="course-track"><span class="course-fill" id="course-fill" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"></span></div>
+        <ol class="course-list" id="course-list"></ol>
+        <div class="course-actions">
+          <button class="course-main" type="button" id="course-next"></button>
+          <button class="course-share" type="button" id="course-share" hidden></button>
+        </div>
+        <p class="course-msg" id="course-msg" role="status" aria-live="polite"></p>
+        <p class="course-note" id="course-note">코스 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
       </div>
     </div>
   </section>
@@ -874,7 +943,7 @@
 
 
 
-<script src="/assets/topbar.js?v=7c359047" defer></script><script src="/assets/i18n.js?v=688dc9c0" defer></script>
+<script src="/assets/topbar.js?v=b73d6fbe" defer></script><script src="/assets/i18n.js?v=688dc9c0" defer></script>
 <script src="../pv-site/assets/portal.js?v=6a7961c0" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -2352,6 +2421,177 @@
     render(false);
   })();
 </script>
-</body>
 
-</html>
+<script>
+(function () {
+  /* 38턴: 오늘의 한 판 코스.
+     - 완료 판정은 각 기능의 실제 기록에서 파생한다: 웹 뽑기 시도 수, 오늘 도장, 목표 인형의 찜/보유.
+     - omg-course-v1에는 날짜별 목표·시작 시도 수·완료 날짜만 저장한다(계정 연동 아님). */
+  var sec = document.getElementById('course');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.dex-grid .dex-card'));
+  if (!sec || cards.length !== 66) return;
+  var STR = {
+    ko: { title:'오늘의 한 판 코스', lead:'웹에서 한 번 뽑고, 오늘의 인형 도장을 찍고, 목표 인형까지 챙겨 보세요.', progress:function(n){return n+' / 3 정거장 완료';}, record:function(s,n){return s>0?'연속 '+s+'일 · 총 '+n+'회 완주':'총 '+n+'회 완주';}, next:'다음 정거장으로 가기', share:'완주 기록 공유', copied:'공유 문구를 복사했어요.', allDone:'오늘 코스 완주! 내일 새 코스가 열려요.', oneDone:'정거장 완료! 다음으로 가 보세요.', note:'코스 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', aria:'오늘의 한 판 코스 진행', stops:[
+      {t:'웹에서 한 번 뽑기', d:'집게를 맞추고 한 번만 내려 보세요. 성공하지 않아도 완료예요.', go:'웹 뽑기로 가기', done:'✓ 뽑아 봤어요'},
+      {t:'오늘의 인형 도장', d:function(n){return '오늘의 인형은 '+n+'예요. 만나서 도장을 찍어 보세요.';}, go:'도장 찍으러 가기', done:'✓ 오늘 도장 완료'},
+      {t:'오늘의 목표 인형', wish:'찜해 둔 인형이에요. 뽑았다면 도감에 표시해 보세요.', fresh:'오늘은 이 인형을 찜하거나, 뽑았다면 표시해 보세요.', owned:'이미 뽑은 인형이에요.', go:'목표 인형 보기', done:'✓ 목표 챙겼어요'}],
+      shareText:function(s,n){return '한 판 더! 인형뽑기 오늘의 한 판 코스 완주! 연속 '+s+'일 · 총 '+n+'회';} },
+    en: { title:"Today's One More Grab course", lead:"Try one web grab, stamp today's doll, and look after today's target doll.", progress:function(n){return n+' / 3 stops done';}, record:function(s,n){return s>0?s+'-day streak · '+n+' finishes':n+' finishes';}, next:'Go to the next stop', share:'Share finish', copied:'Share text copied.', allDone:"Course finished for today! A new one opens tomorrow.", oneDone:'Stop complete! On to the next one.', note:'Your course record stays on this device only and is not linked to your game account.', aria:"Today's course progress", stops:[
+      {t:'Try one web grab', d:'Line up the claw and drop it once. It counts even if you miss.', go:'Go to the web grab', done:'✓ Grab tried'},
+      {t:"Stamp today's doll", d:function(n){return "Today's doll is "+n+'. Meet it and stamp your visit.';}, go:'Go stamp it', done:'✓ Stamped today'},
+      {t:"Today's target doll", wish:'This one is on your wishlist. Mark it in the dex once you grab it.', fresh:'Wishlist this doll today, or mark it if you already grabbed it.', owned:'You already grabbed this doll.', go:'See target doll', done:'✓ Target looked after'}],
+      shareText:function(s,n){return "I finished today's One More Grab course! "+s+'-day streak · '+n+' finishes';} },
+    ja: { title:'今日のもう一回コース', lead:'ウェブで一回つかみ、今日の人形にスタンプを押し、目標の人形まで見てみましょう。', progress:function(n){return n+' / 3 か所完了';}, record:function(s,n){return s>0?s+'日連続 · 合計'+n+'回完走':'合計'+n+'回完走';}, next:'次の場所へ行く', share:'完走記録をシェア', copied:'シェア文をコピーしました。', allDone:'今日のコース完走！明日また新しいコースが開きます。', oneDone:'完了！次へ進みましょう。', note:'コース記録はこの端末にのみ保存され、ゲームアカウントとは連携しません。', aria:'今日のコース進行', stops:[
+      {t:'ウェブで一回つかむ', d:'アームを合わせて一回だけ下ろしてみてください。取れなくても完了です。', go:'ウェブ体験へ行く', done:'✓ つかんでみました'},
+      {t:'今日の人形スタンプ', d:function(n){return '今日の人形は'+n+'です。会ってスタンプを押しましょう。';}, go:'スタンプを押しに行く', done:'✓ 今日は押しました'},
+      {t:'今日の目標人形', wish:'ほしいものに入れた人形です。取れたら図鑑に印を付けましょう。', fresh:'今日はこの人形をほしいものに入れるか、取れていたら印を付けましょう。', owned:'もう取れた人形です。', go:'目標人形を見る', done:'✓ 目標を確認しました'}],
+      shareText:function(s,n){return 'もう一回！クレーンゲーム 今日のコース完走！'+s+'日連続 · 合計'+n+'回';} },
+    'zh-tw': { title:'今日的再來一次路線', lead:'在網頁抓一次、蓋今日娃娃的章，再照顧今天的目標娃娃。', progress:function(n){return '完成 '+n+' / 3 站';}, record:function(s,n){return s>0?'連續 '+s+' 天 · 共完成 '+n+' 次':'共完成 '+n+' 次';}, next:'前往下一站', share:'分享完成紀錄', copied:'已複製分享文字。', allDone:'今日路線完成！明天會有新路線。', oneDone:'這一站完成！前往下一站吧。', note:'路線紀錄只保存在這台裝置上，不會與遊戲帳號連動。', aria:'今日路線進度', stops:[
+      {t:'在網頁抓一次', d:'對準爪子放下一次就好，沒抓到也算完成。', go:'前往網頁夾娃娃', done:'✓ 已試抓'},
+      {t:'蓋今日娃娃的章', d:function(n){return '今日娃娃是'+n+'，來見見它並蓋章吧。';}, go:'去蓋章', done:'✓ 今天已蓋章'},
+      {t:'今日目標娃娃', wish:'這隻在你的收藏清單裡，抓到後在圖鑑標記吧。', fresh:'今天收藏這隻娃娃，或在抓到後標記它。', owned:'這隻你已經抓到了。', go:'查看目標娃娃', done:'✓ 已照顧目標'}],
+      shareText:function(s,n){return '再來一次！夾娃娃機今日路線完成！連續 '+s+' 天 · 共 '+n+' 次';} },
+    es: { title:'Ruta de hoy de ¡Una más!', lead:'Prueba una garra web, sella el muñeco de hoy y cuida el muñeco objetivo.', progress:function(n){return n+' / 3 paradas listas';}, record:function(s,n){return s>0?'Racha de '+s+' días · '+n+' rutas terminadas':n+' rutas terminadas';}, next:'Ir a la siguiente parada', share:'Compartir ruta', copied:'Texto para compartir copiado.', allDone:'¡Ruta de hoy terminada! Mañana se abre una nueva.', oneDone:'¡Parada lista! Vamos a la siguiente.', note:'Tu ruta se guarda solo en este dispositivo y no se vincula a tu cuenta del juego.', aria:'Progreso de la ruta de hoy', stops:[
+      {t:'Prueba una garra web', d:'Coloca la garra y bájala una vez. Cuenta aunque falles.', go:'Ir a la garra web', done:'✓ Garra probada'},
+      {t:'Sella el muñeco de hoy', d:function(n){return 'El muñeco de hoy es '+n+'. Conócelo y sella tu visita.';}, go:'Ir a sellar', done:'✓ Sellado hoy'},
+      {t:'Muñeco objetivo de hoy', wish:'Está en tus favoritos. Márcalo en la colección cuando lo agarres.', fresh:'Añade este muñeco a favoritos hoy, o márcalo si ya lo agarraste.', owned:'Ya agarraste este muñeco.', go:'Ver muñeco objetivo', done:'✓ Objetivo cuidado'}],
+      shareText:function(s,n){return '¡Terminé la ruta de hoy de ¡Una más!! Racha de '+s+' días · '+n+' rutas';} },
+    pt: { title:'Rota de hoje de Mais uma!', lead:'Teste uma garra web, carimbe o boneco de hoje e cuide do boneco-alvo.', progress:function(n){return n+' / 3 paradas prontas';}, record:function(s,n){return s>0?'Sequência de '+s+' dias · '+n+' rotas concluídas':n+' rotas concluídas';}, next:'Ir à próxima parada', share:'Compartilhar rota', copied:'Texto de compartilhamento copiado.', allDone:'Rota de hoje concluída! Amanhã abre uma nova.', oneDone:'Parada pronta! Vamos à próxima.', note:'Sua rota fica só neste aparelho e não se conecta à sua conta do jogo.', aria:'Progresso da rota de hoje', stops:[
+      {t:'Teste uma garra web', d:'Posicione a garra e desça uma vez. Conta mesmo se errar.', go:'Ir à garra web', done:'✓ Garra testada'},
+      {t:'Carimbe o boneco de hoje', d:function(n){return 'O boneco de hoje é '+n+'. Conheça e carimbe a visita.';}, go:'Ir carimbar', done:'✓ Carimbado hoje'},
+      {t:'Boneco-alvo de hoje', wish:'Ele está nos favoritos. Marque na coleção quando pegar.', fresh:'Favorite este boneco hoje, ou marque se já pegou.', owned:'Você já pegou este boneco.', go:'Ver boneco-alvo', done:'✓ Alvo cuidado'}],
+      shareText:function(s,n){return 'Concluí a rota de hoje de Mais uma! Sequência de '+s+' dias · '+n+' rotas';} },
+    ar: { title:'مسار اليوم في مرة أخرى!', lead:'جرّب قبضة ويب، واختم دمية اليوم، واعتنِ بدمية الهدف.', progress:function(n){return 'أنجزت '+n+' / 3 محطات';}, record:function(s,n){return s>0?'سلسلة '+s+' يوم · '+n+' مرة إكمال':n+' مرة إكمال';}, next:'اذهب إلى المحطة التالية', share:'شارك الإكمال', copied:'تم نسخ نص المشاركة.', allDone:'أكملت مسار اليوم! يفتح مسار جديد غدًا.', oneDone:'اكتملت المحطة! إلى التالية.', note:'يُحفظ سجل المسار على هذا الجهاز فقط ولا يرتبط بحساب اللعبة.', aria:'تقدم مسار اليوم', stops:[
+      {t:'جرّب قبضة ويب', d:'صوّب المخلب وأنزله مرة واحدة. تُحسب حتى لو أخطأت.', go:'اذهب إلى قبضة الويب', done:'✓ جرّبت القبضة'},
+      {t:'اختم دمية اليوم', d:function(n){return 'دمية اليوم هي '+n+'. قابلها واختم زيارتك.';}, go:'اذهب للختم', done:'✓ خُتم اليوم'},
+      {t:'دمية هدف اليوم', wish:'هذه في المفضلة. علّمها في المجموعة عندما تحصل عليها.', fresh:'أضف هذه الدمية إلى المفضلة اليوم، أو علّمها إن حصلت عليها.', owned:'لقد حصلت على هذه الدمية.', go:'شاهد دمية الهدف', done:'✓ اعتنيت بالهدف'}],
+      shareText:function(s,n){return 'أكملت مسار اليوم في مرة أخرى! سلسلة '+s+' يوم · '+n+' مرة';} }
+  };
+  function langKey() { var l=(document.documentElement.lang||'ko').toLowerCase(); if(l==='zh-hant'||l.indexOf('zh')===0)return 'zh-tw'; return STR[l]?l:'ko'; }
+  function T(){ return STR[langKey()]; }
+  function slugOf(card){ var img=card.querySelector('img'); var m=img&&/dolls\/([a-z0-9_]+)\.webp/.exec(img.getAttribute('src')||''); return m?m[1]:''; }
+  function nameOf(card){ var n=card&&card.querySelector('.dex-name'); return n?n.textContent:''; }
+  function countryOf(card){ var n=card&&card.querySelector('.dex-meta'); return n?n.textContent.trim():''; }
+  var slugs=cards.map(slugOf), bySlug={};
+  cards.forEach(function(c){ bySlug[slugOf(c)]=c; });
+  function readSet(key){ var out={}; try{ var raw=JSON.parse(localStorage.getItem(key)||'[]'); if(Array.isArray(raw))raw.forEach(function(id){ if(slugs.indexOf(id)>=0)out[id]=true; }); }catch(e){} return out; }
+  function readDates(key){ var out={}; try{ var raw=JSON.parse(localStorage.getItem(key)||'[]'); if(Array.isArray(raw))raw.forEach(function(k){ if(typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k))out[k]=true; }); }catch(e){} return out; }
+  function tryAttempts(){ try{ var raw=JSON.parse(localStorage.getItem('omg-try-v1')||'null'); return raw&&typeof raw.a==='number'?Math.max(0,raw.a|0):0; }catch(e){ return 0; } }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function keyOf(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+  function dayNumber(d){ return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000); }
+  var KEY='omg-course-v1', state=null, prevDone=-1;
+  function sanitize(raw){
+    var done={};
+    if(raw&&Array.isArray(raw.done))raw.done.forEach(function(k){ if(typeof k==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(k))done[k]=true; });
+    return { date:raw&&typeof raw.date==='string'?raw.date:'', target:raw&&slugs.indexOf(raw.target)>=0?raw.target:'', mode:raw&&raw.mode==='wish'?'wish':'new', tryBase:raw&&typeof raw.tryBase==='number'?Math.max(0,raw.tryBase|0):0, done:Object.keys(done).sort().slice(-400) };
+  }
+  function load(){ try{ state=sanitize(JSON.parse(localStorage.getItem(KEY)||'null')); }catch(e){ state=sanitize(null); } }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
+  function chooseTarget(today){
+    var owned=readSet('omg-dex-owned-v1'), wished=readSet('omg-dex-wish-v1');
+    var missing=slugs.filter(function(id){ return !owned[id]; });
+    if(!missing.length)return {target:'',mode:'new'};
+    var wishedMissing=missing.filter(function(id){ return wished[id]; });
+    var pool=wishedMissing.length?wishedMissing:missing;
+    var target=pool[((dayNumber(today)*29+7)%pool.length+pool.length)%pool.length];
+    return {target:target,mode:wishedMissing.length?'wish':'new'};
+  }
+  function ensureState(){
+    var today=new Date(), todayKey=keyOf(today);
+    if(!state)load();
+    if(state.date!==todayKey||!state.target&&Object.keys(readSet('omg-dex-owned-v1')).length<66){
+      var picked=chooseTarget(today);
+      state={date:todayKey,target:picked.target,mode:picked.mode,tryBase:tryAttempts(),done:state.done||[]};
+      save();
+    }
+    if(state.tryBase>tryAttempts()){ state.tryBase=tryAttempts(); save(); }
+    return today;
+  }
+  function streak(doneSet,today){
+    var d=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+    if(!doneSet[keyOf(d)])d.setDate(d.getDate()-1);
+    var n=0; while(doneSet[keyOf(d)]){ n++; d.setDate(d.getDate()-1); }
+    return n;
+  }
+  function goStop(i){
+    var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(i===2&&state.target){
+      var h='#doll-'+state.target;
+      if(location.hash===h)window.dispatchEvent(new Event('hashchange')); else location.hash=h;
+      return;
+    }
+    var target=document.getElementById(i===0?'try':'daily');
+    if(target)target.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+    var focusId=i===0?'try-grab':'daily-stamp';
+    setTimeout(function(){ var b=document.getElementById(focusId); if(b)b.focus({preventScroll:true}); },reduced?0:520);
+  }
+  function render(announce){
+    var today=ensureState(), todayKey=keyOf(today), t=T();
+    var owned=readSet('omg-dex-owned-v1'), wished=readSet('omg-dex-wish-v1'), stamps=readDates('omg-daily-v1');
+    var dailyCard=cards[((dayNumber(today)*37+11)%66+66)%66];
+    var targetCard=state.target?bySlug[state.target]:null;
+    var done=[tryAttempts()>state.tryBase,!!stamps[todayKey],!state.target||!!owned[state.target]||(state.mode==='new'&&!!wished[state.target])];
+    var doneCount=done.filter(Boolean).length;
+    if(doneCount===3&&state.done.indexOf(todayKey)<0){ state.done.push(todayKey); state.done.sort(); state.done=state.done.slice(-400); save(); }
+    var doneSet={}; state.done.forEach(function(k){doneSet[k]=true;});
+    var streakN=streak(doneSet,today), total=state.done.length;
+    document.getElementById('course-title').textContent=t.title;
+    document.getElementById('course-lead').textContent=t.lead;
+    document.getElementById('course-note').textContent=t.note;
+    document.getElementById('course-progress').textContent=t.progress(doneCount);
+    document.getElementById('course-record').textContent=t.record(streakN,total);
+    var fill=document.getElementById('course-fill');
+    fill.style.width=(doneCount/3*100)+'%'; fill.setAttribute('aria-valuenow',String(doneCount)); fill.setAttribute('aria-label',t.aria);
+    var list=document.getElementById('course-list'); list.innerHTML='';
+    var nextIndex=done.indexOf(false);
+    t.stops.forEach(function(stop,i){
+      var li=document.createElement('li');
+      li.className='course-stop'+(done[i]?' is-done':i===nextIndex?' is-next':'');
+      var num=document.createElement('span'); num.className='course-num'; num.setAttribute('aria-hidden','true'); num.textContent=done[i]?'✓':String(i+1); li.appendChild(num);
+      var h=document.createElement('h3'); h.textContent=stop.t; li.appendChild(h);
+      var p=document.createElement('p');
+      p.textContent=i===1?stop.d(nameOf(dailyCard)):i===2?(targetCard&&owned[state.target]?stop.owned:state.mode==='wish'?stop.wish:stop.fresh):stop.d;
+      li.appendChild(p);
+      if(i===2&&targetCard){
+        var box=document.createElement('div'); box.className='course-target';
+        var img=document.createElement('img'); var src=targetCard.querySelector('img');
+        img.src=src?src.getAttribute('src'):''; img.alt=''; img.width=448; img.height=448; img.loading='lazy'; img.decoding='async';
+        var label=document.createElement('b'); label.textContent=nameOf(targetCard);
+        var meta=document.createElement('span'); meta.textContent=countryOf(targetCard); label.appendChild(meta);
+        box.appendChild(img); box.appendChild(label); li.appendChild(box);
+      }
+      var go=document.createElement('div'); go.className='course-go';
+      var btn=document.createElement('button'); btn.type='button'; btn.textContent=done[i]?stop.done:stop.go;
+      btn.setAttribute('aria-label',stop.t+' — '+btn.textContent);
+      btn.addEventListener('click',function(){ goStop(i); });
+      go.appendChild(btn); li.appendChild(go); list.appendChild(li);
+    });
+    var main=document.getElementById('course-next'), share=document.getElementById('course-share');
+    main.textContent=t.next; main.hidden=doneCount===3;
+    share.textContent=t.share; share.hidden=doneCount!==3; share.classList.toggle('is-primary',doneCount===3);
+    main.onclick=function(){ goStop(nextIndex); };
+    share.onclick=function(){ shareCourse(streakN,total); };
+    var msg=document.getElementById('course-msg');
+    if(announce&&prevDone>=0&&doneCount>prevDone)msg.textContent=doneCount===3?t.allDone:t.oneDone;
+    else if(!announce)msg.textContent=doneCount===3?t.allDone:'';
+    prevDone=doneCount;
+    sec.hidden=false;
+  }
+  function shareCourse(streakN,total){
+    var t=T(), text=t.shareText(streakN,total), url='https://onemoregrab.com/game/#course';
+    var msg=document.getElementById('course-msg');
+    if(navigator.share){ navigator.share({title:t.title,text:text,url:url}).catch(function(){}); }
+    else if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text+' '+url).then(function(){ msg.textContent=t.copied; },function(){ msg.textContent=text+' '+url; });
+    }else msg.textContent=text+' '+url;
+  }
+  document.addEventListener('click',function(e){ setTimeout(function(){ render(true); },0); if(e.target&&e.target.id==='try-grab'){ setTimeout(function(){ render(true); },1700); setTimeout(function(){ render(true); },3400); } });
+  document.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target&&e.target.id==='try-range'){ setTimeout(function(){ render(true); },1700); setTimeout(function(){ render(true); },3400); } });
+  document.addEventListener('omg:langchange',function(){ setTimeout(function(){ render(false); },0); });
+  window.addEventListener('storage',function(){ load(); render(true); });
+  setInterval(function(){ if(!document.hidden)render(false); },30000);
+  render(false);
+})();
+</script>
+</body>
