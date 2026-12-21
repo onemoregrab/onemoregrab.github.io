@@ -94,11 +94,15 @@ function pick(cx,cy){
  const hits=ray.intersectObjects(hitMeshes,false).filter(h=>{const d=camera.position.z-h.object.userData.panel.position.z;return d>2&&d<17&&h.object.userData.panel.visible;});
  return hits.length?hits[0].object.userData.panel:null;
 }
+let pickQueued=false,pickX=0,pickY=0;
 canvas.addEventListener("pointermove",e=>{
  if(e.pointerType!=="mouse")return;
- hovered=pick(e.clientX,e.clientY);
- canvas.style.cursor=hovered?"pointer":"";
- canvas.title=hovered?hovered.userData.label:"";
+ pickX=e.clientX;pickY=e.clientY;
+ if(pickQueued)return;pickQueued=true;
+ requestAnimationFrame(()=>{pickQueued=false;
+  hovered=pick(pickX,pickY);
+  canvas.style.cursor=hovered?"pointer":"";
+  canvas.title=hovered?hovered.userData.label:"";});
 },{passive:true});
 canvas.addEventListener("pointerdown",e=>{downAt={x:e.clientX,y:e.clientY,t:performance.now()};hovered=pick(e.clientX,e.clientY);},{passive:true});
 let trans=null;
@@ -110,6 +114,9 @@ canvas.addEventListener("pointerup",e=>{
  if(dx*dx+dy*dy>100||dt>600)return; // 스크롤/드래그면 무시
  const p=pick(e.clientX,e.clientY);
  if(!p||!p.userData.href)return;
+ // 이미 보고 있는 게임의 패널(scroll:N 자기 자신)은 돌진 후 제자리로 튀므로 무시
+ if(p.userData.href.indexOf("scroll:")===0&&window.__loop&&
+    parseInt(p.userData.href.slice(7),10)===((Math.round(window.__loop.phase())%3)+3)%3)return;
  // 썸네일 반응: 카메라 돌진 + 패널 확대 후 게임 페이지 접속
  trans={panel:p,t0:performance.now(),href:p.userData.href,
    fromPos:camera.position.clone(),fromFov:camera.fov};
@@ -133,14 +140,15 @@ const legalEl=document.getElementById("legal");
 const hintEl=document.getElementById("hint");
 const navGames=[...document.querySelectorAll(".panel-menu nav a[data-game]")];
 let curZ=6;const clock=new THREE.Clock();const dotBtns=[...document.querySelectorAll("#dots button")];let lastNearest=-1;let slowFrames=0,dprLevel=Math.min(devicePixelRatio,isMobile?1.75:2);
+const panelMenuEl=document.getElementById("panelMenu");
+let lastBtnKey="",lastLegal=null,lastHintOff=null,lastHash="";
 function wrapZ(obj,camZ){
  while(obj.position.z>camZ+2.5)obj.position.z-=63;
  while(obj.position.z<camZ-60.5)obj.position.z+=63;
 }
 function frame(){
  requestAnimationFrame(frame);
- const pm=document.getElementById("panelMenu");
- if(pm&&!pm.hidden&&!trans){clock.getDelta();return;}
+ if(panelMenuEl&&!panelMenuEl.hidden&&!trans){clock.getDelta();return;}
  const rawDt=clock.getDelta();const dt=Math.min(rawDt,.1),t=clock.elapsedTime;
  if(rawDt>.034&&dprLevel>1){if(++slowFrames>90){dprLevel=Math.max(1,dprLevel-.25);renderer.setPixelRatio(dprLevel);slowFrames=0;}}else if(slowFrames>0)slowFrames--;
  const loop=window.__loop;
@@ -186,7 +194,7 @@ function frame(){
    p.position.y=p.userData.baseY+Math.sin(t*.8+i*1.7)*.035;
    p.rotation.x=p.userData.tilt+THREE.MathUtils.clamp((d-11)*.006,-.1,.14);
    p.rotation.y=mx*.08*(i%2?-1:1);
-   p.userData.hs+=(((hovered===p)?1:0)-p.userData.hs)*.12;
+   p.userData.hs+=(((hovered===p)?1:0)-p.userData.hs)*(1-Math.exp(-dt*7.5));
    p.scale.setScalar(p.userData.baseScale*(1+p.userData.hs*.045));
    const fo=THREE.MathUtils.clamp((d-1.1)/2.4,0,1);
    p.userData.texFade+=(((p.userData.tex.image)?1:0)-p.userData.texFade)*Math.min(1,dt*5);p.userData.mats[0].opacity=fo;p.userData.mats[1].opacity=fo*p.userData.texFade;
@@ -197,16 +205,21 @@ function frame(){
  particles.position.z=camZ-6-((camZ%1)+1)%1;
  const nearest=((Math.round(phase)%3)+3)%3;
  const dist=Math.abs(phase-Math.round(phase));
- const btnOn=dist<.45;
- btnGroups.forEach((b,i)=>b.classList.toggle("on",i===nearest&&btnOn));
+ const btnKey=dist<.45?nearest:-1;
+ if(btnKey!==lastBtnKey){lastBtnKey=btnKey;
+  btnGroups.forEach((b,i)=>b.classList.toggle("on",i===btnKey));}
  if(nearest!==lastNearest){lastNearest=nearest;
   navGames.forEach((a,i)=>a.classList.toggle("active",i===nearest));
   dotBtns.forEach((b,i)=>{b.classList.toggle("on",i===nearest);if(i===nearest)b.setAttribute("aria-current","true");else b.removeAttribute("aria-current");});
-  if(dist<.2)try{history.replaceState(null,"","#game-"+nearest);}catch(e){}
  }
+ // 해시는 패널에 안착했을 때 동기화(천천히 스크롤하면 nearest 전환 시점엔 dist가 커서 놓쳤음)
+ if(dist<.2&&lastHash!=="#game-"+nearest){lastHash="#game-"+nearest;
+  try{history.replaceState(null,"",lastHash);}catch(e){}}
  const legalOn=nearest===1&&dist<.38;
- if(legalEl){legalEl.style.opacity=legalOn?"1":"0";legalEl.setAttribute("aria-hidden",legalOn?"false":"true");}
- if(hintEl)hintEl.classList.toggle("off",!!(loop&&loop.scrolled)||legalOn);
+ if(legalEl&&legalOn!==lastLegal){lastLegal=legalOn;
+  legalEl.style.opacity=legalOn?"1":"0";legalEl.setAttribute("aria-hidden",legalOn?"false":"true");}
+ const hintOff=!!(loop&&loop.scrolled)||legalOn;
+ if(hintEl&&hintOff!==lastHintOff){lastHintOff=hintOff;hintEl.classList.toggle("off",hintOff);}
  renderer.render(scene,camera);
 }
 frame();window.__glReady=true;

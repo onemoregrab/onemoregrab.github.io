@@ -28,7 +28,11 @@ function jumpTo(y){
 }
 if(!reduced){
  jumpTo(loop.cyclePx); // 중간 사이클에서 시작해 위로도 무한 스크롤
+ var lastW=innerWidth,lastH=innerHeight;
  addEventListener("resize",function(){
+  // 모바일 주소창 접힘/펼침(폭 동일·높이만 소폭)은 간격을 다시 잡지 않음(스크롤 중 점프 방지)
+  if(innerWidth===lastW&&Math.abs(innerHeight-lastH)<140&&matchMedia("(pointer:coarse)").matches)return;
+  lastW=innerWidth;lastH=innerHeight;
   var phase=(scrollY%loop.cyclePx)/loop.cyclePx;
   layout();jumpTo(loop.cyclePx+phase*loop.cyclePx);
  });
@@ -82,6 +86,9 @@ function armSnap(){
 }
 addEventListener("wheel",armSnap,{passive:true});
 addEventListener("touchend",armSnap,{passive:true});
+// 스크롤바 드래그·PageDown·Space 등 휠/터치 아닌 스크롤도 멈추면 스냅
+// (이동 중에는 check가 scrollY 변화를 보고 재검사하므로 goGame/스냅 애니메이션과 충돌 없음)
+addEventListener("scroll",armSnap,{passive:true});
 document.addEventListener("click",function(e){
  var a=e.target.closest?e.target.closest("a[data-game]"):null;if(!a)return;
  e.preventDefault();loop.goGame(parseInt(a.getAttribute("data-game"),10));
@@ -109,9 +116,10 @@ document.addEventListener("keydown",function(e){
  if(e.key==="Escape"&&panel&&!panel.hidden)setMenu(false);
  if(panel&&!panel.hidden)return;
  var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName||"")))return;
- if(e.key==="ArrowDown"&&window.__loop){e.preventDefault();window.__loop.next();}
- if(e.key==="ArrowUp"&&window.__loop){e.preventDefault();var l=window.__loop,t=l.rebase((Math.ceil(scrollY/l.spacingPx)-1)*l.spacingPx);
+ if((e.key==="ArrowDown"||e.key==="PageDown"||(e.key===" "&&!/^(BUTTON|A)$/.test(tg.tagName||"")))&&window.__loop){e.preventDefault();window.__loop.next();}
+ if((e.key==="ArrowUp"||e.key==="PageUp")&&window.__loop){e.preventDefault();var l=window.__loop,t=l.rebase((Math.ceil(scrollY/l.spacingPx)-1)*l.spacingPx);
    if(window.__lenis)window.__lenis.scrollTo(t,{duration:1.2});else scrollTo({top:t,behavior:"smooth"});}
+ if(e.key==="Home"&&window.__loop){e.preventDefault();window.__loop.goGame(0);}
 });
 if(panel)panel.addEventListener("click",function(e){
  var a=e.target.closest?e.target.closest("a"):null;if(!a)return;
