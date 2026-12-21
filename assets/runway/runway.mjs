@@ -255,56 +255,88 @@ for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
 // 게임별 게이트: 패널 뒤 아치 프레임 + 상단 라벨(상단 빈 검정 공간 밀도·다음 게임 예고)
 const gates=[];
 const GATE_COLORS=[0x2f7bff,0x2fe07a,0xff3fc4];
-// 태블릿 위 게임 제목: 회사 로고(NJ STUDIO) 타이포와 같은 결로(형님 지시 2026-12-21)
-// 로고 원본 폰트는 Michroma(넓은 지오메트릭 산세리프, 대문자, 넓은 자간, 평면 오프화이트 #F2F1EC + 코발트 #3B82F6 심볼).
-// 라틴·숫자는 Michroma 자체를 쓰고, 한글·가나·한자·아랍어는 굵기 600 + 가로 확장 + 넓은 자간으로 같은 비율을 맞춘다.
-// 그라데이션·아웃라인·글로우·이탤릭은 로고 규정과 어긋나 전부 제거하고, 두께는 어두운 실루엣 레이어로만 만든다.
+// 태블릿 위 게임 제목: 개멋진 디스플레이 타이포(형님 지시 2026-12-21)
+// 라틴/숫자 Unbounded Black, 한글 Black Han Sans, 일본어 Dela Gothic One,
+// 번체 Noto Sans TC Black, 아랍어 Cairo Black. 전부 SIL OFL 1.1 서브셋 자체 호스팅
+// (라이선스: /assets/runway/vendor/TITLE-FONT-LICENSE.txt).
+// 흰 페이스 + 짙은 아웃라인 + 구간 색 글로우/그림자 + 살짝 기울인 포스터 질감.
 function gateTitleTex(gi,label){
- const W=2048,H=384;
+ const W=2048,H=448;
  const arabic=/[\u0600-\u06FF]/.test(label);
- // 라틴 구간과 비라틴 구간으로 나눠 각자 맞는 폰트를 쓴다
- const runs=[];let cur="",curLatin=null;
- for(const ch of label){const l=/[\x20-\xFF]/.test(ch);
-  if(curLatin===null||l===curLatin){cur+=ch;curLatin=l;}
-  else{runs.push({t:cur,latin:curLatin});cur=ch;curLatin=l;}}
- if(cur)runs.push({t:cur,latin:curLatin});
+ const lang=(document.documentElement.lang||"ko").toLowerCase();
+ const zone=["#2F7BFF","#20E070","#FF3FC4"][gi];
+ const zoneSoft=["#8FC1FF","#8FFFC0","#FF9BDD"][gi];
+ // 문자 종류별 구간 분리: 라틴/숫자, 한글, 가나, 한자, 아랍어, 기호
+ const kindOf=ch=>{
+  if(/[\x20-\xFF]/.test(ch))return"latin";
+  if(/[\uAC00-\uD7A3]/.test(ch))return"kr";
+  if(/[\u3040-\u30FF]/.test(ch))return"jp";
+  if(/[\u0600-\u06FF]/.test(ch))return"ar";
+  return lang.startsWith("zh")?"tc":"jp";};
+ const runs=[];let cur="",curKind=null;
+ for(const ch of label){const k=kindOf(ch);
+  if(curKind===null||k===curKind){cur+=ch;curKind=k;}
+  else{runs.push({t:cur,kind:curKind});cur=ch;curKind=k;}}
+ if(cur)runs.push({t:cur,kind:curKind});
  const stack='"Pretendard Variable",Pretendard,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Kufi Arabic","Segoe UI",system-ui,sans-serif';
- // 세그먼트: 번호(코발트, 로고 심볼 색) + 제목 구간들(오프화이트, 로고 워드마크 색)
- const segs=[{t:"0"+(gi+1),latin:true,color:"#3B82F6",gap:.55}];
- runs.forEach(r=>segs.push({t:r.latin?r.t.toUpperCase():r.t,latin:r.latin,color:"#F2F1EC",gap:/^[!¡]+$/.test(r.t.trim())?.02:.18}));
- const fontOf=(seg,fs)=>seg.latin?fs+"px Michroma,"+stack:"600 "+fs+"px "+stack;
- const tracking=(seg,fs)=>arabic?0:fs*(seg.latin?.10:.055);
- const stretch=seg=>(seg.latin||arabic)?1:1.14; // 비라틴을 로고처럼 넓게
+ const FAM={latin:'"NJ Title Latin"',kr:'"NJ Title KR"',jp:'"NJ Title JP"',tc:'"NJ Title TC"',ar:'"NJ Title AR"'};
+ const segs=[{t:"0"+(gi+1),kind:"latin",num:true,gap:.42}];
+ runs.forEach(r=>segs.push({t:r.kind==="latin"?r.t.toUpperCase():r.t,kind:r.kind,
+  gap:/^[!¡]+$/.test(r.t.trim())?.015:.12}));
+ const fontOf=(seg,fs)=>fs+"px "+FAM[seg.kind]+","+stack;
+ const tracking=(seg,fs)=>arabic?0:fs*(seg.kind==="latin"?.008:.012);
+ const stretch=seg=>seg.kind==="latin"?1.015:(seg.kind==="ar"?1:1.045);
  const segWidth=(x,seg,fs)=>{x.font=fontOf(seg,fs);const tr=tracking(seg,fs);
-  if(arabic&&!seg.latin)return x.measureText(seg.t).width;
+  if(arabic&&seg.kind==="ar")return x.measureText(seg.t).width;
   let w=0;for(const ch of seg.t)w+=x.measureText(ch).width*stretch(seg)+tr;
-  return w-tr;};
+  return Math.max(0,w-tr);};
  const layout=(x,fs)=>{const ws=segs.map(seg=>segWidth(x,seg,fs));
   const gaps=segs.slice(0,-1).reduce((a,seg)=>a+seg.gap,0);
   return{ws,total:ws.reduce((a,w)=>a+w,0)+fs*gaps};};
- const drawSeg=(x,seg,fs,left,cy,color)=>{
-  x.font=fontOf(seg,fs);x.fillStyle=color;x.textAlign="left";x.textBaseline="middle";
-  if(arabic&&!seg.latin){x.fillText(seg.t,left,cy);return;}
+ const drawSeg=(x,seg,fs,left,cy,side)=>{
+  x.font=fontOf(seg,fs);x.textAlign="left";x.textBaseline="middle";x.lineJoin="round";x.miterLimit=2;
+  const grad=x.createLinearGradient(0,cy-fs*.52,0,cy+fs*.52);
+  if(seg.num){grad.addColorStop(0,"#FFFFFF");grad.addColorStop(.42,zoneSoft);grad.addColorStop(1,zone);}
+  else{grad.addColorStop(0,"#FFFFFF");grad.addColorStop(.55,"#F4F7FF");grad.addColorStop(1,"#C9D8FF");}
+  const paint=(ch,px,py)=>{
+   if(side){x.fillStyle="#050A18";x.fillText(ch,px,py);return;}
+   x.strokeStyle="#050A18";x.lineWidth=fs*.105;x.strokeText(ch,px,py);
+   x.fillStyle=grad;x.fillText(ch,px,py);
+   x.strokeStyle="rgba(255,255,255,.34)";x.lineWidth=Math.max(1.5,fs*.008);
+   x.strokeText(ch,px,py-fs*.012);};
+  if(arabic&&seg.kind==="ar"){paint(seg.t,left,cy);return;}
   const tr=tracking(seg,fs),st=stretch(seg);let cx=left;
-  for(const ch of seg.t){x.save();x.translate(cx,cy);x.scale(st,1);x.fillText(ch,0,0);x.restore();
+  for(const ch of seg.t){x.save();x.translate(cx,cy);x.scale(st,1);
+   paint(ch,0,0);x.restore();
    cx+=x.measureText(ch).width*st+tr;}};
  const mk=side=>{const c=document.createElement("canvas");c.width=W;c.height=H;
   const x=c.getContext("2d");const draw=()=>{x.clearRect(0,0,W,H);
-  let fs=208;while(layout(x,fs).total>W-170&&fs>64)fs-=6;
+  let fs=238;while(layout(x,fs).total>W-150&&fs>64)fs-=6;
   const{ws,total}=layout(x,fs);
-  // 아랍어는 번호가 오른쪽에 오도록 시각 순서를 뒤집는다
   const order=arabic?[...segs.keys()].reverse():[...segs.keys()];
-  let left=(W-total)/2;const cy=H/2+4;
-  order.forEach((i,k)=>{drawSeg(x,segs[i],fs,left,cy,side?"#0B1226":segs[i].color);
-   if(k<order.length-1)left+=ws[i]+fs*(arabic?(order[k+1]===0?.55:segs[order[k+1]].gap):segs[i].gap);});};
+  let left=(W-total)/2;const cy=H/2+6;
+  x.save();
+  if(!arabic){x.translate(W/2,H/2);x.transform(1,0,-.055,1,0,0);x.translate(-W/2,-H/2);}
+  if(!side){x.shadowColor=zone;x.shadowBlur=fs*.16;x.shadowOffsetY=fs*.035;}
+  order.forEach((i,k)=>{drawSeg(x,segs[i],fs,left,cy,side);
+   if(k<order.length-1)left+=ws[i]+fs*(arabic?(order[k+1]===0?.42:segs[order[k+1]].gap):segs[i].gap);});
+  x.restore();};
   draw();
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;
   t.userData.redraw=()=>{draw();t.needsUpdate=true;};return t;};
  return{face:mk(false),side:mk(true)};
 }
 const gateTitleTexes=[0,1,2].map(gi=>gateTitleTex(gi,GAMES[gi][6])); // 사이클 2벌이 같은 텍스처 공유
-if(document.fonts&&!document.fonts.check("100px Michroma"))
- document.fonts.load("100px Michroma","01ONE").then(()=>gateTitleTexes.forEach(t=>{t.face.userData.redraw();t.side.userData.redraw();})).catch(()=>{});
+if(document.fonts){
+ const lang=(document.documentElement.lang||"ko").toLowerCase();
+ const wanted=[["NJ Title Latin","01ONE"]];
+ if(lang.startsWith("ko"))wanted.push(["NJ Title KR","한판더"]);
+ else if(lang.startsWith("ja"))wanted.push(["NJ Title JP","もう一回"]);
+ else if(lang.startsWith("zh"))wanted.push(["NJ Title TC","再來一次"]);
+ else if(lang.startsWith("ar"))wanted.push(["NJ Title AR","مرة"]);
+ const loads=wanted.map(([f,t])=>document.fonts.load('100px "'+f+'"',t).catch(()=>{}));
+ Promise.all(loads).then(()=>gateTitleTexes.forEach(t=>{t.face.userData.redraw();t.side.userData.redraw();}));
+}
 for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const g=new THREE.Group();
  const mat=new THREE.LineBasicMaterial({color:GATE_COLORS[gi],transparent:true,opacity:.5});
@@ -318,7 +350,7 @@ for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  // 3D 타이틀: 어두운 실루엣 레이어 8장 + 평면 페이스(글로우 없음, 로고처럼 절제)
  const lab=new THREE.Group();
  const labMats=[];
- const TW=8.1,TH=TW*384/2048;
+ const TW=8.35,TH=TW*448/2048;
  const LAYERS=8;
  for(let i=LAYERS;i>=1;i--){
   const m=new THREE.MeshBasicMaterial({map:gateTitleTexes[gi].side,transparent:true,opacity:1,depthWrite:false});
