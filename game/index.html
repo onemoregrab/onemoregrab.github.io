@@ -144,6 +144,50 @@
     .dex-card[hidden] { display: block !important; }
     .dex-card { break-inside: avoid; }
   }
+
+  /* 21턴: 내 도감 체크리스트 — 뽑은 인형 표시·진행률·보유 필터·공유 */
+  .dex-mine { margin-top: 14px; padding: 16px 18px; border: 1px solid rgba(59,130,246,.45); background: linear-gradient(135deg, rgba(59,130,246,.14), rgba(59,130,246,.04)); border-radius: 14px; }
+  .dex-mine-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  .dex-mine-title { font-size: 15px; font-weight: 900; }
+  .dex-mine-count { font-size: 13px; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .dex-mine-count b { color: #3B82F6; font-size: 17px; }
+  .dex-mine-track { margin-top: 10px; height: 8px; border-radius: 4px; background: rgba(242,241,236,.14); overflow: hidden; }
+  .dex-mine-fill { height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, #3B82F6, #7AA2FF); transition: width .5s cubic-bezier(.22,1,.36,1); }
+  .dex-mine-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .dex-mine-btn { font: inherit; font-size: 13px; font-weight: 800; line-height: 1.2; min-height: 44px; padding: 9px 15px; border: 1px solid var(--cream-line); background: rgba(242,241,236,.06); color: var(--ink-dark); border-radius: 999px; cursor: pointer; transition: background .18s, border-color .18s, color .18s; }
+  .dex-mine-btn:hover { border-color: #3B82F6; }
+  .dex-mine-btn[aria-pressed="true"] { background: #3B82F6; border-color: #3B82F6; color: #fff; }
+  .dex-mine-btn:focus-visible, .dex-got:focus-visible { outline: 3px solid #3B82F6; outline-offset: 2px; }
+  .dex-mine-btn.is-danger { border-color: #E5484D; color: #FF8589; }
+  .dex-mine-note { margin: 10px 0 0; font-size: 12px; line-height: 1.6; color: var(--ink-muted); }
+  .dex-mine-msg { margin: 8px 0 0; font-size: 13px; font-weight: 800; color: #7AA2FF; min-height: 1.2em; }
+  .dex-mine-msg:empty { margin: 0; min-height: 0; }
+  .dex-got { display: block; width: 100%; margin-top: 11px; font: inherit; font-size: 12.5px; font-weight: 900; line-height: 1.2; min-height: 44px; padding: 9px 8px; border: 1px solid var(--cream-line); background: transparent; color: var(--ink-muted); border-radius: 999px; cursor: pointer; transition: background .18s, border-color .18s, color .18s, transform .15s; }
+  .dex-got:hover { border-color: #3B82F6; color: var(--ink-dark); }
+  .dex-got:active { transform: scale(.96); }
+  .dex-card.is-owned { border-color: rgba(59,130,246,.85); background: rgba(59,130,246,.13); }
+  .dex-card.is-owned .dex-got { background: #3B82F6; border-color: #3B82F6; color: #fff; }
+  .dex-check { position: absolute; top: 9px; inset-inline-start: 9px; width: 26px; height: 26px; border-radius: 50%; background: #3B82F6; color: #fff; font-size: 15px; font-weight: 900; line-height: 26px; text-align: center; opacity: 0; transform: scale(.4); transition: opacity .2s, transform .25s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
+  .dex-card.is-owned .dex-check { opacity: 1; transform: scale(1); }
+  @keyframes dex-grab { 0% { transform: scale(1); } 35% { transform: scale(1.14) rotate(-3deg); } 70% { transform: scale(.97) rotate(1.5deg); } 100% { transform: scale(1); } }
+  .dex-card.just-got img { animation: dex-grab .5s cubic-bezier(.22,1,.36,1); }
+  .dex-empty { margin: 18px 0 0; padding: 26px 18px; border: 1px dashed var(--cream-line); border-radius: 14px; text-align: center; font-size: 14px; font-weight: 700; line-height: 1.7; color: var(--ink-muted); }
+  .dex-empty[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .dex-mine-fill, .dex-check, .dex-got, .dex-mine-btn { transition: none; }
+    .dex-card.just-got img { animation: none; }
+    .dex-got:active { transform: none; }
+  }
+  @media (forced-colors: active) {
+    .dex-mine, .dex-mine-btn, .dex-got, .dex-empty { border: 1px solid ButtonText; }
+    .dex-mine-btn[aria-pressed="true"], .dex-card.is-owned .dex-got { background: Highlight; color: HighlightText; }
+    .dex-check { border: 1px solid ButtonText; }
+    .dex-mine-fill { background: Highlight; }
+  }
+  @media print {
+    .dex-mine-actions, .dex-got { display: none !important; }
+    .dex-card.is-owned .dex-check { opacity: 1; transform: none; }
+  }
   .game-links { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .game-links a { font-size: 14px; font-weight: 800; color: var(--accent-main); text-decoration: none; }
   .game-links a:hover { text-decoration: underline; }
@@ -261,6 +305,18 @@
           <button class="dex-chip dex-boss-toggle" type="button" data-dex-boss aria-pressed="false">★★★★ <span data-i18n="doll.boss">보스</span><span class="dex-n">11</span></button>
         </div>
         <div class="dex-status"><span class="dex-count" role="status" aria-live="polite">ALL · 66 / 66</span><span class="dex-track" aria-hidden="true"><span class="dex-fill" style="display:block"></span></span></div>
+        <div class="dex-mine" id="dex-mine" hidden>
+          <div class="dex-mine-head"><span class="dex-mine-title" id="dex-mine-title">내 도감</span><span class="dex-mine-count" id="dex-mine-count"></span></div>
+          <div class="dex-mine-track"><div class="dex-mine-fill" id="dex-mine-fill" role="progressbar" aria-valuemin="0" aria-valuemax="66" aria-valuenow="0" aria-label="내 도감"></div></div>
+          <div class="dex-mine-actions">
+            <button class="dex-mine-btn" type="button" id="dex-owned-only" aria-pressed="false">뽑은 것만</button>
+            <button class="dex-mine-btn" type="button" id="dex-missing-only" aria-pressed="false">아직 못 뽑은 것만</button>
+            <button class="dex-mine-btn" type="button" id="dex-share">내 도감 공유</button>
+            <button class="dex-mine-btn" type="button" id="dex-reset">초기화</button>
+          </div>
+          <p class="dex-mine-msg" id="dex-mine-msg" role="status" aria-live="polite"></p>
+          <p class="dex-mine-note" id="dex-mine-note">뽑은 인형에 표시해 보세요. 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.</p>
+        </div>
       </div>
       <noscript><style>.dex-tools{display:none}</style></noscript>
       <ul class="dex-grid">
@@ -331,6 +387,7 @@
         <li class="dex-card" data-country="philippines"><img src="../pv-site/assets/img/dolls/jeepney.webp" alt="지프니 상자" data-i18n-alt="doll.jeepney.name" width="448" height="448" loading="lazy" decoding="async"><span class="dex-no">No. 65</span><p class="dex-name" data-i18n="doll.jeepney.name">지프니 상자</p><p class="dex-meta"><span data-i18n="tab.philippines">필리핀</span></p></li>
         <li class="dex-card is-boss" data-country="philippines" data-boss="1"><img src="../pv-site/assets/img/dolls/eagle_ph.webp" alt="대왕 필리핀독수리" data-i18n-alt="doll.eagle_ph.name" width="448" height="448" loading="lazy" decoding="async"><span class="dex-badge" data-i18n="doll.boss">보스</span><span class="dex-no">No. 66</span><p class="dex-name" data-i18n="doll.eagle_ph.name">대왕 필리핀독수리</p><p class="dex-meta"><span data-i18n="tab.philippines">필리핀</span></p></li>
       </ul>
+      <p class="dex-empty" id="dex-empty" hidden></p>
       <div class="game-links reveal"><a href="/notice/" data-i18n="game.newsLink">최신 소식 보기 &rarr;</a></div>
     </div>
   </section>
@@ -474,6 +531,7 @@
   var countEl = document.querySelector('.dex-count');
   var fillEl = document.querySelector('.dex-fill');
   var country = 'all', bossOnly = false, interacted = false;
+  var mine = 'all'; /* 21턴: all | owned | missing */
   function label() {
     var chip = chips.filter(function (c) { return c.getAttribute('data-dex-country') === country; })[0];
     if (!chip || country === 'all') return 'ALL';
@@ -484,7 +542,8 @@
     var shown = 0;
     cards.forEach(function (card) {
       var ok = (country === 'all' || card.getAttribute('data-country') === country) &&
-               (!bossOnly || card.hasAttribute('data-boss'));
+               (!bossOnly || card.hasAttribute('data-boss')) &&
+               (mine === 'all' || (mine === 'owned') === card.classList.contains('is-owned'));
       card.hidden = !ok;
       card.classList.remove('pop');
       if (ok) {
@@ -494,24 +553,38 @@
     });
     chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-dex-country') === country ? 'true' : 'false'); });
     if (bossBtn) bossBtn.setAttribute('aria-pressed', bossOnly ? 'true' : 'false');
-    if (countEl) countEl.textContent = label() + (bossOnly ? ' ★★★★' : '') + ' · ' + shown + ' / 66';
+    if (countEl) countEl.textContent = label() + (bossOnly ? ' ★★★★' : '') + (mine === 'owned' ? ' ✓' : mine === 'missing' ? ' ○' : '') + ' · ' + shown + ' / 66';
     if (fillEl) fillEl.style.width = (shown / 66 * 100) + '%';
+    var emptyEl = document.getElementById('dex-empty');
+    if (emptyEl) {
+      emptyEl.hidden = shown > 0;
+      if (shown === 0) emptyEl.textContent = mine === 'owned' ? T().emptyOwned : mine === 'missing' ? T().emptyMissing : T().emptyOwned;
+    }
+    var ob = document.getElementById('dex-owned-only'), mb = document.getElementById('dex-missing-only');
+    if (ob) ob.setAttribute('aria-pressed', mine === 'owned' ? 'true' : 'false');
+    if (mb) mb.setAttribute('aria-pressed', mine === 'missing' ? 'true' : 'false');
   }
   function syncHash() {
-    var h = country === 'all' && !bossOnly ? '#collection'
-      : '#dex-' + (country === 'all' ? 'boss' : country + (bossOnly ? '-boss' : ''));
+    var base = country === 'all' && !bossOnly && mine === 'all' ? null
+      : country === 'all' && !bossOnly ? mine
+      : country === 'all' ? 'boss'
+      : country + (bossOnly ? '-boss' : '');
+    var h = base === null ? '#collection'
+      : '#dex-' + base + (mine !== 'all' && base !== mine ? '-' + mine : '');
     try { history.replaceState(null, '', location.pathname + location.search + h); } catch (e) {}
   }
   function fromHash(scroll) {
-    var m = /^#dex-([a-z]+)(-boss)?$/.exec(location.hash || '');
-    if (m && (m[1] === 'boss' || chips.some(function (c) { return c.getAttribute('data-dex-country') === m[1]; }))) {
-      country = m[1] === 'boss' ? 'all' : m[1];
+    var m = /^#dex-([a-z]+)(-boss)?(-owned|-missing)?$/.exec(location.hash || '');
+    if (m && (m[1] === 'boss' || m[1] === 'owned' || m[1] === 'missing' ||
+        chips.some(function (c) { return c.getAttribute('data-dex-country') === m[1]; }))) {
+      country = (m[1] === 'boss' || m[1] === 'owned' || m[1] === 'missing') ? 'all' : m[1];
       bossOnly = m[1] === 'boss' || !!m[2];
+      mine = (m[1] === 'owned' || m[1] === 'missing') ? m[1] : (m[3] ? m[3].slice(1) : 'all');
       apply(false);
       if (scroll) document.getElementById('collection').scrollIntoView();
       return true;
     }
-    if (location.hash === '#collection' && interacted) { country = 'all'; bossOnly = false; apply(false); return true; }
+    if (location.hash === '#collection' && interacted) { country = 'all'; bossOnly = false; mine = 'all'; apply(false); return true; }
     return false;
   }
   chips.forEach(function (chip) {
@@ -537,8 +610,152 @@
     else if (e.key === 'End') next = btns[btns.length - 1];
     if (next) { e.preventDefault(); next.focus(); }
   });
-  document.addEventListener('omg:langchange', function () { apply(false); });
+  document.addEventListener('omg:langchange', function () { labelMine(); apply(false); });
   window.addEventListener('hashchange', function () { fromHash(false); });
+
+  /* 21턴: 내 도감 체크리스트.
+     - 뽑은 인형을 카드 버튼으로 표시하면 이 기기(localStorage)에만 저장된다.
+       게임 계정 연동이 아니라는 점을 패널 문구로 분명히 밝힌다.
+     - 안정 ID는 인형 파일명 슬러그(doll 키와 동일)라 언어·순서 변경에도 유지된다.
+     - 보유/미보유 필터는 나라·보스 필터와 조합되고 해시(#dex-japan-owned 등)에 남는다. */
+  var STR = {
+    ko: { mine: '내 도감', got: '뽑았어요', notYet: '아직이에요', ownedOnly: '뽑은 것만', missingOnly: '아직 못 뽑은 것만', share: '내 도감 공유', copied: '공유 문구를 복사했어요.', reset: '초기화', resetAsk: '정말 지울까요?', resetDone: '기록을 지웠어요.', note: '뽑은 인형에 표시해 보세요. 기록은 이 기기에만 저장되고, 게임 계정과는 연동되지 않아요.', emptyOwned: '아직 표시한 인형이 없어요. 뽑은 인형 카드에서 “뽑았어요”를 눌러 보세요.', emptyMissing: '여기 인형은 전부 뽑으셨네요!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · 보스 ' + boss + ' / 11'; }, ariaGot: function (name) { return name + ' 뽑았어요로 표시'; }, ariaUndo: function (name) { return name + ' 표시 지우기'; }, countryDone: function (name) { return name + ' 6종 완성!'; }, allDone: '66종 전부 완성! 도감 마스터예요.', shareText: function (n, pct, boss) { return '한 판 더! 인형뽑기 내 도감 ' + n + '/66 (' + pct + '%) · 보스 ' + boss + '/11'; } },
+    en: { mine: 'My collection', got: 'Got it', notYet: 'Not yet', ownedOnly: 'Got only', missingOnly: 'Still missing', share: 'Share my collection', copied: 'Share text copied.', reset: 'Reset', resetAsk: 'Really clear it?', resetDone: 'Record cleared.', note: 'Mark the dolls you have grabbed. Your record stays on this device only and is not linked to your game account.', emptyOwned: 'No dolls marked yet. Tap “Got it” on a doll you have grabbed.', emptyMissing: 'You have grabbed every doll here!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · Bosses ' + boss + ' / 11'; }, ariaGot: function (name) { return 'Mark ' + name + ' as grabbed'; }, ariaUndo: function (name) { return 'Unmark ' + name; }, countryDone: function (name) { return name + ' complete — all 6!'; }, allDone: 'All 66 complete — dex master!', shareText: function (n, pct, boss) { return 'One More Grab — my doll collection ' + n + '/66 (' + pct + '%) · Bosses ' + boss + '/11'; } },
+    ja: { mine: 'マイ図鑑', got: '取れた！', notYet: 'まだ', ownedOnly: '取れたものだけ', missingOnly: 'まだのものだけ', share: 'マイ図鑑をシェア', copied: 'シェア文をコピーしました。', reset: 'リセット', resetAsk: '本当に消しますか？', resetDone: '記録を消しました。', note: '取れた人形に印を付けましょう。記録はこの端末にだけ保存され、ゲームアカウントとは連携しません。', emptyOwned: 'まだ印がありません。取れた人形のカードで「取れた！」を押してみてください。', emptyMissing: 'ここの人形は全部取れています！', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · ボス ' + boss + ' / 11'; }, ariaGot: function (name) { return name + 'を取れたことに印を付ける'; }, ariaUndo: function (name) { return name + 'の印を消す'; }, countryDone: function (name) { return name + ' 全6種コンプリート！'; }, allDone: '全66種コンプリート！図鑑マスターです。', shareText: function (n, pct, boss) { return 'もう一回！クレーンゲーム マイ図鑑 ' + n + '/66（' + pct + '%）· ボス ' + boss + '/11'; } },
+    'zh-tw': { mine: '我的圖鑑', got: '抓到了', notYet: '還沒', ownedOnly: '只看抓到的', missingOnly: '只看還沒抓到的', share: '分享我的圖鑑', copied: '已複製分享文字。', reset: '重置', resetAsk: '確定要清除嗎？', resetDone: '紀錄已清除。', note: '標記你抓到的娃娃。紀錄只保存在這台裝置上，不會與遊戲帳號連動。', emptyOwned: '還沒有標記任何娃娃。在抓到的娃娃卡片上按「抓到了」試試。', emptyMissing: '這裡的娃娃你全都抓到了！', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · Boss ' + boss + ' / 11'; }, ariaGot: function (name) { return '把' + name + '標記為已抓到'; }, ariaUndo: function (name) { return '取消' + name + '的標記'; }, countryDone: function (name) { return name + ' 6種全收集！'; }, allDone: '66種全收集！圖鑑大師！', shareText: function (n, pct, boss) { return '再來一次！夾娃娃機 我的圖鑑 ' + n + '/66（' + pct + '%）· Boss ' + boss + '/11'; } },
+    es: { mine: 'Mi colección', got: '¡Lo tengo!', notYet: 'Aún no', ownedOnly: 'Solo los que tengo', missingOnly: 'Solo los que faltan', share: 'Compartir mi colección', copied: 'Texto para compartir copiado.', reset: 'Reiniciar', resetAsk: '¿Seguro que lo borras?', resetDone: 'Registro borrado.', note: 'Marca los muñecos que ya agarraste. Tu registro se guarda solo en este dispositivo y no se vincula con tu cuenta del juego.', emptyOwned: 'Aún no marcaste ningún muñeco. Toca «¡Lo tengo!» en uno que ya agarraste.', emptyMissing: '¡Ya agarraste todos los muñecos de aquí!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · Jefes ' + boss + ' / 11'; }, ariaGot: function (name) { return 'Marcar ' + name + ' como conseguido'; }, ariaUndo: function (name) { return 'Desmarcar ' + name; }, countryDone: function (name) { return '¡' + name + ' completo, los 6!'; }, allDone: '¡Los 66 completos, maestro de la colección!', shareText: function (n, pct, boss) { return '¡Una más! Mi colección de muñecos ' + n + '/66 (' + pct + '%) · Jefes ' + boss + '/11'; } },
+    pt: { mine: 'Minha coleção', got: 'Peguei!', notYet: 'Ainda não', ownedOnly: 'Só os que peguei', missingOnly: 'Só os que faltam', share: 'Compartilhar minha coleção', copied: 'Texto de compartilhamento copiado.', reset: 'Reiniciar', resetAsk: 'Apagar mesmo?', resetDone: 'Registro apagado.', note: 'Marque os bonecos que você já pegou. O registro fica só neste aparelho e não se conecta à sua conta do jogo.', emptyOwned: 'Nenhum boneco marcado ainda. Toque em “Peguei!” em um que você já pegou.', emptyMissing: 'Você já pegou todos os bonecos daqui!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · Chefões ' + boss + ' / 11'; }, ariaGot: function (name) { return 'Marcar ' + name + ' como pego'; }, ariaUndo: function (name) { return 'Desmarcar ' + name; }, countryDone: function (name) { return name + ' completo — todos os 6!'; }, allDone: 'Todos os 66 completos — mestre da coleção!', shareText: function (n, pct, boss) { return 'Mais uma! Minha coleção de bonecos ' + n + '/66 (' + pct + '%) · Chefões ' + boss + '/11'; } },
+    ar: { mine: 'مجموعتي', got: 'حصلت عليها', notYet: 'ليس بعد', ownedOnly: 'ما حصلت عليه فقط', missingOnly: 'ما ينقصني فقط', share: 'شارك مجموعتي', copied: 'تم نسخ نص المشاركة.', reset: 'إعادة تعيين', resetAsk: 'هل تريد الحذف حقًا؟', resetDone: 'تم حذف السجل.', note: 'ضع علامة على الدمى التي حصلت عليها. يُحفظ السجل على هذا الجهاز فقط ولا يرتبط بحساب اللعبة.', emptyOwned: 'لا توجد دمى معلّمة بعد. اضغط «حصلت عليها» على دمية حصلت عليها.', emptyMissing: 'لقد حصلت على كل الدمى هنا!', count: function (n, pct, boss) { return '<b>' + n + '</b> / 66 · ' + pct + '% · الزعماء ' + boss + ' / 11'; }, ariaGot: function (name) { return 'وضع علامة على ' + name + ' كمُحصّلة'; }, ariaUndo: function (name) { return 'إزالة علامة ' + name; }, countryDone: function (name) { return name + ' مكتملة — الست كلها!'; }, allDone: 'الـ66 كلها مكتملة — خبير المجموعة!', shareText: function (n, pct, boss) { return 'مرة أخرى! مجموعتي من الدمى ' + n + '/66 (' + pct + '%) · الزعماء ' + boss + '/11'; } }
+  };
+  function langKey() {
+    var l = (document.documentElement.lang || 'ko').toLowerCase();
+    if (l === 'zh-hant' || l.indexOf('zh') === 0) return 'zh-tw';
+    return STR[l] ? l : 'ko';
+  }
+  function T() { return STR[langKey()]; }
+  var KEY = 'omg-dex-owned-v1';
+  var owned = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (Array.isArray(raw)) raw.forEach(function (id) { if (typeof id === 'string') owned[id] = true; });
+  } catch (e) { owned = {}; }
+  function saveOwned() {
+    try { localStorage.setItem(KEY, JSON.stringify(Object.keys(owned))); } catch (e) {}
+  }
+  function slugOf(card) {
+    var img = card.querySelector('img');
+    var m = img ? /dolls\/([a-z0-9_]+)\.webp/.exec(img.getAttribute('src') || '') : null;
+    return m ? m[1] : null;
+  }
+  function ownedStats() {
+    var n = 0, boss = 0;
+    cards.forEach(function (c) {
+      if (c.classList.contains('is-owned')) { n++; if (c.hasAttribute('data-boss')) boss++; }
+    });
+    return { n: n, boss: boss, pct: Math.round(n / 66 * 100) };
+  }
+  function msg(text) {
+    var el = document.getElementById('dex-mine-msg');
+    if (el) el.textContent = text || '';
+  }
+  function labelMine() {
+    var t = T(), st = ownedStats();
+    var title = document.getElementById('dex-mine-title');
+    if (title) title.textContent = t.mine;
+    var count = document.getElementById('dex-mine-count');
+    if (count) count.innerHTML = t.count(st.n, st.pct, st.boss);
+    var fill = document.getElementById('dex-mine-fill');
+    if (fill) { fill.style.width = (st.n / 66 * 100) + '%'; fill.setAttribute('aria-valuenow', String(st.n)); fill.setAttribute('aria-label', t.mine); }
+    var ob = document.getElementById('dex-owned-only'), mb = document.getElementById('dex-missing-only');
+    var sh = document.getElementById('dex-share'), rs = document.getElementById('dex-reset');
+    if (ob) ob.textContent = t.ownedOnly;
+    if (mb) mb.textContent = t.missingOnly;
+    if (sh) sh.textContent = t.share;
+    if (rs && !rs.classList.contains('is-danger')) rs.textContent = t.reset;
+    var note = document.getElementById('dex-mine-note');
+    if (note) note.textContent = t.note;
+    cards.forEach(function (card) {
+      var btn = card.querySelector('.dex-got');
+      if (!btn) return;
+      var isOwned = card.classList.contains('is-owned');
+      var nameEl = card.querySelector('.dex-name');
+      var name = nameEl ? nameEl.textContent : '';
+      btn.textContent = (isOwned ? '✓ ' : '') + (isOwned ? t.got : t.notYet);
+      btn.setAttribute('aria-pressed', isOwned ? 'true' : 'false');
+      btn.setAttribute('aria-label', isOwned ? t.ariaUndo(name) : t.ariaGot(name));
+    });
+  }
+  function initMine() {
+    var panel = document.getElementById('dex-mine');
+    if (!panel) return;
+    cards.forEach(function (card) {
+      var id = slugOf(card);
+      if (!id) return;
+      card.setAttribute('data-doll', id);
+      if (owned[id]) card.classList.add('is-owned');
+      var check = document.createElement('span');
+      check.className = 'dex-check'; check.setAttribute('aria-hidden', 'true'); check.textContent = '✓';
+      card.appendChild(check);
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'dex-got'; btn.setAttribute('aria-pressed', 'false');
+      btn.addEventListener('click', function () {
+        var nowOwned = !card.classList.contains('is-owned');
+        card.classList.toggle('is-owned', nowOwned);
+        if (nowOwned) {
+          owned[id] = true;
+          card.classList.remove('just-got'); void card.offsetWidth; card.classList.add('just-got');
+        } else { delete owned[id]; }
+        saveOwned();
+        labelMine();
+        if (nowOwned) {
+          var st = ownedStats();
+          var ctry = card.getAttribute('data-country');
+          var inCountry = cards.filter(function (c) { return c.getAttribute('data-country') === ctry; });
+          var gotInCountry = inCountry.filter(function (c) { return c.classList.contains('is-owned'); }).length;
+          if (st.n === 66) msg(T().allDone);
+          else if (gotInCountry === 6) {
+            var meta = card.querySelector('.dex-meta');
+            msg(T().countryDone(meta ? meta.textContent : ctry));
+          } else msg('');
+        } else msg('');
+        if (mine !== 'all') apply(false);
+      });
+      card.appendChild(btn);
+    });
+    panel.hidden = false;
+    var ob = document.getElementById('dex-owned-only'), mb = document.getElementById('dex-missing-only');
+    function setMine(v) { interacted = true; mine = mine === v ? 'all' : v; apply(true); syncHash(); }
+    if (ob) ob.addEventListener('click', function () { setMine('owned'); });
+    if (mb) mb.addEventListener('click', function () { setMine('missing'); });
+    var sh = document.getElementById('dex-share');
+    if (sh) sh.addEventListener('click', function () {
+      var st = ownedStats();
+      var text = T().shareText(st.n, st.pct, st.boss);
+      var url = 'https://onemoregrab.com/game/#collection';
+      if (navigator.share) {
+        navigator.share({ title: T().mine, text: text, url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text + ' ' + url).then(function () { msg(T().copied); }, function () { msg(text); });
+      } else msg(text + ' ' + url);
+    });
+    var rs = document.getElementById('dex-reset'), resetTimer = null;
+    if (rs) rs.addEventListener('click', function () {
+      if (!rs.classList.contains('is-danger')) {
+        rs.classList.add('is-danger'); rs.textContent = T().resetAsk;
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () { rs.classList.remove('is-danger'); rs.textContent = T().reset; }, 3500);
+        return;
+      }
+      clearTimeout(resetTimer);
+      owned = {}; saveOwned();
+      cards.forEach(function (c) { c.classList.remove('is-owned'); });
+      rs.classList.remove('is-danger');
+      labelMine(); msg(T().resetDone);
+      if (mine !== 'all') apply(false);
+    });
+    labelMine();
+  }
+  initMine();
   if (!fromHash(true)) apply(false);
 })();
 </script>
