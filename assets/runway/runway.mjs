@@ -62,16 +62,42 @@ const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());const texCac
 function panel(src,x,y,z,w,ar,tilt,href,label){
  const g=new THREE.Group();
  const tex=texCache[src]||(texCache[src]=loader.load(src));tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;tex.generateMipmaps=true;
- const back=new THREE.Mesh(new THREE.PlaneGeometry(w+.14,w/ar+.14),
-   new THREE.MeshBasicMaterial({color:0xf7f9ff,transparent:true}));
- back.position.z=-.03;g.add(back);
- const img=new THREE.Mesh(new THREE.PlaneGeometry(w,w/ar),
-   new THREE.MeshBasicMaterial({map:tex,transparent:true}));
- g.add(img);
+ const h=w/ar,bz=Math.max(.16,w*.035),depth=.17,mats=[];
+ const mat=(opts,base=1)=>{const m=new THREE.MeshBasicMaterial({transparent:true,...opts});m.userData.base=base;mats.push(m);return m;};
+ // 태블릿 목업: 본체(두께 있는 박스) + 베젤 + 화면 + 카메라/버튼/홈바
+ const body=new THREE.Mesh(new THREE.BoxGeometry(w+bz*2,h+bz*2,depth),
+   mat({color:0x14161d}));
+ g.add(body);
+ const rim=new THREE.LineSegments(
+   new THREE.EdgesGeometry(body.geometry),
+   mat({color:0x9db4d8},.75));
+ rim.position.z=.002;g.add(rim);
+ const bezel=new THREE.Mesh(new THREE.PlaneGeometry(w+bz*.9,h+bz*.9),
+   mat({color:0x05060a}));
+ bezel.position.z=depth/2+.004;g.add(bezel);
+ const img=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+   mat({map:tex}));
+ img.position.z=depth/2+.01;g.add(img);
+ // 화면 유리 반사(대각선 광택 띠, 화면 안에만)
+ const gloss=new THREE.Mesh(new THREE.PlaneGeometry(w*.26,h*.94),
+   mat({color:0xffffff,depthWrite:false},.055));
+ gloss.position.set(-w*.3,0,depth/2+.016);gloss.rotation.z=.5;g.add(gloss);
+ const cam=new THREE.Mesh(new THREE.PlaneGeometry(.075,.075),
+   mat({color:0x2c3e5e}));
+ cam.position.set(0,h/2+bz*.52,depth/2+.01);cam.rotation.z=Math.PI/4;g.add(cam);
+ const home=new THREE.Mesh(new THREE.PlaneGeometry(w*.16,.045),
+   mat({color:0x8fa3c7},.85));
+ home.position.set(0,-h/2-bz*.52,depth/2+.01);g.add(home);
+ // 측면 버튼(전원/볼륨)
+ const btnMat=mat({color:0x2a2e3a});
+ [[w/2+bz+.02,h*.28,.5],[w/2+bz+.02,h*.05,.34]].forEach(([bx,by,bh])=>{
+   const b=new THREE.Mesh(new THREE.BoxGeometry(.045,bh,depth*.55),btnMat);
+   b.position.set(bx,by,0);g.add(b);});
  const sh=new THREE.Mesh(new THREE.PlaneGeometry(w*1.05,w*.24),
    new THREE.MeshBasicMaterial({color:0x000008,transparent:true,opacity:.5,depthWrite:false}));
- sh.rotation.x=-Math.PI/2;sh.position.set(0,-w/ar/2-.55,.4);g.add(sh);
- g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,hs:0,baseScale:1,mats:[back.material,img.material],shadow:sh.material,tex:tex,texFade:0};img.userData.panel=g;back.userData.panel=g;
+ sh.rotation.x=-Math.PI/2;sh.position.set(0,-h/2-bz-.55,.4);g.add(sh);
+ g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,hs:0,baseScale:1,mats,shadow:sh.material,tex:tex,texFade:0};
+ [body,bezel,img].forEach(m=>m.userData.panel=g);
  scene.add(g);panels.push(g);return g;
 }
 const W=8.6;const MOB=matchMedia("(max-width:760px)").matches;const texSrc=u=>MOB?u.replace("-hq.webp","-m.webp"):u;
@@ -185,7 +211,7 @@ function frame(){
  camera.position.z=camZ;
  camera.position.x+=((mx*1.5)-camera.position.x)*(1-Math.exp(-dt*3));
  camera.position.y+=((1.75-my*.7)-camera.position.y)*(1-Math.exp(-dt*3));
- camera.lookAt(mx*2,camera.aspect<0.8?1.62:1.2,camZ-14); // R17: 세로 화면에서 패널을 아래로 내려 빈 공간 축소
+ camera.lookAt(mx*2,camera.aspect<0.8?1.88:1.2,camZ-14); // R17: 세로 화면에서 패널을 아래로 내려 빈 공간 축소
  floor.position.z=camZ-42;
  floorMat.uniforms.uCam.value=camZ;
  panels.forEach((p,i)=>{
@@ -193,11 +219,12 @@ function frame(){
    const d=camZ-p.position.z;
    p.position.y=p.userData.baseY+Math.sin(t*.8+i*1.7)*.035;
    p.rotation.x=p.userData.tilt+THREE.MathUtils.clamp((d-11)*.006,-.1,.14);
-   p.rotation.y=mx*.08*(i%2?-1:1);
+   p.rotation.y=(i%2?-1:1)*.07+mx*.08*(i%2?-1:1);
    p.userData.hs+=(((hovered===p)?1:0)-p.userData.hs)*(1-Math.exp(-dt*7.5));
    p.scale.setScalar(p.userData.baseScale*(1+p.userData.hs*.045));
    const fo=THREE.MathUtils.clamp((d-1.1)/2.4,0,1);
-   p.userData.texFade+=(((p.userData.tex.image)?1:0)-p.userData.texFade)*Math.min(1,dt*5);p.userData.mats[0].opacity=fo;p.userData.mats[1].opacity=fo*p.userData.texFade;
+   p.userData.texFade+=(((p.userData.tex.image)?1:0)-p.userData.texFade)*Math.min(1,dt*5);
+   p.userData.mats.forEach(m=>{m.opacity=fo*m.userData.base*(m.map?p.userData.texFade:1);});
    p.userData.shadow.opacity=.5*fo;
    p.visible=fo>0.01;
  });

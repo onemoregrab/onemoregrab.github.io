@@ -140,3 +140,15 @@ html.gl-failed .spacer{display:none}
 @media(min-width:761px){.panel-menu nav>a{font-size:38px;padding:7px 0}.panel-menu h2{margin:22px 0 9px}}
 /* R18: 메뉴 열 때 visibility 즉시 전환(포커스 이동 가능하게) */
 .panel-menu.open{transition:opacity .35s}
+
+/* R23: 메뉴 버튼 테두리 제거 + 왼쪽 언어 레일 + 폴백 태블릿 프레임 */
+.menu-btn{border:0;background:transparent;font-size:22px}
+.lang-rail{position:fixed;left:calc(6px + env(safe-area-inset-left));top:50%;transform:translateY(-50%);z-index:45;display:flex;flex-direction:column}
+.lang-rail a{display:flex;align-items:center;min-height:34px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.14em;color:rgba(244,246,255,.45);text-shadow:0 1px 8px rgba(0,0,10,.9);transition:color .25s}
+.lang-rail a:hover{color:#f4f6ff}
+.lang-rail a[aria-current]{color:#fff}
+.lang-rail a[aria-current]::before{content:"";width:14px;height:2px;background:#3B82F6;margin-right:7px}
+@media(min-width:761px){.lang-rail{left:calc(14px + env(safe-area-inset-left))}.lang-rail a{font-size:12px;min-height:38px}}
+@media(max-height:500px){.lang-rail a{min-height:28px}}
+.fallback img{border:10px solid #14161d;border-radius:18px;box-shadow:0 24px 48px rgba(0,0,12,.75),inset 0 0 0 1px rgba(157,180,216,.35);background:#05060a}
+@media(forced-colors:active){.lang-rail a{color:ButtonText}.lang-rail a[aria-current]{color:Highlight}}
