@@ -39,6 +39,7 @@
     ['trailer', 'page', '/game/#trailer', ['트레일러 영상', 'Trailer video', 'トレーラー映像', '預告影片', 'Vídeo tráiler', 'Vídeo trailer', 'فيديو الإعلان'], 'trailer video youtube 영상 유튜브'],
     ['try', 'page', '/game/#try', ['웹에서 한 번 뽑아보기', 'Try one grab on the web', 'ウェブで一回つかんでみる', '在網頁上先抓一次', 'Prueba una garra en la web', 'Teste uma garra na web', 'جرّب قبضة واحدة على الويب'], 'claw try mini game 체험 뽑기 집게 claw machine'],
     ['dex', 'dex', '/game/#collection', ['인형 도감 66종', 'Doll dex — all 66', '人形図鑑 全66種', '娃娃圖鑑 全部66種', 'Colección — 66 muñecos', 'Coleção — 66 bonecos', 'مجموعة الدمى — 66'], 'doll collection dex 도감 인형 보스 boss'],
+    ['passport', 'dex', '/game/#collection', ['월드투어 여권 · 나라별 도장', 'World tour passport — country stamps', 'ワールドツアー パスポート', '世界巡迴護照', 'Pasaporte de la gira mundial', 'Passaporte da turnê mundial', 'جواز الجولة العالمية'], 'passport stamp country collection 여권 도장 나라별 다음 목표'],
     ['boomhill', 'page', '/boomhill/', ['붐힐마을 인형뽑기', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village'], 'boomhill nexon 붐힐 넥슨'],
     ['areas', 'page', '/boomhill/#areas', ['붐힐마을 여정 지도', 'Boomhill journey map', 'Boomhill 旅マップ', 'Boomhill 旅程地圖', 'Mapa de viaje de Boomhill', 'Mapa da jornada de Boomhill', 'خريطة رحلة Boomhill'], 'boomhill areas journey map stamp boss lodumani 지역 여정 지도 도장 보스 로두마니'],
     ['shots', 'page', '/boomhill/#shots', ['붐힐마을 게임 화면', 'Boomhill screenshots', 'Boomhill ゲーム画面', 'Boomhill 遊戲畫面', 'Capturas de Boomhill', 'Capturas de Boomhill', 'لقطات Boomhill'], 'screenshot 스크린샷 화면'],

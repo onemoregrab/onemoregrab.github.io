@@ -253,4 +253,4 @@
 })()
 
 /* 7시간 개선 20턴: 전역 퀵 서치 지연 로드(상단바 버튼+Ctrl/Cmd+K) */
-;(function(){var s=document.createElement('script');s.src='/assets/search.js?v=2b34271f';s.defer=true;document.head.appendChild(s)})()
+;(function(){var s=document.createElement('script');s.src='/assets/search.js?v=4b7075e2';s.defer=true;document.head.appendChild(s)})()
