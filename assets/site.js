@@ -141,6 +141,26 @@
     'nvidia-inception': 'studio', 'reddit-gotd': 'studio', 'grok-builders': 'studio',
     'sail-startups': 'studio', 'cloud9-jetbrains': 'studio', 'verse8-tripothon': 'studio'
   }
+  // 공지 썸네일: 상세 페이지 대표 이미지 재사용
+  var NOTICE_THUMB = {
+    'boomhill-android': '/pv-site/assets/img/product-boomhill-16x9.webp',
+    'nvidia-inception': '/pv-site/assets/img/event-nvidia-inception.webp',
+    'v1011': '/pv-site/assets/img/collection-lineup.webp',
+    'jan5-event': '/pv-site/assets/img/product-onemoregrab-16x9.webp',
+    'reddit-gotd': '/pv-site/assets/img/event-reddit-gotd.webp',
+    'grok-builders': '/pv-site/assets/img/event-grok-builders.webp',
+    'sail-startups': '/pv-site/assets/img/event-sail-startups.webp',
+    'cloud9-jetbrains': '/pv-site/assets/img/event-cloud9-jetbrains.webp',
+    'verse8-tripothon': '/pv-site/assets/img/event-tripothon-s15.webp',
+    'boomhill-launch': '/pv-site/assets/img/product-boomhill-16x9.webp',
+    'v1010': '/pv-site/assets/img/event-v1010-mexico.webp',
+    'v109-christmas': '/pv-site/assets/img/product-onemoregrab-16x9.webp',
+    'v105': '/pv-site/assets/img/play-korea.webp',
+    'terms': '/pv-site/assets/img/og-njstudio.jpg',
+    'worldtour': '/pv-site/assets/img/worldmap.webp',
+    'trophy': '/pv-site/assets/img/collection.webp',
+    'launch': '/pv-site/assets/img/hero-video-poster.jpg'
+  }
   function noticeCat(n) { return NOTICE_CAT[n.id] || 'game' }
   function catLabel(cat) {
     if (cat === 'boomhill') return tr('nav.boomhill', '붐힐마을 인형뽑기')
@@ -264,6 +284,11 @@
       li.setAttribute('data-cat', noticeCat(n))
       if (isUnreadNotice(n, rset)) li.setAttribute('data-unread', '1')
       var title = locNotice(n, 'title'), body = locNotice(n, 'body')
+      if (n.id && NOTICE_THUMB[n.id]) {
+        var th = document.createElement('img'); th.className = 'n-thumb'; th.src = NOTICE_THUMB[n.id]
+        th.alt = ''; th.loading = 'lazy'; th.decoding = 'async'; li.appendChild(th)
+      }
+      var tx = document.createElement('div'); tx.className = 'n-text'; li.appendChild(tx)
       var meta = document.createElement('p'); meta.className = 'notice-meta'
       var badge = document.createElement('span'); badge.className = 'n-badge n-cat-' + noticeCat(n); badge.textContent = catLabel(noticeCat(n)); meta.appendChild(badge)
       if (isUnreadNotice(n, rset)) {
@@ -272,12 +297,12 @@
         var rb = document.createElement('span'); rb.className = 'n-badge n-read'; rb.textContent = noticeReadText(); meta.appendChild(rb)
       }
       if (n.from) { var t = document.createElement('time'); t.setAttribute('datetime', n.from); t.textContent = n.from; meta.appendChild(t) }
-      li.appendChild(meta)
+      tx.appendChild(meta)
       var h = document.createElement('h3')
       if (n.id) { var ha = document.createElement('a'); ha.href = '/notice/' + n.id + '/'; ha.textContent = title; h.appendChild(ha) } else { h.textContent = title }
-      li.appendChild(h)
-      if (body) { var p = document.createElement('p'); p.textContent = body; li.appendChild(p) }
-      if (n.id) { var mp = document.createElement('p'); mp.className = 'notice-more'; var ma = document.createElement('a'); ma.href = '/notice/' + n.id + '/'; ma.textContent = noticeMoreText(); mp.appendChild(ma); li.appendChild(mp) }
+      tx.appendChild(h)
+      if (body) { var p = document.createElement('p'); p.textContent = body; tx.appendChild(p) }
+      if (n.id) { var mp = document.createElement('p'); mp.className = 'notice-more'; var ma = document.createElement('a'); ma.href = '/notice/' + n.id + '/'; ma.textContent = noticeMoreText(); mp.appendChild(ma); tx.appendChild(mp) }
       ul.appendChild(li)
     })
   }
