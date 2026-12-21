@@ -1,5 +1,6 @@
 /* 전역 퀵 서치 (7시간 개선 20턴) — 상단바 버튼 + Ctrl/Cmd+K.
    페이지·공지·도감 나라·도움말을 한 번에 찾는다. topbar.js/home.js가 지연 로드한다.
+   열었을 때는 검색창만 보이고, 글자를 입력해야 아래에 결과가 나온다.
    접근성: 네이티브 <dialog>(포커스 트랩·Esc·복귀) + combobox/listbox 패턴
    (포커스는 입력에 고정, aria-activedescendant로 활성 항목 안내, 결과 수 라이브 영역). */
 ;(function () {
@@ -22,13 +23,13 @@
   var lang = curLang()
 
   var UI = {
-    ko: { btn: '검색', ph: '게임, 공지, 인형 이름, 도움말 검색…', empty: '검색 결과가 없어요. 다른 단어로 찾아보세요.', recent: '최근 방문', hint: '↑↓ 이동 · Enter 열기 · Esc 닫기', count: function (n) { return '결과 ' + n + '개' }, cat: { page: '페이지', notice: '공지', dex: '인형 도감', help: '도움말', legal: '약관·정책' } },
-    en: { btn: 'Search', ph: 'Search games, notices, doll names, help…', empty: 'No results. Try another word.', recent: 'Recent', hint: '↑↓ move · Enter open · Esc close', count: function (n) { return n + (n === 1 ? ' result' : ' results') }, cat: { page: 'Pages', notice: 'Notices', dex: 'Doll dex', help: 'Help', legal: 'Terms & policies' } },
-    ja: { btn: '検索', ph: 'ゲーム、お知らせ、人形の名前、ヘルプを検索…', empty: '結果がありません。別の言葉でお試しください。', recent: '最近の訪問', hint: '↑↓ 移動 · Enter 開く · Esc 閉じる', count: function (n) { return '結果 ' + n + '件' }, cat: { page: 'ページ', notice: 'お知らせ', dex: '人形図鑑', help: 'ヘルプ', legal: '規約・ポリシー' } },
-    'zh-tw': { btn: '搜尋', ph: '搜尋遊戲、公告、娃娃名字、說明…', empty: '沒有結果，請換個關鍵字。', recent: '最近造訪', hint: '↑↓ 移動 · Enter 開啟 · Esc 關閉', count: function (n) { return '共 ' + n + ' 個結果' }, cat: { page: '頁面', notice: '公告', dex: '娃娃圖鑑', help: '說明', legal: '條款與政策' } },
-    es: { btn: 'Buscar', ph: 'Busca juegos, avisos, muñecos, ayuda…', empty: 'Sin resultados. Prueba otra palabra.', recent: 'Recientes', hint: '↑↓ mover · Enter abrir · Esc cerrar', count: function (n) { return n + (n === 1 ? ' resultado' : ' resultados') }, cat: { page: 'Páginas', notice: 'Avisos', dex: 'Colección', help: 'Ayuda', legal: 'Términos y políticas' } },
-    pt: { btn: 'Buscar', ph: 'Busque jogos, avisos, bonecos, ajuda…', empty: 'Sem resultados. Tente outra palavra.', recent: 'Recentes', hint: '↑↓ mover · Enter abrir · Esc fechar', count: function (n) { return n + (n === 1 ? ' resultado' : ' resultados') }, cat: { page: 'Páginas', notice: 'Avisos', dex: 'Coleção', help: 'Ajuda', legal: 'Termos e políticas' } },
-    ar: { btn: 'بحث', ph: 'ابحث عن الألعاب والإعلانات وأسماء الدمى والمساعدة…', empty: 'لا توجد نتائج. جرّب كلمة أخرى.', recent: 'الأخيرة', hint: '↑↓ تنقّل · Enter فتح · Esc إغلاق', count: function (n) { return n + ' نتيجة' }, cat: { page: 'الصفحات', notice: 'الإعلانات', dex: 'مجموعة الدمى', help: 'المساعدة', legal: 'الشروط والسياسات' } }
+    ko: { btn: '검색', ph: '게임, 공지, 인형 이름, 도움말 검색…', empty: '검색 결과가 없어요. 다른 단어로 찾아보세요.', hint: '↑↓ 이동 · Enter 열기 · Esc 닫기', count: function (n) { return '결과 ' + n + '개' }, cat: { page: '페이지', notice: '공지', dex: '인형 도감', help: '도움말', legal: '약관·정책' } },
+    en: { btn: 'Search', ph: 'Search games, notices, doll names, help…', empty: 'No results. Try another word.', hint: '↑↓ move · Enter open · Esc close', count: function (n) { return n + (n === 1 ? ' result' : ' results') }, cat: { page: 'Pages', notice: 'Notices', dex: 'Doll dex', help: 'Help', legal: 'Terms & policies' } },
+    ja: { btn: '検索', ph: 'ゲーム、お知らせ、人形の名前、ヘルプを検索…', empty: '結果がありません。別の言葉でお試しください。', hint: '↑↓ 移動 · Enter 開く · Esc 閉じる', count: function (n) { return '結果 ' + n + '件' }, cat: { page: 'ページ', notice: 'お知らせ', dex: '人形図鑑', help: 'ヘルプ', legal: '規約・ポリシー' } },
+    'zh-tw': { btn: '搜尋', ph: '搜尋遊戲、公告、娃娃名字、說明…', empty: '沒有結果，請換個關鍵字。', hint: '↑↓ 移動 · Enter 開啟 · Esc 關閉', count: function (n) { return '共 ' + n + ' 個結果' }, cat: { page: '頁面', notice: '公告', dex: '娃娃圖鑑', help: '說明', legal: '條款與政策' } },
+    es: { btn: 'Buscar', ph: 'Busca juegos, avisos, muñecos, ayuda…', empty: 'Sin resultados. Prueba otra palabra.', hint: '↑↓ mover · Enter abrir · Esc cerrar', count: function (n) { return n + (n === 1 ? ' resultado' : ' resultados') }, cat: { page: 'Páginas', notice: 'Avisos', dex: 'Colección', help: 'Ayuda', legal: 'Términos y políticas' } },
+    pt: { btn: 'Buscar', ph: 'Busque jogos, avisos, bonecos, ajuda…', empty: 'Sem resultados. Tente outra palavra.', hint: '↑↓ mover · Enter abrir · Esc fechar', count: function (n) { return n + (n === 1 ? ' resultado' : ' resultados') }, cat: { page: 'Páginas', notice: 'Avisos', dex: 'Coleção', help: 'Ajuda', legal: 'Termos e políticas' } },
+    ar: { btn: 'بحث', ph: 'ابحث عن الألعاب والإعلانات وأسماء الدمى والمساعدة…', empty: 'لا توجد نتائج. جرّب كلمة أخرى.', hint: '↑↓ تنقّل · Enter فتح · Esc إغلاق', count: function (n) { return n + ' نتيجة' }, cat: { page: 'الصفحات', notice: 'الإعلانات', dex: 'مجموعة الدمى', help: 'المساعدة', legal: 'الشروط والسياسات' } }
   }
   /* 제목 배열 순서: ko, en, ja, zh-tw, es, pt, ar (공지·나라는 ko/en만, 나머지는 en 폴백) */
   var E = [
@@ -206,6 +207,8 @@
     '.nj-search::backdrop{background:rgba(2,3,10,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}' +
     '.nj-search-box{background:rgba(12,15,26,.98);border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:0 32px 80px rgba(0,0,20,.7);overflow:hidden;animation:njSearchIn .18s ease-out}' +
     '@keyframes njSearchIn{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}' +
+    '.nj-search-box.is-idle .nj-search-head{border-bottom:0}' +
+    '.nj-search-list[hidden],.nj-search-foot[hidden]{display:none}' +
     '.nj-search-head{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-bottom:1px solid rgba(255,255,255,.12)}' +
     '[dir="rtl"] .nj-search-head{padding:8px 18px 8px 8px}' +
     '.nj-search-head svg{width:20px;height:20px;flex:none;color:#7db1ff}' +
@@ -214,7 +217,6 @@
     '.nj-search-close{min-width:44px;min-height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.07);color:#d8dce8;font-size:17px;cursor:pointer;font-family:inherit}' +
     '.nj-search-list{max-height:min(56dvh,480px);overflow-y:auto;overscroll-behavior:contain;padding:8px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}'+
     '.nj-search-list::-webkit-scrollbar{width:8px}.nj-search-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.24);border-radius:99px}.nj-search-list::-webkit-scrollbar-track{background:transparent}' +
-    '.nj-search-cat{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(216,220,232,.55);padding:12px 12px 5px}' +
     '.nj-search-item{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border-radius:11px;cursor:pointer;color:#e8ecf6}' +
     '.nj-search-item .t{flex:1;min-width:0;font-size:15.5px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}' +
     '.nj-search-item .c{flex:none;font-size:11px;font-weight:800;letter-spacing:.08em;color:#7db1ff;border:1px solid rgba(59,130,246,.5);border-radius:999px;padding:3px 8px}' +
@@ -247,17 +249,19 @@
   var dlg = document.createElement('dialog')
   dlg.className = 'nj-search'
   dlg.innerHTML =
-    '<div class="nj-search-box">' +
+    '<div class="nj-search-box is-idle">' +
     '<div class="nj-search-head">' + ICON +
-    '<input class="nj-search-input" type="text" role="combobox" aria-expanded="true" aria-controls="nj-search-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">' +
+    '<input class="nj-search-input" type="text" role="combobox" aria-expanded="false" aria-controls="nj-search-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">' +
     '<button type="button" class="nj-search-close" aria-label="✕">✕</button></div>' +
-    '<div class="nj-search-list" id="nj-search-list" role="listbox"></div>' +
-    '<div class="nj-search-foot"><span class="h"></span><span class="n"></span></div>' +
+    '<div class="nj-search-list" id="nj-search-list" role="listbox" hidden></div>' +
+    '<div class="nj-search-foot" hidden><span class="h"></span><span class="n"></span></div>' +
     '<span class="nj-search-sr" role="status" aria-live="polite"></span>' +
     '</div>'
   document.body.appendChild(dlg)
+  var box = dlg.querySelector('.nj-search-box')
   var input = dlg.querySelector('.nj-search-input')
   var list = dlg.querySelector('.nj-search-list')
+  var foot = dlg.querySelector('.nj-search-foot')
   var footHint = dlg.querySelector('.nj-search-foot .h')
   var footCount = dlg.querySelector('.nj-search-foot .n')
   var sr = dlg.querySelector('.nj-search-sr')
@@ -265,16 +269,6 @@
   var active = 0
   var lastFocus = null
 
-  function recentIds() {
-    try { return JSON.parse(localStorage.getItem('nj-search-recent') || '[]') } catch (e) { return [] }
-  }
-  function remember(id) {
-    try {
-      var r = recentIds().filter(function (x) { return x !== id })
-      r.unshift(id)
-      localStorage.setItem('nj-search-recent', JSON.stringify(r.slice(0, 5)))
-    } catch (e) {}
-  }
   function syncLang() {
     var ui = UI[lang]
     if (btn) btn.setAttribute('aria-label', ui.btn + ' (Ctrl+K)')
@@ -287,19 +281,29 @@
   function render() {
     var q = input.value.trim()
     var ui = UI[lang]
-    var items
     if (!q) {
-      var rec = recentIds().map(function (id) { return E.filter(function (e) { return e[0] === id })[0] }).filter(Boolean)
-      var base = E.slice(0, 17)
-      items = rec.concat(base.filter(function (e) { return rec.indexOf(e) < 0 }))
-      results = items
-    } else {
-      results = E.map(function (e) { return { e: e, s: score(e, q) } })
-        .filter(function (x) { return x.s > 0 })
-        .sort(function (a, b) { return b.s - a.s })
-        .slice(0, 30)
-        .map(function (x) { return x.e })
+      /* 입력 전에는 아래 메뉴 없이 검색창만 */
+      results = []
+      active = 0
+      list.innerHTML = ''
+      list.hidden = true
+      foot.hidden = true
+      box.classList.add('is-idle')
+      input.setAttribute('aria-expanded', 'false')
+      input.removeAttribute('aria-activedescendant')
+      footCount.textContent = ''
+      sr.textContent = ''
+      return
     }
+    list.hidden = false
+    foot.hidden = false
+    box.classList.remove('is-idle')
+    input.setAttribute('aria-expanded', 'true')
+    results = E.map(function (e) { return { e: e, s: score(e, q) } })
+      .filter(function (x) { return x.s > 0 })
+      .sort(function (a, b) { return b.s - a.s })
+      .slice(0, 30)
+      .map(function (x) { return x.e })
     if (active >= results.length) active = Math.max(0, results.length - 1)
     list.innerHTML = ''
     if (!results.length) {
@@ -309,18 +313,7 @@
       list.appendChild(d)
       input.removeAttribute('aria-activedescendant')
     } else {
-      var lastCat = null
-      var recCount = q ? 0 : recentIds().length
       results.forEach(function (e, i) {
-        var cat = (!q && i < recCount) ? ui.recent : (q ? null : ui.cat[e[1]])
-        if (cat !== lastCat) {
-          lastCat = cat
-          var h = document.createElement('div')
-          h.className = 'nj-search-cat'
-          h.setAttribute('aria-hidden', 'true')
-          h.textContent = cat
-          list.appendChild(h)
-        }
         var o = document.createElement('div')
         o.className = 'nj-search-item'
         o.id = 'nj-search-opt-' + i
@@ -347,7 +340,6 @@
     }
   }
   function go(e) {
-    remember(e[0])
     dlg.close()
     location.href = urlOf(e)
   }
