@@ -43,5 +43,6 @@
       "url": "/notice/"
     }
   ],
-  "description": "NJ Studio — 한 판 더! 인형뽑기, 붐힐마을 인형뽑기"
+  "description": "NJ Studio — 한 판 더! 인형뽑기, 붐힐마을 인형뽑기",
+  "dir": "ltr"
 }
