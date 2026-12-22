@@ -154,7 +154,7 @@
   dlg.innerHTML =
     '<div class="nj-search-box is-idle">' +
     '<div class="nj-search-head">' + ICON +
-    '<input class="nj-search-input" type="text" role="combobox" aria-expanded="false" aria-controls="nj-search-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">' +
+    '<input class="nj-search-input" type="text" inputmode="search" autocorrect="off" role="combobox" aria-expanded="false" aria-controls="nj-search-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">' +
     '<button type="button" class="nj-search-close" aria-label="✕">✕</button></div>' +
     '<div class="nj-search-list" id="nj-search-list" role="listbox" hidden></div>' +
     '<div class="nj-search-foot" hidden><span class="h"></span><span class="n"></span></div>' +
