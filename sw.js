@@ -5,7 +5,7 @@
    (무변경 구역·스토어 리다이렉트·법적 문구 최신성 보장). */
 'use strict'
 
-var VERSION = 'v1-20261222'
+var VERSION = 'v2-20261222'
 var PAGE_CACHE = 'omg-pages-' + VERSION
 var ASSET_CACHE = 'omg-assets-' + VERSION
 var PRECACHE = ['/offline.html', '/manifest.webmanifest', '/assets/runway/logo-symbol.svg']
@@ -57,7 +57,7 @@ self.addEventListener('fetch', function (e) {
       }).then(function (res) {
         if (res && res.ok && p.indexOf('/legal/') !== 0) {
           var copy = res.clone()
-          caches.open(PAGE_CACHE).then(function (c) { return c.put(req, copy) }).catch(function () {})
+          e.waitUntil(caches.open(PAGE_CACHE).then(function (c) { return c.put(req, copy) }).catch(function () {}))
         }
         return res
       }).catch(function () {
@@ -84,8 +84,8 @@ self.addEventListener('fetch', function (e) {
         return fetch(req).then(function (res) {
           if (res && res.ok) {
             var copy = res.clone()
-            caches.open(ASSET_CACHE).then(function (c) { return c.put(req, copy) })
-              .then(function () { return trim(ASSET_CACHE, ASSET_LIMIT) }).catch(function () {})
+            e.waitUntil(caches.open(ASSET_CACHE).then(function (c) { return c.put(req, copy) })
+              .then(function () { return trim(ASSET_CACHE, ASSET_LIMIT) }).catch(function () {}))
           }
           return res
         })
