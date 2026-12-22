@@ -9,7 +9,7 @@
   window.__njSearch = true
   var LANGS = ['ko', 'en', 'ja', 'zh-tw', 'es', 'pt', 'ar']
   var HOME = { ko: '/', en: '/en/', ja: '/ja/', 'zh-tw': '/zh-tw/', es: '/es/', pt: '/pt/', ar: '/ar/' }
-  function norm(v) { v = String(v || '').toLowerCase().replace('zh-hant', 'zh-tw'); return LANGS.indexOf(v) >= 0 ? v : null }
+  function norm(v) { v = String(v || '').toLowerCase(); if (v.indexOf('zh') === 0) return 'zh-tw'; v = v.split('-')[0]; return LANGS.indexOf(v) >= 0 ? v : null }
   function curLang() {
     var q = null
     try { q = norm(new URLSearchParams(location.search).get('lang')) } catch (e) {}

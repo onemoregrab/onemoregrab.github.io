@@ -9,6 +9,8 @@
 
   function norm(v) {
     v = String(v || '').toLowerCase()
+    if (v.indexOf('zh') === 0) return 'zh-tw'
+    v = v.split('-')[0]
     return LANGS.indexOf(v) >= 0 ? v : null
   }
   function curLang() {
@@ -273,7 +275,7 @@
 })()
 
 /* 7시간 개선 20턴: 전역 퀵 서치 지연 로드(상단바 버튼+Ctrl/Cmd+K) */
-;(function(){var s=document.createElement('script');s.src='/assets/search.js?v=fac6f274';s.defer=true;document.head.appendChild(s)})()
+;(function(){var s=document.createElement('script');s.src='/assets/search.js?v=440fc29d';s.defer=true;document.head.appendChild(s)})()
 
 
 /* 34턴: 오프라인/PWA 서비스 워커 등록(로드 후 유휴 시점, 프리렌더 문서 제외) */
@@ -292,7 +294,9 @@
     try { v = new URLSearchParams(location.search).get('lang') } catch (e) {}
     if (!v) { try { v = localStorage.getItem('omg-lang') } catch (e) {} }
     if (!v) v = document.documentElement.getAttribute('lang') || 'ko'
-    v = String(v).toLowerCase().replace('zh-hant', 'zh-tw')
+    v = String(v).toLowerCase()
+    if (v.indexOf('zh') === 0) v = 'zh-tw'
+    else v = v.split('-')[0]
     return LABEL[v] ? v : 'ko'
   }
   var btn = document.createElement('button')
