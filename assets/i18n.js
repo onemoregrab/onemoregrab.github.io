@@ -19,7 +19,7 @@
   var DICT_SLUG = { en: 'en', ja: 'ja', 'zh-TW': 'zh-tw', es: 'es', pt: 'pt', ar: 'ar' }
   // 사전 파일 내용 해시(sha256 앞 8자리). 사전 재생성 시 반드시 동반 갱신 —
   // 안 바꾸면 SW 해시 자산 캐시 우선이라 옛 번역이 계속 나간다.
-  var DICT_HASH = { en: '086dc8a9', ja: 'f28e45ca', 'zh-TW': 'd8ab615f', es: '298a56c3', pt: 'c8c09d48', ar: 'cd85178b' }
+  var DICT_HASH = { en: '93945fd0', ja: '20fe096c', 'zh-TW': '97105bbb', es: 'ec811633', pt: 'f2ce2cbc', ar: 'f5a516be' }
   var dictLoading = {}
   // 현재 언어 사전만 불러온다. 실패하면 한국어 원문 그대로 둔다.
   function loadDict(lang, done) {
