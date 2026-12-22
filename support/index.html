@@ -161,12 +161,12 @@
     </fieldset>
     <div class="c-field" id="cOrderField">
       <label for="cOrder" data-i18n="contact.orderLabel">주문번호</label>
-      <input type="text" id="cOrder" name="order" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="cOrderHint" placeholder="Google Play는 GPA.로 시작, App Store는 영수증 주문번호" data-i18n-placeholder="contact.orderPh">
+      <input type="text" id="cOrder" name="order" maxlength="64" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="cOrderHint" placeholder="Google Play는 GPA.로 시작, App Store는 영수증 주문번호" data-i18n-placeholder="contact.orderPh">
       <p class="c-hint" id="cOrderHint" data-i18n="contact.orderHint">주문번호가 있어야 결제 건을 찾을 수 있어요.</p>
     </div>
     <div class="c-field">
       <label for="cMsg" data-i18n="contact.msgLabel">내용</label>
-      <textarea id="cMsg" name="message" placeholder="언제, 무엇을 결제했는지 적어 주세요." data-i18n-placeholder="contact.msgPh"></textarea>
+      <textarea id="cMsg" name="message" maxlength="2000" placeholder="언제, 무엇을 결제했는지 적어 주세요." data-i18n-placeholder="contact.msgPh"></textarea>
     </div>
     <div class="c-preview" aria-live="off">
       <p class="c-pv-label" data-i18n="contact.previewLabel">이렇게 보내져요</p>
@@ -320,6 +320,7 @@
     storeGroup.hidden = !needOrder
     hint.classList.toggle('warn', needOrder && !order.value.trim())
     if (msg.value.trim()) msg.removeAttribute('aria-invalid')
+    if (order.value.trim()) order.removeAttribute('aria-invalid')
     var subject = '[' + game + '] ' + t('contact.cat.' + cat)
     var lines = []
     lines.push(t('contact.gameLabel') + ': ' + game)
@@ -338,6 +339,12 @@
     return { subject: subject, body: body }
   }
   send.addEventListener('click', function (e) {
+    if (NEED_ORDER[pick('c-cat')] && !order.value.trim()) {
+      e.preventDefault()
+      order.setAttribute('aria-invalid', 'true')
+      order.focus()
+      return
+    }
     if (!msg.value.trim()) {
       e.preventDefault()
       msg.setAttribute('aria-invalid', 'true')
