@@ -81,12 +81,13 @@
   function urlOf(e) {
     if (e[2] === '@home') return HOME[lang]
     var parts = e[2].split('#')
-    return parts[0] + '?lang=' + lang + (parts[1] ? '#' + parts[1] : '')
+    return parts[0] + '?lang=' + (lang === 'zh-tw' ? 'zh-TW' : lang) + (parts[1] ? '#' + parts[1] : '')
   }
   function hay(e) {
     return (e[3].join(' ') + ' ' + e[4] + ' ' + UI[lang].cat[e[1]]).toLowerCase()
   }
-  function squash(s) { return s.toLowerCase().replace(/[\s\-_·!！¡.,/()]/g, '') }
+  /* 악센트 폴딩: NFD 분해 후 결합문자(U+0300~U+036F) 제거 — instalacion으로 instalación 검색 가능 */
+  function squash(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\s\-_·!！¡.,/()]/g, '') }
   function score(e, q) {
     if (!q) return 1
     var t = squash(titleOf(e)), h = squash(hay(e)), s = squash(q)
@@ -94,7 +95,7 @@
     if (t.indexOf(s) === 0) return 100
     if (t.indexOf(s) >= 0) return 80
     if (h.indexOf(s) >= 0) return 60
-    var toks = q.toLowerCase().split(/\s+/).filter(Boolean)
+    var toks = q.split(/\s+/).map(squash).filter(Boolean)
     if (toks.length > 1 && toks.every(function (tk) { return h.indexOf(tk) >= 0 })) return 50
     /* 부분 수열(오타·띄어쓰기 없는 입력 허용) */
     var i = 0
