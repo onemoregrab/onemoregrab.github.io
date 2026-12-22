@@ -33,11 +33,12 @@
   }
   /* 제목 배열 순서: ko, en, ja, zh-tw, es, pt, ar (공지·나라는 ko/en만, 나머지는 en 폴백) */
   var E = [
-    ['home', 'page', '@home', ['NJ Studio 홈', 'NJ Studio home', 'NJ Studio ホーム', 'NJ Studio 首頁', 'Inicio NJ Studio', 'Início NJ Studio', 'NJ Studio الرئيسية'], 'home main 메인 홈 minigames 미니게임 ミニゲーム 小遊戲 minijuegos minijogos ألعاب مصغرة'],
+    ['home', 'page', '@home', ['NJ Studio 홈', 'NJ Studio home', 'NJ Studio ホーム', 'NJ Studio 首頁', 'Inicio NJ Studio', 'Início NJ Studio', 'NJ Studio الرئيسية'], 'home main 메인 홈'],
     ['studio', 'page', '/studio/', ['NJ Studio 회사 소개', 'About NJ Studio', 'NJ Studio 会社紹介', 'NJ Studio 公司介紹', 'Sobre NJ Studio', 'Sobre a NJ Studio', 'حول NJ Studio'], 'studio company developer sns instagram youtube tiktok blog 회사 소개 개발자 인스타그램 유튜브 틱톡 블로그 開発者 開發者 desarrollador desenvolvedor مطور'],
     ['game', 'page', '/game/', ['한 판 더! 인형뽑기', 'One More Grab', 'もう一回！クレーンゲーム', '再來一次！夾娃娃機', '¡Una más! Garra', 'Mais uma! Garra', 'مرة أخرى! لعبة المخلب'], 'claw game crane coin doll price free ads stage boss country collection onestore 원스토어 인형뽑기 크레인 코인 가격 무료 광고 스테이지 보스 국가 도감 クレーン コイン 無料 広告 ステージ ボス 人形 夾娃娃 金幣 免費 廣告 關卡 玩偶 garra monedas gratis anuncios niveles muñecos moedas grátis anúncios fases pelúcia مخلب عملات مجانا إعلانات مراحل دمى'],
     ['download', 'page', '/game/#download', ['한 판 더! 다운로드', 'Download One More Grab', 'もう一回！ダウンロード', '再來一次！下載', 'Descargar ¡Una más!', 'Baixar Mais uma!', 'تنزيل مرة أخرى!'], 'download install app store google play ios iphone android 다운로드 설치 받기 아이폰 안드로이드 アプリ 商店 蘋果 安卓 tienda loja متجر'],
     ['trailer', 'page', '/game/#trailer', ['트레일러 영상', 'Trailer video', 'トレーラー映像', '預告影片', 'Vídeo tráiler', 'Vídeo trailer', 'فيديو الإعلان'], 'trailer video youtube gameplay 영상 유튜브 동영상 プレイ動画 遊戲影片'],
+    ['minigames', 'page', '/minigames/', ['한 판 더! 미니게임', 'One More Mini Game', 'ミニゲーム', '小遊戲', 'Minijuegos', 'Minijogos', 'ألعاب مصغرة'], 'minigame minigames mini game coming soon 미니게임 출시준비중 ミニゲーム 小遊戲 minijuegos minijogos ألعاب مصغرة'],
     ['boomhill', 'page', '/boomhill/', ['붐힐마을 인형뽑기', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village'], 'boomhill nexon dao bazzi download install google play app store android iphone 붐힐 넥슨 다오 배찌 다운로드 설치 안드로이드 아이폰'],
     ['shots', 'page', '/boomhill/#shots', ['붐힐마을 게임 화면', 'Boomhill screenshots', 'Boomhill ゲーム画面', 'Boomhill 遊戲畫面', 'Capturas de Boomhill', 'Capturas de Boomhill', 'لقطات Boomhill'], 'screenshot photo 스크린샷 화면 사진'],
     ['notice', 'notice', '/notice/', ['공지 전체', 'All notices', 'お知らせ一覧', '全部公告', 'Todos los avisos', 'Todos os avisos', 'كل الإعلانات'], 'notice news update patch notes event 공지 공지사항 소식 업데이트 패치노트 이벤트 お知らせ 公告 novedades novidades أخبار'],

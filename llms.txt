@@ -5,7 +5,8 @@
 ## Pages
 - [NJ Studio](https://onemoregrab.com/studio/): Company introduction and contact
 - [One More Grab](https://onemoregrab.com/game/): Real-time 3D physics claw machine game, 11 countries, 190 stages, 66 dolls
-- [Boomhill Village](https://onemoregrab.com/boomhill/): Nexon Replay derivative claw machine game (South Korea)
+- [Boomhill Village](https://onemoregrab.com/boomhill/): Nexon Replay derivative claw machine game (South Korea only)
+- [One More Mini Game](https://onemoregrab.com/minigames/): Coming soon
 - [Notices](https://onemoregrab.com/notice/): Launches, updates and events
 - [Support](https://onemoregrab.com/support/): Support, refunds and policies
 - [Install link · QR](https://onemoregrab.com/install/): App install link and QR code

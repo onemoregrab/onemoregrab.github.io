@@ -5,7 +5,7 @@ try{var ls=document.documentElement.getAttribute("data-lang-set");if(ls&&!docume
 function searchOpen(){return !!window.__njSearchOpen;}
 function glFailed(){return document.documentElement.classList.contains("gl-failed");}
 function staticMode(){return reduced||glFailed();}
-var GAME_HREFS=["/game/","/boomhill/","/notice/"];
+var GAME_HREFS=["/game/","/boomhill/","/minigames/"];
 // 인트로 정직화(7시간 개선 4턴): 고정 시간 재생이 아니라 실제 준비 상태 게이트.
 // 최소 표시(로고 안착이 깜빡임으로 끝나지 않게) + 첫 프레임·첫 텍스처 준비를 모두満た하면 종료,
 // 느린 네트워크에서는 상한까지만 기다리고 진행선은 실제 마일스톤만큼만 찬다(가짜 % 없음).
@@ -585,7 +585,7 @@ requestAnimationFrame(frame);
 ;(function(){var tried=false,loading=false;
 function load(openAfter){if(window.__njSearch){if(openAfter&&window.__njSearchOpenFn)window.__njSearchOpenFn();return;}
  if(loading)return;loading=true;
- var s=document.createElement('script');s.src='/assets/search.js?v=9918f9ce'+(tried?'&r=1':'');s.defer=true;
+ var s=document.createElement('script');s.src='/assets/search.js?v=38dd7abe'+(tried?'&r=1':'');s.defer=true;
  s.onload=function(){loading=false;if(openAfter&&window.__njSearchOpenFn)window.__njSearchOpenFn();};
  s.onerror=function(){loading=false;if(!tried){tried=true;load(openAfter);}};
  document.head.appendChild(s);}
