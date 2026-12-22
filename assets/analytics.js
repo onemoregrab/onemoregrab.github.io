@@ -33,7 +33,7 @@
       : href.indexOf('minigames') >= 0 || href.indexOf('6848177000') >= 0 ? 'one_more_mini_game'
       : href.indexOf('clawgame') >= 0 || href.indexOf('6832755431') >= 0 || href.indexOf('0001015142') >= 0 ? 'one_more_grab'
       : 'unknown'
-    gtag('event', 'store_click', { store: store, game: game, page_path: location.pathname, page_language: document.documentElement.lang || '' })
+    gtag('event', 'store_click', { store: store, game: game, page_path: location.pathname, page_language: document.documentElement.lang || '', transport_type: 'beacon' })
   }
   document.addEventListener('click', onStoreClick, true)
   document.addEventListener('auxclick', onStoreClick, true)
