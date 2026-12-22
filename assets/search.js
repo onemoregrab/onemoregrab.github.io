@@ -60,13 +60,13 @@
     ['grok-builders', 'Grok for Builders 신청', 'Grok for Builders application'],
     ['sail-startups', 'Sail for Startups 신청', 'Sail for Startups application'],
     ['cloud9-jetbrains', 'Cloud9 x JetBrains 해커톤 참가', 'Cloud9 x JetBrains hackathon'],
-    ['verse8-tripothon', 'Tripothon S1.5 참가 신청', 'Tripothon S1.5 application'],
+    ['verse8-tripothon', 'Tripothon S1.5 출품', 'Tripothon S1.5 application'],
     ['boomhill-launch', '붐힐마을 인형뽑기 iPhone 출시', 'Boomhill Village on iPhone'],
     ['v1010', '본편 v1.0.10 업데이트 — 멕시코·인도네시아·필리핀 추가', 'v1.0.10 — Mexico, Indonesia, Philippines added'],
     ['v109-christmas', '본편 v1.0.9 크리스마스 시즌 업데이트', 'v1.0.9 Christmas update'],
     ['v105', 'v1.0.5 업데이트 배포 완료', 'v1.0.5 update released'],
     ['terms-notice', '이용약관·환불정책·개인정보처리방침 개정 안내', 'Terms, refund and privacy policy revision'],
-    ['worldtour', 'v1.0.1 업데이트와 글로벌 월드투어 안내', 'v1.0.1 update and world tour'],
+    ['worldtour', 'v1.0.1 업데이트 배포 완료와 글로벌 월드투어 안내', 'v1.0.1 update and world tour'],
     ['trophy', '트로피 진열장과 트로피 모으기 안내', 'Trophy shelf guide'],
     ['launch', '양대 마켓 146개국 정식 출시', 'Launched in 146 countries']
   ]
