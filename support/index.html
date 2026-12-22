@@ -354,9 +354,10 @@
       ta.style.position = 'fixed'; ta.style.opacity = '0'
       document.body.appendChild(ta)
       ta.select()
-      try { document.execCommand('copy') } catch (e) {}
+      var ok = false
+      try { ok = document.execCommand('copy') } catch (e) {}
       ta.remove()
-      done()
+      if (ok) done()
     }
   })
   build()
