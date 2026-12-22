@@ -64,6 +64,7 @@
 .c-field input:focus,.c-field textarea:focus{outline:3px solid var(--gold,#3B82F6);outline-offset:1px;border-color:transparent}
 .c-hint{margin:8px 0 0;font-size:13px;opacity:.75}
 .c-hint.warn{opacity:1;color:#FFB4A2;font-weight:600}
+.c-req{color:#7db1ff;font-size:12px}.c-opt{color:#8b8f98;font-size:12px;font-weight:600}
 .c-preview{margin:0 0 16px;border:1px dashed var(--line,rgba(242,241,236,.2));border-radius:12px;padding:14px 16px}
 .c-preview .c-pv-label{font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.65;margin:0 0 8px}
 .c-preview .c-pv-subj{font-weight:700;color:#fff;margin:0 0 8px;overflow-wrap:anywhere}
@@ -162,6 +163,16 @@
       <input type="text" id="cOrder" name="order" maxlength="64" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="cOrderHint" placeholder="Google Play는 GPA.로 시작, App Store는 영수증 주문번호" data-i18n-placeholder="contact.orderPh">
       <p class="c-hint" id="cOrderHint" data-i18n="contact.orderHint">주문번호가 있어야 결제 건을 찾을 수 있어요.</p>
     </div>
+    <div class="c-field" id="cWhenField">
+      <label for="cWhen"><span data-i18n="contact.whenLabel">구매 일시</span> <span class="c-opt" id="cWhenReq">(선택)</span></label>
+      <input type="text" id="cWhen" name="purchase-time" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="cWhenHint" placeholder="예: 2026-12-22 21:30" data-i18n-placeholder="contact.whenPh">
+      <p class="c-hint" id="cWhenHint" data-i18n="contact.whenHint">영수증에 적힌 구매 날짜와 시간을 적어 주세요.</p>
+    </div>
+    <div class="c-field" id="cProductField">
+      <label for="cProduct"><span data-i18n="contact.productLabel">상품명</span> <span class="c-opt" id="cProductReq">(선택)</span></label>
+      <input type="text" id="cProduct" name="product" maxlength="80" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="cProductHint" placeholder="예: 코인 팩 M, 광고 제거" data-i18n-placeholder="contact.productPh">
+      <p class="c-hint" id="cProductHint" data-i18n="contact.productHint">결제한 상품 이름을 적어 주세요.</p>
+    </div>
     <div class="c-field">
       <label for="cMsg" data-i18n="contact.msgLabel">내용</label>
       <textarea id="cMsg" name="message" maxlength="2000" aria-required="true" aria-describedby="cDeviceNote" placeholder="언제, 무엇을 결제했는지 적어 주세요." data-i18n-placeholder="contact.msgPh"></textarea>
@@ -227,7 +238,7 @@
 <script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=e20fdbee" defer></script>
 
 
-<script src="/assets/topbar.js?v=18edd0bd" defer></script><script src="/assets/i18n.js?v=d9fd4225" defer></script>
+<script src="/assets/topbar.js?v=18edd0bd" defer></script><script src="/assets/i18n.js?v=2454821b" defer></script>
 <script src="/pv-site/assets/portal.js?v=c9849c82" defer></script>
 <script src="/assets/site.js?v=e51f1790" defer></script>
 
@@ -239,6 +250,8 @@
     'contact.cat.refund': '환불', 'contact.cat.bug': '버그·오류', 'contact.cat.other': '그 밖의 문의',
     'nav.game': '한 판 더! 인형뽑기', 'nav.boomhill': '붐힐마을 인형뽑기',
     'contact.gameLabel': '게임', 'contact.storeLabel': '스토어', 'contact.orderLabel': '주문번호',
+    'contact.whenLabel': '구매 일시', 'contact.productLabel': '상품명',
+    'contact.required': '필수', 'contact.optional': '(선택)',
     'contact.msgLabel': '내용', 'contact.typeLabel': '문의 종류'
   }
   function t(k) {
@@ -250,6 +263,14 @@
   var orderField = document.getElementById('cOrderField')
   var storeGroup = document.getElementById('cStoreGroup')
   var order = document.getElementById('cOrder')
+  var whenField = document.getElementById('cWhenField')
+  var productField = document.getElementById('cProductField')
+  var when = document.getElementById('cWhen')
+  var product = document.getElementById('cProduct')
+  var whenReq = document.getElementById('cWhenReq')
+  var productReq = document.getElementById('cProductReq')
+  var whenHint = document.getElementById('cWhenHint')
+  var productHint = document.getElementById('cProductHint')
   var hint = document.getElementById('cOrderHint')
   var msg = document.getElementById('cMsg')
   var pvSubj = document.getElementById('cPvSubj')
@@ -282,9 +303,20 @@
     var game = pick('c-game') === 'boomhill' ? t('nav.boomhill') : t('nav.game')
     var store = pick('c-store')
     var needOrder = !!NEED_ORDER[cat]
+    var isRefund = cat === 'refund'
     orderField.hidden = !needOrder
+    whenField.hidden = !needOrder
+    productField.hidden = !needOrder
     storeGroup.hidden = !needOrder
     hint.classList.toggle('warn', needOrder && !orderValue())
+    whenHint.classList.toggle('warn', isRefund && !when.value.trim())
+    productHint.classList.toggle('warn', isRefund && !product.value.trim())
+    ;[[when, whenReq], [product, productReq]].forEach(function (pair) {
+      pair[0].setAttribute('aria-required', String(isRefund))
+      if (!isRefund || pair[0].value.trim()) pair[0].removeAttribute('aria-invalid')
+      pair[1].textContent = t(isRefund ? 'contact.required' : 'contact.optional')
+      pair[1].className = isRefund ? 'c-req' : 'c-opt'
+    })
     if (msg.value.trim()) msg.removeAttribute('aria-invalid')
     if (orderValue().length >= 4) order.removeAttribute('aria-invalid')
     order.setAttribute('aria-required', String(needOrder))
@@ -299,6 +331,8 @@
     lines.push(t('contact.typeLabel') + ': ' + t('contact.cat.' + cat))
     if (needOrder && store !== 'none') lines.push(t('contact.storeLabel') + ': ' + store)
     if (needOrder) lines.push(t('contact.orderLabel') + ': ' + (orderValue() || '-'))
+    if (needOrder && (isRefund || when.value.trim())) lines.push(t('contact.whenLabel') + ': ' + (when.value.trim() || '-'))
+    if (needOrder && (isRefund || product.value.trim())) lines.push(t('contact.productLabel') + ': ' + (product.value.trim() || '-'))
     lines.push('')
     lines.push(msg.value.trim())
     lines.push('')
@@ -322,6 +356,16 @@
       if (orderValue().length < 4) {
         order.setAttribute('aria-invalid', 'true')
         order.focus()
+        return false
+      }
+      if (pick('c-cat') === 'refund' && !when.value.trim()) {
+        when.setAttribute('aria-invalid', 'true')
+        when.focus()
+        return false
+      }
+      if (pick('c-cat') === 'refund' && !product.value.trim()) {
+        product.setAttribute('aria-invalid', 'true')
+        product.focus()
         return false
       }
     }
