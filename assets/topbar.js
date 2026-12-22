@@ -273,7 +273,7 @@
 })()
 
 /* 7시간 개선 20턴: 전역 퀵 서치 지연 로드(상단바 버튼+Ctrl/Cmd+K) */
-;(function(){var s=document.createElement('script');s.src='/assets/search.js?v=e22802fa';s.defer=true;document.head.appendChild(s)})()
+;(function(){var s=document.createElement('script');s.src='/assets/search.js?v=60997a6a';s.defer=true;document.head.appendChild(s)})()
 
 
 /* 34턴: 오프라인/PWA 서비스 워커 등록(로드 후 유휴 시점, 프리렌더 문서 제외) */

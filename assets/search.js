@@ -48,7 +48,8 @@
     ['privacy', 'legal', '/legal/privacy/', ['개인정보처리방침', 'Privacy policy', 'プライバシーポリシー', '隱私權政策', 'Política de privacidad', 'Política de privacidade', 'سياسة الخصوصية'], 'privacy 개인정보 방침'],
     ['terms', 'legal', '/legal/terms/', ['이용약관', 'Terms of service', '利用規約', '使用條款', 'Términos de servicio', 'Termos de serviço', 'شروط الخدمة'], 'terms 약관'],
     ['refund-policy', 'legal', '/legal/refund/', ['환불정책', 'Refund policy', '返金ポリシー', '退款政策', 'Política de reembolso', 'Política de reembolso', 'سياسة الاسترداد'], 'refund policy 환불정책'],
-    ['delete', 'legal', '/legal/delete-request/', ['데이터 삭제 요청', 'Data deletion request', 'データ削除リクエスト', '資料刪除申請', 'Solicitud de eliminación de datos', 'Solicitação de exclusão de dados', 'طلب حذف البيانات'], 'delete data 삭제 데이터 계정']
+    ['delete', 'legal', '/legal/delete-request/', ['데이터 삭제 요청', 'Data deletion request', 'データ削除リクエスト', '資料刪除申請', 'Solicitud de eliminación de datos', 'Solicitação de exclusão de dados', 'طلب حذف البيانات'], 'delete data 삭제 데이터 계정'],
+    ['delete-boomhill', 'legal', '/legal/delete-request-boomhill/', ['붐힐마을 데이터 삭제 요청', 'Boomhill Village data deletion request', 'Boomhill データ削除リクエスト', 'Boomhill 資料刪除申請', 'Solicitud de eliminación de datos de Boomhill', 'Solicitação de exclusão de dados do Boomhill', 'طلب حذف بيانات Boomhill'], 'delete boomhill data 삭제 붐힐 데이터 계정']
   ]
   var NOTICES = [
     ['privacy-ga4', '개인정보처리방침 개정 안내 (시행일 2027년 1월 21일)', 'Privacy Policy revision (effective January 21, 2027)'],
