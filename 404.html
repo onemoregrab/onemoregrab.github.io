@@ -235,7 +235,13 @@
   }
   function normPath(p) {
     try { p = decodeURIComponent(p) } catch (e) {}
-    return p.toLowerCase().replace(/\/+$/, '').replace(/\.html?$/, '') || '/'
+    return p.toLowerCase()
+      .replace(/\/{2,}/g, '/') /* 이중 슬래시 오입력 */
+      .replace(/_/g, '-') /* 언더스코어 오입력(실주소는 하이픈) */
+      .replace(/\/+$/, '')
+      .replace(/\.html?$/, '')
+      .replace(/\/index$/, '') /* /game/index.html 형태 */
+      .replace(/\/+$/, '') || '/'
   }
   function suggest(path) {
     var p = normPath(path)
@@ -319,8 +325,22 @@
     searchBtn.addEventListener('click', function () {
       var open = function () {
         var b = document.querySelector('.nj-search-btn')
-        if (b) { b.click(); return true }
-        return false
+        if (!b) return false
+        b.click()
+        /* 입력했던 주소의 단어를 검색창에 미리 채워 맥락을 잇는다 */
+        var input = document.querySelector('.nj-search-input')
+        if (input && !input.value) {
+          var skip = { en: 1, ja: 1, 'zh-tw': 1, es: 1, pt: 1, ar: 1, index: 1, '404': 1 }
+          var words = normPath(rawPath).split('/').filter(function (s) {
+            return s && !skip[s] && !/^\d+$/.test(s)
+          }).join(' ').replace(/-/g, ' ')
+          if (words) {
+            input.value = words
+            input.dispatchEvent(new Event('input', { bubbles: true }))
+            input.select()
+          }
+        }
+        return true
       }
       if (!open()) setTimeout(function () { if (!open()) location.href = withLang('/notice/') }, 400)
     })
