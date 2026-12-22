@@ -197,16 +197,17 @@
   var HOME = { ko: '/', en: '/en/', ja: '/ja/', 'zh-TW': '/zh-tw/', es: '/es/', pt: '/pt/', ar: '/ar/' }
   /* [주소, 한국어 라벨, 사전 키(없으면 라벨 그대로), 별칭] */
   var ROUTES = [
-    ['/game/', '한 판 더! 인형뽑기', 'nav.game', 'claw omg onemoregrab game'],
-    ['/boomhill/', '붐힐마을 인형뽑기', 'nav.boomhill', 'boomhill-village bh'],
-    ['/studio/', 'NJ Studio', null, 'company about press'],
-    ['/notice/', '공지', 'nav.news', 'news announcements'],
-    ['/support/', '고객센터', 'nav.support', 'help faq contact'],
-    ['/install/', '설치 링크 · QR', 'nf.install', 'download qr app'],
-    ['/legal/terms/', '이용약관', 'foot.terms', 'terms tos'],
-    ['/legal/privacy/', '개인정보처리방침', 'foot.privacy', 'privacy policy'],
-    ['/legal/refund/', '환불정책', 'foot.refund', 'refund'],
-    ['/legal/delete-request/', '데이터 삭제 요청', 'foot.delete', 'delete data account'],
+    ['/', '처음 화면으로', 'nf.home', 'home main minigame minigames 홈 메인 미니게임'],
+    ['/game/', '한 판 더! 인형뽑기', 'nav.game', 'claw omg onemoregrab game 인형뽑기 한판더 게임'],
+    ['/boomhill/', '붐힐마을 인형뽑기', 'nav.boomhill', 'boomhill-village bh 붐힐 붐힐마을'],
+    ['/studio/', 'NJ Studio', null, 'company about press 회사 소개 회사소개'],
+    ['/notice/', '공지', 'nav.news', 'news announcements 공지 공지사항 소식'],
+    ['/support/', '고객센터', 'nav.support', 'help faq contact 고객센터 문의 도움말'],
+    ['/install/', '설치 링크 · QR', 'nf.install', 'download qr app 다운로드 설치'],
+    ['/legal/terms/', '이용약관', 'foot.terms', 'terms tos 약관 이용약관'],
+    ['/legal/privacy/', '개인정보처리방침', 'foot.privacy', 'privacy policy 개인정보 방침'],
+    ['/legal/refund/', '환불정책', 'foot.refund', 'refund 환불 환불정책'],
+    ['/legal/delete-request/', '데이터 삭제 요청', 'foot.delete', 'delete data account 삭제 데이터 계정탈퇴'],
     ['/legal/delete-request-boomhill/', '붐힐마을 데이터 삭제 요청', 'nf.deleteBoomhill', 'delete boomhill data account 삭제 붐힐']
   ]
   var NOTICES = ['privacy-ga4','boomhill-android','nvidia-inception','v1011','jan5-event','reddit-gotd','grok-builders','sail-startups','cloud9-jetbrains','verse8-tripothon','boomhill-launch','v1010','v109-christmas','v105','terms','worldtour','trophy','launch']
@@ -250,6 +251,7 @@
     var seg = p.split('/').filter(Boolean)
     var scored = []
     ROUTES.forEach(function (r) {
+      if (r[0] === '/' && r[3].split(' ').indexOf(seg[seg.length - 1]) < 0) return /* 홈은 별칭이 맞을 때만 */
       var rp = normPath(r[0].split('#')[0])
       var d = lev(p, rp)
       var score = d
@@ -295,7 +297,7 @@
     picks.forEach(function (r) {
       var li = document.createElement('li')
       var a = document.createElement('a')
-      a.href = withLang(r[0])
+      a.href = r[0] === '/' ? (HOME[lang()] || '/') : withLang(r[0])
       var label = document.createElement('span')
       label.textContent = tr(r[2], r[1])
       var path = document.createElement('span')
