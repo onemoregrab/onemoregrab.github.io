@@ -37,24 +37,24 @@ a.btn:focus-visible,button.btn:focus-visible{outline:3px solid #7aa2ff;outline-o
 <p class="kicker">NJ Studio · Offline</p>
 <h1 id="t-title">지금은 오프라인이에요</h1>
 <p class="lead" id="t-lead">연결이 끊겨서 이 페이지를 불러오지 못했어요. 연결이 돌아오면 자동으로 다시 열립니다.</p>
-<p class="note" id="t-note">내 도감·도장 같은 기록은 이 기기에 그대로 저장돼 있어요. 이미 열어 본 페이지는 오프라인에서도 열립니다.</p>
+<p class="note" id="t-note">이미 열어 본 페이지는 오프라인에서도 열립니다.</p>
 <div class="row">
 <button class="btn primary" id="t-retry" type="button">다시 시도</button>
 <a class="btn" id="t-home" href="/">처음 화면</a>
-<a class="btn" id="t-record" href="/studio/?lang=ko#record">내 기록</a>
+<a class="btn" id="t-record" href="/notice/?lang=ko">공지</a>
 </div>
 </main>
 <script>
 (function(){
 'use strict'
 var L={
-ko:{t:'지금은 오프라인이에요',l:'연결이 끊겨서 이 페이지를 불러오지 못했어요. 연결이 돌아오면 자동으로 다시 열립니다.',n:'내 도감·도장 같은 기록은 이 기기에 그대로 저장돼 있어요. 이미 열어 본 페이지는 오프라인에서도 열립니다.',r:'다시 시도',h:'처음 화면',m:'내 기록',doc:'오프라인이에요 — NJ Studio'},
-en:{t:'You are offline',l:'The connection dropped, so this page could not load. It will reopen automatically when you are back online.',n:'Your collection and stamp records stay saved on this device. Pages you already opened still work offline.',r:'Try again',h:'Home',m:'My record',doc:'Offline — NJ Studio'},
-ja:{t:'オフラインです',l:'接続が切れたため、このページを読み込めませんでした。接続が戻ると自動で開き直します。',n:'図鑑・スタンプの記録はこの端末にそのまま保存されています。開いたことのあるページはオフラインでも開けます。',r:'もう一度試す',h:'トップへ',m:'マイ記録',doc:'オフライン — NJ Studio'},
-'zh-tw':{t:'目前離線中',l:'連線中斷，這個頁面無法載入。連線恢復後會自動重新開啟。',n:'圖鑑、蓋章等紀錄都還保存在這台裝置上。打開過的頁面離線也能看。',r:'再試一次',h:'回首頁',m:'我的紀錄',doc:'離線中 — NJ Studio'},
-es:{t:'Estás sin conexión',l:'Se cortó la conexión y esta página no pudo cargar. Se abrirá sola cuando vuelvas a estar en línea.',n:'Tu colección y sellos siguen guardados en este dispositivo. Las páginas que ya abriste funcionan sin conexión.',r:'Reintentar',h:'Inicio',m:'Mi registro',doc:'Sin conexión — NJ Studio'},
-pt:{t:'Você está offline',l:'A conexão caiu e esta página não carregou. Ela reabre sozinha quando você voltar a ficar online.',n:'Sua coleção e carimbos continuam salvos neste aparelho. Páginas já abertas funcionam offline.',r:'Tentar de novo',h:'Início',m:'Meu registro',doc:'Offline — NJ Studio'},
-ar:{t:'أنت غير متصل الآن',l:'انقطع الاتصال فتعذّر تحميل هذه الصفحة. ستُفتح تلقائيًا عند عودة الاتصال.',n:'سجلات المجموعة والأختام محفوظة على هذا الجهاز كما هي. والصفحات التي فتحتها من قبل تعمل دون اتصال.',r:'حاول مجددًا',h:'الرئيسية',m:'سجلي',doc:'غير متصل — NJ Studio'}
+ko:{t:'지금은 오프라인이에요',l:'연결이 끊겨서 이 페이지를 불러오지 못했어요. 연결이 돌아오면 자동으로 다시 열립니다.',n:'이미 열어 본 페이지는 오프라인에서도 열립니다.',r:'다시 시도',h:'처음 화면',m:'공지',doc:'오프라인이에요 — NJ Studio'},
+en:{t:'You are offline',l:'The connection dropped, so this page could not load. It will reopen automatically when you are back online.',n:'Pages you already opened still work offline.',r:'Try again',h:'Home',m:'Notices',doc:'Offline — NJ Studio'},
+ja:{t:'オフラインです',l:'接続が切れたため、このページを読み込めませんでした。接続が戻ると自動で開き直します。',n:'開いたことのあるページはオフラインでも開けます。',r:'もう一度試す',h:'トップへ',m:'お知らせ',doc:'オフライン — NJ Studio'},
+'zh-tw':{t:'目前離線中',l:'連線中斷，這個頁面無法載入。連線恢復後會自動重新開啟。',n:'打開過的頁面離線也能看。',r:'再試一次',h:'回首頁',m:'公告',doc:'離線中 — NJ Studio'},
+es:{t:'Estás sin conexión',l:'Se cortó la conexión y esta página no pudo cargar. Se abrirá sola cuando vuelvas a estar en línea.',n:'Las páginas que ya abriste funcionan sin conexión.',r:'Reintentar',h:'Inicio',m:'Avisos',doc:'Sin conexión — NJ Studio'},
+pt:{t:'Você está offline',l:'A conexão caiu e esta página não carregou. Ela reabre sozinha quando você voltar a ficar online.',n:'Páginas já abertas funcionam offline.',r:'Tentar de novo',h:'Início',m:'Avisos',doc:'Offline — NJ Studio'},
+ar:{t:'أنت غير متصل الآن',l:'انقطع الاتصال فتعذّر تحميل هذه الصفحة. ستُفتح تلقائيًا عند عودة الاتصال.',n:'الصفحات التي فتحتها من قبل تعمل دون اتصال.',r:'حاول مجددًا',h:'الرئيسية',m:'الإعلانات',doc:'غير متصل — NJ Studio'}
 }
 function norm(v){v=String(v||'').toLowerCase();if(v.indexOf('zh')===0)return'zh-tw';return L[v]?v:null}
 var lang=null
@@ -72,7 +72,7 @@ document.getElementById('t-retry').textContent=d.r
 var home=document.getElementById('t-home');home.textContent=d.h
 home.href=lang==='ko'?'/':'/'+lang+'/'
 var rec=document.getElementById('t-record');rec.textContent=d.m
-rec.href='/studio/?lang='+lang+'#record'
+rec.href='/notice/?lang='+lang
 document.getElementById('t-retry').addEventListener('click',function(){location.reload()})
 window.addEventListener('online',function(){location.reload()})
 })()
