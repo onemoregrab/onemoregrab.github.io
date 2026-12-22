@@ -10,7 +10,8 @@
 | 도메인 | onemoregrab.com | 등록기관·만료일·자동갱신 결제수단은 비밀번호 관리자에 기록. 만료 30일 전 알림 설정 유지 |
 | 호스팅 | GitHub Pages, 저장소 onemoregrab/onemoregrab.github.io, 브랜치 main | 푸시하면 자동 배포. 배포 상태는 저장소 Actions/Pages 설정에서 확인 |
 | 정책·공지 원본 | omg-policy 저장소 → onemoregrab.com/omg-policy/ | 앱이 직접 읽는 주소라 변경 금지. notice.json 포함 |
-| DNS·메일 라우팅 | Cloudflare | njstudio@onemoregrab.com은 전달 주소(별도 메일함 아님) |
+| DNS·메일 라우팅 | Cloudflare | njstudio@onemoregrab.com은 전달 주소(별도 메일함 아님). SPF `v=spf1 include:_spf.mx.cloudflare.net ~all`, MX는 Cloudflare Email Routing |
+| 메일 인증(DMARC) | 미설정 (2026-12-23 확인) | 결정: `p=none`부터 시작. Cloudflare DNS에 TXT 추가 — 이름 `_dmarc`, 값 `v=DMARC1; p=none; rua=mailto:njstudio@onemoregrab.com; fo=1`. 보고서가 쌓이면 정렬 실패가 없는지 보고 `p=quarantine`→`p=reject`로 단계 강화. 도메인 주소 발신 체계가 생기면 SPF/DKIM부터 맞출 것 |
 | 분석 | GA4 (측정 ID는 assets/config.js) | 이벤트: store_click, search, page_not_found, js_error, web_vitals |
 | 서비스 워커 | /sw.js | pv-site·agent·pv-main-ui·omg-policy·install은 가로채지 않음 |
 | 보안 신고 | /.well-known/security.txt | Expires 2027-12-22. 만료 전에 갱신할 것 |
@@ -73,3 +74,12 @@
 ## 드릴 기록
 
 - (아직 없음)
+
+## 에이전트 페이지(/agent/) 심사 후 보안 조치
+
+- 결정(2026-12-23): 해커톤 심사 유지 기간(2027-01-18까지)에는 지금 상태를
+  유지하고, 기간이 끝난 뒤에 조치한다. 제출 항목은 그전에 바꾸지 않는다.
+- 조치 목록: API 키를 localStorage 평문에서 세션 한정 저장으로 전환,
+  키 전송 호스트를 허용 목록으로 제한, Export trace 마스킹,
+  sandbox CSP 헤더 적용(GitHub Pages는 커스텀 헤더 불가 — 필요하면
+  Cloudflare 프록시/Workers 경유를 검토).

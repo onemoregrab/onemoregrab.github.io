@@ -7,9 +7,12 @@ GitHub Pages(`onemoregrab/onemoregrab.github.io`)로 배포되는 정적 사이�
 
 - HTML·CSS·JS를 여기서 직접 편집하고 커밋·푸시하면 Pages가 배포한다.
   별도의 비공개 소스 저장소는 없다.
-- `tools/`의 생성기(`build_i18n_pages.py`, `split-i18n-dicts.mjs`)는 현재
-  손편집본과 어긋나 있다. **재생성 전에 반드시 diff를 확인**하고, 의도하지
-  않은 되돌림이 없는지 검증한 뒤에만 실행한다.
+- 언어 홈 7종은 각 언어로 손편집된 정적 파일이 정본이다.
+  `tools/build_i18n_pages.py`는 본문을 다시 만들지 않고 공유 항목
+  (canonical·hreflang·og:locale·manifest·분석 해시·스토어 UTM·공유 자산)
+  만 동기화·검사한다(2026-12-23 화해). `--check`가 실패하면 diff를 보고
+  공유 항목만 맞춘다. `tools/split-i18n-dicts.mjs --check`는 사전 분리본,
+  `tools/check_site.py`는 해시 체인·링크·공지·JSON-LD·i18n·메타를 검사한다.
 - 자산 캐시 무효화: JS/CSS를 고치면 참조하는 모든 `?v=<sha256 앞 8자리>`를
   새 내용 해시로 함께 갱신한다(서비스 워커가 해시 자산을 캐시 우선으로
   제공하므로, 해시를 안 바꾸면 옛 파일이 계속 나간다).
