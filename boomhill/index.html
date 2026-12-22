@@ -311,6 +311,18 @@
       var l = document.documentElement.lang || 'ko';
       return l === 'zh-Hant' ? 'zh-TW' : l;
     }
+    function guard(img) {
+      if (img.getAttribute('data-badge-guard')) return;
+      img.setAttribute('data-badge-guard', '1');
+      img.addEventListener('error', function () {
+        var ko = img.getAttribute('data-badge-ko');
+        if (ko && img.getAttribute('src') !== ko) {
+          img.setAttribute('src', ko);
+          var w = img.getAttribute('data-badge-ko-w');
+          if (w) img.setAttribute('width', w);
+        }
+      });
+    }
     function swap() {
       try {
         var l = lang();
@@ -319,6 +331,7 @@
             img.setAttribute('data-badge-ko', img.getAttribute('src'));
             img.setAttribute('data-badge-ko-w', img.getAttribute('width') || '156');
           }
+          guard(img);
           var f = APPLE[l];
           var src = img.getAttribute('src');
           if (f) {
@@ -334,6 +347,7 @@
           if (!img.getAttribute('data-badge-ko')) {
             img.setAttribute('data-badge-ko', img.getAttribute('src'));
           }
+          guard(img);
           var src = img.getAttribute('src');
           if (p) {
             img.setAttribute('src', src.replace(/google-play-badge-[a-z-]+\.png(\?[^"]*)?/, 'google-play-badge-' + p + '.png'));
