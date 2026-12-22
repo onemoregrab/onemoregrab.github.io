@@ -188,19 +188,24 @@
       return o } catch (e) { return {} }
   }
   /* 공지 상세 페이지를 열면 읽음으로 기록한다. 기록하는 곳이 없어 NEW 배지가
-     읽은 뒤에도 7일간 남고 '읽음' 배지는 영원히 안 뜨던 문제 보정. */
-  ;(function markNoticeRead() {
-    var m = /^\/notice\/([a-z0-9-]+)\/?$/.exec(location.pathname)
-    if (!m) return
+     읽은 뒤에도 7일간 남고 '읽음' 배지는 영원히 안 뜨던 문제 보정.
+     목록 클릭 핸들러가 기대하는 OMG_NOTICE_READ.mark도 여기서 제공한다. */
+  function markRead(id) {
+    if (!/^[a-z0-9-]+$/.test(id || '')) return
     try {
       var a = JSON.parse(localStorage.getItem(READ_KEY) || '[]')
       if (!Array.isArray(a)) a = []
-      if (a.indexOf(m[1]) < 0) {
-        a.push(m[1])
+      if (a.indexOf(id) < 0) {
+        a.push(id)
         if (a.length > 50) a = a.slice(a.length - 50)
         localStorage.setItem(READ_KEY, JSON.stringify(a))
       }
     } catch (e) {}
+  }
+  window.OMG_NOTICE_READ = { mark: markRead }
+  ;(function markNoticeRead() {
+    var m = /^\/notice\/([a-z0-9-]+)\/?$/.exec(location.pathname)
+    if (m) markRead(m[1])
   })()
   function isUnreadNotice(n, set) {
     if (!n || !n.id || !n.from || (set || readSet())[n.id]) return false
@@ -287,6 +292,10 @@
     })
     document.addEventListener('omg:noticeread', function () {
       lists.forEach(function (ul) { render(ul, noticeItems) })
+    })
+    /* 상세에서 뒤로 돌아오면(bfcache) 읽음 배지를 다시 그린다 */
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) lists.forEach(function (ul) { render(ul, noticeItems) })
     })
   }
   function noticeMoreText() { var l = curLang(); return NOTICE_MORE[l] || NOTICE_MORE.ko }
