@@ -28,6 +28,6 @@
       : href.indexOf('onestore') >= 0 ? 'one_store' : null
     if (!store) return
     var game = href.indexOf('boomhill') >= 0 || href.indexOf('6843220475') >= 0 ? 'boomhill' : 'one_more_grab'
-    gtag('event', 'store_click', { store: store, game: game, page_language: document.documentElement.lang || '' })
+    gtag('event', 'store_click', { store: store, game: game, page_path: location.pathname, page_language: document.documentElement.lang || '' })
   }, true)
 })()

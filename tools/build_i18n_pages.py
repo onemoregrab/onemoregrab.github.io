@@ -28,7 +28,7 @@ LANGS = [
     ('zh-TW', 'zh-tw', 'zh-Hant', 'zh_TW'),
     ('es', 'es', 'es', 'es_ES'),
     ('pt', 'pt', 'pt', 'pt_BR'),
-    ('ar', 'ar', 'ar', 'ar_AR'),
+    ('ar', 'ar', 'ar', 'ar_EG'),
 ]
 KO_LOCALE = 'ko_KR'
 
