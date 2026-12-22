@@ -287,7 +287,7 @@
       var title = locNotice(n, 'title')
       if (n.id && NOTICE_THUMB[n.id]) {
         var th = document.createElement('img'); th.className = 'n-thumb'; th.src = NOTICE_THUMB[n.id]
-        th.alt = ''; th.loading = 'lazy'; th.decoding = 'async'; li.appendChild(th)
+        th.alt = ''; th.width = 176; th.height = 110; th.loading = 'lazy'; th.decoding = 'async'; li.appendChild(th)
       }
       var tx = document.createElement('div'); tx.className = 'n-text'; li.appendChild(tx)
       var meta = document.createElement('p'); meta.className = 'notice-meta'
