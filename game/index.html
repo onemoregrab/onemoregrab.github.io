@@ -41,7 +41,7 @@
 <link rel="apple-touch-icon" href="/pv-site/assets/img/njstudio-mark-512.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"></noscript>
 <link rel="stylesheet" href="../pv-site/assets/portal.css?v=302ff4f9"><link rel="stylesheet" href="/assets/sub-touch.css?v=599233b8"><link rel="stylesheet" href="/assets/topbar.css?v=9ae3a0a4">
-<script src="../pv-site/assets/config.js?v=20261211a"></script><script src="/assets/analytics.js?v=1fb9eb8e" defer></script>
+<script src="../pv-site/assets/config.js?v=20261211a"></script><script src="/assets/analytics.js?v=862789fa" defer></script>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--cream-bg); color: var(--ink-dark); font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height: 1.7; -webkit-text-size-adjust: 100%; }
@@ -299,7 +299,7 @@
           }
           var src = img.getAttribute('src');
           if (p) {
-            img.setAttribute('src', src.replace(/google-play-badge-[a-z]+\.png(\?[^"]*)?/, 'google-play-badge-' + p + '.png'));
+            img.setAttribute('src', src.replace(/google-play-badge-[a-z-]+\.png(\?[^"]*)?/, 'google-play-badge-' + p + '.png'));
           } else {
             img.setAttribute('src', img.getAttribute('data-badge-ko'));
           }

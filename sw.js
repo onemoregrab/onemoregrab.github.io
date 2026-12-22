@@ -105,6 +105,7 @@ self.addEventListener('fetch', function (e) {
         }
         return res
       }).catch(function () { return hit })
+      e.waitUntil(net.catch(function () {}))
       return hit || net
     })
   )

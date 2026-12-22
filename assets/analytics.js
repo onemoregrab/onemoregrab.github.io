@@ -20,6 +20,7 @@
 
   // 스토어 이동 클릭 측정: 어느 스토어/게임으로 나갔는지 (화면 동작은 그대로)
   document.addEventListener('click', function (e) {
+    if (e.button !== 0) return
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null
     if (!a) return
     var href = a.getAttribute('href') || ''
