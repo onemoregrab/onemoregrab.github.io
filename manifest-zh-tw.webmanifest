@@ -1,0 +1,69 @@
+{
+  "name": "NJ Studio",
+  "short_name": "NJ Studio",
+  "start_url": "/zh-tw/?utm_source=pwa&utm_medium=homescreen",
+  "display": "standalone",
+  "background_color": "#0A0B0D",
+  "theme_color": "#0A0B0D",
+  "icons": [
+    {
+      "src": "/assets/njstudio-mark-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/njstudio-mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "/zh-tw/",
+  "scope": "/",
+  "lang": "zh-TW",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "shortcuts": [
+    {
+      "name": "再來一次！夾娃娃機",
+      "short_name": "再來一次！夾娃娃機",
+      "url": "/game/?utm_source=pwa&utm_medium=shortcut&utm_campaign=game&lang=zh-TW",
+      "icons": [
+        {
+          "src": "/assets/njstudio-mark-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Boomhill Village",
+      "short_name": "Boomhill Village",
+      "url": "/boomhill/?utm_source=pwa&utm_medium=shortcut&utm_campaign=boomhill&lang=zh-TW",
+      "icons": [
+        {
+          "src": "/assets/njstudio-mark-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "最新消息",
+      "short_name": "最新消息",
+      "url": "/notice/?utm_source=pwa&utm_medium=shortcut&utm_campaign=notice&lang=zh-TW",
+      "icons": [
+        {
+          "src": "/assets/njstudio-mark-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "description": "NJ Studio 打造 100% 即時 3D 物理夾娃娃機遊戲。來認識再來一次！夾娃娃機（11 國 190 關卡 66 種娃娃）與蹦丘村夾娃娃機（Nexon Replay 二次創作）。",
+  "dir": "ltr"
+}

@@ -37,7 +37,7 @@
 <link rel="apple-touch-icon" sizes="512x512" href="/pv-site/assets/img/njstudio-mark-512.png">
 
 <link rel="stylesheet" href="/assets/fonts/pretendard/pretendard.css?v=ed6e015d" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/fonts/pretendard/pretendard.css?v=ed6e015d"></noscript>
-<link rel="stylesheet" href="/pv-site/assets/portal.css?v=302ff4f9"><link rel="stylesheet" href="/assets/sub-touch.css?v=599233b8"><link rel="stylesheet" href="/assets/topbar.css?v=9ae3a0a4">
+<link rel="stylesheet" href="/pv-site/assets/portal.css?v=302ff4f9"><link rel="stylesheet" href="/assets/sub-touch.css?v=599233b8"><link rel="stylesheet" href="/assets/topbar.css?v=ec38da6b">
 <style>
   .legal-wrap { max-width: 880px; }
   h2[id] { scroll-margin-top: 82px; }
@@ -102,11 +102,11 @@
 
 <header class="topbar">
  <a href="/" aria-label="NJ Studio 홈" data-i18n-aria-label="a11y.home"><picture><source media="(min-width:761px)" srcset="/assets/runway/logo-dark.svg"><img src="/assets/runway/logo-symbol.svg" width="790" height="514" alt="NJ Studio" decoding="async"></picture></a>
- <nav><div class="lang-switch" id="langSwitch"><button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-controls="langMenu" aria-expanded="false" aria-label="언어" data-i18n-aria-label="lang.label"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3.2 9h17.6M3.2 15h17.6M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"></path></svg><span id="lang-code">KO</span><span class="caret" aria-hidden="true">▾</span></button><div class="lang-menu" id="langMenu" aria-label="언어" data-i18n-aria-label="lang.label"><a href="?lang=ko" data-lang="ko" lang="ko" hreflang="ko" aria-current="page"><span>한국어</span><span class="code">KO</span></a><a href="?lang=en" data-lang="en" lang="en" hreflang="en"><span>English</span><span class="code">EN</span></a><a href="?lang=ja" data-lang="ja" lang="ja" hreflang="ja"><span>日本語</span><span class="code">JA</span></a><a href="?lang=zh-TW" data-lang="zh-TW" lang="zh-TW" hreflang="zh-TW"><span>繁體中文</span><span class="code">繁</span></a><a href="?lang=es" data-lang="es" lang="es" hreflang="es"><span>Español</span><span class="code">ES</span></a><a href="?lang=pt" data-lang="pt" lang="pt" hreflang="pt"><span>Português</span><span class="code">PT</span></a><a href="?lang=ar" data-lang="ar" lang="ar" hreflang="ar"><span>العربية</span><span class="code">AR</span></a></div></div><button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="panelMenu" aria-label="메뉴" data-i18n-aria-label="a11y.menu">☰</button></nav>
+ <nav aria-label="메뉴" data-i18n-aria-label="a11y.menu"><div class="lang-switch" id="langSwitch"><button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-controls="langMenu" aria-expanded="false" aria-label="언어" data-i18n-aria-label="lang.label"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3.2 9h17.6M3.2 15h17.6M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"></path></svg><span id="lang-code">KO</span><span class="caret" aria-hidden="true">▾</span></button><div class="lang-menu" id="langMenu" aria-label="언어" data-i18n-aria-label="lang.label"><a href="?lang=ko" data-lang="ko" lang="ko" hreflang="ko" aria-current="page"><span>한국어</span><span class="code">KO</span></a><a href="?lang=en" data-lang="en" lang="en" hreflang="en"><span>English</span><span class="code">EN</span></a><a href="?lang=ja" data-lang="ja" lang="ja" hreflang="ja"><span>日本語</span><span class="code">JA</span></a><a href="?lang=zh-TW" data-lang="zh-TW" lang="zh-TW" hreflang="zh-TW"><span>繁體中文</span><span class="code">繁</span></a><a href="?lang=es" data-lang="es" lang="es" hreflang="es"><span>Español</span><span class="code">ES</span></a><a href="?lang=pt" data-lang="pt" lang="pt" hreflang="pt"><span>Português</span><span class="code">PT</span></a><a href="?lang=ar" data-lang="ar" lang="ar" hreflang="ar"><span>العربية</span><span class="code">AR</span></a></div></div><button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="panelMenu" aria-label="메뉴" data-i18n-aria-label="a11y.menu">☰</button></nav>
 </header>
 <div class="panel-menu" id="panelMenu" role="dialog" aria-modal="true" aria-label="메뉴" data-i18n-aria-label="a11y.menu" hidden>
  <button class="close" id="menuClose" type="button" aria-label="닫기" data-i18n-aria-label="a11y.close">✕</button>
- <nav>
+ <nav aria-label="메인 메뉴" data-i18n-aria-label="nav.mainAria">
   <a href="/studio/?lang=ko" data-studio-link>NJ Studio</a>
   <a href="/notice/" data-i18n="nav.news">공지</a>
   <a href="/game/" data-i18n="nav.game">한 판 더! 인형뽑기</a>
@@ -165,8 +165,8 @@
   <section class="reveal">
     <h2 id="section-2">2. 수집하는 정보와 이용 목적</h2>
     <p>앱은 광고 제공을 위해 Google AdMob 광고 SDK를, 결제 확인을 위해 RevenueCat SDK를 사용합니다. 앱 사용 현황 파악과 충돌 원인 파악을 위해 Firebase Analytics·Crashlytics SDK를 사용합니다(만 14세 이상으로 확인된 이용자에 한함). 이 SDK(제3자)가 이용자의 기기에서 아래 정보를 자동으로 수집할 수 있습니다.</p>
-    <table>
-      <thead><tr><th>수집 주체</th><th>항목</th><th>이용 목적</th></tr></thead>
+    <table><caption class="sr-only">2. 수집하는 정보와 이용 목적</caption>
+      <thead><tr><th scope="col">수집 주체</th><th scope="col">항목</th><th scope="col">이용 목적</th></tr></thead>
       <tbody>
         <tr><td>Google AdMob</td><td>광고 ID(광고 식별자, 만 14세 이상으로 확인된 이용자에 한함), IP 주소(이를 통한 대략적인 위치), 기기 정보(기종, OS 버전, 언어, 화면 정보 등), 앱 사용 및 광고 상호작용 정보(광고 노출·클릭 등), 오류·성능 진단 정보</td><td>광고 게재, 광고 성과 측정, 부정 클릭 방지, 서비스 안정성 확인</td></tr>
         <tr><td>Google Play 결제</td><td>구매 내역(상품, 구매 일시, 구매 상태) 확인 정보. 카드번호 등 결제 수단 정보는 Google이 처리하며 운영자는 받지 않습니다.</td><td>유료 상품 지급, 구매 복원</td></tr>
@@ -197,8 +197,8 @@
       <li>Google이 정보를 이용하는 방식은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="noopener">Google의 광고 기술 및 개인정보 안내</a>와 <a href="https://policies.google.com/privacy?hl=ko" rel="noopener">Google 개인정보처리방침</a>을 따릅니다.</li>
     </ul>
     <p><b>온라인 맞춤형 광고 행태정보 처리 안내</b> (만 14세 이상으로 확인되고 맞춤형 광고를 켜 둔 이용자에 한함)</p>
-    <table>
-      <thead><tr><th>구분</th><th>내용</th></tr></thead>
+    <table><caption class="sr-only">3. 연령 확인, 광고 ID와 맞춤형 광고</caption>
+      <thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead>
       <tbody>
         <tr><td>행태정보를 수집·처리하는 사업자</td><td>Google LLC (Google AdMob). 운영자는 광고 SDK를 앱에 넣었을 뿐 행태정보를 직접 받아 보관하지 않습니다.</td></tr>
         <tr><td>수집하는 행태정보 항목</td><td>광고 ID, 광고 노출·클릭 등 광고 상호작용 정보, 앱 사용 정보, IP 주소(대략적인 위치), 기기 정보</td></tr>
@@ -214,8 +214,8 @@
   <section class="reveal">
     <h2 id="section-4">4. 개인정보의 제3자 제공, 처리 위탁 및 국외 이전</h2>
     <p>운영자는 이용자 정보를 직접 수집·보관하지 않으며 판매하지 않습니다. 다만 광고와 결제 확인, 앱 사용 현황 파악과 충돌 원인 파악을 위해 아래 사업자의 서비스를 이용하며, 이 과정에서 정보가 해당 사업자에게 전송되고 해외(미국 등)에서 처리·보관될 수 있습니다.</p>
-    <table>
-      <thead><tr><th>구분</th><th>Google AdMob (광고)</th><th>RevenueCat (결제 확인)</th><th>Firebase Analytics·Crashlytics (앱 사용·충돌)</th></tr></thead>
+    <table><caption class="sr-only">4. 개인정보의 제3자 제공, 처리 위탁 및 국외 이전</caption>
+      <thead><tr><th scope="col">구분</th><th scope="col">Google AdMob (광고)</th><th scope="col">RevenueCat (결제 확인)</th><th scope="col">Firebase Analytics·Crashlytics (앱 사용·충돌)</th></tr></thead>
       <tbody>
         <tr><td>이전 방식과 근거</td><td>앱에 포함된 Google AdMob SDK가 광고를 요청·게재하는 과정에서 Google LLC가 직접 수집합니다. 맞춤형 광고에 쓰이는 광고 ID는 만 14세 이상으로 확인된 이용자의 기기에서만 전송하며, 이용자는 앱 설정 또는 기기 설정으로 막을 수 있습니다.</td><td>운영자가 구매 확인 업무를 맡기기 위해 이용하는 서비스로, RevenueCat이 운영자와 맺은 계약(데이터 처리 약정)에 따라 구매 정보를 처리합니다.</td><td>앱에 포함된 Firebase Analytics·Crashlytics SDK가 앱 사용·충돌 정보를 수집하는 과정에서 Google LLC가 직접 수집합니다. 만 14세 이상으로 확인된 이용자의 기기에 한해 수집합니다.</td></tr>
         <tr><td>이전받는 자</td><td>Google LLC (1600 Amphitheatre Parkway, Mountain View, California 94043, USA). 문의 googlekrsupport@google.com. 국내대리인 구글코리아 유한회사(data-access-requests@google.com, 02-722-7778)</td><td>RevenueCat, Inc. (미국). 문의 compliance@revenuecat.com</td><td>Google LLC (1600 Amphitheatre Parkway, Mountain View, California 94043, USA). 문의 googlekrsupport@google.com. 국내대리인 구글코리아 유한회사(data-access-requests@google.com, 02-722-7778)</td></tr>
@@ -239,8 +239,8 @@
       <li><b>데이터 초기화:</b> 설정의 "데이터 초기화"는 코인(구매한 코인 포함), 스테이지·도감 등 게임 진행을 지우고 언어 설정만 남깁니다. 연령 확인 결과, 맞춤형 광고 설정, 이 기기에 남은 구매 내역 기록과 광고 제거 등 구매 상태, 광고 시청 횟수 기록은 지우지 않습니다. 이것까지 모두 없애려면 기기의 앱 정보에서 저장공간(데이터)을 삭제하거나 앱을 삭제하세요.</li>
       <li>AdMob·RevenueCat·Google Play·Firebase가 보관하는 정보는 각 사업자의 방침에 따릅니다.</li>
       <li>운영자가 받은 문의 메일 등은 다음 기간 동안 보관한 뒤 지체 없이 파기합니다.
-        <table>
-          <thead><tr><th>기록</th><th>보유 기간</th><th>근거</th></tr></thead>
+        <table><caption class="sr-only">5. 보유 및 이용 기간, 파기</caption>
+          <thead><tr><th scope="col">기록</th><th scope="col">보유 기간</th><th scope="col">근거</th></tr></thead>
           <tbody>
             <tr><td>일반 문의 메일(이메일 주소, 문의 내용)</td><td>문의 답변을 마친 날부터 1년</td><td>문의 응대, 재문의 대응</td></tr>
             <tr><td>미성년자 결제 취소 확인 서류(주민등록번호 등을 가린 사본)</td><td>확인 후 즉시 파기(확인 사실과 결과만 아래 계약 기록으로 보관)</td><td>이용자 요청 처리</td></tr>
@@ -294,8 +294,8 @@
 
   <section class="reveal">
     <h2 id="section-11">11. 변경 이력</h2>
-    <table>
-      <thead><tr><th>절</th><th>이전 문구(2026-10-19 시행본)</th><th>바뀐 문구</th></tr></thead>
+    <table><caption class="sr-only">11. 변경 이력</caption>
+      <thead><tr><th scope="col">절</th><th scope="col">이전 문구(2026-10-19 시행본)</th><th scope="col">바뀐 문구</th></tr></thead>
       <tbody>
         <tr><td>머리말</td><td>시행일 2026년 10월 19일, 문의 개인 메일 주소</td><td>시행일을 새로 정함, 문의처를 사업용 이메일로 교체(이하 모든 문의처 동일)</td></tr>
         <tr><td>쉬운 요약</td><td>없음</td><td>어린이도 읽을 수 있는 요약 8줄 추가</td></tr>
@@ -385,7 +385,7 @@
 
 
 
-<script src="/assets/topbar.js?v=01d0597d" defer></script><script src="/assets/i18n.js?v=78b71b3a" defer></script>
+<script src="/assets/topbar.js?v=9ac913f6" defer></script><script src="/assets/i18n.js?v=04f730ba" defer></script>
 <script src="/pv-site/assets/portal.js?v=c9849c82" defer></script>
 
 </body>

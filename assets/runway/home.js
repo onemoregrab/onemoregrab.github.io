@@ -408,9 +408,12 @@ setTimeout(function(){
 var wrap=document.getElementById("langSwitch"),btn=document.getElementById("langBtn");
 if(!wrap||!btn)return;
 var items=[].slice.call(wrap.querySelectorAll(".lang-menu a"));
-function setOpen(open,focus){
+// 버튼 이름에 현재 언어 이름(기존 메뉴 링크 문구)을 함께 알린다
+(function(){var cur=wrap.querySelector('[aria-current="page"] span');var base=btn.getAttribute("aria-label")||"";if(cur&&base&&base.indexOf(cur.textContent.trim())<0)btn.setAttribute("aria-label",base+": "+cur.textContent.trim());})();
+function setOpen(open,focus,rescue){
  wrap.classList.toggle("is-open",open);
  btn.setAttribute("aria-expanded",String(open));
+ if(!open&&rescue&&wrap.contains(document.activeElement)&&document.activeElement!==btn)btn.focus({preventScroll:true});
  if(open&&focus){var cur=wrap.querySelector('[aria-current="page"]')||items[0];if(cur)cur.focus();}
 }
 btn.addEventListener("click",function(e){e.stopPropagation();setOpen(!wrap.classList.contains("is-open"),false);});
@@ -427,10 +430,11 @@ wrap.addEventListener("keydown",function(e){
  else if(e.key==="End"&&i>=0){e.preventDefault();items[items.length-1].focus();}
 });
 var menuBtn=document.getElementById("menuBtn");
-if(menuBtn)menuBtn.addEventListener("click",function(){setOpen(false);});
+if(menuBtn)menuBtn.addEventListener("click",function(){setOpen(false,false,true);});
+wrap.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lang-menu a"))setOpen(false,false,true);});
 // 스크롤 페이징·스와이프가 시작되면 언어 메뉴는 닫음(열린 채 패널만 바뀌는 어색함 방지)
-addEventListener("wheel",function(e){if(!e.ctrlKey&&wrap.classList.contains("is-open")&&!(e.target&&e.target.closest&&e.target.closest("#langSwitch")))setOpen(false);},{passive:true});
-addEventListener("touchstart",function(e){if(wrap.classList.contains("is-open")&&!wrap.contains(e.target))setOpen(false);},{passive:true});
+addEventListener("wheel",function(e){if(!e.ctrlKey&&wrap.classList.contains("is-open")&&!(e.target&&e.target.closest&&e.target.closest("#langSwitch")))setOpen(false,false,true);},{passive:true});
+addEventListener("touchstart",function(e){if(wrap.classList.contains("is-open")&&!wrap.contains(e.target))setOpen(false,false,true);},{passive:true});
 })();
 
 // 방향감 HUD(7시간 개선 1턴): GAME_01/03 코너 라벨 + 구간 진행 틱 + 다음/이전 예고 + 딥링크 해시 동기화
@@ -581,7 +585,7 @@ requestAnimationFrame(frame);
 ;(function(){var tried=false,loading=false;
 function load(openAfter){if(window.__njSearch){if(openAfter&&window.__njSearchOpenFn)window.__njSearchOpenFn();return;}
  if(loading)return;loading=true;
- var s=document.createElement('script');s.src='/assets/search.js?v=d43dac2c'+(tried?'&r=1':'');s.defer=true;
+ var s=document.createElement('script');s.src='/assets/search.js?v=9918f9ce'+(tried?'&r=1':'');s.defer=true;
  s.onload=function(){loading=false;if(openAfter&&window.__njSearchOpenFn)window.__njSearchOpenFn();};
  s.onerror=function(){loading=false;if(!tried){tried=true;load(openAfter);}};
  document.head.appendChild(s);}

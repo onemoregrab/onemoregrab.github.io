@@ -40,6 +40,14 @@
       if (norm(a.getAttribute('data-lang')) === lang) a.setAttribute('aria-current', 'page')
       else a.removeAttribute('aria-current')
     })
+    var langMenu = document.getElementById('langMenu')
+    var curLink = langMenu && langMenu.querySelector('a[data-lang="' + lang + '"], a[data-lang="' + (lang === 'zh-tw' ? 'zh-TW' : lang) + '"]')
+    if (langBtn && langMenu && curLink) {
+      var base = langMenu.getAttribute('aria-label') || ''
+      var nameEl = curLink.querySelector('span')
+      var langName = nameEl ? nameEl.textContent.trim() : ''
+      if (base && langName) langBtn.setAttribute('aria-label', base + ': ' + langName)
+    }
     var logo = document.querySelector('.topbar > a')
     if (logo) logo.setAttribute('href', PATH[lang] || '/')
     var studio = document.querySelector('.panel-menu a[data-studio-link]')
@@ -80,9 +88,12 @@
   // 언어 드롭다운: 열기/닫기, 바깥 클릭·Esc·방향키 (홈 home.js와 동일)
   if (wrap && langBtn) {
     var items = [].slice.call(wrap.querySelectorAll('.lang-menu a'))
-    var setOpen = function (open, focus) {
+    var setOpen = function (open, focus, rescue) {
       wrap.classList.toggle('is-open', open)
       langBtn.setAttribute('aria-expanded', String(open))
+      if (!open && rescue && wrap.contains(document.activeElement) && document.activeElement !== langBtn) {
+        langBtn.focus({ preventScroll: true })
+      }
       if (open && focus) {
         var cur = wrap.querySelector('[aria-current="page"]') || items[0]
         if (cur) cur.focus()
@@ -93,13 +104,13 @@
       setOpen(!wrap.classList.contains('is-open'), false)
     })
     document.addEventListener('click', function (e) {
-      if (!wrap.contains(e.target)) setOpen(false)
+      if (!wrap.contains(e.target)) setOpen(false, false, true)
     })
     wrap.addEventListener('focusout', function (e) {
       if (!wrap.contains(e.relatedTarget)) setOpen(false)
     })
     wrap.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('.lang-menu a')) setOpen(false)
+      if (e.target.closest && e.target.closest('.lang-menu a')) setOpen(false, false, true)
     })
     wrap.addEventListener('keydown', function (e) {
       var i = items.indexOf(document.activeElement)
@@ -115,7 +126,7 @@
       else if (e.key === 'End' && i >= 0) { e.preventDefault(); items[items.length - 1].focus() }
       else if (e.key === 'Escape' && wrap.classList.contains('is-open')) { e.stopPropagation(); setOpen(false); langBtn.focus() }
     })
-    if (menuBtn) menuBtn.addEventListener('click', function () { setOpen(false) })
+    if (menuBtn) menuBtn.addEventListener('click', function () { setOpen(false, false, true) })
   }
 
   // 패널 메뉴: 모달 다이얼로그(배경 inert, 포커스 트랩, Esc, 스크롤 잠금).
@@ -226,6 +237,18 @@
         var endVisible = !!(footRect && footRect.top < vh && footRect.bottom > 0)
         var show = heroPassed && !anyBadgeVisible && !endVisible &&
           !(panel && panel.classList.contains('open'))
+        if (!show && bar.contains(document.activeElement)) {
+          // 숨는 스티키 배지에 초점이 있으면 보이는 같은 배지, 없으면 메뉴 버튼으로 옮긴다
+          var idx = Array.prototype.indexOf.call(bar.querySelectorAll('a'), document.activeElement)
+          var target = null
+          Array.prototype.forEach.call(badgeGroups, function (g) {
+            if (target) return
+            var r = g.getBoundingClientRect()
+            if (r.bottom > 0 && r.top < vh) target = g.querySelectorAll('a')[idx] || g.querySelector('a')
+          })
+          target = target || menuBtn
+          if (target) target.focus({ preventScroll: true })
+        }
         bar.classList.toggle('is-on', show)
         Array.prototype.forEach.call(bar.querySelectorAll('a'), function (a) {
           a.tabIndex = show ? 0 : -1
@@ -299,7 +322,7 @@
 ;(function(){var tried=false,loading=false;
 function load(openAfter){if(window.__njSearch){if(openAfter&&window.__njSearchOpenFn)window.__njSearchOpenFn();return;}
  if(loading)return;loading=true;
- var s=document.createElement('script');s.src='/assets/search.js?v=d43dac2c'+(tried?'&r=1':'');s.defer=true;
+ var s=document.createElement('script');s.src='/assets/search.js?v=9918f9ce'+(tried?'&r=1':'');s.defer=true;
  s.onload=function(){loading=false;if(openAfter&&window.__njSearchOpenFn)window.__njSearchOpenFn();};
  s.onerror=function(){loading=false;if(!tried){tried=true;load(openAfter);}};
  document.head.appendChild(s);}
@@ -349,6 +372,10 @@ if(document.readyState==='complete')idle();else window.addEventListener('load',i
   function update() {
     ticking = false
     var y = window.scrollY || document.documentElement.scrollTop || 0
+    if (y <= 600 && document.activeElement === btn) {
+      var logo = document.querySelector('.topbar > a')
+      if (logo) logo.focus({ preventScroll: true })
+    }
     btn.classList.toggle('is-show', y > 600)
   }
   window.addEventListener('scroll', function () {

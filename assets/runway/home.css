@@ -3,7 +3,7 @@
 @font-face{font-family:"NJ Title TC";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-fusion-tc.woff2?v=a182154a) format("woff2")}
 @font-face{font-family:"NJ Title AR";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-handjet.woff2?v=698334f4) format("woff2")}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scrollbar-width:none}::-webkit-scrollbar{display:none}
+html{scrollbar-width:none}html.gl-failed{scroll-padding-top:calc(84px + env(safe-area-inset-top))}::-webkit-scrollbar{display:none}
 body{background:#000;color:#f4f6ff;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 #gl{position:fixed;inset:0;z-index:0;display:block;cursor:grab}

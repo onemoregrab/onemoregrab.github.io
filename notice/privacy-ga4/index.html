@@ -41,7 +41,7 @@
 <link rel="apple-touch-icon" sizes="512x512" href="/pv-site/assets/img/njstudio-mark-512.png">
 
 <link rel="stylesheet" href="/assets/fonts/pretendard/pretendard.css?v=ed6e015d" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/fonts/pretendard/pretendard.css?v=ed6e015d"></noscript>
-<link rel="stylesheet" href="/pv-site/assets/portal.css?v=302ff4f9"><link rel="stylesheet" href="/assets/sub-touch.css?v=599233b8"><link rel="stylesheet" href="/assets/topbar.css?v=9ae3a0a4">
+<link rel="stylesheet" href="/pv-site/assets/portal.css?v=302ff4f9"><link rel="stylesheet" href="/assets/sub-touch.css?v=599233b8"><link rel="stylesheet" href="/assets/topbar.css?v=ec38da6b">
 <style>
 .article { max-width: 760px; margin: 0 auto; }
 .article-lead { font-size: 17px; font-weight: 600; line-height: 1.7; color: #F2F1EC; margin: 0 0 22px; }
@@ -86,11 +86,11 @@
 
 <header class="topbar">
  <a href="/" aria-label="NJ Studio 홈" data-i18n-aria-label="a11y.home"><picture><source media="(min-width:761px)" srcset="/assets/runway/logo-dark.svg"><img src="/assets/runway/logo-symbol.svg" width="790" height="514" alt="NJ Studio" decoding="async"></picture></a>
- <nav><div class="lang-switch" id="langSwitch"><button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-controls="langMenu" aria-expanded="false" aria-label="언어" data-i18n-aria-label="lang.label"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3.2 9h17.6M3.2 15h17.6M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"></path></svg><span id="lang-code">KO</span><span class="caret" aria-hidden="true">▾</span></button><div class="lang-menu" id="langMenu" aria-label="언어" data-i18n-aria-label="lang.label"><a href="?lang=ko" data-lang="ko" lang="ko" hreflang="ko" aria-current="page"><span>한국어</span><span class="code">KO</span></a><a href="?lang=en" data-lang="en" lang="en" hreflang="en"><span>English</span><span class="code">EN</span></a><a href="?lang=ja" data-lang="ja" lang="ja" hreflang="ja"><span>日本語</span><span class="code">JA</span></a><a href="?lang=zh-TW" data-lang="zh-TW" lang="zh-TW" hreflang="zh-TW"><span>繁體中文</span><span class="code">繁</span></a><a href="?lang=es" data-lang="es" lang="es" hreflang="es"><span>Español</span><span class="code">ES</span></a><a href="?lang=pt" data-lang="pt" lang="pt" hreflang="pt"><span>Português</span><span class="code">PT</span></a><a href="?lang=ar" data-lang="ar" lang="ar" hreflang="ar"><span>العربية</span><span class="code">AR</span></a></div></div><button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="panelMenu" aria-label="메뉴" data-i18n-aria-label="a11y.menu">☰</button></nav>
+ <nav aria-label="메뉴" data-i18n-aria-label="a11y.menu"><div class="lang-switch" id="langSwitch"><button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-controls="langMenu" aria-expanded="false" aria-label="언어" data-i18n-aria-label="lang.label"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3.2 9h17.6M3.2 15h17.6M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"></path></svg><span id="lang-code">KO</span><span class="caret" aria-hidden="true">▾</span></button><div class="lang-menu" id="langMenu" aria-label="언어" data-i18n-aria-label="lang.label"><a href="?lang=ko" data-lang="ko" lang="ko" hreflang="ko" aria-current="page"><span>한국어</span><span class="code">KO</span></a><a href="?lang=en" data-lang="en" lang="en" hreflang="en"><span>English</span><span class="code">EN</span></a><a href="?lang=ja" data-lang="ja" lang="ja" hreflang="ja"><span>日本語</span><span class="code">JA</span></a><a href="?lang=zh-TW" data-lang="zh-TW" lang="zh-TW" hreflang="zh-TW"><span>繁體中文</span><span class="code">繁</span></a><a href="?lang=es" data-lang="es" lang="es" hreflang="es"><span>Español</span><span class="code">ES</span></a><a href="?lang=pt" data-lang="pt" lang="pt" hreflang="pt"><span>Português</span><span class="code">PT</span></a><a href="?lang=ar" data-lang="ar" lang="ar" hreflang="ar"><span>العربية</span><span class="code">AR</span></a></div></div><button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="panelMenu" aria-label="메뉴" data-i18n-aria-label="a11y.menu">☰</button></nav>
 </header>
 <div class="panel-menu" id="panelMenu" role="dialog" aria-modal="true" aria-label="메뉴" data-i18n-aria-label="a11y.menu" hidden>
  <button class="close" id="menuClose" type="button" aria-label="닫기" data-i18n-aria-label="a11y.close">✕</button>
- <nav>
+ <nav aria-label="메인 메뉴" data-i18n-aria-label="nav.mainAria">
   <a href="/studio/?lang=ko" data-studio-link>NJ Studio</a>
   <a href="/notice/" class="active" aria-current="page" data-i18n="nav.news">공지</a>
   <a href="/game/" data-i18n="nav.game">한 판 더! 인형뽑기</a>
@@ -126,7 +126,7 @@
       <h2>시행일과 문의</h2>
       <p>변경된 개인정보처리방침은 2027년 1월 21일부터 시행됩니다. 시행일 전에 거부 의사를 밝히지 않고 계속 이용하면 변경 내용에 동의한 것으로 봅니다. 궁금한 점이 있으면 고객센터로 문의해 주세요.</p>
       <div class="doc-links"><h2>관련 문서</h2><ul><li><a href="/legal/privacy/">개인정보처리방침</a></li></ul></div>
-      <nav class="article-nav"><div class="article-nav-row">
+      <nav class="article-nav" aria-label="다른 공지"><div class="article-nav-row">
           <a class="article-nav-link article-nav-next" href="/notice/boomhill-android/"><span class="article-nav-label">이전 글</span><span class="article-nav-title">붐힐마을 인형뽑기, Google Play 출시</span></a>
         </div>
         <p class="article-back"><a href="/notice/">목록으로 →</a></p>
@@ -140,7 +140,7 @@
       <h2>Effective date and questions</h2>
       <p>The revised Privacy Policy takes effect on January 21, 2027. If you continue to use the service without expressing any objection before then, you will be deemed to have agreed to the changes. If you have any questions, please contact customer support.</p>
       <div class="doc-links"><h2>Related documents</h2><ul><li><a href="/legal/privacy/">Privacy Policy</a></li></ul></div>
-      <nav class="article-nav"><div class="article-nav-row">
+      <nav class="article-nav" aria-label="More notices"><div class="article-nav-row">
           <a class="article-nav-link article-nav-next" href="/notice/boomhill-android/?lang=en"><span class="article-nav-label">Older notice</span><span class="article-nav-title">Boomhill Village is now on Google Play</span></a>
         </div>
         <p class="article-back"><a href="/notice/?lang=en">Back to notices →</a></p>
@@ -154,7 +154,7 @@
       <h2>施行日とお問い合わせ</h2>
       <p>改定後のプライバシーポリシーは2027年1月21日から施行します。施行日までに拒否の意思を示さずに利用を続けた場合は、変更内容に同意したものとみなします。ご不明な点はカスタマーサポートへお問い合わせください。</p>
       <div class="doc-links"><h2>関連文書</h2><ul><li><a href="/legal/privacy/">プライバシーポリシー</a></li></ul></div>
-      <nav class="article-nav"><div class="article-nav-row">
+      <nav class="article-nav" aria-label="お知らせ一覧"><div class="article-nav-row">
           <a class="article-nav-link article-nav-next" href="/notice/boomhill-android/?lang=ja"><span class="article-nav-label">前の記事</span><span class="article-nav-title">Boomhill VillageがGoogle Playに登場</span></a>
         </div>
         <p class="article-back"><a href="/notice/?lang=ja">一覧へ →</a></p>
@@ -168,7 +168,7 @@
       <h2>生效日與詢問</h2>
       <p>修訂後的隱私權政策自 2027 年 1 月 21 日起生效。若在生效日前未表示反對並繼續使用，即視為同意修訂內容。如有疑問，請聯絡客服中心。</p>
       <div class="doc-links"><h2>相關文件</h2><ul><li><a href="/legal/privacy/">隱私權政策</a></li></ul></div>
-      <nav class="article-nav"><div class="article-nav-row">
+      <nav class="article-nav" aria-label="全部公告"><div class="article-nav-row">
           <a class="article-nav-link article-nav-next" href="/notice/boomhill-android/?lang=zh-TW"><span class="article-nav-label">上一篇</span><span class="article-nav-title">Boomhill Village 已登上 Google Play</span></a>
         </div>
         <p class="article-back"><a href="/notice/?lang=zh-TW">回到列表 →</a></p>
@@ -182,7 +182,7 @@
       <h2>Fecha de entrada en vigor y consultas</h2>
       <p>La política de privacidad revisada entra en vigor el 21 de enero de 2027. Si sigues usando el servicio sin expresar tu oposición antes de esa fecha, se entenderá que aceptas los cambios. Si tienes preguntas, contacta con atención al cliente.</p>
       <div class="doc-links"><h2>Documentos relacionados</h2><ul><li><a href="/legal/privacy/">Política de privacidad</a></li></ul></div>
-      <nav class="article-nav"><div class="article-nav-row">
+      <nav class="article-nav" aria-label="Todos los avisos"><div class="article-nav-row">
           <a class="article-nav-link article-nav-next" href="/notice/boomhill-android/?lang=es"><span class="article-nav-label">Aviso anterior</span><span class="article-nav-title">Boomhill Village ya está en Google Play</span></a>
         </div>
         <p class="article-back"><a href="/notice/?lang=es">Volver a los avisos →</a></p>
@@ -196,7 +196,7 @@
       <h2>Data de vigência e dúvidas</h2>
       <p>A política de privacidade revisada entra em vigor em 21 de janeiro de 2027. Se continuar usando o serviço sem expressar oposição antes dessa data, entenderemos que você concorda com as mudanças. Em caso de dúvidas, fale com o suporte ao cliente.</p>
       <div class="doc-links"><h2>Documentos relacionados</h2><ul><li><a href="/legal/privacy/">Política de privacidade</a></li></ul></div>
-      <nav class="article-nav"><div class="article-nav-row">
+      <nav class="article-nav" aria-label="Todos os avisos"><div class="article-nav-row">
           <a class="article-nav-link article-nav-next" href="/notice/boomhill-android/?lang=pt"><span class="article-nav-label">Aviso anterior</span><span class="article-nav-title">Boomhill Village já está no Google Play</span></a>
         </div>
         <p class="article-back"><a href="/notice/?lang=pt">Voltar aos avisos →</a></p>
@@ -210,7 +210,7 @@
       <h2>تاريخ السريان والاستفسارات</h2>
       <p>تسري سياسة الخصوصية المعدّلة من 21 يناير 2027. وإذا واصلت استخدام الخدمة دون إبداء اعتراض قبل ذلك التاريخ، فسنعتبرك موافقًا على التغييرات. إذا كانت لديك أسئلة، فيرجى التواصل مع خدمة العملاء.</p>
       <div class="doc-links"><h2>المستندات ذات الصلة</h2><ul><li><a href="/legal/privacy/">سياسة الخصوصية</a></li></ul></div>
-      <nav class="article-nav"><div class="article-nav-row">
+      <nav class="article-nav" aria-label="كل الإشعارات"><div class="article-nav-row">
           <a class="article-nav-link article-nav-next" href="/notice/boomhill-android/?lang=ar"><span class="article-nav-label">الإشعار السابق</span><span class="article-nav-title">Boomhill Village متاحة الآن على Google Play</span></a>
         </div>
         <p class="article-back"><a href="/notice/?lang=ar">العودة إلى الإشعارات ←</a></p>
@@ -274,7 +274,7 @@
 <script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=afe4efd9" defer></script>
 
 
-<script src="/assets/topbar.js?v=01d0597d" defer></script><script src="/assets/i18n.js?v=78b71b3a" defer></script>
+<script src="/assets/topbar.js?v=9ac913f6" defer></script><script src="/assets/i18n.js?v=04f730ba" defer></script>
 <script src="/pv-site/assets/portal.js?v=c9849c82" defer></script>
 <script src="/assets/site.js?v=6368c643" defer></script>
 

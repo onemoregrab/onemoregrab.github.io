@@ -1,0 +1,69 @@
+{
+  "name": "NJ Studio",
+  "short_name": "NJ Studio",
+  "start_url": "/ja/?utm_source=pwa&utm_medium=homescreen",
+  "display": "standalone",
+  "background_color": "#0A0B0D",
+  "theme_color": "#0A0B0D",
+  "icons": [
+    {
+      "src": "/assets/njstudio-mark-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/njstudio-mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "/ja/",
+  "scope": "/",
+  "lang": "ja",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "shortcuts": [
+    {
+      "name": "もう一回！",
+      "short_name": "もう一回！",
+      "url": "/game/?utm_source=pwa&utm_medium=shortcut&utm_campaign=game&lang=ja",
+      "icons": [
+        {
+          "src": "/assets/njstudio-mark-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Boomhill Village",
+      "short_name": "Boomhill Village",
+      "url": "/boomhill/?utm_source=pwa&utm_medium=shortcut&utm_campaign=boomhill&lang=ja",
+      "icons": [
+        {
+          "src": "/assets/njstudio-mark-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "お知らせ",
+      "short_name": "お知らせ",
+      "url": "/notice/?utm_source=pwa&utm_medium=shortcut&utm_campaign=notice&lang=ja",
+      "icons": [
+        {
+          "src": "/assets/njstudio-mark-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "description": "NJ Studioは100%リアルタイム3D物理クレーンゲームを作るスタジオです。もう一回！（11ヶ国190ステージ66種）とブムヒル村のクレーンゲーム（ネクソンリプレイ二次創作）をお楽しみください。",
+  "dir": "ltr"
+}

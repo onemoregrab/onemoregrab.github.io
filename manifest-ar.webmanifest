@@ -1,0 +1,69 @@
+{
+  "name": "NJ Studio",
+  "short_name": "NJ Studio",
+  "start_url": "/ar/?utm_source=pwa&utm_medium=homescreen",
+  "display": "standalone",
+  "background_color": "#0A0B0D",
+  "theme_color": "#0A0B0D",
+  "icons": [
+    {
+      "src": "/assets/njstudio-mark-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/njstudio-mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "/ar/",
+  "scope": "/",
+  "lang": "ar",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "shortcuts": [
+    {
+      "name": "مرة أخرى!",
+      "short_name": "مرة أخرى!",
+      "url": "/game/?utm_source=pwa&utm_medium=shortcut&utm_campaign=game&lang=ar",
+      "icons": [
+        {
+          "src": "/assets/njstudio-mark-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Boomhill Village",
+      "short_name": "Boomhill Village",
+      "url": "/boomhill/?utm_source=pwa&utm_medium=shortcut&utm_campaign=boomhill&lang=ar",
+      "icons": [
+        {
+          "src": "/assets/njstudio-mark-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "الأخبار",
+      "short_name": "الأخبار",
+      "url": "/notice/?utm_source=pwa&utm_medium=shortcut&utm_campaign=notice&lang=ar",
+      "icons": [
+        {
+          "src": "/assets/njstudio-mark-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "description": "تصنع NJ Studio ألعاب كلّاب بفيزياء ثلاثية الأبعاد لحظية 100%. تعرّف على «مرة أخرى!» (11 دولة، 190 مرحلة، 66 دمية) وBoomhill Village (عمل مشتق من Nexon Replay).",
+  "dir": "rtl"
+}

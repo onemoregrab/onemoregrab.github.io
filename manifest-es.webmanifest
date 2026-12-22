@@ -1,0 +1,69 @@
+{
+  "name": "NJ Studio",
+  "short_name": "NJ Studio",
+  "start_url": "/es/?utm_source=pwa&utm_medium=homescreen",
+  "display": "standalone",
+  "background_color": "#0A0B0D",
+  "theme_color": "#0A0B0D",
+  "icons": [
+    {
+      "src": "/assets/njstudio-mark-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/njstudio-mark-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "/es/",
+  "scope": "/",
+  "lang": "es",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "shortcuts": [
+    {
+      "name": "Una más!",
+      "short_name": "Una más!",
+      "url": "/game/?utm_source=pwa&utm_medium=shortcut&utm_campaign=game&lang=es",
+      "icons": [
+        {
+          "src": "/assets/njstudio-mark-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Boomhill Village",
+      "short_name": "Boomhill Village",
+      "url": "/boomhill/?utm_source=pwa&utm_medium=shortcut&utm_campaign=boomhill&lang=es",
+      "icons": [
+        {
+          "src": "/assets/njstudio-mark-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Novedades",
+      "short_name": "Novedades",
+      "url": "/notice/?utm_source=pwa&utm_medium=shortcut&utm_campaign=notice&lang=es",
+      "icons": [
+        {
+          "src": "/assets/njstudio-mark-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "description": "NJ Studio crea juegos de grúas con física 3D 100% en tiempo real. Conoce ¡Una más! (11 países, 190 niveles, 66 peluches) y Boomhill Village (obra derivada de Nexon Replay).",
+  "dir": "ltr"
+}

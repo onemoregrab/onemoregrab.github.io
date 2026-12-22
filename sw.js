@@ -5,10 +5,13 @@
    (무변경 구역·스토어 리다이렉트·법적 문구 최신성 보장). */
 'use strict'
 
-var VERSION = 'v8-20261223'
+var VERSION = 'v9-20261223'
 var PAGE_CACHE = 'omg-pages-' + VERSION
 var ASSET_CACHE = 'omg-assets-' + VERSION
-var PRECACHE = ['/offline.html', '/manifest.webmanifest', '/assets/runway/logo-symbol.svg']
+var PRECACHE = ['/offline.html', '/manifest.webmanifest',
+  '/manifest-en.webmanifest', '/manifest-ja.webmanifest', '/manifest-zh-tw.webmanifest',
+  '/manifest-es.webmanifest', '/manifest-pt.webmanifest', '/manifest-ar.webmanifest',
+  '/assets/runway/logo-symbol.svg']
 var ASSET_LIMIT = 160
 var PAGE_LIMIT = 80
 

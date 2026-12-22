@@ -9,10 +9,12 @@ index.html(한국어 원문)을 바탕으로 /en/ /ja/ /zh-tw/ /es/ /pt/ /ar/ �
 - 스토어 링크에는 채널·언어별 UTM 을 붙인다.
 
 사용법:  python3 tools/build_i18n_pages.py          # 생성
-        python3 tools/build_i18n_pages.py --check  # 생성 결과가 원본과 어긋나면 실패(0/1)
+        python3 tools/build_i18n_pages.py --check  # 생성 결과가 원본과 어긋나면 diff를 보여 주고 실패(0/1)
+        python3 tools/build_i18n_pages.py --check --diff-lines=0  # diff 없이 파일 목록만
 
 원문(index.html)이나 사전을 고친 뒤에는 반드시 다시 실행한다.
 """
+import difflib
 import json
 import os
 import re
@@ -127,6 +129,8 @@ class JSLiteral:
                 self.i += 1
                 return out
             k = self.key()
+            if k in out:
+                self.error('duplicate key: %s' % k)
             self.ws()
             if self.s[self.i] != ':':
                 self.error(': expected')
@@ -155,7 +159,9 @@ def load_dict():
         p.i = m.end() - 1
         part = p.obj()
         for lang, table in part.items():
-            merged.setdefault(lang, {}).update(table)
+            if lang in merged:
+                raise ValueError('duplicate language across dict files: %s' % lang)
+            merged[lang] = dict(table)
     return merged
 
 
@@ -379,6 +385,9 @@ def set_head(src, lang, path, html_lang, og_locale, table, fallback):
                  lambda _: '<meta name="twitter:title" content="%s">' % esc_attr(title), src, count=1)
     src = re.sub(r'<meta name="twitter:description" content="[^"]*">',
                  lambda _: '<meta name="twitter:description" content="%s">' % esc_attr(desc), src, count=1)
+    # 언어별 매니페스트(lang/dir/start_url이 그 언어 홈을 가리킨다)
+    src = re.sub(r'<link rel="manifest" href="[^"]*">',
+                 lambda _: '<link rel="manifest" href="/manifest-%s.webmanifest">' % path, src, count=1)
     return src
 
 
@@ -456,6 +465,10 @@ def build():
 
 def main():
     check = '--check' in sys.argv
+    diff_lines = 80
+    for arg in sys.argv:
+        if arg.startswith('--diff-lines='):
+            diff_lines = max(0, int(arg.split('=', 1)[1]))
     results = build()
     bad = 0
     for path, src in results.items():
@@ -467,9 +480,20 @@ def main():
                 bad += 1
                 continue
             with open(out_file, encoding='utf-8') as f:
-                if f.read() != src:
-                    print('STALE   %s' % out_file)
-                    bad += 1
+                current = f.read()
+            if current != src:
+                print('STALE   %s' % out_file)
+                bad += 1
+                if diff_lines:
+                    diff = list(difflib.unified_diff(
+                        current.splitlines(), src.splitlines(),
+                        fromfile=out_file + ' (현재)', tofile=out_file + ' (생성 결과)',
+                        lineterm='', n=2))
+                    for line in diff[:diff_lines]:
+                        print(line[:300])
+                    if len(diff) > diff_lines:
+                        print('... diff %d줄 중 %d줄만 표시 (--diff-lines=N으로 조절)'
+                              % (len(diff), diff_lines))
             continue
         os.makedirs(out_dir, exist_ok=True)
         with open(out_file, 'w', encoding='utf-8') as f:

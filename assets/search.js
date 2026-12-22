@@ -23,13 +23,13 @@
   var lang = curLang()
 
   var UI = {
-    ko: { btn: '검색', ph: '게임, 공지, 도움말 검색…', empty: '검색 결과가 없어요. 다른 단어로 찾아보세요.', hint: '↑↓ 이동 · Enter 열기 · Esc 닫기', count: function (n) { return '결과 ' + n + '개' }, cat: { page: '페이지', notice: '공지', help: '도움말', legal: '약관·정책' } },
-    en: { btn: 'Search', ph: 'Search games, notices, help…', empty: 'No results. Try another word.', hint: '↑↓ move · Enter open · Esc close', count: function (n) { return n + (n === 1 ? ' result' : ' results') }, cat: { page: 'Pages', notice: 'Notices', help: 'Help', legal: 'Terms & policies' } },
-    ja: { btn: '検索', ph: 'ゲーム、お知らせ、ヘルプを検索…', empty: '結果がありません。別の言葉でお試しください。', hint: '↑↓ 移動 · Enter 開く · Esc 閉じる', count: function (n) { return '結果 ' + n + '件' }, cat: { page: 'ページ', notice: 'お知らせ', help: 'ヘルプ', legal: '規約・ポリシー' } },
-    'zh-tw': { btn: '搜尋', ph: '搜尋遊戲、公告、說明…', empty: '沒有結果，請換個關鍵字。', hint: '↑↓ 移動 · Enter 開啟 · Esc 關閉', count: function (n) { return '共 ' + n + ' 個結果' }, cat: { page: '頁面', notice: '公告', help: '說明', legal: '條款與政策' } },
-    es: { btn: 'Buscar', ph: 'Busca juegos, avisos, ayuda…', empty: 'Sin resultados. Prueba otra palabra.', hint: '↑↓ mover · Enter abrir · Esc cerrar', count: function (n) { return n + (n === 1 ? ' resultado' : ' resultados') }, cat: { page: 'Páginas', notice: 'Avisos', help: 'Ayuda', legal: 'Términos y políticas' } },
-    pt: { btn: 'Buscar', ph: 'Busque jogos, avisos, ajuda…', empty: 'Sem resultados. Tente outra palavra.', hint: '↑↓ mover · Enter abrir · Esc fechar', count: function (n) { return n + (n === 1 ? ' resultado' : ' resultados') }, cat: { page: 'Páginas', notice: 'Avisos', help: 'Ajuda', legal: 'Termos e políticas' } },
-    ar: { btn: 'بحث', ph: 'ابحث عن الألعاب والإعلانات والمساعدة…', empty: 'لا توجد نتائج. جرّب كلمة أخرى.', hint: '↑↓ تنقّل · Enter فتح · Esc إغلاق', count: function (n) { return n + ' نتيجة' }, cat: { page: 'الصفحات', notice: 'الإعلانات', help: 'المساعدة', legal: 'الشروط والسياسات' } }
+    ko: { close: '닫기', btn: '검색', ph: '게임, 공지, 도움말 검색…', empty: '검색 결과가 없어요. 다른 단어로 찾아보세요.', hint: '↑↓ 이동 · Enter 열기 · Esc 닫기', count: function (n) { return '결과 ' + n + '개' }, cat: { page: '페이지', notice: '공지', help: '도움말', legal: '약관·정책' } },
+    en: { close: 'Close', btn: 'Search', ph: 'Search games, notices, help…', empty: 'No results. Try another word.', hint: '↑↓ move · Enter open · Esc close', count: function (n) { return n + (n === 1 ? ' result' : ' results') }, cat: { page: 'Pages', notice: 'Notices', help: 'Help', legal: 'Terms & policies' } },
+    ja: { close: '閉じる', btn: '検索', ph: 'ゲーム、お知らせ、ヘルプを検索…', empty: '結果がありません。別の言葉でお試しください。', hint: '↑↓ 移動 · Enter 開く · Esc 閉じる', count: function (n) { return '結果 ' + n + '件' }, cat: { page: 'ページ', notice: 'お知らせ', help: 'ヘルプ', legal: '規約・ポリシー' } },
+    'zh-tw': { close: '關閉', btn: '搜尋', ph: '搜尋遊戲、公告、說明…', empty: '沒有結果，請換個關鍵字。', hint: '↑↓ 移動 · Enter 開啟 · Esc 關閉', count: function (n) { return '共 ' + n + ' 個結果' }, cat: { page: '頁面', notice: '公告', help: '說明', legal: '條款與政策' } },
+    es: { close: 'Cerrar', btn: 'Buscar', ph: 'Busca juegos, avisos, ayuda…', empty: 'Sin resultados. Prueba otra palabra.', hint: '↑↓ mover · Enter abrir · Esc cerrar', count: function (n) { return n + (n === 1 ? ' resultado' : ' resultados') }, cat: { page: 'Páginas', notice: 'Avisos', help: 'Ayuda', legal: 'Términos y políticas' } },
+    pt: { close: 'Fechar', btn: 'Buscar', ph: 'Busque jogos, avisos, ajuda…', empty: 'Sem resultados. Tente outra palavra.', hint: '↑↓ mover · Enter abrir · Esc fechar', count: function (n) { return n + (n === 1 ? ' resultado' : ' resultados') }, cat: { page: 'Páginas', notice: 'Avisos', help: 'Ajuda', legal: 'Termos e políticas' } },
+    ar: { close: 'إغلاق', btn: 'بحث', ph: 'ابحث عن الألعاب والإعلانات والمساعدة…', empty: 'لا توجد نتائج. جرّب كلمة أخرى.', hint: '↑↓ تنقّل · Enter فتح · Esc إغلاق', count: function (n) { return n + ' نتيجة' }, cat: { page: 'الصفحات', notice: 'الإعلانات', help: 'المساعدة', legal: 'الشروط والسياسات' } }
   }
   /* 제목 배열 순서: ko, en, ja, zh-tw, es, pt, ar (공지·나라는 ko/en만, 나머지는 en 폴백) */
   var E = [
@@ -187,6 +187,8 @@
     input.placeholder = ui.ph
     input.setAttribute('aria-label', ui.btn)
     dlg.setAttribute('aria-label', ui.btn)
+    dlg.querySelector('.nj-search-close').setAttribute('aria-label', ui.close)
+    list.setAttribute('aria-label', ui.btn)
     footHint.textContent = ui.hint
     if (lang === 'ar') dlg.setAttribute('dir', 'rtl'); else dlg.removeAttribute('dir')
   }
@@ -198,6 +200,7 @@
       results = []
       active = 0
       list.innerHTML = ''
+      list.removeAttribute('role')
       list.hidden = true
       foot.hidden = true
       box.classList.add('is-idle')
@@ -211,7 +214,6 @@
     list.hidden = false
     foot.hidden = false
     box.classList.remove('is-idle')
-    input.setAttribute('aria-expanded', 'true')
     results = E.map(function (e) { return { e: e, s: score(e, q) } })
       .filter(function (x) { return x.s > 0 })
       .sort(function (a, b) { return b.s - a.s })
@@ -219,13 +221,16 @@
       .map(function (x) { return x.e })
     if (active >= results.length) active = Math.max(0, results.length - 1)
     list.innerHTML = ''
+    input.setAttribute('aria-expanded', String(results.length > 0))
     if (!results.length) {
+      list.removeAttribute('role')
       var d = document.createElement('div')
       d.className = 'nj-search-empty'
       d.textContent = ui.empty
       list.appendChild(d)
       input.removeAttribute('aria-activedescendant')
     } else {
+      list.setAttribute('role', 'listbox')
       results.forEach(function (e, i) {
         var o = document.createElement('div')
         o.className = 'nj-search-item'

@@ -41,7 +41,7 @@
 <link rel="apple-touch-icon" sizes="512x512" href="/pv-site/assets/img/njstudio-mark-512.png">
 
 <link rel="stylesheet" href="/assets/fonts/pretendard/pretendard.css?v=ed6e015d" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/assets/fonts/pretendard/pretendard.css?v=ed6e015d"></noscript>
-<link rel="stylesheet" href="/pv-site/assets/portal.css?v=302ff4f9"><link rel="stylesheet" href="/assets/sub-touch.css?v=599233b8"><link rel="stylesheet" href="/assets/topbar.css?v=9ae3a0a4">
+<link rel="stylesheet" href="/pv-site/assets/portal.css?v=302ff4f9"><link rel="stylesheet" href="/assets/sub-touch.css?v=599233b8"><link rel="stylesheet" href="/assets/topbar.css?v=ec38da6b">
 <style>
 .article { max-width: 760px; margin: 0 auto; }
 .article-lead { font-size: 17px; font-weight: 600; line-height: 1.7; color: #F2F1EC; margin: 0 0 22px; }
@@ -86,11 +86,11 @@
 
 <header class="topbar">
  <a href="/" aria-label="NJ Studio 홈" data-i18n-aria-label="a11y.home"><picture><source media="(min-width:761px)" srcset="/assets/runway/logo-dark.svg"><img src="/assets/runway/logo-symbol.svg" width="790" height="514" alt="NJ Studio" decoding="async"></picture></a>
- <nav><div class="lang-switch" id="langSwitch"><button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-controls="langMenu" aria-expanded="false" aria-label="언어" data-i18n-aria-label="lang.label"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3.2 9h17.6M3.2 15h17.6M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"></path></svg><span id="lang-code">KO</span><span class="caret" aria-hidden="true">▾</span></button><div class="lang-menu" id="langMenu" aria-label="언어" data-i18n-aria-label="lang.label"><a href="?lang=ko" data-lang="ko" lang="ko" hreflang="ko" aria-current="page"><span>한국어</span><span class="code">KO</span></a><a href="?lang=en" data-lang="en" lang="en" hreflang="en"><span>English</span><span class="code">EN</span></a><a href="?lang=ja" data-lang="ja" lang="ja" hreflang="ja"><span>日本語</span><span class="code">JA</span></a><a href="?lang=zh-TW" data-lang="zh-TW" lang="zh-TW" hreflang="zh-TW"><span>繁體中文</span><span class="code">繁</span></a><a href="?lang=es" data-lang="es" lang="es" hreflang="es"><span>Español</span><span class="code">ES</span></a><a href="?lang=pt" data-lang="pt" lang="pt" hreflang="pt"><span>Português</span><span class="code">PT</span></a><a href="?lang=ar" data-lang="ar" lang="ar" hreflang="ar"><span>العربية</span><span class="code">AR</span></a></div></div><button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="panelMenu" aria-label="메뉴" data-i18n-aria-label="a11y.menu">☰</button></nav>
+ <nav aria-label="메뉴" data-i18n-aria-label="a11y.menu"><div class="lang-switch" id="langSwitch"><button class="lang-btn" id="langBtn" type="button" aria-haspopup="true" aria-controls="langMenu" aria-expanded="false" aria-label="언어" data-i18n-aria-label="lang.label"><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3.2 9h17.6M3.2 15h17.6M12 3c2.6 2.6 3.9 5.7 3.9 9S14.6 18.4 12 21c-2.6-2.6-3.9-5.7-3.9-9S9.4 5.6 12 3z"></path></svg><span id="lang-code">KO</span><span class="caret" aria-hidden="true">▾</span></button><div class="lang-menu" id="langMenu" aria-label="언어" data-i18n-aria-label="lang.label"><a href="?lang=ko" data-lang="ko" lang="ko" hreflang="ko" aria-current="page"><span>한국어</span><span class="code">KO</span></a><a href="?lang=en" data-lang="en" lang="en" hreflang="en"><span>English</span><span class="code">EN</span></a><a href="?lang=ja" data-lang="ja" lang="ja" hreflang="ja"><span>日本語</span><span class="code">JA</span></a><a href="?lang=zh-TW" data-lang="zh-TW" lang="zh-TW" hreflang="zh-TW"><span>繁體中文</span><span class="code">繁</span></a><a href="?lang=es" data-lang="es" lang="es" hreflang="es"><span>Español</span><span class="code">ES</span></a><a href="?lang=pt" data-lang="pt" lang="pt" hreflang="pt"><span>Português</span><span class="code">PT</span></a><a href="?lang=ar" data-lang="ar" lang="ar" hreflang="ar"><span>العربية</span><span class="code">AR</span></a></div></div><button class="menu-btn" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="panelMenu" aria-label="메뉴" data-i18n-aria-label="a11y.menu">☰</button></nav>
 </header>
 <div class="panel-menu" id="panelMenu" role="dialog" aria-modal="true" aria-label="메뉴" data-i18n-aria-label="a11y.menu" hidden>
  <button class="close" id="menuClose" type="button" aria-label="닫기" data-i18n-aria-label="a11y.close">✕</button>
- <nav>
+ <nav aria-label="메인 메뉴" data-i18n-aria-label="nav.mainAria">
   <a href="/studio/?lang=ko" data-studio-link>NJ Studio</a>
   <a href="/notice/" class="active" aria-current="page" data-i18n="nav.news">공지</a>
   <a href="/game/" data-i18n="nav.game">한 판 더! 인형뽑기</a>
@@ -236,7 +236,7 @@
 <script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=afe4efd9" defer></script>
 
 
-<script src="/assets/topbar.js?v=01d0597d" defer></script><script src="/assets/i18n.js?v=78b71b3a" defer></script>
+<script src="/assets/topbar.js?v=9ac913f6" defer></script><script src="/assets/i18n.js?v=04f730ba" defer></script>
 <script src="/pv-site/assets/portal.js?v=c9849c82" defer></script>
 <script src="/assets/site.js?v=6368c643" defer></script>
 
