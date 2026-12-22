@@ -1,7 +1,7 @@
-@font-face{font-family:"NJ Title Neo";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-neodgm.woff2) format("woff2")}
-@font-face{font-family:"NJ Title JP";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-dotgothic.woff2) format("woff2")}
-@font-face{font-family:"NJ Title TC";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-fusion-tc.woff2) format("woff2")}
-@font-face{font-family:"NJ Title AR";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-handjet.woff2) format("woff2")}
+@font-face{font-family:"NJ Title Neo";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-neodgm.woff2?v=e0627b9f) format("woff2")}
+@font-face{font-family:"NJ Title JP";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-dotgothic.woff2?v=eaed1aff) format("woff2")}
+@font-face{font-family:"NJ Title TC";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-fusion-tc.woff2?v=a182154a) format("woff2")}
+@font-face{font-family:"NJ Title AR";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-handjet.woff2?v=698334f4) format("woff2")}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scrollbar-width:none}::-webkit-scrollbar{display:none}
 body{background:#000;color:#f4f6ff;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:hidden}

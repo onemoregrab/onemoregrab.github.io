@@ -1,7 +1,7 @@
 /* 한 판 더! 인형뽑기 공식 홈페이지 — "밤의 오락실" 무대
    원칙: 박스·그림자 없이 여백과 큰 글자로 구성, 채운 버튼은 화면당 하나, 제목은 앱과 같은 Jua, 본문은 기기 기본 한글 글꼴(굵기 400).
    색 대비: 본문 #F2F1EC / 보조 #B9BCC4 on #0A0B0D (모두 4.5:1 이상), 흰 글자 on #3B82F6 는 4.8:1 */
-@font-face { font-family: "Jua"; src: url("/assets/fonts/jua-site.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jua"; src: url("/assets/fonts/jua-site.woff2?v=407b3d54") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 
 :root {
   --night: #0A0B0D;
