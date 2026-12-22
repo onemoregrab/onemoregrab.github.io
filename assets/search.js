@@ -268,8 +268,8 @@
   input.addEventListener('keydown', function (ev) {
     if (ev.key === 'ArrowDown') { ev.preventDefault(); if (results.length) { active = (active + 1) % results.length; paint() } }
     else if (ev.key === 'ArrowUp') { ev.preventDefault(); if (results.length) { active = (active - 1 + results.length) % results.length; paint() } }
-    else if (ev.key === 'PageDown') { ev.preventDefault(); active = Math.min(results.length - 1, active + 8); paint() }
-    else if (ev.key === 'PageUp') { ev.preventDefault(); active = Math.max(0, active - 8); paint() }
+    else if (ev.key === 'PageDown') { ev.preventDefault(); if (results.length) { active = Math.min(results.length - 1, active + 8); paint() } }
+    else if (ev.key === 'PageUp') { ev.preventDefault(); if (results.length) { active = Math.max(0, active - 8); paint() } }
     else if (ev.key === 'Enter') { ev.preventDefault(); if (results[active]) go(results[active]) }
   })
   document.addEventListener('keydown', function (ev) {
