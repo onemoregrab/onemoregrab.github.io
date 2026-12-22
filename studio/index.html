@@ -96,7 +96,7 @@ section{padding:84px 0}
 .lead{max-width:44em;font-size:16.5px;line-height:1.8;color:#c6d4ee}
 .timeline{margin-top:40px;border-top:1px solid rgba(220,235,255,.14)}
 .tl{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid rgba(220,235,255,.14)}
-.tl time{font-size:13px;font-weight:800;letter-spacing:.08em;color:#7db1ff;padding-top:3px}
+.tl time,.tl .tl-when{font-size:13px;font-weight:800;letter-spacing:.08em;color:#7db1ff;padding-top:3px}
 .tl h3{font-size:18px;font-weight:900;letter-spacing:-.015em}
 .tl p{margin-top:5px;font-size:14.5px;color:#aebfe0;line-height:1.75}
 @media(max-width:620px){.tl{grid-template-columns:1fr;gap:6px}}
@@ -150,7 +150,7 @@ footer{background:rgba(2,3,10,.55);backdrop-filter:blur(6px)}
  .reveal{opacity:1!important;transform:none!important}
  .sec-head h2,.tl h3,.contact .mail{color:#111}
  .lead,.tl p,.biz,.copy{color:#333}
- .tl time{color:#0057ff}
+ .tl time,.tl .tl-when{color:#0057ff}
  .timeline::before{display:none}
  .tl{border-bottom-color:#ccc}
  .sns a{border-color:#666;color:#111}
@@ -218,11 +218,11 @@ footer{background:rgba(2,3,10,.55);backdrop-filter:blur(6px)}
  <div class="wrap reveal">
   <div class="sec-head"><span class="no">01</span><h2 data-i18n="tlH">연혁</h2></div>
   <div class="timeline">
-   <div class="tl"><time>2026.10</time><div><h3 data-i18n="tl1t">NJ Studio 시작</h3><p data-i18n="tl1p">스튜디오를 열었습니다.</p></div></div>
-   <div class="tl"><time>2026.11.13</time><div><h3 data-i18n="tl2t">한 판 더! 인형뽑기 출시</h3><p data-i18n="tl2p">App Store와 Google Play, 146개국에 정식 출시했습니다.</p><a class="more" href="/notice/launch/" data-notice="launch"><span data-i18n="tlLink">공지 보기</span> →</a></div></div>
-   <div class="tl"><time>2026.12</time><div><h3 data-i18n="tl3t">붐힐마을 인형뽑기</h3><p data-i18n="tl3p">iOS에 이어 Google Play에도 출시했습니다.</p><a class="more" href="/notice/boomhill-android/" data-notice="boomhill-android"><span data-i18n="tlLink">공지 보기</span> →</a></div></div>
-   <div class="tl"><time>2026.12.15</time><div><h3>NVIDIA Inception</h3><p data-i18n="tl4p">NVIDIA Inception 프로그램 멤버로 승인됐습니다.</p><a class="more" href="/notice/nvidia-inception/" data-notice="nvidia-inception"><span data-i18n="tlLink">공지 보기</span> →</a></div></div>
-   <div class="tl"><time data-i18n="tl5d">준비 중</time><div><h3 data-i18n="tl5t">한 판 더! 미니게임</h3><p data-i18n="tl5p">잠금화면 턴제 미니게임 8종, iOS 출시를 준비하고 있습니다.</p></div></div>
+   <div class="tl"><time datetime="2026-10">2026.10</time><div><h3 data-i18n="tl1t">NJ Studio 시작</h3><p data-i18n="tl1p">스튜디오를 열었습니다.</p></div></div>
+   <div class="tl"><time datetime="2026-11-13">2026.11.13</time><div><h3 data-i18n="tl2t">한 판 더! 인형뽑기 출시</h3><p data-i18n="tl2p">App Store와 Google Play, 146개국에 정식 출시했습니다.</p><a class="more" href="/notice/launch/" data-notice="launch"><span data-i18n="tlLink">공지 보기</span> →</a></div></div>
+   <div class="tl"><time datetime="2026-12">2026.12</time><div><h3 data-i18n="tl3t">붐힐마을 인형뽑기</h3><p data-i18n="tl3p">iOS에 이어 Google Play에도 출시했습니다.</p><a class="more" href="/notice/boomhill-android/" data-notice="boomhill-android"><span data-i18n="tlLink">공지 보기</span> →</a></div></div>
+   <div class="tl"><time datetime="2026-12-15">2026.12.15</time><div><h3>NVIDIA Inception</h3><p data-i18n="tl4p">NVIDIA Inception 프로그램 멤버로 승인됐습니다.</p><a class="more" href="/notice/nvidia-inception/" data-notice="nvidia-inception"><span data-i18n="tlLink">공지 보기</span> →</a></div></div>
+   <div class="tl"><span class="tl-when" data-i18n="tl5d">준비 중</span><div><h3 data-i18n="tl5t">한 판 더! 미니게임</h3><p data-i18n="tl5p">잠금화면 턴제 미니게임 8종, iOS 출시를 준비하고 있습니다.</p></div></div>
   </div>
  </div>
 </section>
