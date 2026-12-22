@@ -17,6 +17,9 @@
   window.OMG_I18N_DICT = window.OMG_I18N_DICT || {}
   var D = window.OMG_I18N_DICT
   var DICT_SLUG = { en: 'en', ja: 'ja', 'zh-TW': 'zh-tw', es: 'es', pt: 'pt', ar: 'ar' }
+  // 사전 파일 내용 해시(sha256 앞 8자리). 사전 재생성 시 반드시 동반 갱신 —
+  // 안 바꾸면 SW 해시 자산 캐시 우선이라 옛 번역이 계속 나간다.
+  var DICT_HASH = { en: '086dc8a9', ja: 'f28e45ca', 'zh-TW': 'd8ab615f', es: '298a56c3', pt: 'c8c09d48', ar: 'cd85178b' }
   var dictLoading = {}
   // 현재 언어 사전만 불러온다. 실패하면 한국어 원문 그대로 둔다.
   function loadDict(lang, done) {
@@ -24,7 +27,7 @@
     if (dictLoading[lang]) { dictLoading[lang].push(done); return }
     dictLoading[lang] = done ? [done] : []
     var sc = document.createElement('script')
-    sc.src = '/assets/i18n-dict-' + DICT_SLUG[lang] + '.js?v=20261222p0'
+    sc.src = '/assets/i18n-dict-' + DICT_SLUG[lang] + '.js?v=' + DICT_HASH[lang]
     sc.onload = sc.onerror = function () {
       var cbs = dictLoading[lang] || []
       delete dictLoading[lang]
