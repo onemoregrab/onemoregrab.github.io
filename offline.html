@@ -61,11 +61,11 @@ es:{t:'Estás sin conexión',l:'Se cortó la conexión y esta página no pudo ca
 pt:{t:'Você está offline',l:'A conexão caiu e esta página não carregou. Ela reabre sozinha quando você voltar a ficar online.',n:'Páginas já abertas funcionam offline.',r:'Tentar de novo',h:'Início',m:'Avisos',doc:'Offline — NJ Studio'},
 ar:{t:'أنت غير متصل الآن',l:'انقطع الاتصال فتعذّر تحميل هذه الصفحة. ستُفتح تلقائيًا عند عودة الاتصال.',n:'الصفحات التي فتحتها من قبل تعمل دون اتصال.',r:'حاول مجددًا',h:'الرئيسية',m:'الإعلانات',doc:'غير متصل — NJ Studio'}
 }
-function norm(v){v=String(v||'').toLowerCase();if(v.indexOf('zh')===0)return'zh-tw';return L[v]?v:null}
+function norm(v){v=String(v||'').toLowerCase();if(v.indexOf('zh')===0)return'zh-tw';v=v.slice(0,2);return L[v]?v:null}
 var lang=null
 try{lang=norm(new URLSearchParams(location.search).get('lang'))}catch(e){}
 if(!lang){try{lang=norm(localStorage.getItem('omg-lang'))}catch(e){}}
-if(!lang)lang=norm((navigator.language||'').slice(0,2))||'ko'
+if(!lang){var prefs=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var i=0;i<prefs.length&&!lang;i++)lang=norm(prefs[i]);lang=lang||'ko'}
 var d=L[lang]
 document.documentElement.lang=lang==='zh-tw'?'zh-TW':lang
 if(lang==='ar')document.documentElement.dir='rtl'
