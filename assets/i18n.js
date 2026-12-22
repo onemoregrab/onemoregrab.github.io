@@ -164,6 +164,7 @@
     current = lang
     // 사전이 도착해 화면이 바뀐 뒤에 알려야 듣는 쪽이 새 언어로 읽는다
     loadDict(lang, function () {
+      if (lang !== current) return // 연속 전환 시 늦게 도착한 옛 사전이 새 언어를 덮지 않게
       apply()
       try {
         document.dispatchEvent(new CustomEvent('omg:langchange', { detail: { lang: lang } }))
@@ -354,10 +355,12 @@
   mount()
   collect()
   apply()
-  loadDict(current, function () {
+  var initialLang = current
+  loadDict(initialLang, function () {
+    if (initialLang !== current) return
     apply()
     try {
-      document.dispatchEvent(new CustomEvent('omg:langchange', { detail: { lang: current } }))
+      document.dispatchEvent(new CustomEvent('omg:langchange', { detail: { lang: initialLang } }))
     } catch (e) {}
   })
 })()

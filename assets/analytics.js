@@ -28,7 +28,10 @@
       : href.indexOf('play.google.com') >= 0 ? 'google_play'
       : href.indexOf('onestore') >= 0 ? 'one_store' : null
     if (!store) return
-    var game = href.indexOf('boomhill') >= 0 || href.indexOf('6843220475') >= 0 ? 'boomhill' : 'one_more_grab'
+    var game = href.indexOf('boomhill') >= 0 || href.indexOf('6843220475') >= 0 ? 'boomhill'
+      : href.indexOf('minigames') >= 0 || href.indexOf('6848177000') >= 0 ? 'one_more_mini_game'
+      : href.indexOf('clawgame') >= 0 || href.indexOf('6832755431') >= 0 || href.indexOf('0001015142') >= 0 ? 'one_more_grab'
+      : 'unknown'
     gtag('event', 'store_click', { store: store, game: game, page_path: location.pathname, page_language: document.documentElement.lang || '' })
   }, true)
 })()
