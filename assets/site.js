@@ -205,7 +205,11 @@
   window.OMG_NOTICE_READ = { mark: markRead }
   ;(function markNoticeRead() {
     var m = /^\/notice\/([a-z0-9-]+)\/?$/.exec(location.pathname)
-    if (m) markRead(m[1])
+    if (!m) return
+    /* 프리렌더(호버 speculation)만으로 읽음 처리되지 않게 실제 활성화 뒤에 기록 */
+    if (document.prerendering) {
+      document.addEventListener('prerenderingchange', function () { markRead(m[1]) }, { once: true })
+    } else markRead(m[1])
   })()
   function isUnreadNotice(n, set) {
     if (!n || !n.id || !n.from || (set || readSet())[n.id]) return false
