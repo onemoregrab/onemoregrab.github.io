@@ -14,6 +14,8 @@
   5. i18n 키 패리티: 사전 원본(a/b)과 언어별 분리본의 키 집합이
      6개 언어 모두 같은가, HTML data-i18n 키가 영어 사전에 있는가
   6. 매니페스트·sitemap·robots 기본 유효성
+  7. 성능 예산: 홈 런웨이 자산 상한 (docs/operations.md 성능 예산)
+  8. 공지 기간: data-from/data-until 형식과 순서
 
 사용법: python3 tools/check_site.py   (실패 시 종료 코드 1)
 """
@@ -176,6 +178,24 @@ def check_notices():
             err('공지 4면 불일치(%s): 상세에만 %s / %s에만 %s'
                 % (name, sorted(set(detail) - set(got)), name, sorted(set(got) - set(detail))))
 
+    # 공지 기간 정책(2026-12-23): 기간 공지는 data-until, 미래 공지는 data-from.
+    # 만료 후 목록에서 빠지고 상세는 기록으로 남는다(site.js inPeriod).
+    for m in re.finditer(r'<li id="([a-z0-9-]+)"([^>]*)>', read('notice/index.html')):
+        attrs = m.group(2)
+        vals = {}
+        for key in ('data-from', 'data-until'):
+            mm = re.search(key + r'="(\d{4}-\d{2}-\d{2})"', attrs)
+            if key in attrs and not mm:
+                err('공지 %s %s 형식 이상' % (m.group(1), key))
+            if mm:
+                vals[key] = mm.group(1)
+                try:
+                    date.fromisoformat(mm.group(1))
+                except ValueError:
+                    err('공지 %s %s 날짜 이상: %s' % (m.group(1), key, mm.group(1)))
+        if vals.get('data-from') and vals.get('data-until') and vals['data-from'] > vals['data-until']:
+            err('공지 %s 기간 순서 이상: %s > %s' % (m.group(1), vals['data-from'], vals['data-until']))
+
 
 # ---------------------------------------------------------------- 4. JSON-LD
 def check_jsonld():
@@ -304,6 +324,37 @@ def check_meta():
     if 'Sitemap: %s/sitemap.xml' % SITE not in robots:
         err('robots.txt에 Sitemap 줄 없음')
 
+# ---------------------------------------------------------------- 7. 성능 예산
+def check_budgets():
+    """홈 런웨이 자산 상한. 실측(2026-12-23) 기준 + 여유분. 연출 추가는
+    이 상한 안에서만 하고, 상한을 올리려면 docs/operations.md를 먼저 고친다."""
+    caps = {
+        'assets/runway/home.js': 48 * 1024,
+        'assets/runway/runway.mjs': 92 * 1024,
+        'assets/runway/home.css': 44 * 1024,
+        'assets/runway/vendor/three.slim.min.js': 540 * 1024,
+        'assets/runway/vendor/lenis.min.js': 16 * 1024,
+    }
+    for rel, cap in caps.items():
+        size = os.path.getsize(os.path.join(ROOT, rel))
+        if size > cap:
+            err('성능 예산 초과: %s %d > %d' % (rel, size, cap))
+    # 패널 텍스처: 개당 220KB, 모바일 세트 합계 340KB
+    mobile = 0
+    for name in sorted(os.listdir(os.path.join(ROOT, 'assets/runway'))):
+        if name.endswith('.webp') and not name.startswith('badge-'):
+            size = os.path.getsize(os.path.join(ROOT, 'assets/runway', name))
+            if size > 220 * 1024:
+                err('성능 예산 초과(텍스처): %s %d > %d' % (name, size, 220 * 1024))
+            if name.endswith('-m.webp') or name == 'minigames-icon-m.webp':
+                mobile += size
+    if mobile > 340 * 1024:
+        err('성능 예산 초과(모바일 텍스처 합계): %d > %d' % (mobile, 340 * 1024))
+    # QR 정본: 사이트 표면 QR은 /assets/img/qr-install*.png만 쓴다(구 pv-site QR 재사용 금지)
+    for rel in HTMLS:
+        if 'pv-site/assets/img/qr-' in read(rel):
+            err('구 QR 참조 잔존: %s' % rel)
+
 
 def main():
     check_hashes()
@@ -312,6 +363,7 @@ def main():
     check_jsonld()
     check_i18n()
     check_meta()
+    check_budgets()
     for w in warnings:
         print('WARN  ' + w)
     if errors:
@@ -319,7 +371,7 @@ def main():
             print('ERROR ' + e)
         print('%d건 실패' % len(errors))
         return 1
-    print('ok (해시 체인·내부 링크·공지 4면·JSON-LD·i18n 패리티·메타)')
+    print('ok (해시 체인·내부 링크·공지 4면·기간·JSON-LD·i18n 패리티·메타·성능 예산)')
     return 0
 
 

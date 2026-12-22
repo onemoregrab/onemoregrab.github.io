@@ -34,9 +34,15 @@
 - 공지 목록은 정적 HTML(`notice/index.html`)과 앱 공지 파일
   (`/omg-policy/notice.json`)을 합쳐 보여 준다. 새 공지는 상세 페이지,
   목록, sitemap.xml, `assets/search.js`의 NOTICES를 함께 갱신한다.
-- 기간 제한: notice.json 항목의 `from`/`until`, 또는 정적 목록
-  `<li data-until="YYYY-MM-DD">`로 지정한다(한국 날짜, until 당일까지 노출).
-  형식이 깨진 값은 무시된다. 어떤 공지에 until을 넣을지는 정책 결정 사항.
+- 기간 제한(정책 결정 2026-12-23): 기간이 있는 공지는 만료일을 넣고,
+  만료 후에는 목록에서 빼되 상세 페이지는 기록으로 남긴다. 미래 공지는
+  시작일 전에는 숨긴다. 지정은 notice.json 항목의 `from`/`until`, 또는
+  정적 목록 `<li data-from="YYYY-MM-DD" data-until="YYYY-MM-DD">`
+  (한국 날짜, until 당일까지 노출). 형식이 깨진 값은 무시되며
+  `tools/check_site.py`가 형식·순서를 검사한다.
+  적용: `jan5-event`(1월 10일까지 접속 이벤트) `data-until="2027-01-10"`,
+  상세에 `article:expiration_time` 병기. 종료일이 본문에 명시되지 않은
+  공지(출시·업데이트·신청 기록)는 만료일을 임의로 넣지 않는다.
 - 공지 상세 hreflang은 ko/en만 선언한다(본문이 ko/en뿐). 새 언어를
   추가하면 hreflang과 sitemap alternate를 함께 늘린다.
 
@@ -90,3 +96,18 @@
   일괄 추가한다. 그전까지는 사전 안내 없이 무노출을 유지한다.
 - 노출 범위는 한국어 표면만으로 한다. 승인 후 홈·게임 상세·설치·
   고객센터·공지·약관 병기와 JSON-LD를 한 배치로 맞춘다.
+
+## 인트로·성능 예산 (결정 2026-12-23)
+
+- 인트로: 세션당 1회, 스킵 가능(클릭·휠·터치·키), 움직임 줄이기·
+  Save-Data·2G·해시 착지·백그라운드 탭에서는 생략하는 현행을 유지한다.
+- 실측 지표: `assets/analytics.js`가 LCP·INP·CLS·FCP·TTFB를
+  `web_vitals` 이벤트로 보낸다(동의한 방문자만). 목표는 p75 기준
+  LCP 2.5초 이하, INP 200ms 이하, CLS 0.1 이하.
+- 자산 상한(2026-12-23 실측 + 여유분, `tools/check_site.py` 강제):
+  home.js 48KB, runway.mjs 92KB, home.css 44KB, three.slim 540KB,
+  lenis 16KB, 패널 텍스처 개당 220KB, 모바일 텍스처 합계 340KB.
+  연출 추가는 이 상한 안에서만 하고, 상한을 올리려면 실측 근거와
+  함께 이 문서를 먼저 고친다.
+- 동의 배너가 붙기 전까지 GA4가 꺼져 있어 CWV 표본이 쌓이지 않는다.
+  배너 적용 후 첫 달 p75를 보고 상한을 재조정한다.

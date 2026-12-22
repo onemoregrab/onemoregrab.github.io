@@ -241,7 +241,7 @@
       Array.prototype.forEach.call(li.querySelectorAll('p'), function (p) {
         if (!body && !p.classList.contains('notice-more')) body = p.textContent.trim()
       })
-      if (h) out.push({ id: li.id, from: t ? t.getAttribute('datetime') : '', until: li.getAttribute('data-until') || '', title: { ko: h.textContent.trim() }, body: { ko: body } })
+      if (h) out.push({ id: li.id, from: li.getAttribute('data-from') || (t ? t.getAttribute('datetime') : ''), until: li.getAttribute('data-until') || '', title: { ko: h.textContent.trim() }, body: { ko: body } })
     })
     return out
   }
@@ -249,7 +249,7 @@
   /* 공지 기간(from~until): notice.json과 정적 목록 li[data-until] 양쪽이 같은 규칙.
      값은 'YYYY-MM-DD'(한국 날짜, until 당일까지 노출)만 인정한다. 형식이 깨진 값은
      기간 제한 없음으로 취급해 오타 하나로 공지가 사라지거나 영원히 남지 않게 한다.
-     until 값 자체를 어느 공지에 넣을지는 운영 정책 결정이라 코드에 박지 않는다. */
+     정책(2026-12-23 결정): 기간 공지는 until을 넣고 만료 후 목록에서 빼되 상세는 기록으로 남긴다. */
   function validDate(v) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return ''
     var t = Date.parse(v + 'T00:00:00+09:00')
