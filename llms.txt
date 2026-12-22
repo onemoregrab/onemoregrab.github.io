@@ -8,6 +8,7 @@
 - [Boomhill Village](https://onemoregrab.com/boomhill/): Nexon Replay derivative claw machine game (South Korea)
 - [Notices](https://onemoregrab.com/notice/): Launches, updates and events
 - [Support](https://onemoregrab.com/support/): Support, refunds and policies
+- [Install link · QR](https://onemoregrab.com/install/): App install link and QR code
 - [Privacy Policy](https://onemoregrab.com/legal/privacy/)
 - [Terms of Service](https://onemoregrab.com/legal/terms/)
 - [Refund Policy](https://onemoregrab.com/legal/refund/)
