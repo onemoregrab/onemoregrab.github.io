@@ -868,3 +868,8 @@ html:lang(zh) .qr-box p strong { word-break: normal; }
 @media (max-width: 600px) {
   .foot-logo { height: 26px; }
 }
+
+/* 최소 푸터 (2026-12-23): 반복 구간 제거 후 사업자 정보·저작권만 */
+.foot-min { padding: 20px 0 28px; }
+.foot-min .foot-inner { gap: 12px; }
+.foot-min .foot-biz-block { border-top: 0; padding-top: 0; }
