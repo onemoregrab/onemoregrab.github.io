@@ -5,11 +5,12 @@
    (무변경 구역·스토어 리다이렉트·법적 문구 최신성 보장). */
 'use strict'
 
-var VERSION = 'v2-20261222'
+var VERSION = 'v3-20261222'
 var PAGE_CACHE = 'omg-pages-' + VERSION
 var ASSET_CACHE = 'omg-assets-' + VERSION
 var PRECACHE = ['/offline.html', '/manifest.webmanifest', '/assets/runway/logo-symbol.svg']
 var ASSET_LIMIT = 160
+var PAGE_LIMIT = 80
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -31,11 +32,16 @@ self.addEventListener('activate', function (e) {
   )
 })
 
-function trim(cacheName, limit) {
+function trim(cacheName, limit, keepPaths) {
   return caches.open(cacheName).then(function (c) {
     return c.keys().then(function (keys) {
       if (keys.length <= limit) return
-      return Promise.all(keys.slice(0, keys.length - limit).map(function (k) { return c.delete(k) }))
+      var removable = keys.filter(function (k) {
+        if (!keepPaths) return true
+        try { return keepPaths.indexOf(new URL(k.url).pathname) === -1 } catch (err) { return true }
+      })
+      var excess = keys.length - limit
+      return Promise.all(removable.slice(0, excess).map(function (k) { return c.delete(k) }))
     })
   }).catch(function () {})
 }
@@ -57,7 +63,7 @@ self.addEventListener('fetch', function (e) {
       }).then(function (res) {
         if (res && res.ok && p.indexOf('/legal/') !== 0) {
           var copy = res.clone()
-          e.waitUntil(caches.open(PAGE_CACHE).then(function (c) { return c.put(req, copy) }).catch(function () {}))
+          e.waitUntil(caches.open(PAGE_CACHE).then(function (c) { return c.put(req, copy) }).then(function () { return trim(PAGE_CACHE, PAGE_LIMIT, PRECACHE) }).catch(function () {}))
         }
         return res
       }).catch(function () {

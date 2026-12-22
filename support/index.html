@@ -319,6 +319,7 @@
     orderField.hidden = !needOrder
     storeGroup.hidden = !needOrder
     hint.classList.toggle('warn', needOrder && !order.value.trim())
+    if (msg.value.trim()) msg.removeAttribute('aria-invalid')
     var subject = '[' + game + '] ' + t('contact.cat.' + cat)
     var lines = []
     lines.push(t('contact.gameLabel') + ': ' + game)
@@ -336,6 +337,13 @@
     send.href = 'mailto:njstudio0603@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
     return { subject: subject, body: body }
   }
+  send.addEventListener('click', function (e) {
+    if (!msg.value.trim()) {
+      e.preventDefault()
+      msg.setAttribute('aria-invalid', 'true')
+      msg.focus()
+    }
+  })
   root.addEventListener('input', build)
   root.addEventListener('change', build)
   document.addEventListener('omg:langchange', build)
