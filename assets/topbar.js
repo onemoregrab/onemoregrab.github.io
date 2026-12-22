@@ -41,7 +41,7 @@
     var logo = document.querySelector('.topbar > a')
     if (logo) logo.setAttribute('href', PATH[lang] || '/')
     var studio = document.querySelector('.panel-menu a[data-studio-link]')
-    if (studio) studio.setAttribute('href', '/studio/?lang=' + lang)
+    if (studio) studio.setAttribute('href', '/studio/?lang=' + (lang === 'zh-tw' ? 'zh-TW' : lang))
   }
   syncLang()
   document.addEventListener('omg:langchange', function (e) {
