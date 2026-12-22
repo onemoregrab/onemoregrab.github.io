@@ -71,6 +71,14 @@
   var id = String(cfg.ga4Id || '').trim()
   if (!/^G-[A-Z0-9]{4,}$/i.test(id)) return
 
+  /* 동의 전 미수집(2026-12-23 결정): 이용자가 통계 수집에 동의해
+     localStorage 'omg-analytics-consent'가 'granted'일 때만 GA4를 불러온다.
+     동의하지 않았거나 거부하면 gtag 스크립트·쿠키·이벤트가 전혀 나가지 않는다.
+     동의 UI가 이 값을 'granted'/'denied'로 저장한다. */
+  var consent = null
+  try { consent = localStorage.getItem('omg-analytics-consent') } catch (e) {}
+  if (consent !== 'granted') return
+
   var s = document.createElement('script')
   s.async = true
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id)
