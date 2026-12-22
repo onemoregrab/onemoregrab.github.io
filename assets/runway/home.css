@@ -141,6 +141,10 @@ html.gl-failed .spacer{display:none}
 
 /* R23: 폴백 태블릿 프레임 */
 .fallback img{border:10px solid #14161d;border-radius:18px;box-shadow:0 24px 48px rgba(0,0,12,.75),inset 0 0 0 1px rgba(157,180,216,.35);background:#05060a}
+.fallback a{margin-bottom:28px;text-decoration:none}
+.fallback img{margin-bottom:10px}
+.fb-title{display:block;font-size:19px;font-weight:800;letter-spacing:-.01em;color:#F2F1EC;text-align:center}
+.fallback a:focus-visible{outline:2px solid #3B82F6;outline-offset:4px;border-radius:18px}
 
 /* R27: 메뉴 왼쪽 언어 드롭다운(저번 버전 방식: 지구본+코드+▾) + 메뉴 폰트 개선 */
 .topbar nav{display:flex;align-items:center;gap:4px}
