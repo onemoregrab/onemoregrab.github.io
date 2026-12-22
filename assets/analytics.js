@@ -75,17 +75,6 @@
      localStorage 'omg-analytics-consent'가 'granted'일 때만 GA4를 불러온다.
      동의하지 않았거나 거부하면 gtag 스크립트·쿠키·이벤트가 전혀 나가지 않는다.
      동의 UI가 이 값을 'granted'/'denied'로 저장한다. */
-  var consent = null
-  try { consent = localStorage.getItem('omg-analytics-consent') } catch (e) {}
-  if (consent !== 'granted') return
-
-  var s = document.createElement('script')
-  s.async = true
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id)
-  document.head.appendChild(s)
-
-  window.dataLayer = window.dataLayer || []
-  window.gtag = function () { window.dataLayer.push(arguments) }
   /* 표시 언어 판정: analytics(defer)가 i18n.js보다 먼저 실행돼 하위 페이지의
      html lang(ko 고정)을 그대로 읽으면 ?lang=en 방문도 ko로 집계된다.
      i18n.js detect()와 같은 순서(정적 경로 > ?lang= > 저장된 선택)로 판정한다. */
@@ -110,6 +99,126 @@
   var PAGE_LANG = pageLang()
   window.__omgPageLang = PAGE_LANG
 
+  var consent = null
+  try { consent = localStorage.getItem('omg-analytics-consent') } catch (e) {}
+
+  /* 동의 배너(하단 슬림 바, 2026-12-23 A안 결정): 선택이 없을 때만 처음 한 번
+     뜬다. 동의/동의 안 함 같은 크기, 거부해도 이용 차이 없음. 인트로가 있으면
+     끝난 뒤에 뜨고, 메뉴·검색(z 200+)보다는 아래(z 150)에 깔린다.
+     개인정보처리방침의 #consent-settings 링크로 들어오면 다시 선택할 수 있다. */
+  var CONSENT_TEXT = {
+    'ko': { t: '방문 통계를 수집해도 될까요?', d: '동의하시면 Google Analytics로 방문과 다운로드 클릭만 측정합니다.', link: '개인정보처리방침', yes: '동의', no: '동의 안 함', label: '방문 통계 수집 동의' },
+    'en': { t: 'May we collect visit statistics?', d: 'With your consent, we only measure visits and download clicks with Google Analytics.', link: 'Privacy Policy', yes: 'Allow', no: 'No thanks', label: 'Visit statistics consent' },
+    'ja': { t: '訪問統計を収集してもよいですか？', d: '同意いただくと、Google Analyticsで訪問とダウンロードのクリックのみを測定します。', link: 'プライバシーポリシー', yes: '同意する', no: '同意しない', label: '訪問統計の収集への同意' },
+    'zh-TW': { t: '可以收集造訪統計嗎？', d: '若您同意，我們只會用 Google Analytics 測量造訪與下載點擊。', link: '隱私權政策', yes: '同意', no: '不同意', label: '造訪統計收集同意' },
+    'es': { t: '¿Podemos recopilar estadísticas de visitas?', d: 'Con tu consentimiento, solo medimos visitas y clics de descarga con Google Analytics.', link: 'Política de privacidad', yes: 'Aceptar', no: 'No, gracias', label: 'Consentimiento de estadísticas de visitas' },
+    'pt': { t: 'Podemos coletar estatísticas de visitas?', d: 'Com o seu consentimento, medimos apenas visitas e cliques de download com o Google Analytics.', link: 'Política de privacidade', yes: 'Aceitar', no: 'Não, obrigado', label: 'Consentimento de estatísticas de visitas' },
+    'ar': { t: 'هل يمكننا جمع إحصائيات الزيارات؟', d: 'بموافقتك، نقيس فقط الزيارات ونقرات التنزيل باستخدام Google Analytics.', link: 'سياسة الخصوصية', yes: 'موافقة', no: 'لا، شكرًا', label: 'الموافقة على إحصائيات الزيارات' }
+  }
+  function showConsentBanner() {
+    if (document.getElementById('omg-consent')) return
+    var tx = CONSENT_TEXT[PAGE_LANG] || CONSENT_TEXT.ko
+    var bar = document.createElement('div')
+    bar.id = 'omg-consent'
+    bar.setAttribute('role', 'region')
+    bar.setAttribute('aria-label', tx.label)
+    if (PAGE_LANG === 'ar') bar.setAttribute('dir', 'rtl')
+    bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:150;background:rgba(13,15,19,.94);' +
+      '-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid #2b3038;color:#F2F1EC;' +
+      'padding:14px 20px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:22px;' +
+      'justify-content:space-between;font-family:inherit;transform:translateY(100%);transition:transform .35s ease'
+    var msg = document.createElement('div')
+    msg.style.cssText = 'max-width:640px;font-size:14px;line-height:1.6'
+    var b = document.createElement('b'); b.textContent = tx.t; b.style.fontWeight = '700'
+    var small = document.createElement('small')
+    small.style.cssText = 'display:block;color:#B9BCC4;font-size:12.5px;margin-top:3px'
+    small.appendChild(document.createTextNode(tx.d + ' '))
+    var a = document.createElement('a')
+    a.href = '/legal/privacy/' + (PAGE_LANG === 'ko' ? '' : '?lang=' + PAGE_LANG.toLowerCase())
+    a.textContent = tx.link
+    a.style.cssText = 'color:#9db9e8;text-underline-offset:3px'
+    small.appendChild(a)
+    msg.appendChild(b); msg.appendChild(small)
+    var btns = document.createElement('div')
+    btns.style.cssText = 'display:flex;gap:8px;flex:none'
+    function mkBtn(text, yes) {
+      var btn = document.createElement('button')
+      btn.type = 'button'; btn.textContent = text
+      btn.style.cssText = 'appearance:none;border-radius:10px;padding:12px 20px;font-size:14px;font-weight:650;' +
+        'cursor:pointer;min-height:44px;font-family:inherit;' +
+        (yes ? 'background:#3B82F6;border:1px solid #3B82F6;color:#fff'
+             : 'background:transparent;border:1px solid #454c58;color:#F2F1EC')
+      btn.addEventListener('click', function () { choose(yes) })
+      return btn
+    }
+    btns.appendChild(mkBtn(tx.no, false))
+    btns.appendChild(mkBtn(tx.yes, true))
+    bar.appendChild(msg); bar.appendChild(btns)
+    if (window.matchMedia && window.matchMedia('(max-width:640px)').matches) {
+      bar.style.flexDirection = 'column'; bar.style.alignItems = 'stretch'; bar.style.gap = '12px'
+      btns.style.width = '100%'
+      btns.childNodes.forEach(function (n) { n.style.flex = '1' })
+    }
+    document.body.appendChild(bar)
+    requestAnimationFrame(function () { bar.style.transform = 'translateY(0)' })
+    function choose(yes) {
+      try { localStorage.setItem('omg-analytics-consent', yes ? 'granted' : 'denied') } catch (e) {}
+      bar.style.transform = 'translateY(100%)'
+      setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar) }, 400)
+      if (yes) startGA()
+      else {
+        // 거부로 바꾸면 이미 심긴 GA 쿠키를 지운다(다음 로드부터 수집 없음).
+        document.cookie.split(';').forEach(function (c) {
+          var name = c.split('=')[0].trim()
+          if (/^_ga/.test(name)) {
+            document.cookie = name + '=; Max-Age=0; path=/'
+            document.cookie = name + '=; Max-Age=0; path=/; domain=.' + location.hostname
+          }
+        })
+      }
+    }
+    document.addEventListener('keydown', function esc(e) {
+      if (e.key === 'Escape' && bar.parentNode) {
+        bar.parentNode.removeChild(bar)
+        document.removeEventListener('keydown', esc)
+      }
+    })
+  }
+  function queueConsentBanner() {
+    var intro = document.getElementById('intro')
+    var waited = 0
+    ;(function wait() {
+      var introOn = intro && intro.parentNode && getComputedStyle(intro).display !== 'none' &&
+        getComputedStyle(intro).visibility !== 'hidden' && Number(getComputedStyle(intro).opacity) > 0.05
+      if (introOn && waited < 4500) { waited += 250; setTimeout(wait, 250); return }
+      showConsentBanner()
+    })()
+  }
+  var forceConsent = location.hash === '#consent-settings'
+  if (consent !== 'granted') {
+    if (consent !== 'denied' || forceConsent) {
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', queueConsentBanner)
+      else queueConsentBanner()
+    }
+    if (!forceConsent) return
+    if (consent !== 'granted') return
+  } else if (forceConsent) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', queueConsentBanner)
+    else queueConsentBanner()
+  }
+  startGA()
+  var gaStarted = false
+  function startGA() {
+  if (gaStarted) return
+  gaStarted = true
+
+  var s = document.createElement('script')
+  s.async = true
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id)
+  document.head.appendChild(s)
+
+  window.dataLayer = window.dataLayer || []
+  window.gtag = function () { window.dataLayer.push(arguments) }
   gtag('js', new Date())
   // 언어별 정적 경로(/en/ …, 루트는 ko)를 그대로 페이지 보고서에 남기고, 언어도 함께 보낸다.
   gtag('config', id, { page_language: PAGE_LANG })
@@ -226,4 +335,5 @@
     })
     window.addEventListener('pagehide', flush)
   })()
+  }
 })()
