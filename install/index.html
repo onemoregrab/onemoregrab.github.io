@@ -131,15 +131,21 @@
       { key: 'boomhill', kicker: 'BOOMHILL VILLAGE', ios: 'https://apps.apple.com/kr/app/id6843220475', aos: 'https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill', qr: [{ src: '/pv-site/assets/img/qr-boomhill-appstore.png', cap: 'App Store' }, { src: '/pv-site/assets/img/qr-boomhill-googleplay.png', cap: 'Google Play' }], home: '/boomhill/' }
     ]
     var params = new URLSearchParams(location.search)
+    function normLang(v) {
+      var l = String(v || '').toLowerCase()
+      if (l.indexOf('zh') === 0) return 'zh-tw'
+      var base = l.split('-')[0]
+      return LANGS.indexOf(base) >= 0 ? base : null
+    }
     function pickLang() {
-      var q = (params.get('lang') || '').toLowerCase()
-      if (LANGS.indexOf(q) >= 0) return q
+      var q = normLang(params.get('lang'))
+      if (q) return q
+      try { q = normLang(localStorage.getItem('omg-lang')) } catch (e) {}
+      if (q) return q
       var nav = navigator.languages || [navigator.language || 'ko']
       for (var i = 0; i < nav.length; i++) {
-        var l = String(nav[i]).toLowerCase()
-        if (l.indexOf('zh') === 0) return 'zh-tw'
-        var base = l.split('-')[0]
-        if (LANGS.indexOf(base) >= 0) return base
+        q = normLang(nav[i])
+        if (q) return q
       }
       return 'ko'
     }
