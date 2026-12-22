@@ -19,7 +19,7 @@
   var DICT_SLUG = { en: 'en', ja: 'ja', 'zh-TW': 'zh-tw', es: 'es', pt: 'pt', ar: 'ar' }
   // 사전 파일 내용 해시(sha256 앞 8자리). 사전 재생성 시 반드시 동반 갱신 —
   // 안 바꾸면 SW 해시 자산 캐시 우선이라 옛 번역이 계속 나간다.
-  var DICT_HASH = { en: '90741db8', ja: '530909ca', 'zh-TW': '5100670f', es: 'edc2d719', pt: 'c07ba7ae', ar: '414702de' }
+  var DICT_HASH = { en: '59e16488', ja: '7bbe14f5', 'zh-TW': '53b6d708', es: 'a039fda8', pt: 'f2f0bebd', ar: '291cd549' }
   var dictLoading = {}
   // 사전 하나를 불러온다. 해시 주소가 실패하면(구버전 탭·캐시 어긋남) 해시 없는
   // 주소로 한 번 더 시도하고, 그래도 안 되면 실패를 알린다.
