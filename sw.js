@@ -5,7 +5,7 @@
    (무변경 구역·스토어 리다이렉트·법적 문구 최신성 보장). */
 'use strict'
 
-var VERSION = 'v3-20261222'
+var VERSION = 'v4-20261222'
 var PAGE_CACHE = 'omg-pages-' + VERSION
 var ASSET_CACHE = 'omg-assets-' + VERSION
 var PRECACHE = ['/offline.html', '/manifest.webmanifest', '/assets/runway/logo-symbol.svg']
