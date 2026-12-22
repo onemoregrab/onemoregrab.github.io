@@ -286,7 +286,7 @@
       if (isUnreadNotice(n, rset)) li.setAttribute('data-unread', '1')
       var title = locNotice(n, 'title')
       if (n.id && NOTICE_THUMB[n.id]) {
-        var th = document.createElement('img'); th.className = 'n-thumb'; th.src = NOTICE_THUMB[n.id]
+        var th = document.createElement('img'); th.className = 'n-thumb' + (/og-njstudio|event-nvidia/.test(NOTICE_THUMB[n.id]) ? ' n-thumb-contain' : ''); th.src = NOTICE_THUMB[n.id]
         th.alt = ''; th.width = 176; th.height = 110; th.loading = 'lazy'; th.decoding = 'async'; li.appendChild(th)
       }
       var tx = document.createElement('div'); tx.className = 'n-text'; li.appendChild(tx)

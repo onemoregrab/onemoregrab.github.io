@@ -47,6 +47,7 @@
 .notices{max-width:860px}
 .notices>li{display:grid;grid-template-columns:176px minmax(0,1fr);gap:18px;align-items:center;border-inline-start:1px solid var(--cream-line)}
 .notices>li .n-thumb{width:176px;aspect-ratio:16/10;object-fit:cover;object-position:center;border-radius:6px;background:rgba(242,241,236,.06)}
+.notices>li .n-thumb-contain{object-fit:contain;background:#0A0B0D;padding:6px;box-sizing:border-box}
 .notices>li .n-text{min-width:0}
 .notices>li h3{margin:0}
 .notices>li h3 a{color:inherit;text-decoration:none}
@@ -101,7 +102,7 @@
     <div class="wrap">
       <ul class="notices" id="notice-list" data-limit="0">
         <li id="privacy-ga4">
-          <img class="n-thumb" src="/pv-site/assets/img/og-njstudio.jpg" alt="" loading="lazy" decoding="async" width="176" height="110">
+          <img class="n-thumb n-thumb-contain" src="/pv-site/assets/img/og-njstudio.jpg" alt="" loading="lazy" decoding="async" width="176" height="110">
           <div class="n-text">
             <h3><a href="/notice/privacy-ga4/">개인정보처리방침 개정 안내 (시행일 2027년 1월 21일)</a></h3>
             <time datetime="2026-12-22">2026-12-22</time>
@@ -115,7 +116,7 @@
           </div>
         </li>
         <li id="nvidia-inception">
-          <img class="n-thumb" src="/pv-site/assets/img/event-nvidia-inception.webp" alt="" loading="lazy" decoding="async" width="176" height="110">
+          <img class="n-thumb n-thumb-contain" src="/pv-site/assets/img/event-nvidia-inception.webp" alt="" loading="lazy" decoding="async" width="176" height="110">
           <div class="n-text">
             <h3><a href="/notice/nvidia-inception/">NVIDIA Inception 승인</a></h3>
             <time datetime="2026-12-15">2026-12-15</time>
@@ -199,7 +200,7 @@
           </div>
         </li>
         <li id="terms">
-          <img class="n-thumb" src="/pv-site/assets/img/og-njstudio.jpg" alt="" loading="lazy" decoding="async" width="176" height="110">
+          <img class="n-thumb n-thumb-contain" src="/pv-site/assets/img/og-njstudio.jpg" alt="" loading="lazy" decoding="async" width="176" height="110">
           <div class="n-text">
             <h3 data-i18n="notice.terms.title"><a href="/notice/terms/">이용약관·환불정책·개인정보처리방침 개정 안내 (시행일 2026년 11월 26일)</a></h3>
             <time datetime="2026-11-18">2026-11-18</time>
@@ -286,7 +287,7 @@
 
 <script src="/assets/topbar.js?v=f9203fd0" defer></script><script src="/assets/i18n.js?v=2152be25" defer></script>
 <script src="/pv-site/assets/portal.js?v=6a7961c0" defer></script>
-<script src="/assets/site.js?v=87b26ff2" defer></script>
+<script src="/assets/site.js?v=344e2749" defer></script>
 
 </body>
 </html>
