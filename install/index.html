@@ -161,7 +161,7 @@
       return base + '&referrer=' + encodeURIComponent(ref)
     }
     function shareUrl() {
-      var u = 'https://onemoregrab.com/install/?lang=' + lang
+      var u = 'https://onemoregrab.com/install/?lang=' + (lang === 'zh-tw' ? 'zh-TW' : lang)
       return game === 1 ? u + '&game=boomhill' : u
     }
     function render() {
@@ -181,7 +181,7 @@
       $('games').setAttribute('aria-label', t.pick)
       $('ios').href = storeUrl(game, 'ios')
       $('aos').href = storeUrl(game, 'aos')
-      $('home').href = GAMES[game].home + '?lang=' + lang
+      $('home').href = GAMES[game].home + '?lang=' + (lang === 'zh-tw' ? 'zh-TW' : lang)
       $('home').textContent = t.home
       $('copyBtn').textContent = t.copy
       $('shareBtn').textContent = t.share
@@ -204,7 +204,7 @@
       render()
       updateSub()
       if (push && history.replaceState) {
-        history.replaceState(null, '', location.pathname + '?lang=' + lang + (game === 1 ? '&game=boomhill' : '') + (stay ? '&stay=1' : ''))
+        history.replaceState(null, '', location.pathname + '?lang=' + (lang === 'zh-tw' ? 'zh-TW' : lang) + (game === 1 ? '&game=boomhill' : '') + (stay ? '&stay=1' : ''))
       }
     }
     var mobile = iOS || android
