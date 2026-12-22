@@ -19,8 +19,9 @@
   gtag('config', id, { page_language: document.documentElement.lang || '' })
 
   // 스토어 이동 클릭 측정: 어느 스토어/게임으로 나갔는지 (화면 동작은 그대로)
-  document.addEventListener('click', function (e) {
-    if (e.button !== 0) return
+  // 가운데 클릭(새 탭)은 click이 아니라 auxclick으로 오므로 함께 듣는다. 오른쪽 클릭(button 2)은 제외.
+  function onStoreClick(e) {
+    if (e.button !== 0 && e.button !== 1) return
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null
     if (!a) return
     var href = a.getAttribute('href') || ''
@@ -33,5 +34,7 @@
       : href.indexOf('clawgame') >= 0 || href.indexOf('6832755431') >= 0 || href.indexOf('0001015142') >= 0 ? 'one_more_grab'
       : 'unknown'
     gtag('event', 'store_click', { store: store, game: game, page_path: location.pathname, page_language: document.documentElement.lang || '' })
-  }, true)
+  }
+  document.addEventListener('click', onStoreClick, true)
+  document.addEventListener('auxclick', onStoreClick, true)
 })()

@@ -173,6 +173,12 @@
   var results = []
   var active = 0
   var lastFocus = null
+  var srTimer = null
+  /* 결과 수 낭독은 입력이 멎은 뒤 한 번만 — 키 입력마다 polite 낭독이 쌓이지 않게 */
+  function announceCount(n) {
+    clearTimeout(srTimer)
+    srTimer = setTimeout(function () { sr.textContent = UI[lang].count(n) }, 600)
+  }
 
   function syncLang() {
     var ui = UI[lang]
@@ -197,6 +203,7 @@
       input.setAttribute('aria-expanded', 'false')
       input.removeAttribute('aria-activedescendant')
       footCount.textContent = ''
+      clearTimeout(srTimer)
       sr.textContent = ''
       return
     }
@@ -234,7 +241,7 @@
       input.setAttribute('aria-activedescendant', 'nj-search-opt-' + active)
     }
     footCount.textContent = ui.count(results.length)
-    sr.textContent = ui.count(results.length)
+    announceCount(results.length)
   }
   function paint() {
     var opts = list.querySelectorAll('.nj-search-item')
@@ -263,6 +270,7 @@
   dlg.querySelector('.nj-search-close').addEventListener('click', function () { dlg.close() })
   dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close() })
   dlg.addEventListener('close', function () {
+    clearTimeout(srTimer)
     if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus()
   })
   input.addEventListener('input', function () { active = 0; render() })
