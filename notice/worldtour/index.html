@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var L=['ko','en','ja','zh-TW','es','pt','ar'];var p=new URLSearchParams(location.search).get('lang');var s=p||localStorage.getItem('omg-lang')||'';for(var i=0;i<L.length;i++){if(L[i].toLowerCase()===String(s).toLowerCase()){var l=L[i];document.documentElement.lang=(l==='zh-TW'?'zh-Hant':l);if(l==='ar')document.documentElement.dir='rtl';break;}}}catch(e){}})()</script>
+<script>(function(){try{var L=['ko','en','ja','zh-TW','es','pt','ar'];var p=new URLSearchParams(location.search).get('lang');var s=p||localStorage.getItem('omg-lang')||'';s=String(s).toLowerCase();s=s.indexOf('zh')===0?'zh-tw':s.split('-')[0];for(var i=0;i<L.length;i++){if(L[i].toLowerCase()===s){var l=L[i];document.documentElement.lang=(l==='zh-TW'?'zh-Hant':l);if(l==='ar')document.documentElement.dir='rtl';break;}}}catch(e){}})()</script>
 <title>v1.0.1 업데이트 배포 완료와 글로벌 월드투어 안내 — 공지 · NJ Studio</title>
 <meta name="description" content="iOS v1.0.1 업데이트가 11월 15일 App Store에 배포됐어요. 결제와 광고 안정화, 화면 개선, 여러 버그 수정을 담았어요. 아이폰은 App Store에서 업데이트하면 바로 받을 수 있어요. 세계 지도에는 한국부터 일본, 프랑스, 미국, 브라질, 호주, 뉴질랜드, 캐나다까">
 <link rel="canonical" href="https://onemoregrab.com/notice/worldtour/">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var L=['ko','en','ja','zh-TW','es','pt','ar'];var p=new URLSearchParams(location.search).get('lang');var s=p||localStorage.getItem('omg-lang')||'';for(var i=0;i<L.length;i++){if(L[i].toLowerCase()===String(s).toLowerCase()){var l=L[i];document.documentElement.lang=(l==='zh-TW'?'zh-Hant':l);if(l==='ar')document.documentElement.dir='rtl';break;}}}catch(e){}})()</script>
+<script>(function(){try{var L=['ko','en','ja','zh-TW','es','pt','ar'];var p=new URLSearchParams(location.search).get('lang');var s=p||localStorage.getItem('omg-lang')||'';s=String(s).toLowerCase();s=s.indexOf('zh')===0?'zh-tw':s.split('-')[0];for(var i=0;i<L.length;i++){if(L[i].toLowerCase()===s){var l=L[i];document.documentElement.lang=(l==='zh-TW'?'zh-Hant':l);if(l==='ar')document.documentElement.dir='rtl';break;}}}catch(e){}})()</script>
 <title>본편 v1.0.11 업데이트 — 공지 · NJ Studio</title>
 <meta name="description" content="버튼과 화면 디자인을 새로 다듬고, 멕시코·인도네시아·필리핀 밀판 스테이지를 추가했어요. App Store 1.0.11로 배포됐어요.">
 <link rel="canonical" href="https://onemoregrab.com/notice/v1011/">
