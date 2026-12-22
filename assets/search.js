@@ -273,6 +273,9 @@
     else if (ev.key === 'Enter') { ev.preventDefault(); if (results[active]) go(results[active]) }
   })
   document.addEventListener('keydown', function (ev) {
+    if (ev.isComposing) return
+    var t = ev.target
+    if (t && t !== input && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ''))) return
     if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && (ev.key === 'k' || ev.key === 'K')) {
       ev.preventDefault()
       if (dlg.open) dlg.close(); else open()
