@@ -5,7 +5,7 @@
    (무변경 구역·스토어 리다이렉트·법적 문구 최신성 보장). */
 'use strict'
 
-var VERSION = 'v4-20261222'
+var VERSION = 'v5-20261222'
 var PAGE_CACHE = 'omg-pages-' + VERSION
 var ASSET_CACHE = 'omg-assets-' + VERSION
 var PRECACHE = ['/offline.html', '/manifest.webmanifest', '/assets/runway/logo-symbol.svg']
@@ -83,17 +83,37 @@ self.addEventListener('fetch', function (e) {
   if (!isAsset) return
 
   if (url.searchParams.has('v')) {
-    /* 해시 자산: 내용이 바뀌면 URL이 바뀌므로 캐시 우선이 안전하다 */
+    /* 해시 자산: 내용이 바뀌면 URL이 바뀌므로 캐시 우선이 안전하다.
+       히트 시 지우고 다시 넣어 삽입 순서를 갱신한다(LRU 근사 — trim이
+       자주 쓰는 자산을 오래됐다는 이유로 먼저 지우지 않게). */
     e.respondWith(
-      caches.match(req).then(function (hit) {
-        if (hit) return hit
+      caches.open(ASSET_CACHE).then(function (c) { return c.match(req) }).then(function (hit) {
+        if (hit) {
+          var copy = hit.clone()
+          e.waitUntil(caches.open(ASSET_CACHE).then(function (c) {
+            return c.delete(req).then(function () { return c.put(req, copy) })
+          }).catch(function () {}))
+          return hit
+        }
         return fetch(req).then(function (res) {
           if (res && res.ok) {
-            var copy = res.clone()
-            e.waitUntil(caches.open(ASSET_CACHE).then(function (c) { return c.put(req, copy) })
+            var copy2 = res.clone()
+            e.waitUntil(caches.open(ASSET_CACHE).then(function (c) { return c.put(req, copy2) })
               .then(function () { return trim(ASSET_CACHE, ASSET_LIMIT) }).catch(function () {}))
           }
           return res
+        }).catch(function (err) {
+          /* 오프라인·네트워크 실패: 이미지·폰트는 구 해시 사본이라도 내준다
+             (깨진 이미지보다 낫다). CSS/JS는 새 HTML과 어긋날 수 있어 제외. */
+          if (dest === 'image' || dest === 'font') {
+            return caches.open(ASSET_CACHE).then(function (c) {
+              return c.match(req, { ignoreSearch: true })
+            }).then(function (stale) {
+              if (stale) return stale
+              throw err
+            })
+          }
+          throw err
         })
       })
     )
@@ -110,7 +130,7 @@ self.addEventListener('fetch', function (e) {
             .then(function () { return trim(ASSET_CACHE, ASSET_LIMIT) }).catch(function () {})
         }
         return res
-      }).catch(function () { return hit })
+      }).catch(function () { return hit || Response.error() })
       e.waitUntil(net.catch(function () {}))
       return hit || net
     })
