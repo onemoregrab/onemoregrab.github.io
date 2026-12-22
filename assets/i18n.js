@@ -141,14 +141,14 @@
     var btn = document.getElementById('langBtn') || document.getElementById('lang-btn')
     if (btn) btn.setAttribute('aria-label', t('lang.label', '언어'))
     Array.prototype.forEach.call(document.querySelectorAll('.lang-menu a, .mob-lang-links button, .panel-menu .row a[data-lang]'), function (a) {
-      var on = a.getAttribute('data-lang') === current
+      var on = String(a.getAttribute('data-lang') || '').toLowerCase() === current.toLowerCase()
       a.setAttribute('aria-selected', on ? 'true' : 'false')
       a.classList.toggle('is-active', on)
     })
   }
 
   function choose(lang) {
-    if (LANGS.indexOf(lang) < 0) lang = null
+    lang = norm(lang)
     if (!lang) return
     try { localStorage.setItem(STORE_KEY, lang) } catch (e) {}
 
@@ -286,8 +286,8 @@
       for (var i = 0; i < LANGS.length; i++) if (LANGS[i].toLowerCase() === String(q).toLowerCase()) return LANGS[i]
     }
     try {
-      var saved = localStorage.getItem(STORE_KEY)
-      if (saved && LANGS.indexOf(saved) >= 0) return saved
+      var saved = norm(localStorage.getItem(STORE_KEY))
+      if (saved) return saved
     } catch (e) {}
     var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || navigator.userLanguage || '']
     for (var j = 0; j < list.length; j++) {

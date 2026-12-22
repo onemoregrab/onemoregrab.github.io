@@ -96,7 +96,9 @@
 
   // 주소의 #앵커가 가리키는 토글(고객문의)은 열어서 보여 준다
   function openHash() {
-    var el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    var id = ''
+    try { id = decodeURIComponent(location.hash.slice(1)) } catch (e) { id = location.hash.slice(1) }
+    var el = id && document.getElementById(id)
     if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView() }
   }
   openHash(); window.addEventListener('hashchange', openHash)
