@@ -89,6 +89,7 @@
   function score(e, q) {
     if (!q) return 1
     var t = squash(titleOf(e)), h = squash(hay(e)), s = squash(q)
+    if (!s) return 0
     if (t.indexOf(s) === 0) return 100
     if (t.indexOf(s) >= 0) return 80
     if (h.indexOf(s) >= 0) return 60

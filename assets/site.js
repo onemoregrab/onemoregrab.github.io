@@ -240,7 +240,9 @@
     var today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)
     // 정적 목록만으로 먼저 그리고, 파일이 오면 합쳐 다시 그린다.
     lists.forEach(function (ul) { render(ul, noticeItems) })
-    fetch('/omg-policy/notice.json', { cache: 'no-cache' })
+    var noticeCtl = window.AbortController ? new AbortController() : null
+    var noticeTimer = noticeCtl ? setTimeout(function () { noticeCtl.abort() }, 8000) : null
+    fetch('/omg-policy/notice.json', { cache: 'no-cache', signal: noticeCtl ? noticeCtl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json() })
       .then(function (data) {
         var seenId = {}
@@ -255,6 +257,7 @@
       .catch(function () {
         // 파일을 못 읽어도 정적 목록으로 그린 공지는 그대로 둔다(빈 화면 방지)
       })
+      .then(function () { if (noticeTimer) clearTimeout(noticeTimer) })
     // 언어를 바꾸면 불러온 공지를 그 언어로 다시 그린다
     document.addEventListener('omg:langchange', function () {
       lists.forEach(function (ul) { render(ul, noticeItems) })
