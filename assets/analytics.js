@@ -17,4 +17,17 @@
   gtag('js', new Date())
   // 언어별 정적 경로(/en/ …, 루트는 ko)를 그대로 페이지 보고서에 남기고, 언어도 함께 보낸다.
   gtag('config', id, { page_language: document.documentElement.lang || '' })
+
+  // 스토어 이동 클릭 측정: 어느 스토어/게임으로 나갔는지 (화면 동작은 그대로)
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null
+    if (!a) return
+    var href = a.getAttribute('href') || ''
+    var store = href.indexOf('apps.apple.com') >= 0 ? 'app_store'
+      : href.indexOf('play.google.com') >= 0 ? 'google_play'
+      : href.indexOf('onestore') >= 0 ? 'one_store' : null
+    if (!store) return
+    var game = href.indexOf('boomhill') >= 0 || href.indexOf('6843220475') >= 0 ? 'boomhill' : 'one_more_grab'
+    gtag('event', 'store_click', { store: store, game: game, page_language: document.documentElement.lang || '' })
+  }, true)
 })()
