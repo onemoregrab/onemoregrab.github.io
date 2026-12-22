@@ -187,6 +187,21 @@
       if (Array.isArray(a)) a.forEach(function (x) { if (typeof x === 'string') o[x] = 1 })
       return o } catch (e) { return {} }
   }
+  /* 공지 상세 페이지를 열면 읽음으로 기록한다. 기록하는 곳이 없어 NEW 배지가
+     읽은 뒤에도 7일간 남고 '읽음' 배지는 영원히 안 뜨던 문제 보정. */
+  ;(function markNoticeRead() {
+    var m = /^\/notice\/([a-z0-9-]+)\/?$/.exec(location.pathname)
+    if (!m) return
+    try {
+      var a = JSON.parse(localStorage.getItem(READ_KEY) || '[]')
+      if (!Array.isArray(a)) a = []
+      if (a.indexOf(m[1]) < 0) {
+        a.push(m[1])
+        if (a.length > 50) a = a.slice(a.length - 50)
+        localStorage.setItem(READ_KEY, JSON.stringify(a))
+      }
+    } catch (e) {}
+  })()
   function isUnreadNotice(n, set) {
     if (!n || !n.id || !n.from || (set || readSet())[n.id]) return false
     var t = Date.parse(n.from + 'T00:00:00+09:00'), now = Date.now()
