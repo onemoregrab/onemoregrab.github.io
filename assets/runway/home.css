@@ -431,3 +431,10 @@ html.gl-failed .panel-menu{background:#02030a}
  .btns[data-gamebtn="0"] .btn img,.btns[data-gamebtn="1"] .btn img{width:min(100%,168px)}
 }
 @media print{.btns[data-gamebtn="0"] .btn,.btns[data-gamebtn="1"] .btn{box-shadow:none}}
+
+/* 검색 버튼은 유휴 시점에 늦게 삽입돼 언어 버튼 위치가 밀리며 터치가 빗나갈 수 있다.
+   삽입 전에도 같은 너비를 비워 둬 언어·메뉴 버튼 위치를 처음부터 고정한다. */
+.topbar nav::before{content:"";flex:none;width:44px;height:44px}
+.topbar nav.has-search::before{display:none}
+@media(min-width:900px){.topbar nav::before{width:92px}}
+.lang-btn,.lang-menu a,.menu-btn{touch-action:manipulation}

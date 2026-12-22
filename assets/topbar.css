@@ -141,3 +141,10 @@ html{scroll-padding-top:calc(84px + env(safe-area-inset-top))}
 @media (prefers-reduced-motion:reduce){.to-top{transition:none;transform:none}}
 @media (forced-colors:active){.to-top{border:1px solid ButtonText;background:Canvas;color:ButtonText;forced-color-adjust:none}}
 @media print{.to-top{display:none!important}}
+
+/* 검색 버튼은 유휴 시점에 늦게 삽입돼 언어 버튼 위치가 밀리며 터치가 빗나갈 수 있다.
+   삽입 전에도 같은 너비를 비워 둬 언어·메뉴 버튼 위치를 처음부터 고정한다. */
+.topbar nav::before{content:"";flex:none;width:44px;height:44px}
+.topbar nav.has-search::before{display:none}
+@media(min-width:900px){.topbar nav::before{width:92px}}
+.lang-btn,.lang-menu a,.menu-btn{touch-action:manipulation}

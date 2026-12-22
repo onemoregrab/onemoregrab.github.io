@@ -163,6 +163,9 @@
     requestAnimationFrame(function () { bar.style.transform = 'translateY(0)' })
     function choose(yes) {
       try { localStorage.setItem('omg-analytics-consent', yes ? 'granted' : 'denied') } catch (e) {}
+      if (location.hash === '#consent-settings') {
+        try { history.replaceState(null, '', location.pathname + location.search) } catch (e) {}
+      }
       bar.style.transform = 'translateY(100%)'
       setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar) }, 400)
       if (yes) startGA()
@@ -181,6 +184,9 @@
       if (e.key === 'Escape' && bar.parentNode) {
         bar.parentNode.removeChild(bar)
         document.removeEventListener('keydown', esc)
+        if (location.hash === '#consent-settings') {
+          try { history.replaceState(null, '', location.pathname + location.search) } catch (err) {}
+        }
       }
     })
   }
@@ -194,6 +200,10 @@
       showConsentBanner()
     })()
   }
+  // 방침 페이지 안에서 재선택 링크를 누르면 새로고침 없이 배너를 다시 연다.
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#consent-settings') queueConsentBanner()
+  })
   var forceConsent = location.hash === '#consent-settings'
   if (consent !== 'granted') {
     if (consent !== 'denied' || forceConsent) {

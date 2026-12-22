@@ -150,6 +150,7 @@
     btn.setAttribute('aria-haspopup', 'dialog')
     btn.setAttribute('aria-keyshortcuts', 'Control+K Meta+K')
     btn.innerHTML = ICON + '<kbd>Ctrl K</kbd>'
+    nav.classList.add('has-search')
     nav.insertBefore(btn, nav.firstChild)
   }
 
