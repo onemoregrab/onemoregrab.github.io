@@ -295,7 +295,8 @@
   var NEED_ORDER = { payment: 1, restore: 1, refund: 1 }
   // 기기에서 스토어 미리 선택 (iPhone/iPad -> App Store, Android -> Google Play)
   var ua = navigator.userAgent || ''
-  var guess = /iPhone|iPad|iPod/.test(ua) ? 'App Store' : (/Android/.test(ua) ? 'Google Play' : null)
+  var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  var guess = isIOS ? 'App Store' : (/Android/.test(ua) ? 'Google Play' : null)
   if (guess) {
     var g = root.querySelector('input[name="c-store"][value="' + guess + '"]')
     if (g) g.checked = true
