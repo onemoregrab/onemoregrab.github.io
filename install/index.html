@@ -224,7 +224,7 @@
     render()
     if (mobile && !stay && !inApp) {
       sub.textContent = iOS ? t.toIos : t.toAos
-      try { if (window.gtag) gtag('event', 'store_click', { store: iOS ? 'app_store' : 'google_play', game: game === 1 ? 'boomhill' : 'one_more_grab', transport_type: 'beacon' }) } catch (e) {}
+      try { if (window.gtag) gtag('event', 'store_click', { store: iOS ? 'app_store' : 'google_play', game: game === 1 ? 'boomhill' : 'one_more_grab', page_path: location.pathname, page_language: document.documentElement.lang || '', transport_type: 'beacon' }) } catch (e) {}
       window.location.replace(storeUrl(game, iOS ? 'ios' : 'aos'))
       return
     }

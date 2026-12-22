@@ -243,8 +243,11 @@
     fetch('/omg-policy/notice.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json() })
       .then(function (data) {
+        var seenId = {}
         var fetched = (data && Array.isArray(data.notices) ? data.notices : []).filter(function (n) {
-          return n && n.title && (n.title.ko || n.title.en) && (!n.from || n.from <= today) && (!n.until || n.until >= today)
+          if (!n || !/^[a-z0-9][a-z0-9-]*$/.test(n.id || '') || seenId[n.id]) return false
+          seenId[n.id] = 1
+          return n.title && (n.title.ko || n.title.en) && (!n.from || n.from <= today) && (!n.until || n.until >= today)
         })
         noticeItems = mergeNotices(fetched, allStatics)
         lists.forEach(function (ul) { render(ul, noticeItems) })

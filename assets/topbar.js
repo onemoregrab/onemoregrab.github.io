@@ -12,6 +12,8 @@
     return LANGS.indexOf(v) >= 0 ? v : null
   }
   function curLang() {
+    var pm = /^\/(en|ja|zh-tw|es|pt|ar)(?:\/|$)/i.exec(location.pathname)
+    if (pm) return norm(pm[1])
     var q = null
     try { q = norm(new URLSearchParams(location.search).get('lang')) } catch (e) {}
     if (q) return q
