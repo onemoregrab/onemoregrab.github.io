@@ -13,3 +13,12 @@
 - [Refund Policy](https://onemoregrab.com/legal/refund/)
 - [Data Deletion Request — One More Grab](https://onemoregrab.com/legal/delete-request/)
 - [Data Deletion Request — Boomhill Village](https://onemoregrab.com/legal/delete-request-boomhill/)
+
+## Language homes
+- [한국어](https://onemoregrab.com/): NJ Studio home (Korean)
+- [English](https://onemoregrab.com/en/): NJ Studio home (English)
+- [日本語](https://onemoregrab.com/ja/): NJ Studio home (Japanese)
+- [繁體中文](https://onemoregrab.com/zh-tw/): NJ Studio home (Traditional Chinese, Taiwan)
+- [Español](https://onemoregrab.com/es/): NJ Studio home (Spanish)
+- [Português](https://onemoregrab.com/pt/): NJ Studio home (Portuguese)
+- [العربية](https://onemoregrab.com/ar/): NJ Studio home (Arabic)
