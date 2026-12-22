@@ -1,7 +1,7 @@
 {
   "name": "NJ Studio",
   "short_name": "NJ Studio",
-  "start_url": "/",
+  "start_url": "/?utm_source=pwa&utm_medium=homescreen",
   "display": "standalone",
   "background_color": "#0A0B0D",
   "theme_color": "#0A0B0D",
@@ -30,7 +30,7 @@
     {
       "name": "한 판 더! 인형뽑기",
       "short_name": "한 판 더!",
-      "url": "/game/",
+      "url": "/game/?utm_source=pwa&utm_medium=shortcut&utm_campaign=game",
       "icons": [
         {
           "src": "/assets/njstudio-mark-192.png",
@@ -42,7 +42,7 @@
     {
       "name": "붐힐마을 인형뽑기",
       "short_name": "붐힐마을",
-      "url": "/boomhill/",
+      "url": "/boomhill/?utm_source=pwa&utm_medium=shortcut&utm_campaign=boomhill",
       "icons": [
         {
           "src": "/assets/njstudio-mark-192.png",
@@ -54,7 +54,7 @@
     {
       "name": "공지",
       "short_name": "공지",
-      "url": "/notice/",
+      "url": "/notice/?utm_source=pwa&utm_medium=shortcut&utm_campaign=notice",
       "icons": [
         {
           "src": "/assets/njstudio-mark-192.png",

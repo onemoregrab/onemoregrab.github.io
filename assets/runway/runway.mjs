@@ -641,7 +641,7 @@ function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
  const C=TABLET_COLORS[ci%3];
  const g=new THREE.Group();
  const initGi=(location.hash.match(/^#game-([0-2])$/)||[])[1];
- const tex=panelTexture(src,g,ci===+(initGi||0)?0:ci===1?450:900);
+ const tex=panelTexture(src,g,ci===+(initGi||0)?0:ci===1?(LIGHT?2500:450):(LIGHT?4500:900));
  const h=w/ar,bz=Math.max(.17,w*.038),depth=.24,mats=[];
  const reg=(m,base=1)=>{m.transparent=true;m.userData.base=base;mats.push(m);return m;};
  const BW=w+bz*2,BH=h+bz*2;
@@ -721,7 +721,11 @@ function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
  [body,bezel,img,glass].forEach(m=>m.userData.panel=g);
  scene.add(g);panels.push(g);return g;
 }
-const W=8.6;const MOB=matchMedia("(max-width:760px)").matches;const texSrc=u=>MOB?u.replace("-hq.webp","-m.webp"):u;
+const W=8.6;const MOB=matchMedia("(max-width:760px)").matches;
+/* Save-Data/2G 경량: 데스크톱에서도 축소 텍스처(-m)를 쓰고, 첫 패널 외
+   텍스처는 더 늦게 받아 초기 전송량을 줄인다(연출·레이아웃은 그대로). */
+const CONN=navigator.connection||{};const LIGHT=!!(CONN.saveData||/(^|-)2g$/.test(CONN.effectiveType||""));
+const texSrc=u=>(MOB||LIGHT)?u.replace("-hq.webp","-m.webp"):u;
 const GAMES=window.__GAMES;
 for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  const g=GAMES[gi];

@@ -131,6 +131,19 @@
       }
     })
 
+    /* 언어별 self-canonical: ?lang= 주소가 각자 자기 주소를 canonical로 선언하게
+       맞춘다(정적 HTML의 canonical은 한국어 주소 고정이라 hreflang alternate와
+       어긋났다). 지금 언어의 alternate가 없으면(공지 상세는 ko/en만 선언)
+       본문이 실제로 보이는 영어 alternate를 canonical로 삼는다. */
+    try {
+      var canon = document.querySelector('link[rel="canonical"]')
+      if (canon && !staticPage()) {
+        var alt = document.querySelector('link[rel="alternate"][hreflang="' + current + '"]') ||
+          document.querySelector('link[rel="alternate"][hreflang="en"]')
+        if (alt) canon.setAttribute('href', alt.getAttribute('href'))
+      }
+    } catch (e) {}
+
     // 문서 언어·방향(아랍어는 오른쪽에서 왼쪽으로 읽는다)
     document.documentElement.setAttribute('lang', current === 'zh-TW' ? 'zh-Hant' : current)
     document.documentElement.setAttribute('dir', current === 'ar' ? 'rtl' : 'ltr')

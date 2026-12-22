@@ -1,11 +1,11 @@
 /* NJ Studio service worker — 7시간 개선 34턴: 오프라인/PWA
    원칙: HTML은 네트워크 우선(항상 최신, 실패 시에만 캐시→오프라인 페이지),
    해시(?v=) 자산은 캐시 우선, 이미지·폰트는 stale-while-revalidate.
-   /pv-site/·/agent/·/install/·/legal/ 은 가로채지 않거나 캐시하지 않는다
+   /pv-site/·/agent/·/pv-main-ui/·/omg-policy/·/install/·/legal/ 은 가로채지 않거나 캐시하지 않는다
    (무변경 구역·스토어 리다이렉트·법적 문구 최신성 보장). */
 'use strict'
 
-var VERSION = 'v7-20261223'
+var VERSION = 'v8-20261223'
 var PAGE_CACHE = 'omg-pages-' + VERSION
 var ASSET_CACHE = 'omg-assets-' + VERSION
 var PRECACHE = ['/offline.html', '/manifest.webmanifest', '/assets/runway/logo-symbol.svg']
@@ -62,7 +62,10 @@ self.addEventListener('fetch', function (e) {
   try { url = new URL(req.url) } catch (err) { return }
   if (url.origin !== self.location.origin) return
   var p = url.pathname
+  /* pv-main-ui(noindex 프리뷰)와 omg-policy(앱이 읽는 정책·공지 원본)는
+     캐시 오염·낡은 정책 제공을 막기 위해 가로채지 않는다. */
   if (p.indexOf('/pv-site/') === 0 || p.indexOf('/agent/') === 0 ||
+      p.indexOf('/pv-main-ui/') === 0 || p.indexOf('/omg-policy/') === 0 ||
       p.indexOf('/install/') === 0 || p === '/sw.js') return
 
   if (req.mode === 'navigate') {

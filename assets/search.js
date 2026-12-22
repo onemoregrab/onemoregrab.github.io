@@ -252,7 +252,18 @@
       opts[active].scrollIntoView({ block: 'nearest' })
     }
   }
+  /* 내부 검색 측정: 선택한 목적지와 결과 수, 정제한 검색어만 보낸다.
+     이메일·긴 숫자열이 섞인 검색어는 통째로 가린다. */
+  function trackSearch(destId) {
+    try {
+      if (!window.gtag) return
+      var q = input.value.trim()
+      var term = /@|\d{7,}/.test(q) ? '(redacted)' : q.slice(0, 50)
+      window.gtag('event', 'search', { search_term: term, result_count: results.length, destination: destId || '', page_path: location.pathname, page_language: window.__omgPageLang || lang, transport_type: 'beacon' })
+    } catch (err) {}
+  }
   function go(e) {
+    trackSearch(e[0])
     dlg.close()
     var url = urlOf(e)
     // 유입 utm을 검색 이동에도 이어 준다(analytics 클릭 보정은 직접 이동에 안 걸림)
@@ -284,10 +295,12 @@
     window.__njSearchOpen = true
     input.focus()
   }
+  window.__njSearchOpenFn = open
   if (btn) btn.addEventListener('click', open)
   dlg.querySelector('.nj-search-close').addEventListener('click', function () { dlg.close() })
   dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close() })
   dlg.addEventListener('close', function () {
+    if (input.value.trim() && !results.length) trackSearch('')
     window.__njSearchOpen = false
     clearTimeout(srTimer)
     if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus()

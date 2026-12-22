@@ -564,7 +564,7 @@ requestAnimationFrame(frame);
   var home=["/","/en/","/ja/","/zh-tw/","/es/","/pt/","/ar/"];
   var rules={
    prerender:[{where:{and:[{href_matches:"/*"},
-     {not:{href_matches:["/install/*","/pv-site/*","/agent/*","/legal/*"].concat(home)}},
+     {not:{href_matches:["/install/*","/pv-site/*","/agent/*","/legal/*","/pv-main-ui/*","/omg-policy/*"].concat(home)}},
      {selector_matches:sel}]},eagerness:"moderate"}],
    prefetch:[{where:{and:[{href_matches:home.concat(["/legal/*"])},
      {selector_matches:sel}]},eagerness:"moderate"}]
@@ -575,8 +575,25 @@ requestAnimationFrame(frame);
  }catch(e){}
 })();
 
-/* 7시간 개선 20턴: 전역 퀵 서치 지연 로드(상단바 버튼+Ctrl/Cmd+K) */
-;(function(){var tried=false;function load(){var s=document.createElement('script');s.src='/assets/search.js?v=c9bec634'+(tried?'&r=1':'');s.defer=true;s.onerror=function(){if(!tried){tried=true;load();}};document.head.appendChild(s);}load();})()
+/* 전역 퀵 서치 지연 로드: 초기 로딩과 경합하지 않게 유휴 시점에 불러오고,
+   그 전에 Ctrl/Cmd+K가 오면 즉시 불러와 연다. 버튼은 search.js가 만들므로
+   유휴 로드 뒤에 나타난다(최대 약 2.5초). */
+;(function(){var tried=false,loading=false;
+function load(openAfter){if(window.__njSearch){if(openAfter&&window.__njSearchOpenFn)window.__njSearchOpenFn();return;}
+ if(loading)return;loading=true;
+ var s=document.createElement('script');s.src='/assets/search.js?v=d43dac2c'+(tried?'&r=1':'');s.defer=true;
+ s.onload=function(){loading=false;if(openAfter&&window.__njSearchOpenFn)window.__njSearchOpenFn();};
+ s.onerror=function(){loading=false;if(!tried){tried=true;load(openAfter);}};
+ document.head.appendChild(s);}
+document.addEventListener('keydown',function(e){
+ if(window.__njSearch)return;
+ var t=e.target;
+ if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||'')))return;
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();load(true);}
+},true);
+function idle(){if('requestIdleCallback' in window)requestIdleCallback(function(){load(false)},{timeout:2500});else setTimeout(function(){load(false)},1200);}
+if(document.readyState==='complete')idle();else window.addEventListener('load',idle);
+})()
 
 /* 34턴: 오프라인/PWA 서비스 워커 등록(로드 후 유휴 시점, 프리렌더 문서 제외) */
 ;(function(){try{if(!('serviceWorker' in navigator)||document.prerendering)return;var go=function(){navigator.serviceWorker.register('/sw.js').then(function(r){if(r&&r.update)r.update();}).catch(function(){})};if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',function(){setTimeout(go,1200)})}catch(e){}})()

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://onemoregrab.com/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -12,9 +12,10 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/"/>
   </url>
+
   <url>
     <loc>https://onemoregrab.com/en/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -24,9 +25,10 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/"/>
   </url>
+
   <url>
     <loc>https://onemoregrab.com/ja/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -36,9 +38,10 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/"/>
   </url>
+
   <url>
     <loc>https://onemoregrab.com/zh-tw/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -48,9 +51,10 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/"/>
   </url>
+
   <url>
     <loc>https://onemoregrab.com/es/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -60,9 +64,10 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/"/>
   </url>
+
   <url>
     <loc>https://onemoregrab.com/pt/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -72,9 +77,10 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/"/>
   </url>
+
   <url>
     <loc>https://onemoregrab.com/ar/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/ja/"/>
@@ -84,32 +90,783 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/ar/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/"/>
   </url>
-  <url><loc>https://onemoregrab.com/studio/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/boomhill/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/game/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/support/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/privacy-ga4/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/boomhill-launch/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/cloud9-jetbrains/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/grok-builders/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/jan5-event/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/launch/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/boomhill-android/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/nvidia-inception/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/v1011/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/reddit-gotd/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/sail-startups/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/terms/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/trophy/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/v1010/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/v105/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/v109-christmas/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/verse8-tripothon/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/notice/worldtour/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/legal/terms/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/legal/privacy/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/legal/refund/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/legal/delete-request/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://onemoregrab.com/legal/delete-request-boomhill/</loc><lastmod>2026-12-22</lastmod></url>
+
+  <url>
+    <loc>https://onemoregrab.com/studio/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/studio/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/studio/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/studio/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/studio/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/studio/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/studio/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/studio/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/studio/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/studio/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/studio/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/studio/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/studio/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/studio/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/studio/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/studio/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/studio/?lang=ja</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/studio/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/studio/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/studio/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/studio/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/studio/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/studio/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/studio/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/studio/?lang=zh-TW</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/studio/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/studio/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/studio/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/studio/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/studio/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/studio/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/studio/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/studio/?lang=es</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/studio/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/studio/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/studio/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/studio/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/studio/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/studio/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/studio/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/studio/?lang=pt</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/studio/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/studio/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/studio/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/studio/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/studio/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/studio/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/studio/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/studio/?lang=ar</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/studio/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/studio/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/studio/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/studio/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/studio/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/studio/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/studio/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/boomhill/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/boomhill/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/boomhill/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/boomhill/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/boomhill/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/boomhill/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/boomhill/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/boomhill/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/boomhill/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/boomhill/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/boomhill/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/boomhill/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/boomhill/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/boomhill/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/boomhill/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/boomhill/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/boomhill/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/boomhill/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/boomhill/?lang=ja</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/boomhill/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/boomhill/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/boomhill/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/boomhill/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/boomhill/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/boomhill/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/boomhill/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/boomhill/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/boomhill/?lang=zh-TW</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/boomhill/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/boomhill/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/boomhill/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/boomhill/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/boomhill/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/boomhill/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/boomhill/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/boomhill/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/boomhill/?lang=es</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/boomhill/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/boomhill/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/boomhill/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/boomhill/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/boomhill/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/boomhill/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/boomhill/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/boomhill/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/boomhill/?lang=pt</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/boomhill/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/boomhill/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/boomhill/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/boomhill/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/boomhill/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/boomhill/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/boomhill/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/boomhill/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/boomhill/?lang=ar</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/boomhill/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/boomhill/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/boomhill/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/boomhill/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/boomhill/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/boomhill/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/boomhill/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/boomhill/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/game/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/game/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/game/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/game/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/game/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/game/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/game/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/game/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/game/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/game/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/game/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/game/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/game/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/game/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/game/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/game/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/game/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/game/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/game/?lang=ja</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/game/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/game/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/game/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/game/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/game/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/game/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/game/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/game/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/game/?lang=zh-TW</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/game/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/game/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/game/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/game/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/game/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/game/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/game/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/game/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/game/?lang=es</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/game/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/game/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/game/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/game/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/game/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/game/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/game/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/game/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/game/?lang=pt</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/game/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/game/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/game/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/game/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/game/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/game/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/game/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/game/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/game/?lang=ar</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/game/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/game/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/game/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/game/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/game/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/game/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/game/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/game/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/support/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/support/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/support/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/support/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/support/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/support/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/support/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/support/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/support/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/support/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/support/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/support/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/support/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/support/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/support/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/support/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/support/?lang=ja</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/support/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/support/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/support/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/support/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/support/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/support/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/support/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/support/?lang=zh-TW</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/support/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/support/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/support/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/support/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/support/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/support/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/support/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/support/?lang=es</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/support/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/support/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/support/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/support/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/support/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/support/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/support/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/support/?lang=pt</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/support/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/support/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/support/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/support/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/support/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/support/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/support/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/support/?lang=ar</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/support/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/support/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/support/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/support/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/support/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/support/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/support/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/support/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/notice/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/notice/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/notice/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/notice/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/notice/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/notice/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/notice/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/notice/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/notice/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/notice/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/?lang=ja</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/notice/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/notice/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/notice/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/notice/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/notice/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/?lang=zh-TW</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/notice/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/notice/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/notice/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/notice/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/notice/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/?lang=es</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/notice/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/notice/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/notice/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/notice/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/notice/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/?lang=pt</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/notice/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/notice/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/notice/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/notice/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/notice/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/?lang=ar</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://onemoregrab.com/notice/?lang=ja"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://onemoregrab.com/notice/?lang=zh-TW"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://onemoregrab.com/notice/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://onemoregrab.com/notice/?lang=pt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://onemoregrab.com/notice/?lang=ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/boomhill-android/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/boomhill-android/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/boomhill-android/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/boomhill-android/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/boomhill-android/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/boomhill-android/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/boomhill-android/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/boomhill-android/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/boomhill-launch/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/boomhill-launch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/boomhill-launch/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/boomhill-launch/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/boomhill-launch/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/boomhill-launch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/boomhill-launch/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/boomhill-launch/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/cloud9-jetbrains/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/cloud9-jetbrains/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/cloud9-jetbrains/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/cloud9-jetbrains/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/cloud9-jetbrains/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/cloud9-jetbrains/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/cloud9-jetbrains/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/cloud9-jetbrains/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/grok-builders/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/grok-builders/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/grok-builders/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/grok-builders/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/grok-builders/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/grok-builders/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/grok-builders/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/grok-builders/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/jan5-event/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/jan5-event/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/jan5-event/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/jan5-event/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/jan5-event/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/jan5-event/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/jan5-event/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/jan5-event/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/launch/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/launch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/launch/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/launch/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/launch/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/launch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/launch/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/launch/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/nvidia-inception/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/nvidia-inception/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/nvidia-inception/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/nvidia-inception/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/nvidia-inception/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/nvidia-inception/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/nvidia-inception/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/nvidia-inception/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/privacy-ga4/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/privacy-ga4/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/privacy-ga4/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/privacy-ga4/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/privacy-ga4/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/privacy-ga4/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/privacy-ga4/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/privacy-ga4/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/reddit-gotd/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/reddit-gotd/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/reddit-gotd/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/reddit-gotd/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/reddit-gotd/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/reddit-gotd/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/reddit-gotd/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/reddit-gotd/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/sail-startups/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/sail-startups/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/sail-startups/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/sail-startups/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/sail-startups/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/sail-startups/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/sail-startups/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/sail-startups/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/terms/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/terms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/terms/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/terms/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/terms/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/terms/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/terms/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/terms/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/trophy/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/trophy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/trophy/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/trophy/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/trophy/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/trophy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/trophy/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/trophy/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/v1010/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/v1010/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/v1010/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/v1010/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/v1010/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/v1010/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/v1010/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/v1010/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/v1011/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/v1011/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/v1011/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/v1011/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/v1011/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/v1011/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/v1011/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/v1011/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/v105/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/v105/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/v105/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/v105/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/v105/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/v105/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/v105/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/v105/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/v109-christmas/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/v109-christmas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/v109-christmas/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/v109-christmas/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/v109-christmas/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/v109-christmas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/v109-christmas/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/v109-christmas/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/verse8-tripothon/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/verse8-tripothon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/verse8-tripothon/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/verse8-tripothon/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/verse8-tripothon/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/verse8-tripothon/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/verse8-tripothon/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/verse8-tripothon/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/worldtour/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/worldtour/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/worldtour/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/worldtour/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/worldtour/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/worldtour/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/worldtour/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/worldtour/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/legal/terms/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/legal/terms/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/legal/terms/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/legal/privacy/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/legal/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/legal/privacy/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/legal/refund/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/legal/refund/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/legal/refund/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/legal/delete-request/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/legal/delete-request/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/legal/delete-request/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/legal/delete-request-boomhill/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/legal/delete-request-boomhill/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/legal/delete-request-boomhill/"/>
+  </url>
+
 </urlset>

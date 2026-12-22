@@ -152,30 +152,30 @@
 
   // 공지 분류: id 기준. 새 공지는 기본값 game, 붐힐/스튜디오 소식은 여기 추가한다.
   var NOTICE_CAT = {
-    'boomhill-android': 'boomhill', 'boomhill-launch': 'boomhill',
-    'nvidia-inception': 'studio', 'reddit-gotd': 'studio', 'grok-builders': 'studio',
-    'sail-startups': 'studio', 'cloud9-jetbrains': 'studio', 'verse8-tripothon': 'studio', 'privacy-ga4': 'studio'
+    'boomhill-android': '/assets/img/notice-thumb/product-boomhill-16x9.webp?v=187c272e', 'boomhill-launch': '/assets/img/notice-thumb/product-boomhill-16x9.webp?v=187c272e',
+    'nvidia-inception': '/assets/img/notice-thumb/event-nvidia-inception.webp?v=330f36e0', 'reddit-gotd': 'studio', 'grok-builders': '/assets/img/notice-thumb/event-grok-builders.webp?v=874ae296',
+    'sail-startups': '/assets/img/notice-thumb/event-sail-startups.webp?v=5ae1cc6b', 'cloud9-jetbrains': 'studio', 'verse8-tripothon': '/assets/img/notice-thumb/event-tripothon-s15.webp?v=5034fd51', 'privacy-ga4': '/assets/img/notice-thumb/og-njstudio.webp?v=ab499ecc'
   }
   // 공지 썸네일: 상세 페이지 대표 이미지 재사용
   var NOTICE_THUMB = {
-    'boomhill-android': '/pv-site/assets/img/product-boomhill-16x9.webp',
-    'nvidia-inception': '/pv-site/assets/img/event-nvidia-inception.webp',
-    'v1011': '/pv-site/assets/img/collection-lineup.webp',
-    'jan5-event': '/pv-site/assets/img/product-onemoregrab-16x9.webp',
+    'boomhill-android': '/assets/img/notice-thumb/product-boomhill-16x9.webp?v=187c272e',
+    'nvidia-inception': '/assets/img/notice-thumb/event-nvidia-inception.webp?v=330f36e0',
+    'v1011': '/assets/img/notice-thumb/collection-lineup.webp?v=433f06e7',
+    'jan5-event': '/assets/img/notice-thumb/product-onemoregrab-16x9.webp?v=fb68b6f1',
     'reddit-gotd': '/pv-site/assets/img/event-reddit-gotd.webp',
-    'grok-builders': '/pv-site/assets/img/event-grok-builders.webp',
-    'sail-startups': '/pv-site/assets/img/event-sail-startups.webp',
+    'grok-builders': '/assets/img/notice-thumb/event-grok-builders.webp?v=874ae296',
+    'sail-startups': '/assets/img/notice-thumb/event-sail-startups.webp?v=5ae1cc6b',
     'cloud9-jetbrains': '/pv-site/assets/img/event-cloud9-jetbrains.webp',
-    'verse8-tripothon': '/pv-site/assets/img/event-tripothon-s15.webp',
-    'boomhill-launch': '/pv-site/assets/img/product-boomhill-16x9.webp',
-    'v1010': '/pv-site/assets/img/event-v1010-mexico.webp',
-    'v109-christmas': '/pv-site/assets/img/product-onemoregrab-16x9.webp',
-    'v105': '/pv-site/assets/img/play-korea.webp',
-    'terms': '/pv-site/assets/img/og-njstudio.jpg',
-    'privacy-ga4': '/pv-site/assets/img/og-njstudio.jpg',
-    'worldtour': '/pv-site/assets/img/worldmap.webp',
-    'trophy': '/pv-site/assets/img/collection.webp',
-    'launch': '/pv-site/assets/img/hero-video-poster.jpg'
+    'verse8-tripothon': '/assets/img/notice-thumb/event-tripothon-s15.webp?v=5034fd51',
+    'boomhill-launch': '/assets/img/notice-thumb/product-boomhill-16x9.webp?v=187c272e',
+    'v1010': '/assets/img/notice-thumb/event-v1010-mexico.webp?v=3fc34c39',
+    'v109-christmas': '/assets/img/notice-thumb/product-onemoregrab-16x9.webp?v=fb68b6f1',
+    'v105': '/assets/img/notice-thumb/play-korea.webp?v=2447f448',
+    'terms': '/assets/img/notice-thumb/og-njstudio.webp?v=ab499ecc',
+    'privacy-ga4': '/assets/img/notice-thumb/og-njstudio.webp?v=ab499ecc',
+    'worldtour': '/assets/img/notice-thumb/worldmap.webp?v=2905c613',
+    'trophy': '/assets/img/notice-thumb/collection.webp?v=01a159c1',
+    'launch': '/assets/img/notice-thumb/hero-video-poster.webp?v=6faa174b'
   }
   function noticeCat(n) { return NOTICE_CAT[n.id] || 'game' }
   function catLabel(cat) {
@@ -246,8 +246,18 @@
     return out
   }
   function kstToday() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10) }
+  /* 공지 기간(from~until): notice.json과 정적 목록 li[data-until] 양쪽이 같은 규칙.
+     값은 'YYYY-MM-DD'(한국 날짜, until 당일까지 노출)만 인정한다. 형식이 깨진 값은
+     기간 제한 없음으로 취급해 오타 하나로 공지가 사라지거나 영원히 남지 않게 한다.
+     until 값 자체를 어느 공지에 넣을지는 운영 정책 결정이라 코드에 박지 않는다. */
+  function validDate(v) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v || '')) return ''
+    var t = Date.parse(v + 'T00:00:00+09:00')
+    return isFinite(t) && new Date(t + 9 * 3600 * 1000).toISOString().slice(0, 10) === v ? v : ''
+  }
   function inPeriod(n, today) {
-    return (!n.from || n.from <= today) && (!n.until || n.until >= today)
+    var from = validDate(n.from), until = validDate(n.until)
+    return (!from || from <= today) && (!until || until >= today)
   }
   function mergeNotices(fetched, statics, blocked) {
     var today = kstToday()
@@ -263,6 +273,7 @@
       hit.title = Object.assign({}, hit.title, { ko: st.title.ko })
       if (st.body.ko) hit.body = Object.assign({}, hit.body, { ko: st.body.ko })
       if (!hit.from && st.from) hit.from = st.from
+      if (!validDate(hit.until) && validDate(st.until)) hit.until = st.until
     })
     out.forEach(function (n) {
       var fix = NOTICE_FIX_EN[n.id]

@@ -78,9 +78,33 @@
 
   window.dataLayer = window.dataLayer || []
   window.gtag = function () { window.dataLayer.push(arguments) }
+  /* 표시 언어 판정: analytics(defer)가 i18n.js보다 먼저 실행돼 하위 페이지의
+     html lang(ko 고정)을 그대로 읽으면 ?lang=en 방문도 ko로 집계된다.
+     i18n.js detect()와 같은 순서(정적 경로 > ?lang= > 저장된 선택)로 판정한다. */
+  function pageLang() {
+    var langs = ['ko', 'en', 'ja', 'zh-tw', 'es', 'pt', 'ar']
+    function norm(v) {
+      v = String(v || '').toLowerCase()
+      if (v.indexOf('zh') === 0) return 'zh-TW'
+      v = v.split('-')[0]
+      return langs.indexOf(v) >= 0 ? v : null
+    }
+    var pm = /^\/(en|ja|zh-tw|es|pt|ar)(?:\/|$)/i.exec(location.pathname)
+    if (pm) return norm(pm[1])
+    var q = null
+    try { q = norm(new URLSearchParams(location.search).get('lang')) } catch (e) {}
+    if (q) return q
+    var saved = null
+    try { saved = norm(localStorage.getItem('omg-lang')) } catch (e) {}
+    if (saved) return saved
+    return norm(document.documentElement.lang) || 'ko'
+  }
+  var PAGE_LANG = pageLang()
+  window.__omgPageLang = PAGE_LANG
+
   gtag('js', new Date())
   // 언어별 정적 경로(/en/ …, 루트는 ko)를 그대로 페이지 보고서에 남기고, 언어도 함께 보낸다.
-  gtag('config', id, { page_language: document.documentElement.lang || '' })
+  gtag('config', id, { page_language: PAGE_LANG })
 
   // 스토어 이동 클릭 측정: 어느 스토어/게임으로 나갔는지 (화면 동작은 그대로)
   // 가운데 클릭(새 탭)은 click이 아니라 auxclick으로 오므로 함께 듣는다. 오른쪽 클릭(button 2)은 제외.
@@ -97,8 +121,101 @@
       : href.indexOf('minigames') >= 0 || href.indexOf('6848177000') >= 0 ? 'one_more_mini_game'
       : href.indexOf('clawgame') >= 0 || href.indexOf('6832755431') >= 0 || href.indexOf('0001015142') >= 0 ? 'one_more_grab'
       : 'unknown'
-    gtag('event', 'store_click', { store: store, game: game, page_path: location.pathname, page_language: document.documentElement.lang || '', utm_source: utm.utm_source || '', utm_medium: utm.utm_medium || '', utm_campaign: utm.utm_campaign || '', transport_type: 'beacon' })
+    gtag('event', 'store_click', { store: store, game: game, page_path: location.pathname, page_language: PAGE_LANG, utm_source: utm.utm_source || '', utm_medium: utm.utm_medium || '', utm_campaign: utm.utm_campaign || '', transport_type: 'beacon' })
   }
   document.addEventListener('click', onStoreClick, true)
   document.addEventListener('auxclick', onStoreClick, true)
+
+  /* ---- 측정 보강: CWV·JS 오류·404 (개인정보 없이, 값은 구간/파일명 수준만) ---- */
+  function scrubText(v, max) {
+    return String(v == null ? '' : v)
+      .replace(/https?:\/\/[^\s'")]+/g, function (u) {
+        try { var x = new URL(u); return x.origin + x.pathname } catch (e) { return '(url)' }
+      })
+      .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '(email)')
+      .replace(/\d{7,}/g, '(number)')
+      .slice(0, max || 120)
+  }
+
+  // 404: GitHub Pages는 없는 주소에 404.html을 그대로 내주므로 data-page로 식별한다.
+  if (document.body && document.body.getAttribute('data-page') === '404') {
+    var ref = ''
+    try {
+      if (document.referrer) {
+        var ru = new URL(document.referrer)
+        ref = ru.origin === location.origin ? ru.pathname : ru.hostname
+      }
+    } catch (e) {}
+    gtag('event', 'page_not_found', { page_path: location.pathname, page_language: PAGE_LANG, referrer: ref, transport_type: 'beacon' })
+  }
+
+  // JS 오류: 메시지(정제)·파일 basename·줄 번호만, 페이지당 최대 5건·중복 제거.
+  var errSeen = {}, errCount = 0
+  function reportError(type, message, source, line) {
+    if (errCount >= 5) return
+    var msg = scrubText(message, 120)
+    var file = ''
+    try { file = source ? new URL(source, location.href).pathname.split('/').pop() : '' } catch (e) {}
+    var key = type + '|' + msg + '|' + file + '|' + (line || '')
+    if (errSeen[key]) return
+    errSeen[key] = 1; errCount++
+    gtag('event', 'js_error', { error_type: type, error_message: msg, error_file: file, error_line: line || 0, page_path: location.pathname, page_language: PAGE_LANG, transport_type: 'beacon' })
+  }
+  window.addEventListener('error', function (e) {
+    if (e && e.message) reportError('error', e.message, e.filename, e.lineno)
+  })
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e && e.reason
+    reportError('unhandledrejection', (r && r.message) || r, '', 0)
+  })
+
+  /* Core Web Vitals 실측: LCP·CLS·INP·FCP·TTFB를 페이지가 숨겨질 때 최종값으로
+     한 번씩 보낸다(web_vitals 이벤트, metric_name/value/rating). CLS는 1000배
+     정수, 나머지는 ms 정수. 프리렌더 문서는 활성화 전에는 재지 않는다. */
+  ;(function vitals() {
+    if (!window.PerformanceObserver) return
+    var vals = {}, sent = {}
+    var navType = ''
+    try {
+      var nav = performance.getEntriesByType('navigation')[0]
+      if (nav) { navType = nav.type || ''; vals.TTFB = nav.responseStart }
+    } catch (e) {}
+    function rating(name, v) {
+      var t = { LCP: [2500, 4000], INP: [200, 500], CLS: [0.1, 0.25], FCP: [1800, 3000], TTFB: [800, 1800] }[name]
+      if (!t) return ''
+      return v <= t[0] ? 'good' : v <= t[1] ? 'needs-improvement' : 'poor'
+    }
+    function observe(type, cb) {
+      try { new PerformanceObserver(function (l) { l.getEntries().forEach(cb) }).observe({ type: type, buffered: true }) } catch (e) {}
+    }
+    observe('largest-contentful-paint', function (e) { vals.LCP = e.startTime })
+    observe('paint', function (e) { if (e.name === 'first-contentful-paint') vals.FCP = e.startTime })
+    var cls = 0
+    observe('layout-shift', function (e) { if (!e.hadRecentInput) { cls += e.value; vals.CLS = cls } })
+    var inp = 0
+    observe('event', function (e) {
+      if (e.interactionId && e.duration > inp) { inp = e.duration; vals.INP = inp }
+    })
+    function flush() {
+      if (document.prerendering) return
+      Object.keys(vals).forEach(function (name) {
+        var v = vals[name]
+        if (v == null || sent[name] === v) return
+        sent[name] = v
+        gtag('event', 'web_vitals', {
+          metric_name: name,
+          value: name === 'CLS' ? Math.round(v * 1000) : Math.round(v),
+          metric_rating: rating(name, v),
+          navigation_type: navType,
+          page_path: location.pathname,
+          page_language: PAGE_LANG,
+          transport_type: 'beacon'
+        })
+      })
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') flush()
+    })
+    window.addEventListener('pagehide', flush)
+  })()
 })()
