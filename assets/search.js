@@ -35,20 +35,20 @@
   var E = [
     ['home', 'page', '@home', ['NJ Studio 홈', 'NJ Studio home', 'NJ Studio ホーム', 'NJ Studio 首頁', 'Inicio NJ Studio', 'Início NJ Studio', 'NJ Studio الرئيسية'], 'home main 메인 홈'],
     ['studio', 'page', '/studio/', ['NJ Studio 회사 소개', 'About NJ Studio', 'NJ Studio 会社紹介', 'NJ Studio 公司介紹', 'Sobre NJ Studio', 'Sobre a NJ Studio', 'حول NJ Studio'], 'studio company 회사 소개'],
-    ['game', 'page', '/game/', ['한 판 더! 인형뽑기', 'One More Grab', 'もう一回！クレーンゲーム', '再來一次！夾娃娃機', '¡Una más! Garra', 'Mais uma! Garra', 'مرة أخرى! لعبة المخلب'], 'claw game 인형뽑기 크레인'],
-    ['download', 'page', '/game/#download', ['한 판 더! 다운로드', 'Download One More Grab', 'もう一回！ダウンロード', '再來一次！下載', 'Descargar ¡Una más!', 'Baixar Mais uma!', 'تنزيل مرة أخرى!'], 'download install app store google play 다운로드 설치 받기'],
+    ['game', 'page', '/game/', ['한 판 더! 인형뽑기', 'One More Grab', 'もう一回！クレーンゲーム', '再來一次！夾娃娃機', '¡Una más! Garra', 'Mais uma! Garra', 'مرة أخرى! لعبة المخلب'], 'claw game crane 인형뽑기 크레인 クレーン 夾娃娃 garra مخلب'],
+    ['download', 'page', '/game/#download', ['한 판 더! 다운로드', 'Download One More Grab', 'もう一回！ダウンロード', '再來一次！下載', 'Descargar ¡Una más!', 'Baixar Mais uma!', 'تنزيل مرة أخرى!'], 'download install app store google play 다운로드 설치 받기 アプリ 商店 tienda loja متجر'],
     ['trailer', 'page', '/game/#trailer', ['트레일러 영상', 'Trailer video', 'トレーラー映像', '預告影片', 'Vídeo tráiler', 'Vídeo trailer', 'فيديو الإعلان'], 'trailer video youtube 영상 유튜브'],
     ['boomhill', 'page', '/boomhill/', ['붐힐마을 인형뽑기', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village'], 'boomhill nexon 붐힐 넥슨'],
     ['shots', 'page', '/boomhill/#shots', ['붐힐마을 게임 화면', 'Boomhill screenshots', 'Boomhill ゲーム画面', 'Boomhill 遊戲畫面', 'Capturas de Boomhill', 'Capturas de Boomhill', 'لقطات Boomhill'], 'screenshot 스크린샷 화면'],
-    ['notice', 'notice', '/notice/', ['공지 전체', 'All notices', 'お知らせ一覧', '全部公告', 'Todos los avisos', 'Todos os avisos', 'كل الإعلانات'], 'notice news 공지 소식'],
-    ['support', 'help', '/support/', ['고객센터 · 자주 묻는 질문', 'Support · FAQ', 'サポート · よくある質問', '客服 · 常見問題', 'Soporte · Preguntas frecuentes', 'Suporte · Perguntas frequentes', 'الدعم · الأسئلة الشائعة'], 'support faq help 고객센터 문의 도움말'],
-    ['contact', 'help', '/support/#contact', ['문의 메일 보내기', 'Contact by email', 'メールで問い合わせ', '以電子郵件聯絡', 'Contacto por correo', 'Contato por e-mail', 'التواصل بالبريد'], 'contact email 문의 메일 연락'],
-    ['refund', 'help', '/support/#refund', ['환불 안내', 'Refund guide', '返金案内', '退款說明', 'Guía de reembolso', 'Guia de reembolso', 'دليل الاسترداد'], 'refund 환불 결제 구매 복원'],
+    ['notice', 'notice', '/notice/', ['공지 전체', 'All notices', 'お知らせ一覧', '全部公告', 'Todos los avisos', 'Todos os avisos', 'كل الإعلانات'], 'notice news update 공지 소식 업데이트 お知らせ 公告 novedades novidades أخبار'],
+    ['support', 'help', '/support/', ['고객센터 · 자주 묻는 질문', 'Support · FAQ', 'サポート · よくある質問', '客服 · 常見問題', 'Soporte · Preguntas frecuentes', 'Suporte · Perguntas frequentes', 'الدعم · الأسئلة الشائعة'], 'support faq help bug problem error 고객센터 문의 도움말 버그 오류 不具合 バグ 問題回報 problema erro مشكلة خطأ'],
+    ['contact', 'help', '/support/#contact', ['문의 메일 보내기', 'Contact by email', 'メールで問い合わせ', '以電子郵件聯絡', 'Contacto por correo', 'Contato por e-mail', 'التواصل بالبريد'], 'contact email 문의 메일 연락 連絡先 聯絡方式 correo electrónico البريد الإلكتروني'],
+    ['refund', 'help', '/support/#refund', ['환불 안내', 'Refund guide', '返金案内', '退款說明', 'Guía de reembolso', 'Guia de reembolso', 'دليل الاسترداد'], 'refund restore purchase billing 환불 결제 구매 복원 復元 課金 還原購買 付費 restaurar compra pago pagamento استعادة الشراء الدفع'],
     ['install', 'page', '/install/', ['앱 설치 링크 · QR', 'Install link · QR', 'アプリインストール · QR', 'App 安裝連結 · QR', 'Enlace de instalación · QR', 'Link de instalação · QR', 'رابط التثبيت · QR'], 'install qr 설치 큐알'],
-    ['privacy', 'legal', '/legal/privacy/', ['개인정보처리방침', 'Privacy policy', 'プライバシーポリシー', '隱私權政策', 'Política de privacidad', 'Política de privacidade', 'سياسة الخصوصية'], 'privacy 개인정보 방침'],
+    ['privacy', 'legal', '/legal/privacy/', ['개인정보처리방침', 'Privacy policy', 'プライバシーポリシー', '隱私權政策', 'Política de privacidad', 'Política de privacidade', 'سياسة الخصوصية'], 'privacy 개인정보 방침 個人情報 個人資料 datos personales dados pessoais البيانات الشخصية'],
     ['terms', 'legal', '/legal/terms/', ['이용약관', 'Terms of service', '利用規約', '使用條款', 'Términos de servicio', 'Termos de serviço', 'شروط الخدمة'], 'terms 약관'],
     ['refund-policy', 'legal', '/legal/refund/', ['환불정책', 'Refund policy', '返金ポリシー', '退款政策', 'Política de reembolso', 'Política de reembolso', 'سياسة الاسترداد'], 'refund policy 환불정책'],
-    ['delete', 'legal', '/legal/delete-request/', ['데이터 삭제 요청', 'Data deletion request', 'データ削除リクエスト', '資料刪除申請', 'Solicitud de eliminación de datos', 'Solicitação de exclusão de dados', 'طلب حذف البيانات'], 'delete data 삭제 데이터 계정'],
+    ['delete', 'legal', '/legal/delete-request/', ['데이터 삭제 요청', 'Data deletion request', 'データ削除リクエスト', '資料刪除申請', 'Solicitud de eliminación de datos', 'Solicitação de exclusão de dados', 'طلب حذف البيانات'], 'delete data account 삭제 데이터 계정탈퇴 退会 刪除帳號 eliminar cuenta excluir conta حذف الحساب'],
     ['delete-boomhill', 'legal', '/legal/delete-request-boomhill/', ['붐힐마을 데이터 삭제 요청', 'Boomhill Village data deletion request', 'Boomhill データ削除リクエスト', 'Boomhill 資料刪除申請', 'Solicitud de eliminación de datos de Boomhill', 'Solicitação de exclusão de dados do Boomhill', 'طلب حذف بيانات Boomhill'], 'delete boomhill data 삭제 붐힐 데이터 계정']
   ]
   var NOTICES = [

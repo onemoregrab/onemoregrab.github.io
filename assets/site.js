@@ -288,6 +288,8 @@
     })
     lists.forEach(function (ul) {
       ul.addEventListener('click', function (e) {
+        /* 새 탭으로 여는 수정키 클릭은 아직 읽은 게 아니므로 기록하지 않는다(상세에서 기록) */
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
         var a = e.target.closest ? e.target.closest('a[href^="/notice/"]') : null
         if (!a) return
         var mm = a.getAttribute('href').match(/^\/notice\/([a-z0-9-]+)\//)
