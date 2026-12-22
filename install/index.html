@@ -87,7 +87,7 @@
     .qr img { border:1px solid CanvasText; } }
   @media print { .tools, .games { display:none; } body { background:#fff; color:#000; } .sub, .qr p, .qr figcaption { color:#333; } }
 </style>
-<script src="/assets/config.js?v=711f4cd8"></script><script src="/assets/analytics.js?v=083b7d48"></script></head>
+<script src="/assets/config.js?v=711f4cd8"></script><script src="/assets/analytics.js?v=c142a029"></script></head>
 <body>
 <main class="card">
   <p class="kicker" id="kicker">ONE MORE GRAB</p>
@@ -160,15 +160,38 @@
     var inApp = /KAKAOTALK|Instagram|FBAN|FBAV|Line\/|NAVER|DaumApps|; wv\)/i.test(ua)
     var $ = function (id) { return document.getElementById(id) }
     var sub = $('sub'), note = $('note')
+    // 유입 utm이 있으면 고정 태그 대신 그 값을 스토어·공유 링크까지 이어 준다
+    var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+    var utm = {}
+    try {
+      UTM_KEYS.forEach(function (k) { var v = params.get(k); if (v) utm[k] = String(v).slice(0, 100) })
+      if (!Object.keys(utm).length) {
+        var saved = JSON.parse(sessionStorage.getItem('omg-utm') || '{}') || {}
+        UTM_KEYS.forEach(function (k) { if (saved[k]) utm[k] = String(saved[k]).slice(0, 100) })
+      }
+    } catch (e) { utm = {} }
     function storeUrl(g, store) {
       var base = GAMES[g][store]
-      if (store === 'ios') return base + '?mt=8&ct=omgweb_install_' + GAMES[g].key + '_' + lang
-      var ref = 'utm_source=onemoregrab_web&utm_medium=install&utm_campaign=' + lang + '&utm_content=' + GAMES[g].key
-      return base + '&referrer=' + encodeURIComponent(ref)
+      if (store === 'ios') {
+        var ct = 'omgweb_install_' + GAMES[g].key + '_' + lang
+        var tok = [utm.utm_source, utm.utm_campaign].filter(Boolean).join('_')
+          .replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24)
+        if (tok) ct = (ct + '_' + tok).slice(0, 40)
+        return base + '?mt=8&ct=' + ct
+      }
+      var ref = new URLSearchParams({
+        utm_source: 'onemoregrab_web', utm_medium: 'install',
+        utm_campaign: lang, utm_content: GAMES[g].key
+      })
+      UTM_KEYS.forEach(function (k) { if (utm[k]) ref.set(k, utm[k]) })
+      return base + '&referrer=' + encodeURIComponent(ref.toString())
     }
     function shareUrl() {
-      var u = 'https://onemoregrab.com/install/?lang=' + (lang === 'zh-tw' ? 'zh-TW' : lang)
-      return game === 1 ? u + '&game=boomhill' : u
+      var u = new URL('https://onemoregrab.com/install/')
+      u.searchParams.set('lang', lang === 'zh-tw' ? 'zh-TW' : lang)
+      if (game === 1) u.searchParams.set('game', 'boomhill')
+      UTM_KEYS.forEach(function (k) { if (utm[k]) u.searchParams.set(k, utm[k]) })
+      return u.toString()
     }
     function render() {
       document.documentElement.lang = lang === 'zh-tw' ? 'zh-TW' : lang
@@ -210,7 +233,12 @@
       render()
       updateSub()
       if (push && history.replaceState) {
-        history.replaceState(null, '', location.pathname + '?lang=' + (lang === 'zh-tw' ? 'zh-TW' : lang) + (game === 1 ? '&game=boomhill' : '') + (stay ? '&stay=1' : ''))
+        var q = new URLSearchParams()
+        q.set('lang', lang === 'zh-tw' ? 'zh-TW' : lang)
+        if (game === 1) q.set('game', 'boomhill')
+        if (stay) q.set('stay', '1')
+        UTM_KEYS.forEach(function (k) { if (utm[k]) q.set(k, utm[k]) })
+        history.replaceState(null, '', location.pathname + '?' + q.toString())
       }
     }
     var mobile = iOS || android

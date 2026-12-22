@@ -21,19 +21,60 @@
   // 안 바꾸면 SW 해시 자산 캐시 우선이라 옛 번역이 계속 나간다.
   var DICT_HASH = { en: '93945fd0', ja: '20fe096c', 'zh-TW': '97105bbb', es: 'ec811633', pt: 'f2ce2cbc', ar: 'f5a516be' }
   var dictLoading = {}
-  // 현재 언어 사전만 불러온다. 실패하면 한국어 원문 그대로 둔다.
-  function loadDict(lang, done) {
-    if (lang === 'ko' || D[lang]) { if (done) done(); return }
+  // 사전 하나를 불러온다. 해시 주소가 실패하면(구버전 탭·캐시 어긋남) 해시 없는
+  // 주소로 한 번 더 시도하고, 그래도 안 되면 실패를 알린다.
+  function loadOne(lang, done) {
+    if (lang === 'ko' || D[lang]) { if (done) done(true); return }
     if (dictLoading[lang]) { dictLoading[lang].push(done); return }
     dictLoading[lang] = done ? [done] : []
-    var sc = document.createElement('script')
-    sc.src = '/assets/i18n-dict-' + DICT_SLUG[lang] + '.js?v=' + DICT_HASH[lang]
-    sc.onload = sc.onerror = function () {
+    var retried = false
+    function finish() {
       var cbs = dictLoading[lang] || []
       delete dictLoading[lang]
-      cbs.forEach(function (cb) { if (cb) cb() })
+      cbs.forEach(function (cb) { if (cb) cb(!!D[lang]) })
     }
-    document.head.appendChild(sc)
+    function attempt(src) {
+      var sc = document.createElement('script')
+      sc.src = src
+      sc.onload = sc.onerror = function () {
+        if (!D[lang] && !retried) {
+          retried = true
+          attempt('/assets/i18n-dict-' + DICT_SLUG[lang] + '.js')
+          return
+        }
+        finish()
+      }
+      document.head.appendChild(sc)
+    }
+    attempt('/assets/i18n-dict-' + DICT_SLUG[lang] + '.js?v=' + DICT_HASH[lang])
+  }
+  // 현재 언어 사전과 함께 영어 사전도 불러온다: 키가 빠진 문장은 한국어가 아니라
+  // 영어로 폴백한다(lookup이 D.en을 보는데 정작 영어 사전을 안 불러오던 문제).
+  function loadDict(lang, done) {
+    var need = lang === 'ko' || lang === 'en' ? [lang] : [lang, 'en']
+    var left = need.length
+    var ok = {}
+    need.forEach(function (l) {
+      loadOne(l, function (success) {
+        ok[l] = success
+        if (--left === 0 && done) done(ok)
+      })
+    })
+  }
+  // 사전이 끝내 안 오면 lang/dir만 바뀐 한국어 화면을 남기지 않고 한국어로 되돌린다.
+  function dictFailed(lang, ok) {
+    return lang !== 'ko' && ok && !ok[lang] && !D.en
+  }
+  function utmQuery() {
+    try {
+      var utm = window.__omgUtm || JSON.parse(sessionStorage.getItem('omg-utm') || '{}') || {}
+      var q = new URLSearchParams()
+      ;['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        if (utm[k]) q.set(k, utm[k])
+      })
+      var str = q.toString()
+      return str ? '?' + str : ''
+    } catch (e) { return '' }
   }
   var marks = []
   var current = 'ko'
@@ -158,16 +199,24 @@
     // 정적 경로가 있는 페이지(홈과 /en/ 등)에서는 그 언어 주소로 이동한다.
     // 주소와 화면 언어가 어긋나지 않게 하고, 검색엔진이 한 주소만 색인하게 한다.
     if (staticPage()) {
-      var target = PATH[lang] + (location.hash || '')
+      var target = PATH[lang] + utmQuery() + (location.hash || '')
       closeMenu()
-      if (target !== location.pathname + (location.hash || '')) location.assign(target)
+      if (PATH[lang] !== location.pathname) location.assign(target)
       return
     }
 
     current = lang
     // 사전이 도착해 화면이 바뀐 뒤에 알려야 듣는 쪽이 새 언어로 읽는다
-    loadDict(lang, function () {
+    loadDict(lang, function (ok) {
       if (lang !== current) return // 연속 전환 시 늦게 도착한 옛 사전이 새 언어를 덮지 않게
+      if (dictFailed(lang, ok)) {
+        current = 'ko'
+        apply()
+        try {
+          document.dispatchEvent(new CustomEvent('omg:langchange', { detail: { lang: 'ko' } }))
+        } catch (e) {}
+        return
+      }
       apply()
       try {
         document.dispatchEvent(new CustomEvent('omg:langchange', { detail: { lang: lang } }))
@@ -342,7 +391,14 @@
       } catch (e) {}
       return false
     }
-    location.replace(PATH[n] + (location.hash || ''))
+    // lang만 빼고 나머지 쿼리(utm 등)는 정적 경로로 함께 넘긴다
+    var rest = ''
+    try {
+      var u2 = new URL(location.href)
+      u2.searchParams.delete('lang')
+      rest = u2.search || ''
+    } catch (e) {}
+    location.replace(PATH[n] + rest + (location.hash || ''))
     return true
   }
 
@@ -359,8 +415,16 @@
   collect()
   apply()
   var initialLang = current
-  loadDict(initialLang, function () {
+  loadDict(initialLang, function (ok) {
     if (initialLang !== current) return
+    if (dictFailed(initialLang, ok)) {
+      current = 'ko'
+      apply()
+      try {
+        document.dispatchEvent(new CustomEvent('omg:langchange', { detail: { lang: 'ko' } }))
+      } catch (e) {}
+      return
+    }
     apply()
     try {
       document.dispatchEvent(new CustomEvent('omg:langchange', { detail: { lang: initialLang } }))

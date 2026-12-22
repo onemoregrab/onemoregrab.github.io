@@ -46,6 +46,26 @@
     if (studio) studio.setAttribute('href', '/studio/?lang=' + (lang === 'zh-tw' ? 'zh-TW' : lang))
   }
   syncLang()
+  // portal.js가 살아 있으면 그쪽 관찰이 먼저 동작하도록 로드 뒤에 늦게 건다
+  // (기존 리빌 타이밍·스태거를 바꾸지 않기 위함). 실패했을 때만 실질 동작.
+  var armRevealWatchdog = function () {
+    try {
+      var reveals = document.querySelectorAll('.reveal:not(.is-visible)')
+      if (!reveals.length) return
+      if ('IntersectionObserver' in window) {
+        var rio = new IntersectionObserver(function (es) {
+          es.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('is-visible'); rio.unobserve(en.target) }
+          })
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' })
+        reveals.forEach(function (el) { rio.observe(el) })
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible') })
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === 'complete') setTimeout(armRevealWatchdog, 1000)
+  else window.addEventListener('load', function () { setTimeout(armRevealWatchdog, 1000) })
   document.addEventListener('omg:langchange', function (e) {
     syncLang(e.detail && String(e.detail.lang).toLowerCase())
   })
@@ -93,7 +113,7 @@
         else langBtn.focus()
       } else if (e.key === 'Home' && i >= 0) { e.preventDefault(); items[0].focus() }
       else if (e.key === 'End' && i >= 0) { e.preventDefault(); items[items.length - 1].focus() }
-      else if (e.key === 'Escape' && wrap.classList.contains('is-open')) { setOpen(false); langBtn.focus() }
+      else if (e.key === 'Escape' && wrap.classList.contains('is-open')) { e.stopPropagation(); setOpen(false); langBtn.focus() }
     })
     if (menuBtn) menuBtn.addEventListener('click', function () { setOpen(false) })
   }
@@ -182,9 +202,8 @@
       Array.prototype.forEach.call(badgeGroups[0].querySelectorAll('a'), function (a) {
         var c = a.cloneNode(true)
         // 유입 구분: 스티키 바에서 눌린 클릭을 따로 셀 수 있게 표시만 바꾼다
-        c.href = c.href.replace('utm_content%3Dhero', 'utm_content%3Dsticky')
-                       .replace('utm_content%3Dgame', 'utm_content%3Dsticky')
-                       .replace(/(ct=omgweb_[a-z]+)_ko/, '$1_sticky_ko')
+        c.href = c.href.replace(/utm_content%3D(hero|game|download)/, 'utm_content%3Dsticky')
+                       .replace(/(ct=omgweb_[a-z]+)_(ko|en|ja|zh-tw|es|pt|ar)/, '$1_sticky_$2')
         c.tabIndex = -1
         var img = c.querySelector('img')
         if (img) img.removeAttribute('loading')
@@ -275,11 +294,11 @@
 })()
 
 /* 7시간 개선 20턴: 전역 퀵 서치 지연 로드(상단바 버튼+Ctrl/Cmd+K) */
-;(function(){var s=document.createElement('script');s.src='/assets/search.js?v=c744ec5e';s.defer=true;document.head.appendChild(s)})()
+;(function(){var tried=false;function load(){var s=document.createElement('script');s.src='/assets/search.js?v=c9bec634'+(tried?'&r=1':'');s.defer=true;s.onerror=function(){if(!tried){tried=true;load();}};document.head.appendChild(s);}load();})()
 
 
 /* 34턴: 오프라인/PWA 서비스 워커 등록(로드 후 유휴 시점, 프리렌더 문서 제외) */
-;(function(){try{if(!('serviceWorker' in navigator)||document.prerendering)return;var go=function(){navigator.serviceWorker.register('/sw.js').catch(function(){})};if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',function(){setTimeout(go,1200)})}catch(e){}})()
+;(function(){try{if(!('serviceWorker' in navigator)||document.prerendering)return;var go=function(){navigator.serviceWorker.register('/sw.js').then(function(r){if(r&&r.update)r.update();}).catch(function(){})};if(document.readyState==='complete')setTimeout(go,1200);else window.addEventListener('load',function(){setTimeout(go,1200)})}catch(e){}})()
 
 /* 맨 위로 버튼(2026-12-22): 아래로 스크롤하는 전 페이지 공통.
    홈 런웨이(페이징)·리다이렉트 페이지는 topbar.js를 안 써서 자연히 제외된다. */

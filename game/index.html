@@ -43,7 +43,7 @@
 <link rel="apple-touch-icon" sizes="512x512" href="/pv-site/assets/img/njstudio-mark-512.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"></noscript>
 <link rel="stylesheet" href="../pv-site/assets/portal.css?v=302ff4f9"><link rel="stylesheet" href="/assets/sub-touch.css?v=599233b8"><link rel="stylesheet" href="/assets/topbar.css?v=9ae3a0a4">
-<script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=083b7d48" defer></script>
+<script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=c142a029" defer></script>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--cream-bg); color: var(--ink-dark); font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height: 1.7; -webkit-text-size-adjust: 100%; }
@@ -260,7 +260,7 @@
 
 
 
-<script src="/assets/topbar.js?v=dafba359" defer></script><script src="/assets/i18n.js?v=efe8fce5" defer></script>
+<script src="/assets/topbar.js?v=7f7fd340" defer></script><script src="/assets/i18n.js?v=71ad02ae" defer></script>
 <script src="../pv-site/assets/portal.js?v=c9849c82" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -344,9 +344,21 @@
     var closeBtn = document.querySelector('.trailer-close');
     if (!poster || !stage || !closeBtn) return;
     var frame = null;
-    function pause() {
+    var frameReady = false;
+    var pendingPause = false;
+    function sendPause() {
       if (!frame || !frame.contentWindow) return;
       try { frame.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', 'https://www.youtube-nocookie.com'); } catch (e) {}
+    }
+    function pause() {
+      if (!frame) return;
+      // 플레이어가 준비되기 전의 명령은 유실되므로 기억해 두고 준비 뒤에 다시 보낸다
+      if (!frameReady) { pendingPause = true; return; }
+      sendPause();
+    }
+    function stageVisible() {
+      var r = stage.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight;
     }
     function open() {
       if (frame) return;
@@ -358,6 +370,19 @@
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
       var hl = (document.documentElement.lang || 'ko').replace('zh-Hant', 'zh-TW');
       frame.src = 'https://www.youtube-nocookie.com/embed/K-aA-uAVpAA?autoplay=1&rel=0&playsinline=1&enablejsapi=1&hl=' + encodeURIComponent(hl);
+      frameReady = false;
+      pendingPause = false;
+      frame.addEventListener('load', function () {
+        // load 직후에도 API 준비 전일 수 있어, 아직 숨김/화면 밖이면 몇 번 더 보낸다
+        [0, 350, 900].forEach(function (ms) {
+          setTimeout(function () {
+            frameReady = true;
+            if (pendingPause && (document.hidden || !stageVisible())) sendPause();
+            else pendingPause = false;
+          }, ms);
+        });
+      });
+      frame.addEventListener('error', function () { close(); });
       poster.hidden = true;
       stage.insertBefore(frame, stage.firstChild);
       closeBtn.hidden = false;
@@ -365,7 +390,7 @@
     }
     function close() {
       if (!frame) return;
-      frame.remove(); frame = null;
+      frame.remove(); frame = null; frameReady = false; pendingPause = false;
       poster.hidden = false;
       closeBtn.hidden = true;
       poster.focus();

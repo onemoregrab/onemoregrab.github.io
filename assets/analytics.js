@@ -4,6 +4,70 @@
 (function () {
   'use strict'
   var cfg = window.OMG || {}
+
+  /* 유입 캠페인(utm_*) 보존: 광고·공유 링크로 들어온 utm 값을 세션 동안 기억해
+     내부 이동·언어 전환·스토어 이동까지 이어 준다. 스토어 링크의 고정
+     referrer/ct가 유입 캠페인을 덮어쓰던 문제 보정. 값은 길이·문자만 다듬고
+     세션 저장소에만 둔다(브라우저를 닫으면 사라짐). */
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
+  var utm = {}
+  try {
+    var q = new URLSearchParams(location.search)
+    var fresh = {}
+    UTM_KEYS.forEach(function (k) {
+      var v = q.get(k)
+      if (v) fresh[k] = String(v).slice(0, 100)
+    })
+    if (Object.keys(fresh).length) {
+      utm = fresh
+      try { sessionStorage.setItem('omg-utm', JSON.stringify(utm)) } catch (e) {}
+    } else {
+      try { utm = JSON.parse(sessionStorage.getItem('omg-utm') || '{}') || {} } catch (e) { utm = {} }
+      UTM_KEYS.forEach(function (k) { if (utm[k]) utm[k] = String(utm[k]).slice(0, 100); else delete utm[k] })
+    }
+  } catch (e) { utm = {} }
+  window.__omgUtm = utm
+  function hasUtm() { return Object.keys(utm).length > 0 }
+  function ctToken() {
+    var raw = [utm.utm_source, utm.utm_campaign].filter(Boolean).join('_')
+    return raw.replace(/[^A-Za-z0-9_-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24)
+  }
+  /* 클릭 시점에 링크를 다듬는다: 동적으로 만든 CTA·스티키 복제·설치 페이지
+     렌더처럼 로드 뒤에 생긴 링크도 빠지지 않는다. */
+  function rewriteHref(a) {
+    if (!hasUtm() || !a) return
+    var href = a.getAttribute('href') || ''
+    if (!href || href.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(href)) return
+    var url
+    try { url = new URL(href, location.href) } catch (e) { return }
+    if (url.hostname === 'play.google.com') {
+      var ref = new URLSearchParams(url.searchParams.get('referrer') || '')
+      UTM_KEYS.forEach(function (k) { if (utm[k]) ref.set(k, utm[k]) })
+      url.searchParams.set('referrer', ref.toString())
+      a.href = url.toString()
+    } else if (url.hostname === 'apps.apple.com') {
+      var tok = ctToken()
+      if (tok) {
+        var ct = url.searchParams.get('ct') || 'omgweb'
+        if (ct.indexOf(tok) < 0) url.searchParams.set('ct', (ct + '_' + tok).slice(0, 40))
+        a.href = url.toString()
+      }
+    } else if (url.origin === location.origin && !/\.(?:png|jpe?g|webp|svg|css|js|mjs|woff2?|ico|xml|txt|json|webmanifest)$/i.test(url.pathname)) {
+      var changed = false
+      UTM_KEYS.forEach(function (k) {
+        if (utm[k] && !url.searchParams.has(k)) { url.searchParams.set(k, utm[k]); changed = true }
+      })
+      if (changed) a.href = url.toString()
+    }
+  }
+  function onAnyClick(e) {
+    if (e.button !== 0 && e.button !== 1) return
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null
+    if (a) rewriteHref(a)
+  }
+  document.addEventListener('click', onAnyClick, true)
+  document.addEventListener('auxclick', onAnyClick, true)
+
   var id = String(cfg.ga4Id || '').trim()
   if (!/^G-[A-Z0-9]{4,}$/i.test(id)) return
 
@@ -33,7 +97,7 @@
       : href.indexOf('minigames') >= 0 || href.indexOf('6848177000') >= 0 ? 'one_more_mini_game'
       : href.indexOf('clawgame') >= 0 || href.indexOf('6832755431') >= 0 || href.indexOf('0001015142') >= 0 ? 'one_more_grab'
       : 'unknown'
-    gtag('event', 'store_click', { store: store, game: game, page_path: location.pathname, page_language: document.documentElement.lang || '', transport_type: 'beacon' })
+    gtag('event', 'store_click', { store: store, game: game, page_path: location.pathname, page_language: document.documentElement.lang || '', utm_source: utm.utm_source || '', utm_medium: utm.utm_medium || '', utm_campaign: utm.utm_campaign || '', transport_type: 'beacon' })
   }
   document.addEventListener('click', onStoreClick, true)
   document.addEventListener('auxclick', onStoreClick, true)

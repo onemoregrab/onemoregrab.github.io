@@ -5,6 +5,19 @@
   // 출시 버튼: config.js 의 launched 가 true 면 스토어 링크 버튼으로 바꾼다
   var cfg = window.OMG || {}
   var ctas = document.querySelectorAll('[data-cta]')
+  function taggedStoreUrl(url, store) {
+    try {
+      var u = new URL(url)
+      var lang = (document.documentElement.lang || 'ko').replace('zh-Hant', 'zh-tw')
+      if (store === 'ios') {
+        if (!u.searchParams.has('mt')) u.searchParams.set('mt', '8')
+        if (!u.searchParams.has('ct')) u.searchParams.set('ct', 'omgweb_cta_' + lang)
+      } else if (!u.searchParams.has('referrer')) {
+        u.searchParams.set('referrer', 'utm_source=onemoregrab_web&utm_medium=portal&utm_campaign=' + lang + '&utm_content=cta')
+      }
+      return u.toString()
+    } catch (e) { return url }
+  }
   if (cfg.launched) {
     var appleSvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-right:10px;flex-shrink:0" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 1.01-2.87-.92.04-2.02.61-2.67 1.36-.58.65-1.09 1.71-1.03 2.74 1.03.08 2.07-.48 2.69-1.23z"/></svg>'
     var googlePlaySvg = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-right:10px;flex-shrink:0" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186c-.183-.243-.292-.55-.292-.888V2.702c0-.338.109-.645.292-.888zM15.207 13.415l2.256 2.256-11.83 6.726 9.574-8.982zm0-2.83L5.633 1.603l11.83 6.726-2.256 2.256zm1.414 1.415l3.208 1.825c.78.444.78 1.168 0 1.612l-3.208 1.825-1.921-1.921 1.921-1.841z"/></svg>'
@@ -14,7 +27,7 @@
       if (cfg.appStoreUrl && /^https:\/\/apps\.apple\.com\//.test(cfg.appStoreUrl)) {
         var aIos = document.createElement('a')
         aIos.className = 'btn'
-        aIos.href = cfg.appStoreUrl
+        aIos.href = taggedStoreUrl(cfg.appStoreUrl, 'ios')
         aIos.rel = 'noopener'
         aIos.target = '_blank'
         aIos.innerHTML = appleSvg + '<span>App Store에서 받기</span>'
@@ -23,7 +36,7 @@
       if (cfg.playUrl && /^https:\/\/play\.google\.com\//.test(cfg.playUrl)) {
         var aAos = document.createElement('a')
         aAos.className = 'btn'
-        aAos.href = cfg.playUrl
+        aAos.href = taggedStoreUrl(cfg.playUrl, 'aos')
         aAos.rel = 'noopener'
         aAos.target = '_blank'
         aAos.innerHTML = googlePlaySvg + '<span>Google Play에서 받기</span>'
@@ -49,7 +62,7 @@
       if (cfg.appStoreUrl && /^https:\/\/apps\.apple\.com\//.test(cfg.appStoreUrl)) {
         var aIos = document.createElement('a')
         aIos.className = 'btn-sticky ios'
-        aIos.href = cfg.appStoreUrl
+        aIos.href = taggedStoreUrl(cfg.appStoreUrl, 'ios')
         aIos.rel = 'noopener'
         aIos.target = '_blank'
         aIos.innerHTML = appleSvgSm + '<span>App Store</span>'
@@ -58,7 +71,7 @@
       if (cfg.playUrl && /^https:\/\/play\.google\.com\//.test(cfg.playUrl)) {
         var aAos = document.createElement('a')
         aAos.className = 'btn-sticky aos'
-        aAos.href = cfg.playUrl
+        aAos.href = taggedStoreUrl(cfg.playUrl, 'aos')
         aAos.rel = 'noopener'
         aAos.target = '_blank'
         aAos.innerHTML = googlePlaySvgSm + '<span>Google Play</span>'
@@ -228,14 +241,22 @@
       Array.prototype.forEach.call(li.querySelectorAll('p'), function (p) {
         if (!body && !p.classList.contains('notice-more')) body = p.textContent.trim()
       })
-      if (h) out.push({ id: li.id, from: t ? t.getAttribute('datetime') : '', title: { ko: h.textContent.trim() }, body: { ko: body } })
+      if (h) out.push({ id: li.id, from: t ? t.getAttribute('datetime') : '', until: li.getAttribute('data-until') || '', title: { ko: h.textContent.trim() }, body: { ko: body } })
     })
     return out
   }
-  function mergeNotices(fetched, statics) {
+  function kstToday() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10) }
+  function inPeriod(n, today) {
+    return (!n.from || n.from <= today) && (!n.until || n.until >= today)
+  }
+  function mergeNotices(fetched, statics, blocked) {
+    var today = kstToday()
     var byId = {}, out = []
     fetched.forEach(function (n) { if (n.id) byId[n.id] = n; out.push(n) })
     statics.forEach(function (st) {
+      // 미래 공지 선노출·만료 공지 잔존 방지: 정적 목록도 기간 필터를 거치고,
+      // 파일에서 기간 밖으로 판정된 id는 정적본으로 되살리지 않는다.
+      if (!inPeriod(st, today) || (blocked && blocked[st.id])) return
       var hit = byId[st.id]
       if (!hit) { out.push(st); return }
       // 정적 목록의 한국어 제목·발췌가 더 최신이므로 우선하고, 영문은 파일 것을 살린다.
@@ -270,12 +291,14 @@
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json() })
       .then(function (data) {
         var seenId = {}
+        var blocked = {}
         var fetched = (data && Array.isArray(data.notices) ? data.notices : []).filter(function (n) {
           if (!n || !/^[a-z0-9][a-z0-9-]*$/.test(n.id || '') || seenId[n.id]) return false
           seenId[n.id] = 1
-          return n.title && (n.title.ko || n.title.en) && (!n.from || n.from <= today) && (!n.until || n.until >= today)
+          if (!inPeriod(n, today)) { blocked[n.id] = 1; return false }
+          return n.title && (n.title.ko || n.title.en)
         })
-        noticeItems = mergeNotices(fetched, allStatics)
+        noticeItems = mergeNotices(fetched, allStatics, blocked)
         lists.forEach(function (ul) { render(ul, noticeItems) })
       })
       .catch(function () {
@@ -316,6 +339,13 @@
     }
     var todayMs = Date.now() + 9 * 3600 * 1000
     var rset = readSet()
+    // 언어 전환·읽음 표시로 다시 그릴 때 목록 안 포커스가 body로 떨어지지 않게 기억
+    var focusId = null
+    var ae = document.activeElement
+    if (ae && ul.contains(ae)) {
+      var li0 = ae.closest ? ae.closest('li[id]') : null
+      if (li0) focusId = li0.id
+    }
     ul.textContent = ''
     shown.forEach(function (n, idx) {
       var li = document.createElement('li')
@@ -325,7 +355,9 @@
       var title = locNotice(n, 'title')
       if (n.id && NOTICE_THUMB[n.id]) {
         var th = document.createElement('img'); th.className = 'n-thumb' + (/og-njstudio|event-nvidia/.test(NOTICE_THUMB[n.id]) ? ' n-thumb-contain' : ''); th.src = NOTICE_THUMB[n.id]
-        th.alt = ''; th.width = 176; th.height = 110; th.loading = idx === 0 ? 'eager' : 'lazy'; th.decoding = 'async'; li.appendChild(th)
+        th.alt = ''; th.width = 176; th.height = 110; th.loading = idx === 0 ? 'eager' : 'lazy'; th.decoding = 'async'
+        th.onerror = function () { th.remove() } // 깨진 썸네일 아이콘이 남지 않게
+        li.appendChild(th)
       }
       var tx = document.createElement('div'); tx.className = 'n-text'; li.appendChild(tx)
       var meta = document.createElement('p'); meta.className = 'notice-meta'
@@ -341,6 +373,10 @@
       tx.appendChild(h)
       ul.appendChild(li)
     })
+    if (focusId) {
+      var back = ul.querySelector('li[id="' + focusId + '"] a')
+      if (back) back.focus({ preventScroll: true })
+    }
   }
 
   // QR 코드 모달 동작

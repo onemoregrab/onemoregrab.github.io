@@ -264,43 +264,50 @@ pt:{title:"NJ Studio — Sobre",mHome:"Início NJ Studio",mLang:"Idioma",mMenu:"
 ar:{title:"NJ Studio — من نحن",mHome:"الصفحة الرئيسية NJ Studio",mLang:"اللغة",mMenu:"القائمة",mClose:"إغلاق",mGame:"مرة أخرى!",mBoom:"Boomhill Village",mMini:"ألعاب مصغرة",mContact:"اتصل بنا",mFoot:"تصنع NJ Studio ألعاب كلّاب بفيزياء ثلاثية الأبعاد. مع «مرة أخرى!» وBoomhill Village، نقدّم لك إحساس كلّاب يتأرجح مثل الآلة الحقيقية. تحتوي هذه اللعبة على إعلانات وعمليات شراء داخل التطبيق. عملات اللعبة عملة افتراضية للاستخدام داخل اللعبة فقط، ولا يتم شحن دمى حقيقية.",navNotice:"الأخبار",navSupport:"الدعم",navSupport2:"الدعم",tlH:"المسيرة",tl1t:"بداية NJ Studio",tl1p:"افتتحنا الاستوديو.",tl2t:"إصدار «مرة أخرى!»",tl2p:"صدرت على App Store وGoogle Play في 146 دولة.",tl3t:"Boomhill Village",tl3p:"صدرت على iOS ثم Google Play.",tl4p:"تمت الموافقة علينا كأعضاء في برنامج NVIDIA Inception.",tl5d:"قريبًا",tl5t:"ألعاب مصغرة",tl5p:"ثماني ألعاب مصغرة بالتناوب على شاشة القفل، قريبًا على iOS.",ctH:"تواصل",ctP:"لاستفسارات الألعاب واقتراحات الشراكة، أرسل لنا بريدًا.",lg1:"الشروط",lg2:"الخصوصية",lg3:"الاسترداد",lg4:"حذف البيانات",st1:"دولة عند الإصدار",st2:"مرحلة",st3:"دمية للجمع",st4:"دولة داخل اللعبة",tlLink:"قراءة الإعلان",biz:"<h2>بيانات الشركة</h2><p>الاسم التجاري: NJ Studio · الممثل: كيم جونغ أوك · رقم السجل التجاري: 840-37-01529</p><p>تسجيل التجارة الإلكترونية: 2026-سيول غانغدونغ-1664 · تسجيل إنتاج الألعاب: رقم 2026-000010</p><p>العنوان: 64-11، سونغنيرو 15-غيل، غانغدونغ-غو، سيول، كوريا · الهاتف: +82 10-9426-4567 · البريد: njstudio0603@gmail.com</p><p>تحتوي هذه اللعبة على إعلانات وعمليات شراء داخل التطبيق. عملات اللعبة عملة افتراضية للاستخدام داخل اللعبة فقط، ولا يتم شحن دمى حقيقية.</p>"}
 };
 var LANGS=[["ko","KO"],["en","EN"],["ja","JA"],["zh-tw","繁"],["es","ES"],["pt","PT"],["ar","AR"]];
-function curLang(){var p=new URLSearchParams(location.search).get("lang");var saved="";try{saved=localStorage.getItem("omg-lang")||"";}catch(e){}var s=(p||saved||"ko").toLowerCase().replace("zh-hant","zh-tw");return I18N[s]?s:"ko";}
+function normLang(v){var s=String(v||"").toLowerCase();if(s.indexOf("zh")===0)return"zh-tw";s=s.split("-")[0];return I18N[s]?s:null;}
+function curLang(){var p=new URLSearchParams(location.search).get("lang");var saved="";try{saved=localStorage.getItem("omg-lang")||"";}catch(e){}var l=normLang(p)||normLang(saved)||"ko";if(normLang(p)){try{localStorage.setItem("omg-lang",l==="zh-tw"?"zh-TW":l);}catch(e){}}return l;}
 function apply(lang){
  var d=I18N[lang]||I18N.ko;
  document.documentElement.lang=lang==="zh-tw"?"zh-Hant":lang;
  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  document.title=d.title;
- document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(d[k])el.textContent=d[k];});
- document.querySelectorAll("[data-i18n-aria-label]").forEach(function(el){var k=el.getAttribute("data-i18n-aria-label");if(d[k])el.setAttribute("aria-label",d[k]);});
- document.querySelector(".topbar > a").href=lang==="ko"?"/":"/"+lang+"/";
+ document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");var v=d[k]||I18N.en[k];if(v)el.textContent=v;});
+ document.querySelectorAll("[data-i18n-aria-label]").forEach(function(el){var k=el.getAttribute("data-i18n-aria-label");var v=d[k]||I18N.en[k];if(v)el.setAttribute("aria-label",v);});
+ function setHref(sel,url){var el=document.querySelector(sel);if(el)el.href=url;}
+ setHref(".topbar > a",lang==="ko"?"/":"/"+lang+"/");
  var lp=lang==="zh-tw"?"zh-TW":lang;
- document.querySelector('[data-i18n="navNotice"]').href="/notice/?lang="+lp;
- document.querySelector('[data-i18n="navSupport"]').href="/support/?lang="+lp;
- document.querySelector('[data-studio-link]').href="/studio/?lang="+lp;
- var gl=document.querySelector('[data-game-link]');if(gl)gl.href="/game/?lang="+lp;
- var bl=document.querySelector('[data-boom-link]');if(bl)bl.href="/boomhill/?lang="+lp;
+ setHref('[data-i18n="navNotice"]',"/notice/?lang="+lp);
+ setHref('[data-i18n="navSupport"]',"/support/?lang="+lp);
+ setHref('[data-studio-link]',"/studio/?lang="+lp);
+ setHref('[data-game-link]',"/game/?lang="+lp);
+ setHref('[data-boom-link]',"/boomhill/?lang="+lp);
  document.querySelectorAll('[data-notice]').forEach(function(a){a.href="/notice/"+a.getAttribute("data-notice")+"/?lang="+lp;});
- var bm=d.biz.match(/<h2>([\s\S]*?)<\/h2>/),bizHtml=d.biz.replace(/<h2>[\s\S]*?<\/h2>/,"");
- if(bm){document.getElementById("bizSummary").textContent=bm[1];document.getElementById("bizSummary2").textContent=bm[1];}
- document.getElementById("biz").innerHTML=bizHtml;document.getElementById("biz2").innerHTML=bizHtml;
+ var bizSrc=d.biz||I18N.en.biz||"";
+ var bm=bizSrc.match(/<h2>([\s\S]*?)<\/h2>/),bizHtml=bizSrc.replace(/<h2>[\s\S]*?<\/h2>/,"");
+ function setText(id,v){var el=document.getElementById(id);if(el)el.textContent=v;}
+ function setHtml(id,v){var el=document.getElementById(id);if(el)el.innerHTML=v;}
+ if(bm){setText("bizSummary",bm[1]);setText("bizSummary2",bm[1]);}
+ setHtml("biz",bizHtml);setHtml("biz2",bizHtml);
  var codes={ko:"KO",en:"EN",ja:"JA","zh-tw":"繁",es:"ES",pt:"PT",ar:"AR"};
- document.getElementById("lang-code").textContent=codes[lang]||"KO";
+ setText("lang-code",codes[lang]||"KO");
  document.querySelectorAll(".lang-menu a[data-lang],.panel-menu .row a[data-lang]").forEach(function(a){
   var l=a.getAttribute("data-lang").toLowerCase();
   a.href="?lang="+(l==="zh-tw"?"zh-TW":l);
   if(l===lang)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
  });
 }
-apply(curLang());
+try{apply(curLang());}catch(e){}
 
 // 마퀴
-(function(){var items=["NJ STUDIO","ONE MORE GRAB","BOOMHILL VILLAGE","NVIDIA INCEPTION"];var html="";for(var r=0;r<2;r++)items.forEach(function(t){html+="<span>"+t+" <b>●</b></span>";});document.getElementById("mq").innerHTML=html;})();
+(function(){try{var mq=document.getElementById("mq");if(!mq)return;var items=["NJ STUDIO","ONE MORE GRAB","BOOMHILL VILLAGE","NVIDIA INCEPTION"];var html="";for(var r=0;r<2;r++)items.forEach(function(t){html+="<span>"+t+" <b>●</b></span>";});mq.innerHTML=html;}catch(e){}})();
 // 스크롤 리빌 + 카운터
 (function(){
  var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
  function count(el){var target=+el.getAttribute("data-count");if(reduced){el.textContent=target;return;}var t0=null;function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1100);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll("[data-count]").forEach(count);io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -8% 0px'});
- document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+ var els=document.querySelectorAll(".reveal");
+ if(!("IntersectionObserver" in window)){els.forEach(function(el){el.classList.add("in");el.querySelectorAll("[data-count]").forEach(count);});return;}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");try{e.target.querySelectorAll("[data-count]").forEach(count);}catch(err){}io.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -8% 0px'});
+ els.forEach(function(el){io.observe(el);});
 })();
 // 히어로 파티클
 (function(){
@@ -340,6 +347,6 @@ apply(curLang());
  start();
 })();
 </script>
-<script src="/assets/topbar.js?v=dafba359" defer></script><script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=083b7d48" defer></script>
+<script src="/assets/topbar.js?v=7f7fd340" defer></script><script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=c142a029" defer></script>
 </body>
 </html>

@@ -144,7 +144,7 @@
   }
 
 </style>
-<script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=083b7d48" defer></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "@id": "https://onemoregrab.com/boomhill/#game", "name": "한 판 더! 붐힐마을 인형뽑기", "alternateName": "Boomhill Village", "url": "https://onemoregrab.com/boomhill/", "image": {"@type": "ImageObject", "url": "https://onemoregrab.com/pv-site/assets/img/boomhill-feature-1024x500.jpg", "width": 1024, "height": 500}, "description": "넥슨 리플레이 Lab Track 참여작. 다섯 지역 10개 스테이지, 인형 12종. 광고 없음, 인앱결제 있음.", "gamePlatform": ["iOS", "Android"], "applicationCategory": "GameApplication", "operatingSystem": "iOS, Android", "inLanguage": "ko", "author": {"@id": "https://onemoregrab.com/#organization"}, "publisher": {"@id": "https://onemoregrab.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "sameAs": ["https://apps.apple.com/kr/app/id6843220475", "https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill"], "genre": ["Casual", "Arcade"], "downloadUrl": ["https://apps.apple.com/kr/app/id6843220475", "https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://onemoregrab.com/"}, {"@type": "ListItem", "position": 2, "name": "한 판 더! 붐힐마을 인형뽑기", "item": "https://onemoregrab.com/boomhill/"}]}</script></head>
+<script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=c142a029" defer></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "@id": "https://onemoregrab.com/boomhill/#game", "name": "한 판 더! 붐힐마을 인형뽑기", "alternateName": "Boomhill Village", "url": "https://onemoregrab.com/boomhill/", "image": {"@type": "ImageObject", "url": "https://onemoregrab.com/pv-site/assets/img/boomhill-feature-1024x500.jpg", "width": 1024, "height": 500}, "description": "넥슨 리플레이 Lab Track 참여작. 다섯 지역 10개 스테이지, 인형 12종. 광고 없음, 인앱결제 있음.", "gamePlatform": ["iOS", "Android"], "applicationCategory": "GameApplication", "operatingSystem": "iOS, Android", "inLanguage": "ko", "author": {"@id": "https://onemoregrab.com/#organization"}, "publisher": {"@id": "https://onemoregrab.com/#organization"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "sameAs": ["https://apps.apple.com/kr/app/id6843220475", "https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill"], "genre": ["Casual", "Arcade"], "downloadUrl": ["https://apps.apple.com/kr/app/id6843220475", "https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill"]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://onemoregrab.com/"}, {"@type": "ListItem", "position": 2, "name": "한 판 더! 붐힐마을 인형뽑기", "item": "https://onemoregrab.com/boomhill/"}]}</script></head>
 <body data-page="boomhill">
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
 
@@ -295,7 +295,7 @@
 
 
 
-<script src="/assets/topbar.js?v=dafba359" defer></script><script src="/assets/i18n.js?v=efe8fce5" defer></script>
+<script src="/assets/topbar.js?v=7f7fd340" defer></script><script src="/assets/i18n.js?v=71ad02ae" defer></script>
 <script src="../pv-site/assets/portal.js?v=c9849c82" defer></script>
 <script>
   /* 스토어 배지 언어별 교체: /game/·/boomhill/은 ?lang= 동적 번역 페이지라
@@ -418,6 +418,10 @@
       dotsBox.appendChild(d); return d;
     });
     var cur = 0, opener = null;
+    big.addEventListener('error', function () {
+      var src = imgs[cur] && imgs[cur].src;
+      if (src && big.src !== src) big.src = src;
+    });
     function label() {
       var x = t();
       if (hint) { hint.removeAttribute('data-i18n'); hint.textContent = x.hint; }
@@ -427,15 +431,15 @@
       dlg.querySelector('.shot-next').setAttribute('aria-label', x.next);
       dlg.querySelector('.shot-close').setAttribute('aria-label', x.close);
       dots.forEach(function (d, i) { d.setAttribute('aria-label', x.shot + ' ' + (i + 1) + ' / ' + imgs.length); });
-      if (dlg.open) show(cur, true);
+      if (dlg.open) { cap.textContent = imgs[cur].alt || ''; count.textContent = (cur + 1) + ' / ' + imgs.length; }
     }
     function show(i, keepHash) {
       cur = (i + imgs.length) % imgs.length;
       big.src = imgs[cur].currentSrc || imgs[cur].src;
-      big.alt = imgs[cur].alt || '';
+      big.alt = ''; // 캡션(role=status)과 같은 문구라 중복 낭독 방지
       cap.textContent = imgs[cur].alt || '';
       count.textContent = (cur + 1) + ' / ' + imgs.length;
-      dots.forEach(function (d, j) { d.setAttribute('aria-current', j === cur ? 'true' : 'false'); });
+      dots.forEach(function (d, j) { if (j === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
       [cur - 1, cur + 1].forEach(function (j) { var im = new Image(); im.src = imgs[(j + imgs.length) % imgs.length].src; });
       if (!keepHash) { try { history.replaceState(null, '', location.pathname + location.search + '#shot-' + (cur + 1)); } catch (e) {} }
     }
@@ -457,27 +461,29 @@
       else if (e.key === 'End') { e.preventDefault(); show(imgs.length - 1); }
     });
     var px = null;
+    big.draggable = false;
     big.addEventListener('pointerdown', function (e) { px = e.clientX; });
-    big.addEventListener('pointerup', function (e) {
-      if (px === null) return;
+    window.addEventListener('pointerup', function (e) {
+      if (px === null || !dlg.open) { px = null; return; }
       var dx = e.clientX - px; px = null;
       if (Math.abs(dx) >= 42) step(dx < 0 ? 1 : -1);
     });
     big.addEventListener('pointercancel', function () { px = null; });
     dlg.addEventListener('close', function () {
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-      if (opener) opener.focus();
+      if (opener && document.contains(opener)) opener.focus();
     });
     function fromHash() {
       var m = /^#shot-([1-9]\d*)$/.exec(location.hash);
       if (!m) return false;
       var i = parseInt(m[1], 10) - 1;
       if (i < 0 || i >= imgs.length) return false;
+      if (dlg.open) { if (i !== cur) show(i, true); return true; }
       strip.scrollIntoView({ block: 'center' });
       open(i, btns[i]);
       return true;
     }
-    window.addEventListener('hashchange', function () { if (!dlg.open) fromHash(); });
+    window.addEventListener('hashchange', function () { fromHash(); });
     document.addEventListener('omg:langchange', function () { setTimeout(label, 0); });
     label();
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { label(); fromHash(); });

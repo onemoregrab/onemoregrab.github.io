@@ -2,7 +2,7 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!reduced){try{const THREE=await import("three");
 const canvas=document.getElementById("gl");
 let glLost=false,trans=null,transTimer=null;
-canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();glLost=true;trans=null;window.__transitioning=false;canvas.style.display="none";if(window.__activateGlFailed)window.__activateGlFailed();else{document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});}});
+canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();glLost=true;trans=null;clearTimeout(transTimer);window.__transitioning=false;canvas.style.display="none";if(window.__activateGlFailed)window.__activateGlFailed();else{document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});}});
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!matchMedia("(max-width:760px)").matches,stencil:false,alpha:false,powerPreference:"low-power"});
 const isMobile=matchMedia('(max-width:760px)').matches;
 renderer.setPixelRatio(Math.min(devicePixelRatio,isMobile?1.75:2));
@@ -1151,8 +1151,13 @@ let lastRenderAt=0,pendingDt=0,lastPhase=null,lastMx=0,lastMy=0,idleSince=perfor
 let prevCamZ=null,camVel=0,enterE=window.__enterPending?0:1,prevPhaseForClaw=null,phaseVel=0;
 function focusDot(i){const b=dotBtns[i];if(b)b.focus({preventScroll:true});}
 function frame(){
+ if(glLost||document.documentElement.classList.contains("gl-failed"))return;
  requestAnimationFrame(frame);
- if(glLost)return;
+ try{frameBody();}catch(e){glLost=true;window.__glError=String(e&&e.stack||e);trans=null;clearTimeout(transTimer);window.__transitioning=false;
+  if(window.__activateGlFailed)window.__activateGlFailed();
+  else{document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});}}
+}
+function frameBody(){
  if(panelMenuEl&&panelMenuEl.classList.contains("open")&&!trans){clock.getDelta();pendingDt=0;return;}
  const rawDt=clock.getDelta();pendingDt+=rawDt;
  const now=performance.now();
@@ -1311,7 +1316,7 @@ function frame(){
   if(hintOff&&document.activeElement===hintEl)focusDot(nearest);}
  renderer.render(scene,camera);
 }
-frame();window.__glReady=true;window.__sceneReady=true;dispatchEvent(new CustomEvent("nj:scene-ready"));
+frame();if(!glLost){window.__glReady=true;window.__sceneReady=true;dispatchEvent(new CustomEvent("nj:scene-ready"));}
 }catch(e){window.__glError=String(e&&e.stack||e);// three 로드/WebGL 초기화 실패 시 3.5초 기다리지 않고 즉시 정적 폴백
  if(window.__activateGlFailed)window.__activateGlFailed();
  else{document.documentElement.classList.add("gl-failed");document.querySelectorAll(".fallback").forEach(el=>{el.style.display="block";el.hidden=false;});}

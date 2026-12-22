@@ -5,7 +5,7 @@
    (무변경 구역·스토어 리다이렉트·법적 문구 최신성 보장). */
 'use strict'
 
-var VERSION = 'v6-20261222'
+var VERSION = 'v7-20261223'
 var PAGE_CACHE = 'omg-pages-' + VERSION
 var ASSET_CACHE = 'omg-assets-' + VERSION
 var PRECACHE = ['/offline.html', '/manifest.webmanifest', '/assets/runway/logo-symbol.svg']
@@ -15,7 +15,11 @@ var PAGE_LIMIT = 80
 self.addEventListener('install', function (e) {
   e.waitUntil(
     caches.open(PAGE_CACHE)
-      .then(function (c) { return c.addAll(PRECACHE.map(function (u) { return new Request(u, { cache: 'reload' }) })) })
+      .then(function (c) {
+        return Promise.all(PRECACHE.map(function (u) {
+          return c.add(new Request(u, { cache: 'reload' })).catch(function () {})
+        }))
+      })
       .then(function () { return self.skipWaiting() })
   )
 })
@@ -23,8 +27,13 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
+      var oldAssets = keys.filter(function (k) {
+        return k.indexOf('omg-assets-') === 0 && k !== ASSET_CACHE
+      })
+      var keepAsset = oldAssets.length ? oldAssets[oldAssets.length - 1] : null
       return Promise.all(keys.map(function (k) {
-        return (k.indexOf('omg-') === 0 && k !== PAGE_CACHE && k !== ASSET_CACHE) ? caches.delete(k) : null
+        if (k.indexOf('omg-') !== 0 || k === PAGE_CACHE || k === ASSET_CACHE || k === keepAsset) return null
+        return caches.delete(k)
       }))
     }).then(function () {
       if (self.registration.navigationPreload) return self.registration.navigationPreload.enable()
@@ -87,12 +96,12 @@ self.addEventListener('fetch', function (e) {
        히트 시 지우고 다시 넣어 삽입 순서를 갱신한다(LRU 근사 — trim이
        자주 쓰는 자산을 오래됐다는 이유로 먼저 지우지 않게). */
     e.respondWith(
-      caches.open(ASSET_CACHE).then(function (c) { return c.match(req) }).then(function (hit) {
+      caches.match(req).then(function (hit) {
         if (hit) {
           var copy = hit.clone()
           e.waitUntil(caches.open(ASSET_CACHE).then(function (c) {
             return c.delete(req).then(function () { return c.put(req, copy) })
-          }).catch(function () {}))
+          }).then(function () { return trim(ASSET_CACHE, ASSET_LIMIT) }).catch(function () {}))
           return hit
         }
         return fetch(req).then(function (res) {
@@ -106,9 +115,7 @@ self.addEventListener('fetch', function (e) {
           /* 오프라인·네트워크 실패: 이미지·폰트는 구 해시 사본이라도 내준다
              (깨진 이미지보다 낫다). CSS/JS는 새 HTML과 어긋날 수 있어 제외. */
           if (dest === 'image' || dest === 'font') {
-            return caches.open(ASSET_CACHE).then(function (c) {
-              return c.match(req, { ignoreSearch: true })
-            }).then(function (stale) {
+            return caches.match(req, { ignoreSearch: true }).then(function (stale) {
               if (stale) return stale
               throw err
             })
@@ -122,7 +129,7 @@ self.addEventListener('fetch', function (e) {
 
   /* 해시 없는 이미지·폰트: 캐시를 먼저 주고 뒤에서 갱신 */
   e.respondWith(
-    caches.match(req).then(function (hit) {
+    caches.open(ASSET_CACHE).then(function (c) { return c.match(req) }).then(function (hit) {
       var net = fetch(req).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone()

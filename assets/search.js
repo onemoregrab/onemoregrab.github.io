@@ -254,10 +254,26 @@
   }
   function go(e) {
     dlg.close()
-    location.href = urlOf(e)
+    var url = urlOf(e)
+    // 유입 utm을 검색 이동에도 이어 준다(analytics 클릭 보정은 직접 이동에 안 걸림)
+    try {
+      var utm = window.__omgUtm || JSON.parse(sessionStorage.getItem('omg-utm') || '{}') || {}
+      var u = new URL(url, location.href)
+      ;['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        if (utm[k] && !u.searchParams.has(k)) u.searchParams.set(k, utm[k])
+      })
+      url = u.pathname + u.search + u.hash
+    } catch (err) {}
+    location.href = url
   }
   function open() {
     if (dlg.open) return
+    // 인트로·돌진·패널 메뉴·다른 다이얼로그(라이트박스) 위에서는 열지 않는다:
+    // 모달 중첩과 Esc 동시 닫힘, 런웨이 입력과의 충돌 방지
+    if (window.__introActive || window.__transitioning) return
+    var pm = document.getElementById('panelMenu')
+    if (pm && pm.classList.contains('open')) return
+    if (document.querySelector('dialog[open]')) return
     lastFocus = document.activeElement
     lang = curLang()
     syncLang()
@@ -265,17 +281,23 @@
     active = 0
     render()
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '')
+    window.__njSearchOpen = true
     input.focus()
   }
   if (btn) btn.addEventListener('click', open)
   dlg.querySelector('.nj-search-close').addEventListener('click', function () { dlg.close() })
   dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close() })
   dlg.addEventListener('close', function () {
+    window.__njSearchOpen = false
     clearTimeout(srTimer)
     if (lastFocus && lastFocus.focus && document.contains(lastFocus)) lastFocus.focus()
   })
   input.addEventListener('input', function () { active = 0; render() })
+  dlg.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') ev.stopPropagation()
+  })
   input.addEventListener('keydown', function (ev) {
+    if (ev.isComposing) return // IME 조합 중 Enter·화살표는 글자 확정 몫
     if (ev.key === 'ArrowDown') { ev.preventDefault(); if (results.length) { active = (active + 1) % results.length; paint() } }
     else if (ev.key === 'ArrowUp') { ev.preventDefault(); if (results.length) { active = (active - 1 + results.length) % results.length; paint() } }
     else if (ev.key === 'PageDown') { ev.preventDefault(); if (results.length) { active = Math.min(results.length - 1, active + 8); paint() } }

@@ -259,12 +259,12 @@
   </div>
 </footer>
 
-<script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=083b7d48" defer></script>
+<script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=c142a029" defer></script>
 
 
-<script src="/assets/topbar.js?v=dafba359" defer></script><script src="/assets/i18n.js?v=efe8fce5" defer></script>
+<script src="/assets/topbar.js?v=7f7fd340" defer></script><script src="/assets/i18n.js?v=71ad02ae" defer></script>
 <script src="/pv-site/assets/portal.js?v=c9849c82" defer></script>
-<script src="/assets/site.js?v=f502fb31" defer></script>
+<script src="/assets/site.js?v=a72ba16f" defer></script>
 
 <script>
 (function () {
@@ -311,6 +311,7 @@
     bits.push(ua)
     return bits.join(' · ')
   }
+  function orderValue() { return order.value.replace(/\s+/g, '') }
   function build() {
     var cat = pick('c-cat')
     var game = pick('c-game') === 'boomhill' ? t('nav.boomhill') : t('nav.game')
@@ -318,15 +319,16 @@
     var needOrder = !!NEED_ORDER[cat]
     orderField.hidden = !needOrder
     storeGroup.hidden = !needOrder
-    hint.classList.toggle('warn', needOrder && !order.value.trim())
+    hint.classList.toggle('warn', needOrder && !orderValue())
     if (msg.value.trim()) msg.removeAttribute('aria-invalid')
-    if (order.value.trim()) order.removeAttribute('aria-invalid')
+    if (orderValue().length >= 4) order.removeAttribute('aria-invalid')
+    if (!needOrder || store !== 'none') storeGroup.removeAttribute('aria-invalid')
     var subject = '[' + game + '] ' + t('contact.cat.' + cat)
     var lines = []
     lines.push(t('contact.gameLabel') + ': ' + game)
     lines.push(t('contact.typeLabel') + ': ' + t('contact.cat.' + cat))
     if (needOrder && store !== 'none') lines.push(t('contact.storeLabel') + ': ' + store)
-    if (needOrder) lines.push(t('contact.orderLabel') + ': ' + (order.value.trim() || '-'))
+    if (needOrder) lines.push(t('contact.orderLabel') + ': ' + (orderValue() || '-'))
     lines.push('')
     lines.push(msg.value.trim())
     lines.push('')
@@ -338,23 +340,42 @@
     send.href = 'mailto:njstudio0603@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body)
     return { subject: subject, body: body }
   }
-  send.addEventListener('click', function (e) {
-    if (NEED_ORDER[pick('c-cat')] && !order.value.trim()) {
-      e.preventDefault()
-      order.setAttribute('aria-invalid', 'true')
-      order.focus()
-      return
+  function validate(forSend) {
+    build()
+    if (NEED_ORDER[pick('c-cat')]) {
+      if (pick('c-store') === 'none') {
+        storeGroup.setAttribute('aria-invalid', 'true')
+        var first = storeGroup.querySelector('input[name="c-store"]')
+        if (first) first.focus()
+        return false
+      }
+      if (orderValue().length < 4) {
+        order.setAttribute('aria-invalid', 'true')
+        order.focus()
+        return false
+      }
     }
     if (!msg.value.trim()) {
-      e.preventDefault()
       msg.setAttribute('aria-invalid', 'true')
       msg.focus()
+      return false
     }
+    // mailto 주소가 지나치게 길면 메일 앱이 본문을 잘라 먹는다. 복사는 길이 제한 없음.
+    if (forSend && send.href.length > 6000) {
+      msg.setAttribute('aria-invalid', 'true')
+      msg.focus()
+      return false
+    }
+    return true
+  }
+  send.addEventListener('click', function (e) {
+    if (!validate(true)) e.preventDefault()
   })
   root.addEventListener('input', build)
   root.addEventListener('change', build)
   document.addEventListener('omg:langchange', build)
   copyBtn.addEventListener('click', function () {
+    if (!validate(false)) return
     var m = build()
     var text = m.subject + '\n\n' + m.body
     function done() {
@@ -381,6 +402,7 @@
   // FAQ·섹션 딥링크: #faq-q1, #contact, #refund, #policy, #faq 를 열어서 보여준다.
   function openHash(scroll) {
     var id = (location.hash || '').slice(1)
+    try { id = decodeURIComponent(id) } catch (e) {}
     if (!id) return
     var el = document.getElementById(id)
     if (!el) return
@@ -397,7 +419,7 @@
   document.querySelectorAll('details.qa[id], details.tg[id]').forEach(function (d) {
     d.addEventListener('toggle', function () {
       if (d.open) {
-        try { history.replaceState(null, '', '#' + d.id) } catch (e) {}
+        try { history.replaceState(null, '', location.pathname + location.search + '#' + d.id) } catch (e) {}
       }
     })
   })
