@@ -22,6 +22,7 @@
 |---|---|---|
 | 한 판 더! 인형뽑기 | App Store | https://apps.apple.com/app/id6832755431 |
 | 한 판 더! 인형뽑기 | Google Play | https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame |
+| 한 판 더! 인형뽑기 | 원스토어 | https://m.onestore.co.kr/v2/ko-kr/app/0001015142 |
 | 붐힐마을 인형뽑기 | App Store (KR) | https://apps.apple.com/kr/app/id6843220475 |
 | 붐힐마을 인형뽑기 | Google Play | https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill |
 | 설치 허브 | 웹 | https://onemoregrab.com/install/ (QR 목적지 정본) |
@@ -96,6 +97,9 @@
   일괄 추가한다. 그전까지는 사전 안내 없이 무노출을 유지한다.
 - 노출 범위는 한국어 표면만으로 한다. 승인 후 홈·게임 상세·설치·
   고객센터·공지·약관 병기와 JSON-LD를 한 배치로 맞춘다.
+- 실행(2026-12-23): 검증 승인·라이브 상품 확인 후 위 배치를 반영했다.
+  원스토어 공식 배지 자산이 없어 텍스트 배지로 처리했고, 게임·설치·
+  고객센터에서는 한국어(본편)일 때만 보인다.
 
 ## 인트로·성능 예산 (결정 2026-12-23)
 

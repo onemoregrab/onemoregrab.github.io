@@ -659,6 +659,22 @@
   </url>
 
   <url>
+    <loc>https://onemoregrab.com/notice/onestore-launch/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/onestore-launch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/onestore-launch/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/onestore-launch/"/>
+  </url>
+
+  <url>
+    <loc>https://onemoregrab.com/notice/onestore-launch/?lang=en</loc>
+    <lastmod>2026-12-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/onestore-launch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://onemoregrab.com/notice/onestore-launch/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://onemoregrab.com/notice/onestore-launch/"/>
+  </url>
+
+  <url>
     <loc>https://onemoregrab.com/notice/privacy-ga4/</loc>
     <lastmod>2026-12-23</lastmod>
     <xhtml:link rel="alternate" hreflang="ko" href="https://onemoregrab.com/notice/privacy-ga4/"/>

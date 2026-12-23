@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>한 판 더! 인형뽑기 — 스토어로 이동해요</title>
-<meta name="description" content="휴대폰 기기에 맞는 App Store 또는 Google Play로 이동해 한 판 더! 인형뽑기를 내려받으세요.">
+<meta name="description" content="휴대폰 기기에 맞는 App Store·Google Play·원스토어로 이동해 한 판 더! 인형뽑기를 내려받으세요.">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#0A0B0D">
 <meta name="color-scheme" content="dark">
@@ -20,7 +20,7 @@
 <meta property="og:locale:alternate" content="ar_EG">
 <meta property="og:site_name" content="NJ Studio">
 <meta property="og:title" content="한 판 더! 인형뽑기 — 스토어로 이동해요">
-<meta property="og:description" content="휴대폰 기기에 맞는 App Store 또는 Google Play로 이동해 한 판 더! 인형뽑기를 내려받으세요.">
+<meta property="og:description" content="휴대폰 기기에 맞는 App Store·Google Play·원스토어로 이동해 한 판 더! 인형뽑기를 내려받으세요.">
 <meta property="og:url" content="https://onemoregrab.com/install/">
 <meta property="og:image" content="https://onemoregrab.com/pv-site/assets/img/og-njstudio.jpg">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:image:alt" content="한 판 더! 인형뽑기 — 스토어로 이동해요">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@njstudio_kr">
 <meta name="twitter:title" content="한 판 더! 인형뽑기 — 스토어로 이동해요">
-<meta name="twitter:description" content="휴대폰 기기에 맞는 App Store 또는 Google Play로 이동해 한 판 더! 인형뽑기를 내려받으세요.">
+<meta name="twitter:description" content="휴대폰 기기에 맞는 App Store·Google Play·원스토어로 이동해 한 판 더! 인형뽑기를 내려받으세요.">
 <meta name="twitter:image" content="https://onemoregrab.com/pv-site/assets/img/og-njstudio.jpg"><meta name="twitter:image:alt" content="한 판 더! 인형뽑기 — 스토어로 이동해요">
 <link rel="icon" type="image/png" sizes="192x192" href="/pv-site/assets/img/njstudio-mark-192.png">
 <link rel="apple-touch-icon" sizes="512x512" href="/pv-site/assets/img/njstudio-mark-512.png">
@@ -53,7 +53,7 @@
   .sub { margin:12px auto 0; max-width:26em; font-size:14px; line-height:1.6; color:#B9C0D0; word-break:keep-all; }
   html[lang="ar"] .sub { line-height:1.9; }
   .games { display:flex; gap:8px; justify-content:center; margin-top:22px; flex-wrap:wrap; }
-  .games[hidden], .qr[hidden], .tools[hidden] { display:none; }
+  .games[hidden], .qr[hidden], .tools[hidden], .store[hidden] { display:none; }
   .games button { min-height:44px; padding:0 16px; border-radius:999px; cursor:pointer; background:transparent;
     border:1px solid var(--line); color:#B9C0D0; font:inherit; font-size:13.5px; font-weight:800; }
   .games button[aria-pressed="true"] { background:#F7F7F5; border-color:#F7F7F5; color:#0A0B0D; }
@@ -100,6 +100,7 @@
   <div class="stores">
     <a class="store" id="ios" href="https://apps.apple.com/app/id6832755431?mt=8&amp;ct=omgweb_install_omg_ko"><span class="top">Download on the</span><span class="name">App Store</span></a>
     <a class="store" id="aos" href="https://play.google.com/store/apps/details?id=com.onemoregrab.clawgame&amp;referrer=utm_source%3Donemoregrab_web%26utm_medium%3Dportal%26utm_campaign%3Dko%26utm_content%3Dinstall"><span class="top">Get it on</span><span class="name">Google Play</span></a>
+    <a class="store" id="onestore" href="https://m.onestore.co.kr/v2/ko-kr/app/0001015142"><span class="top">원스토어에서</span><span class="name">다운로드</span></a>
   </div>
   <section class="qr" id="qr" hidden aria-label="QR">
     <div class="qr-row" id="qrRow"></div>
@@ -208,6 +209,7 @@
       $('g-omg').setAttribute('aria-pressed', String(game === 0))
       $('g-bh').setAttribute('aria-pressed', String(game === 1))
       $('games').setAttribute('aria-label', t.pick)
+      $('onestore').hidden = !(lang === 'ko' && game === 0)
       $('ios').href = storeUrl(game, 'ios')
       $('aos').href = storeUrl(game, 'aos')
       $('home').href = GAMES[game].home + '?lang=' + (lang === 'zh-tw' ? 'zh-TW' : lang)
