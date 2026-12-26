@@ -158,6 +158,7 @@
   }
   // 공지 썸네일: 상세 페이지 대표 이미지 재사용
   var NOTICE_THUMB = {
+    'privacy-ranking': '/assets/img/notice-thumb/og-njstudio.webp?v=ab499ecc',
     'onestore-launch': '/assets/img/notice-thumb/product-onemoregrab-16x9.webp?v=fb68b6f1',
     'boomhill-android': '/assets/img/notice-thumb/product-boomhill-16x9.webp?v=187c272e',
     'nvidia-inception': '/assets/img/notice-thumb/event-nvidia-inception.webp?v=330f36e0',

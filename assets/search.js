@@ -53,6 +53,7 @@
     ['delete-boomhill', 'legal', '/legal/delete-request-boomhill/', ['붐힐마을 데이터 삭제 요청', 'Boomhill Village data deletion request', 'Boomhill データ削除リクエスト', 'Boomhill 資料刪除申請', 'Solicitud de eliminación de datos de Boomhill', 'Solicitação de exclusão de dados do Boomhill', 'طلب حذف بيانات Boomhill'], 'delete boomhill data 삭제 붐힐 데이터 계정']
   ]
   var NOTICES = [
+    ['privacy-ranking', '약관·개인정보처리방침 개정 안내 (시행일 2027년 1월 25일)', 'Terms and Privacy Policy revision (effective January 25, 2027)'],
     ['onestore-launch', '한 판 더! 인형뽑기, 원스토어 출시', 'One More Grab now on ONE store'],
     ['privacy-ga4', '개인정보처리방침 개정 안내 (시행일 2027년 1월 21일)', 'Privacy Policy revision (effective January 21, 2027)'],
     ['boomhill-android', '붐힐마을 인형뽑기, Google Play 출시', 'Boomhill Village now on Google Play'],
