@@ -39,6 +39,7 @@
     ['download', 'page', '/game/#download', ['한 판 더! 다운로드', 'Download One More Grab', 'もう一回！ダウンロード', '再來一次！下載', 'Descargar ¡Una más!', 'Baixar Mais uma!', 'تنزيل مرة أخرى!'], 'download install app store google play ios iphone android 다운로드 설치 받기 아이폰 안드로이드 アプリ 商店 蘋果 安卓 tienda loja متجر'],
     ['trailer', 'page', '/game/#trailer', ['트레일러 영상', 'Trailer video', 'トレーラー映像', '預告影片', 'Vídeo tráiler', 'Vídeo trailer', 'فيديو الإعلان'], 'trailer video youtube gameplay 영상 유튜브 동영상 プレイ動画 遊戲影片'],
     ['minigames', 'page', '/minigames/', ['한 판 더! 미니게임', 'One More Mini Game', 'ミニゲーム', '小遊戲', 'Minijuegos', 'Minijogos', 'ألعاب مصغرة'], 'minigame minigames mini game coming soon 미니게임 출시준비중 ミニゲーム 小遊戲 minijuegos minijogos ألعاب مصغرة'],
+    ['bananarun', 'page', '/bananarun/', ['한 판 더! 바나나런', 'One More! Banana Run'], 'banana run bananarun runner christmas verse8 web browser 바나나런 바나나 러너 웹게임 브라우저 크리스마스 バナナ 香蕉 plátano banana الموز'],
     ['boomhill', 'page', '/boomhill/', ['붐힐마을 인형뽑기', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village', 'Boomhill Village'], 'boomhill nexon dao bazzi download install google play app store android iphone 붐힐 넥슨 다오 배찌 다운로드 설치 안드로이드 아이폰'],
     ['shots', 'page', '/boomhill/#shots', ['붐힐마을 게임 화면', 'Boomhill screenshots', 'Boomhill ゲーム画面', 'Boomhill 遊戲畫面', 'Capturas de Boomhill', 'Capturas de Boomhill', 'لقطات Boomhill'], 'screenshot photo 스크린샷 화면 사진'],
     ['notice', 'notice', '/notice/', ['공지 전체', 'All notices', 'お知らせ一覧', '全部公告', 'Todos los avisos', 'Todos os avisos', 'كل الإعلانات'], 'notice news update patch notes event 공지 공지사항 소식 업데이트 패치노트 이벤트 お知らせ 公告 novedades novidades أخبار'],
@@ -53,6 +54,7 @@
     ['delete-boomhill', 'legal', '/legal/delete-request-boomhill/', ['붐힐마을 데이터 삭제 요청', 'Boomhill Village data deletion request', 'Boomhill データ削除リクエスト', 'Boomhill 資料刪除申請', 'Solicitud de eliminación de datos de Boomhill', 'Solicitação de exclusão de dados do Boomhill', 'طلب حذف بيانات Boomhill'], 'delete boomhill data 삭제 붐힐 데이터 계정']
   ]
   var NOTICES = [
+    ['bananarun', '한 판 더! 바나나런 공개 — 웹에서 바로 플레이', 'One More! Banana Run is live — play in your browser'],
     ['privacy-ranking', '약관·개인정보처리방침 개정 안내 (시행일 2027년 1월 3일)', 'Terms and Privacy Policy revision (effective January 3, 2027)'],
     ['onestore-launch', '한 판 더! 인형뽑기, 원스토어 출시', 'One More Grab now on ONE store'],
     ['privacy-ga4', '개인정보처리방침 개정 안내 (시행일 2027년 1월 21일)', 'Privacy Policy revision (effective January 21, 2027)'],

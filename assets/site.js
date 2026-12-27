@@ -152,12 +152,13 @@
 
   // 공지 분류: id 기준. 새 공지는 기본값 game, 붐힐/스튜디오 소식은 여기 추가한다.
   var NOTICE_CAT = {
-    'boomhill-android': '/assets/img/notice-thumb/product-boomhill-16x9.webp?v=187c272e', 'boomhill-launch': '/assets/img/notice-thumb/product-boomhill-16x9.webp?v=187c272e',
-    'nvidia-inception': '/assets/img/notice-thumb/event-nvidia-inception.webp?v=330f36e0', 'reddit-gotd': 'studio', 'grok-builders': '/assets/img/notice-thumb/event-grok-builders.webp?v=874ae296',
-    'sail-startups': '/assets/img/notice-thumb/event-sail-startups.webp?v=5ae1cc6b', 'cloud9-jetbrains': 'studio', 'verse8-tripothon': '/assets/img/notice-thumb/event-tripothon-s15.webp?v=5034fd51', 'privacy-ga4': '/assets/img/notice-thumb/og-njstudio.webp?v=ab499ecc'
+    'bananarun': 'bananarun', 'boomhill-android': 'boomhill', 'boomhill-launch': 'boomhill',
+    'nvidia-inception': 'studio', 'reddit-gotd': 'studio', 'grok-builders': 'studio',
+    'sail-startups': 'studio', 'cloud9-jetbrains': 'studio', 'verse8-tripothon': 'studio', 'privacy-ga4': 'studio'
   }
   // 공지 썸네일: 상세 페이지 대표 이미지 재사용
   var NOTICE_THUMB = {
+    'bananarun': '/assets/img/notice-thumb/bananarun.webp?v=89d1d918',
     'privacy-ranking': '/assets/img/notice-thumb/og-njstudio.webp?v=ab499ecc',
     'onestore-launch': '/assets/img/notice-thumb/product-onemoregrab-16x9.webp?v=fb68b6f1',
     'boomhill-android': '/assets/img/notice-thumb/product-boomhill-16x9.webp?v=187c272e',
@@ -179,10 +180,13 @@
     'trophy': '/assets/img/notice-thumb/collection.webp?v=01a159c1',
     'launch': '/assets/img/notice-thumb/hero-video-poster.webp?v=6faa174b'
   }
+  // 앱에 다시 알리려고 새 id를 쓴 공지는 같은 내용의 홈페이지 글로 잇는다(없는 주소로 가지 않게).
+  var NOTICE_ALIAS = { 'privacy-ranking-0103': 'privacy-ranking' }
   function noticeCat(n) { return NOTICE_CAT[n.id] || 'game' }
   function catLabel(cat) {
     if (cat === 'boomhill') return tr('nav.boomhill', '붐힐마을 인형뽑기')
     if (cat === 'studio') return 'NJ Studio'
+    if (cat === 'bananarun') return tr('nav.bananarun', '한 판 더! 바나나런')
     return tr('nav.game', '한 판 더! 인형뽑기')
   }
   // 앱 공지 파일(notice.json)의 낡은 영문 발췌 교정. 한국어 원문은 페이지 정적 목록이 우선한다.
@@ -306,6 +310,7 @@
         var seenId = {}
         var blocked = {}
         var fetched = (data && Array.isArray(data.notices) ? data.notices : []).filter(function (n) {
+          if (n && NOTICE_ALIAS[n.id]) n.id = NOTICE_ALIAS[n.id]
           if (!n || !/^[a-z0-9][a-z0-9-]*$/.test(n.id || '') || seenId[n.id]) return false
           seenId[n.id] = 1
           if (!inPeriod(n, today)) { blocked[n.id] = 1; return false }

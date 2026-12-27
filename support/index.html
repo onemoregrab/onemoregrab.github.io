@@ -95,6 +95,7 @@
   <a href="/game/" data-i18n="nav.game">한 판 더! 인형뽑기</a>
   <a href="/boomhill/" data-i18n="nav.boomhill">붐힐마을 인형뽑기</a>
   <a href="/minigames/" data-i18n="nav.minigame">한 판 더! 미니게임</a>
+  <a href="/bananarun/" data-i18n="nav.bananarun">한 판 더! 바나나런</a>
   <a href="/support/" class="active" aria-current="page" data-i18n="nav.support">고객센터</a>
   <h2>SNS</h2><div class="row"><a href="https://www.instagram.com/njstudio.official.kr/" target="_blank" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@onemoregrab" target="_blank" rel="me noopener">YouTube</a><a href="https://www.tiktok.com/@njstudio_official" target="_blank" rel="me noopener">TikTok</a><a href="https://x.com/njstudio_kr" target="_blank" rel="me noopener">X</a><a href="https://blog.naver.com/njstudio_official" target="_blank" rel="me noopener">Naver Blog</a><a href="https://www.threads.com/@njstudio.official.kr" target="_blank" rel="me noopener">Threads</a></div>
   <footer class="foot-legal">
@@ -150,6 +151,7 @@
       <div class="c-chips">
         <label class="c-chip"><input type="radio" name="c-game" value="omg" checked><span data-i18n="nav.game">한 판 더! 인형뽑기</span></label>
         <label class="c-chip"><input type="radio" name="c-game" value="boomhill"><span data-i18n="nav.boomhill">붐힐마을 인형뽑기</span></label>
+        <label class="c-chip"><input type="radio" name="c-game" value="bananarun"><span data-i18n="nav.bananarun">한 판 더! 바나나런</span></label>
       </div>
     </fieldset>
     <fieldset class="c-group" id="cStoreGroup"><legend id="cStoreLegend" data-i18n="contact.storeLabel">스토어</legend>
@@ -238,12 +240,12 @@
   </div>
 </footer>
 
-<script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=e20fdbee" defer></script>
+<script src="/assets/config.js?v=711f4cd8" defer></script><script src="/assets/analytics.js?v=ef9cccad" defer></script>
 
 
-<script src="/assets/topbar.js?v=2d0db79e" defer></script><script src="/assets/i18n.js?v=6abb0992" defer></script>
+<script src="/assets/topbar.js?v=5b4233c3" defer></script><script src="/assets/i18n.js?v=c0a3ea2a" defer></script>
 <script src="/pv-site/assets/portal.js?v=c9849c82" defer></script>
-<script src="/assets/site.js?v=6da85153" defer></script>
+<script src="/assets/site.js?v=b99d54c5" defer></script>
 
 <script>
 (function () {
@@ -251,7 +253,7 @@
   var KO = {
     'contact.cat.payment': '결제했는데 안 들어왔어요', 'contact.cat.restore': '구매 복원',
     'contact.cat.refund': '환불', 'contact.cat.bug': '버그·오류', 'contact.cat.other': '그 밖의 문의',
-    'nav.game': '한 판 더! 인형뽑기', 'nav.boomhill': '붐힐마을 인형뽑기',
+    'nav.game': '한 판 더! 인형뽑기', 'nav.boomhill': '붐힐마을 인형뽑기', 'nav.bananarun': '한 판 더! 바나나런',
     'contact.gameLabel': '게임', 'contact.storeLabel': '스토어', 'contact.orderLabel': '주문번호',
     'contact.whenLabel': '구매 일시', 'contact.productLabel': '상품명',
     'contact.required': '필수', 'contact.optional': '(선택)',
@@ -304,10 +306,10 @@
   function orderValue() { return order.value.replace(/\s+/g, '') }
   function build() {
     var cat = pick('c-cat')
-    var game = pick('c-game') === 'boomhill' ? t('nav.boomhill') : t('nav.game')
+    var game = t({ boomhill: 'nav.boomhill', bananarun: 'nav.bananarun' }[pick('c-game')] || 'nav.game')
     var store = pick('c-store')
     // 원스토어는 본편·한국어에서만 (붐힐은 원스토어 미출시)
-    var showOnestore = pick('c-game') !== 'boomhill' && (document.documentElement.lang || 'ko').toLowerCase().indexOf('ko') === 0
+    var showOnestore = pick('c-game') !== 'boomhill' && pick('c-game') !== 'bananarun' && (document.documentElement.lang || 'ko').toLowerCase().indexOf('ko') === 0
     if (onestoreChip) {
       onestoreChip.hidden = !showOnestore
       if (!showOnestore && store === '원스토어') {

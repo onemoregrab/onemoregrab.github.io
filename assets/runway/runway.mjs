@@ -22,7 +22,8 @@ const rimLight=new THREE.PointLight(0x3B82F6,60,60,1.8);rimLight.position.set(-9
 // 레퍼런스: NOCTURNE(인스턴싱+셰이더 창문+젖은 바닥), Neon District(절차적 타워·네온 간판·
 // 호버 교통), CyberCityThreeJS(구간 스트리밍+인스턴스 1드로우). 슬림 번들에는 InstancedMesh가
 // 없어 같은 원리를 병합 지오메트리(구간당 1드로우)+커스텀 셰이더로 구현한다.
-// 도시 구간 6개(각 10.5, 합 63)가 패널 사이클과 같은 주기로 랩되어 무한히 이어진다.
+// 게임 N개가 한 사이클(CYC). 도시 구간은 두 사이클(SPAN)치이고 두 벌이 같은 모양이라 경계에서 끊기지 않는다.
+const N=window.__GAMES.length,CYC=N*10.5,SPAN=CYC*2;
 const cityUniforms={uTime:{value:0},uZone:{value:new THREE.Color(0x2f7bff)},uFog:{value:new THREE.Color(0x000a24)}};
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const NEON=[[.16,.85,1],[1,.16,.72],[1,.52,.1],[.18,1,.52],[.55,.34,1],[1,.84,.22],[.14,.46,1],[1,.3,.3]];
@@ -37,11 +38,12 @@ const floorMat=new THREE.ShaderMaterial({
   return mix(mix(hash(i.x+i.y*57.),hash(i.x+1.+i.y*57.),f.x),
              mix(hash(i.x+(i.y+1.)*57.),hash(i.x+1.+(i.y+1.)*57.),f.x),f.y);}
  vec3 zone(float z){
-  float m=mod(-z+1.65,31.5);
+  float m=mod(-z+1.65,${CYC.toFixed(1)});
   vec3 c=vec3(.05,.3,1.);
   c=mix(c,vec3(.05,.95,.42),smoothstep(10.5,14.5,m));
   c=mix(c,vec3(1.,.12,.72),smoothstep(20.5,24.5,m));
-  c=mix(c,vec3(.05,.3,1.),smoothstep(30.,31.5,m));
+  c=mix(c,vec3(1.,.6,.06),smoothstep(31.,35.,m));
+  c=mix(c,vec3(.05,.3,1.),smoothstep(${(CYC-1.5).toFixed(1)},${CYC.toFixed(1)},m));
   return c;}
  void main(){
   float ax=abs(vW.x);
@@ -63,14 +65,14 @@ const floorMat=new THREE.ShaderMaterial({
   col+=neon*streak*edgeBoost*(.2+.72*puddle)*smoothstep(9.2,7.6,ax)*(.75+.55*exp(-max(ahead,0.)*.06));
   col+=zc*exp(-ax*.16)*(.028+.05*puddle);
   // 차선 대시 + 중앙 유도선
-  float dash=step(fract(vW.z/3.2),.52)*exp(-pow((ax-2.9)*7.,2.));
+  float dash=step(fract(vW.z/3.),.52)*exp(-pow((ax-2.9)*7.,2.));
   col+=vec3(.55,.68,.85)*dash*.22;
   col+=zc*exp(-pow(ax*10.,2.))*.1;
   // 연석 네온 라인 + 인도
   col+=uZone*exp(-pow((ax-8.55)*13.,2.))*.85;
   float walk=smoothstep(8.6,9.1,ax)*smoothstep(11.6,10.6,ax);
   col=mix(col,vec3(.02,.024,.04)+zc*.02,walk*.8);
-  col+=vec3(.3,.42,.6)*walk*smoothstep(.47,.5,abs(fract(vW.z/1.6)-.5))*.12;
+  col+=vec3(.3,.42,.6)*walk*smoothstep(.47,.5,abs(fract(vW.z/1.5)-.5))*.12;
   // 건물 너머 도시 지면: 블록 가로등 격자 점광
   float beyond=smoothstep(11.4,13.,ax);
   vec2 bg=abs(fract(vec2(vW.x/7.,vW.z/10.5))-.5);
@@ -332,7 +334,8 @@ function mergeGlows(list){
 // 도시 구간 생성(결정적 시드)
 const citySegments=[];let cityBuildingCount=0,citySignCount=0;
 const BASE_Y=-1.85;
-for(let seg=0;seg<6;seg++){
+for(let seg=0;seg<N*2;seg++){
+ if(seg>=N){const twin=citySegments[seg-N].clone();twin.position.z=-5.25-seg*10.5;scene.add(twin);citySegments.push(twin);continue;} // 둘째 사이클은 지오메트리 공유
  const rng=mulberry32(20261222+seg*7919);
  const buildings=[],dark=[],vSigns=[],hSigns=[],glows=[],cablePts=[];
  const addBuilding=(x,z,w,d,h,ry=0)=>{
@@ -547,8 +550,8 @@ const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x9fc2ff,s
 scene.add(particles);
 
 // 공간 속에 있다는 느낌: 구간 색이 배경·안개·가장자리 빛까지 스며듦
-const ZONE_TINT=[new THREE.Color(0x000a24),new THREE.Color(0x001a0e),new THREE.Color(0x1c0016)];
-const ZONE_EDGE=[new THREE.Color(0x2f7bff),new THREE.Color(0x2fe07a),new THREE.Color(0xff3fc4)];
+const ZONE_TINT=[0x000a24,0x001a0e,0x1c0016,0x1f1200].map(c=>new THREE.Color(c));
+const ZONE_EDGE=[0x2f7bff,0x2fe07a,0xff3fc4,0xffb61f].map(c=>new THREE.Color(c));
 const edgeMat=new THREE.MeshBasicMaterial({color:0x2f7bff,transparent:true,opacity:.38});
 const edgeStrips=[-1,1].map(side=>{
  const m=new THREE.Mesh(new THREE.BoxGeometry(.09,.09,110),edgeMat);
@@ -629,18 +632,19 @@ function glowTex(){
  ctx.fillStyle=gr;ctx.fillRect(0,0,256,256);
  glowTexCache=new THREE.CanvasTexture(c);return glowTexCache;
 }
-const ZONE_GLOW=[0x2f7bff,0x2fe07a,0xff3fc4];
+const ZONE_GLOW=[0x2f7bff,0x2fe07a,0xff3fc4,0xffb61f];
 // 게임별 구간 색에 맞춘 화려한 태블릿 본체 컬러(형님 지시 2026-12-21)
-// 01 한 판 더! 일렉트릭 블루 / 02 붐힐마을 비비드 그린 / 03 미니게임 핫 마젠타
+// 01 한 판 더! 일렉트릭 블루 / 02 붐힐마을 비비드 그린 / 03 미니게임 핫 마젠타 / 04 바나나런 골드
 const TABLET_COLORS=[
  {body:0x0057ff,back:0x2f7bff,btn:0x8fc0ff,ant:0xbcd7ff,glow:0x002fa3,dot:0xcfe4ff},
  {body:0x00b84a,back:0x2fe07a,btn:0x9df2b8,ant:0xc4ffd6,glow:0x00662a,dot:0xd8ffe2},
  {body:0xe600a8,back:0xff3fc4,btn:0xff9add,ant:0xffc7ee,glow:0x7a0058,dot:0xffd9f4},
+ {body:0xf59a00,back:0xffb61f,btn:0xffe08a,ant:0xfff0c2,glow:0x7a4300,dot:0xfff3d6},
 ];
 function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
- const C=TABLET_COLORS[ci%3];
+ const C=TABLET_COLORS[ci];
  const g=new THREE.Group();
- const initGi=(location.hash.match(/^#game-([0-2])$/)||[])[1];
+ const initGi=(location.hash.match(/^#game-([0-3])$/)||[])[1];
  const tex=panelTexture(src,g,ci===+(initGi||0)?0:ci===1?(LIGHT?2500:450):(LIGHT?4500:900));
  const h=w/ar,bz=Math.max(.17,w*.038),depth=.24,mats=[];
  const reg=(m,base=1)=>{m.transparent=true;m.userData.base=base;mats.push(m);return m;};
@@ -712,10 +716,10 @@ function panel(src,x,y,z,w,ar,tilt,href,label,ci=0){
  // 도착 보상: 패널 뒤 밝은 문 글로우 + 바닥 빛 웅덩이(안착도에 비례해 켜짐, 되돌리면 꺼짐)
  // blending:2 = AdditiveBlending(슬림 번들에 상수 미포함)
  const backGlow=new THREE.Mesh(new THREE.PlaneGeometry(BW*1.5,BH*2.05),
-   new THREE.MeshBasicMaterial({map:glowTex(),color:ZONE_GLOW[ci%3],transparent:true,opacity:0,depthWrite:false,blending:2}));
+   new THREE.MeshBasicMaterial({map:glowTex(),color:ZONE_GLOW[ci],transparent:true,opacity:0,depthWrite:false,blending:2}));
  backGlow.position.set(0,0,-.4);g.add(backGlow);
  const pool=new THREE.Mesh(new THREE.PlaneGeometry(w*1.55,w*.62),
-   new THREE.MeshBasicMaterial({map:glowTex(),color:ZONE_GLOW[ci%3],transparent:true,opacity:0,depthWrite:false,blending:2}));
+   new THREE.MeshBasicMaterial({map:glowTex(),color:ZONE_GLOW[ci],transparent:true,opacity:0,depthWrite:false,blending:2}));
  pool.rotation.x=-Math.PI/2;pool.position.set(0,-BH/2-.6,.7);g.add(pool);
  g.position.set(x,y,z);g.rotation.x=tilt;g.userData={baseX:x,baseY:y,tilt,href,label,gi:ci,hs:0,baseScale:1,mats,shadow:sh.material,tex:tex,texFade:0,texFailed:false,imgMat:img.material,detail,detailOn:true,glowMat:backGlow.material,poolMat:pool.material,bodyMat:body.material,arrival:0};
  [body,bezel,img,glass].forEach(m=>m.userData.panel=g);
@@ -727,14 +731,14 @@ const W=8.6;const MOB=matchMedia("(max-width:760px)").matches;
 const CONN=navigator.connection||{};const LIGHT=!!(CONN.saveData||/(^|-)2g$/.test(CONN.effectiveType||""));
 const texSrc=u=>(MOB||LIGHT)?u.replace("-hq.webp","-m.webp"):u;
 const GAMES=window.__GAMES;
-for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
+for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<N;gi++){
  const g=GAMES[gi];
- panel(texSrc(g[0]),g[1],g[2],-3.6-(cyc*3+gi)*10.5,g[3],g[4],-.18,g[5],g[6],gi);
+ panel(texSrc(g[0]),g[1],g[2],-3.6-(cyc*N+gi)*10.5,g[3],g[4],-.18,g[5],g[6],gi);
 }
 
 // 게임별 게이트: 패널 뒤 아치 프레임 + 상단 라벨(상단 빈 검정 공간 밀도·다음 게임 예고)
 const gates=[];
-const GATE_COLORS=[0x2f7bff,0x2fe07a,0xff3fc4];
+const GATE_COLORS=ZONE_GLOW;
 // 태블릿 위 게임 제목: 픽셀 타이포(형님 지시 2026-12-22, 시안 2번 네오둥근모)
 // 한글/라틴/숫자 NeoDunggeunmo, 일본어 DotGothic16, 번체 Fusion Pixel 12px,
 // 아랍어 Handjet. 전부 SIL OFL 1.1 서브셋 자체 호스팅
@@ -744,8 +748,8 @@ function gateTitleTex(gi,label){
  const W=2048,H=448;
  const arabic=/[\u0600-\u06FF]/.test(label);
  const lang=(document.documentElement.lang||"ko").toLowerCase();
- const zone=["#2F7BFF","#20E070","#FF3FC4"][gi];
- const zoneSoft=["#8FC1FF","#8FFFC0","#FF9BDD"][gi];
+ const zone=["#2F7BFF","#20E070","#FF3FC4","#FFB61F"][gi];
+ const zoneSoft=["#8FC1FF","#8FFFC0","#FF9BDD","#FFE08A"][gi];
  // 문자 종류별 구간 분리: 라틴/숫자, 한글, 가나, 한자, 아랍어, 기호
  const kindOf=ch=>{
   if(/[\x20-\xFF]/.test(ch))return"latin";
@@ -775,7 +779,7 @@ function gateTitleTex(gi,label){
   return{ws,total:ws.reduce((a,w)=>a+w,0)+fs*gaps};};
  const drawSeg=(x,seg,fs,left,cy,side)=>{
   x.font=fontOf(seg,fs);x.textAlign="left";x.textBaseline="middle";x.lineJoin="miter";x.miterLimit=2;
-  const sideCol=["#0A2A66","#063D22","#5C0A44"][gi];
+  const sideCol=["#0A2A66","#063D22","#5C0A44","#5C3A00"][gi];
   const paint=(ch,px,py)=>{
    if(side){x.fillStyle=sideCol;x.fillText(ch,px,py);return;}
    x.strokeStyle="#04101F";x.lineWidth=fs*.05;x.strokeText(ch,px,py);
@@ -801,7 +805,7 @@ function gateTitleTex(gi,label){
   t.userData.redraw=()=>{draw();t.needsUpdate=true;};return t;};
  return{face:mk(false),side:mk(true)};
 }
-const gateTitleTexes=[0,1,2].map(gi=>gateTitleTex(gi,GAMES[gi][6])); // 사이클 2벌이 같은 텍스처 공유
+const gateTitleTexes=GAMES.map((g,gi)=>gateTitleTex(gi,g[6])); // 사이클 2벌이 같은 텍스처 공유
 if(document.fonts){
  const lang=(document.documentElement.lang||"ko").toLowerCase();
  const wanted=[["NJ Title Neo","01한판더ONE"]];
@@ -811,7 +815,7 @@ if(document.fonts){
  const loads=wanted.map(([f,t])=>document.fonts.load('100px "'+f+'"',t).catch(()=>{}));
  Promise.all(loads).then(()=>gateTitleTexes.forEach(t=>{t.face.userData.redraw();t.side.userData.redraw();}));
 }
-for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
+for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<N;gi++){
  const g=new THREE.Group();
  const mat=new THREE.LineBasicMaterial({color:GATE_COLORS[gi],transparent:true,opacity:.5});
  const pts=[];
@@ -842,7 +846,7 @@ for(let cyc=0;cyc<2;cyc++)for(let gi=0;gi<3;gi++){
  [-7.6,7.6].forEach(px=>{
   const pil=new THREE.Mesh(new THREE.PlaneGeometry(1.5,8.6),pillarMat);
   pil.position.set(px,2.35,-.1);g.add(pil);});
- g.position.set(0,0,-5.4-(cyc*3+gi)*10.5);
+ g.position.set(0,0,-5.4-(cyc*N+gi)*10.5);
  g.userData={mat,lab,labMats,gi,pillarMat,labY:6.14};
  scene.add(g);gates.push(g);
 }
@@ -1084,7 +1088,7 @@ canvas.addEventListener("pointerup",e=>{
  }
  // 이미 보고 있는 게임의 패널(scroll:N 자기 자신)은 돌진 후 제자리로 튀므로 무시
  if(p.userData.href.indexOf("scroll:")===0&&window.__loop&&
-    parseInt(p.userData.href.slice(7),10)===((Math.round(window.__loop.phase())%3)+3)%3)return;
+    parseInt(p.userData.href.slice(7),10)===((Math.round(window.__loop.phase())%N)+N)%N)return;
  // 썸네일 반응: 카메라 돌진 + 패널 확대 후 게임 페이지 접속
  trans={panel:p,t0:performance.now(),href:p.userData.href,
    fromPos:camera.position.clone(),fromFov:camera.fov};
@@ -1126,8 +1130,8 @@ const frameStats={renders:0,capped:0};window.__frameStats=frameStats;
 const panelMenuEl=document.getElementById("panelMenu");
 let lastBtnKey="",lastLegal=null,lastHintOff=null;
 function wrapZ(obj,camZ){
- while(obj.position.z>camZ+2.5)obj.position.z-=63;
- while(obj.position.z<camZ-60.5)obj.position.z+=63;
+ while(obj.position.z>camZ+2.5)obj.position.z-=SPAN;
+ while(obj.position.z<camZ+2.5-SPAN)obj.position.z+=SPAN;
 }
 function resetCamera(){
  camera.fov=innerWidth<innerHeight?62:52;camera.updateProjectionMatrix();
@@ -1185,8 +1189,10 @@ function frameBody(){
   dprLevel=Math.min(maxDpr,dprLevel+.25);renderer.setPixelRatio(dprLevel);lastDprChangeAt=now;idleSince=now;
  }
  const targetZ=6-phase*10.5;
- // 사이클 경계에서 카메라가 31.5 점프해도 패턴이 주기적이라 화면은 연속
- if(Math.abs(targetZ-curZ)>15.75)curZ=targetZ;
+ // 사이클 경계: 카메라를 한 사이클만큼 옮겨도 공간이 같은 모양이라 화면·속도가 이어진다. 그 밖의 큰 차이(해시 진입 등)는 즉시 배치
+ const dz=targetZ-curZ;
+ if(Math.abs(dz)>CYC*.75){const sh=Math.sign(dz)*CYC;curZ+=sh;if(prevCamZ!==null)prevCamZ+=sh;}
+ else if(Math.abs(dz)>15.75)curZ=targetZ;
  curZ+=(targetZ-curZ)*(1-Math.exp(-dt*5.2));
  const camZ=curZ;
  if(trans){
@@ -1226,10 +1232,10 @@ function frameBody(){
  floor.position.z=camZ-42+enterOff*.55;
  floorMat.uniforms.uCam.value=camZ;
  // 구간 색이 공간 전체에 스며듦(배경·안개·가장자리 빛이 다음 구간 색으로 서서히 전이)
- const zf=((phase%3)+3)%3,zi=Math.floor(zf),zk=zf-zi;
- const tint=ZONE_TINT[zi].clone().lerp(ZONE_TINT[(zi+1)%3],zk);
+ const zf=((phase%N)+N)%N,zi=Math.floor(zf),zk=zf-zi;
+ const tint=ZONE_TINT[zi].clone().lerp(ZONE_TINT[(zi+1)%N],zk);
  scene.background.copy(tint);scene.fog.color.copy(tint);
- edgeMat.color.copy(ZONE_EDGE[zi]).lerp(ZONE_EDGE[(zi+1)%3],zk);
+ edgeMat.color.copy(ZONE_EDGE[zi]).lerp(ZONE_EDGE[(zi+1)%N],zk);
  cityUniforms.uZone.value.copy(edgeMat.color);cityUniforms.uFog.value.copy(tint);
  updateCity(t,camZ);
  // 림 라이트가 카메라를 따라오며 구간 색으로 물들고, 안착하면 밝아짐(고정 위치면 스크롤 후 뒤에 남음)
@@ -1282,7 +1288,7 @@ function frameBody(){
    (window.__arrivals=window.__arrivals||[])[i]=+p.userData.arrival.toFixed(3);
    p.visible=fo>0.01;
  });
- citySegments.forEach(tw=>wrapZ(tw,camZ));
+ citySegments.forEach(tw=>{wrapZ(tw,camZ);tw.visible=tw.position.z>camZ-66;}); // 안개 너머 구간은 그리지 않음
  gates.forEach((g,i)=>{wrapZ(g,camZ);
   const gd=camZ-g.position.z;
   const go=THREE.MathUtils.clamp((gd-2.2)/3.5,0,1);
@@ -1296,9 +1302,9 @@ function frameBody(){
   lab.rotation.x=-.06+Math.sin(t*.8+i)*.025;
   g.visible=go>0.01;});
  particles.position.z=camZ-6-((camZ%1)+1)%1;
- const nearest=((Math.round(phase)%3)+3)%3;
+ const nearest=((Math.round(phase)%N)+N)%N;
  const dist=Math.abs(phase-Math.round(phase));
- if(prevPhaseForClaw!==null&&dt>0){let dp=phase-prevPhaseForClaw;if(dp>1.5)dp-=3;else if(dp<-1.5)dp+=3;phaseVel+=(dp/dt-phaseVel)*Math.min(1,dt*7);}
+ if(prevPhaseForClaw!==null&&dt>0){let dp=phase-prevPhaseForClaw;if(dp>N/2)dp-=N;else if(dp<-N/2)dp+=N;phaseVel+=(dp/dt-phaseVel)*Math.min(1,dt*7);}
  prevPhaseForClaw=phase;
  updateClaw(dt,t,camZ,nearest,dist,phaseVel);
  const btnKey=dist<.45?nearest:-1;

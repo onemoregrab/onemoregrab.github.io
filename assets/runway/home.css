@@ -1,4 +1,4 @@
-@font-face{font-family:"NJ Title Neo";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-neodgm.woff2?v=e0627b9f) format("woff2")}
+@font-face{font-family:"NJ Title Neo";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-neodgm.woff2?v=38f37b58) format("woff2")}
 @font-face{font-family:"NJ Title JP";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-dotgothic.woff2?v=eaed1aff) format("woff2")}
 @font-face{font-family:"NJ Title TC";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-fusion-tc.woff2?v=a182154a) format("woff2")}
 @font-face{font-family:"NJ Title AR";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/runway/vendor/title-handjet.woff2?v=698334f4) format("woff2")}
@@ -36,7 +36,7 @@ section.sr-only:focus-within{position:fixed;left:16px;right:16px;top:76px;width:
 .btn{display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:transform .15s}
 .btn:active{transform:scale(.97)}
 .btn img{height:52px;width:auto;max-width:100%;display:block;filter:drop-shadow(0 14px 22px rgba(0,0,12,.8))}
-.btns[data-gamebtn="2"]{justify-content:center}.chip{flex:0 1 auto;color:#f4f6ff;justify-content:center;text-align:center;cursor:pointer;padding:15px 18px;min-height:52px;border:1px dashed rgba(220,235,255,.6);border-radius:4px;font-size:14px;font-weight:800;background:rgba(0,0,10,.45)}
+.btns[data-gamebtn="2"],.btns[data-gamebtn="3"]{justify-content:center}.chip{flex:0 1 auto;color:#f4f6ff;justify-content:center;text-align:center;cursor:pointer;padding:15px 18px;min-height:52px;border:1px dashed rgba(220,235,255,.6);border-radius:4px;font-size:14px;font-weight:800;background:rgba(0,0,10,.45)}
 .legal{pointer-events:none;opacity:0;background:rgba(0,0,12,.88);padding:10px 14px;border-radius:4px;transition:opacity .45s;position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:calc(100% - 44px);max-width:560px;font-size:12px;line-height:1.7;color:rgba(210,224,250,.75);text-align:center;word-break:keep-all}
 .fallback{display:none}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:90}
@@ -328,6 +328,7 @@ html.gl-failed .hud{display:none}
 #dots button:nth-child(1).on::before{background:#2F7BFF}
 #dots button:nth-child(2).on::before{background:#2FE07A}
 #dots button:nth-child(3).on::before{background:#FF3FC4}
+#dots button:nth-child(4).on::before{background:#FFB61F}
 
 /* ===== 7시간 개선 4턴: 인트로 정직화 + 메뉴 공간 이동감 ===== */
 /* 인트로 진행선: 실제 마일스톤(홈 준비→첫 프레임→첫 텍스처)만큼만 참 */
@@ -438,3 +439,6 @@ html.gl-failed .panel-menu{background:#02030a}
 .topbar nav.has-search::before{display:none}
 @media(min-width:900px){.topbar nav::before{width:92px}}
 .lang-btn,.lang-menu a,.menu-btn{touch-action:manipulation}
+/* 바로 플레이할 수 있는 게임은 점선(준비 중) 대신 채운 버튼 */
+.btns[data-gamebtn="3"] .chip{min-width:200px;border:0;border-radius:7px;background:#FFB61F;color:#2B1600;font-size:16px;font-weight:900;box-shadow:0 14px 22px rgba(0,0,12,.8)}
+@media(forced-colors:active){.btns[data-gamebtn="3"] .chip{border:1px solid ButtonText}}

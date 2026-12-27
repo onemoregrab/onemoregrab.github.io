@@ -339,7 +339,7 @@ def check_budgets():
         size = os.path.getsize(os.path.join(ROOT, rel))
         if size > cap:
             err('성능 예산 초과: %s %d > %d' % (rel, size, cap))
-    # 패널 텍스처: 개당 220KB, 모바일 세트 합계 340KB
+    # 패널 텍스처: 개당 220KB, 모바일 세트 합계 430KB(게임 4종)
     mobile = 0
     for name in sorted(os.listdir(os.path.join(ROOT, 'assets/runway'))):
         if name.endswith('.webp') and not name.startswith('badge-'):
@@ -348,8 +348,8 @@ def check_budgets():
                 err('성능 예산 초과(텍스처): %s %d > %d' % (name, size, 220 * 1024))
             if name.endswith('-m.webp') or name == 'minigames-icon-m.webp':
                 mobile += size
-    if mobile > 340 * 1024:
-        err('성능 예산 초과(모바일 텍스처 합계): %d > %d' % (mobile, 340 * 1024))
+    if mobile > 430 * 1024:
+        err('성능 예산 초과(모바일 텍스처 합계): %d > %d' % (mobile, 430 * 1024))
     # QR 정본: 사이트 표면 QR은 /assets/img/qr-install*.png만 쓴다(구 pv-site QR 재사용 금지)
     for rel in HTMLS:
         if 'pv-site/assets/img/qr-' in read(rel):

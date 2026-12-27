@@ -25,6 +25,7 @@
 | 한 판 더! 인형뽑기 | 원스토어 | https://m.onestore.co.kr/v2/ko-kr/app/0001015142 |
 | 붐힐마을 인형뽑기 | App Store (KR) | https://apps.apple.com/kr/app/id6843220475 |
 | 붐힐마을 인형뽑기 | Google Play | https://play.google.com/store/apps/details?id=com.onemoregrab.boomhill |
+| 한 판 더! 바나나런 | Verse8(웹) | https://verse8.io/s5C2j4a |
 | 설치 허브 | 웹 | https://onemoregrab.com/install/ (QR 목적지 정본) |
 
 스토어 콘솔 계정 소유권(어느 계정이 어느 앱을 소유하는지)은 비밀번호
@@ -110,8 +111,17 @@
   LCP 2.5초 이하, INP 200ms 이하, CLS 0.1 이하.
 - 자산 상한(2026-12-23 실측 + 여유분, `tools/check_site.py` 강제):
   home.js 48KB, runway.mjs 92KB, home.css 44KB, three.slim 540KB,
-  lenis 16KB, 패널 텍스처 개당 220KB, 모바일 텍스처 합계 340KB.
+  lenis 16KB, 패널 텍스처 개당 220KB, 모바일 텍스처 합계 430KB
+  (2026-12-27: 홈 게임이 3종에서 4종으로 늘어 340KB에서 상향. 첫 화면에 받는
+  그림은 그대로 1장이고 나머지는 load 뒤에 받는다. 4종 실측 합계 385KB).
   연출 추가는 이 상한 안에서만 하고, 상한을 올리려면 실측 근거와
   함께 이 문서를 먼저 고친다.
 - 동의 배너가 붙기 전까지 GA4가 꺼져 있어 CWV 표본이 쌓이지 않는다.
   배너 적용 후 첫 달 p75를 보고 상한을 재조정한다.
+
+## 홈 런웨이에 게임을 더하거나 뺄 때 (2026-12-27 정리)
+
+- 게임 수는 `#dots`의 버튼 수(home.js)와 `window.__GAMES`(runway.mjs)에서 읽는다. 둘이 같아야 한다.
+- 함께 고칠 곳: 언어 홈 7종의 메뉴·`#game-N`·대체 목록·`sr-links`·도트 `(N/전체)`·본문·`data-gamebtn`·`__GAMES`·
+  `innerHeight*1.05*N`·미리 받기·JSON-LD, runway.mjs의 구간 색 배열과 바닥 셰이더 `zone()`, home.js의 `THEME`·`ZONE`·
+  `GAME_HREFS`·별칭·`#game-[0-N]`, home.css 도트 색, 제목 글꼴(`title-neodgm.woff2`)에 새 글자가 있는지.

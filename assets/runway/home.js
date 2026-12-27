@@ -5,7 +5,9 @@ try{var ls=document.documentElement.getAttribute("data-lang-set");if(ls&&!docume
 function searchOpen(){return !!window.__njSearchOpen;}
 function glFailed(){return document.documentElement.classList.contains("gl-failed");}
 function staticMode(){return reduced||glFailed();}
-var GAME_HREFS=["/game/","/boomhill/","/minigames/"];
+var GAME_HREFS=["/game/","/boomhill/","/minigames/","/bananarun/"];
+var N=document.querySelectorAll("#dots button").length||GAME_HREFS.length; // 한 사이클의 게임 수
+function mod(v){return ((v%N)+N)%N;}
 // 인트로 정직화(7시간 개선 4턴): 고정 시간 재생이 아니라 실제 준비 상태 게이트.
 // 최소 표시(로고 안착이 깜빡임으로 끝나지 않게) + 첫 프레임·첫 텍스처 준비를 모두満た하면 종료,
 // 느린 네트워크에서는 상한까지만 기다리고 진행선은 실제 마일스톤만큼만 찬다(가짜 % 없음).
@@ -48,14 +50,14 @@ else if(intro){
  });
  document.addEventListener("visibilitychange",function(){if(document.hidden&&window.__introActive)endIntro(true);}); // 안 본 인트로는 재생하지 않음
 }
-// 무한 루프: 게임 3종이 한 사이클, 스크롤 위치를 사이클 단위로 감아 끝없이 순환
+// 무한 루프: 게임 N종이 한 사이클, 스크롤 위치를 사이클 단위로 감아 끝없이 순환
 var SPACING_WORLD=10.5;
 var loop={spacingPx:innerHeight*1.05,cyclePx:0,scrolled:false};
-loop.cyclePx=loop.spacingPx*3;
-window.__loop=loop;window.__progress={value:0};
+loop.cyclePx=loop.spacingPx*N;
+loop.count=N;loop.mod=mod;window.__loop=loop;window.__progress={value:0};
 var spacer=document.getElementById("spacer");
 function layout(){
- loop.spacingPx=innerHeight*1.05;loop.cyclePx=loop.spacingPx*3;
+ loop.spacingPx=innerHeight*1.05;loop.cyclePx=loop.spacingPx*N;
  if(spacer)spacer.style.height=(innerHeight+loop.cyclePx*3)+"px";
 }
 layout();
@@ -92,20 +94,20 @@ if(!reduced){
   window.__progress.value=((y/c)%1+1)%1;
  })();
 }
-loop.phase=function(){ // 0~3, 정수 지점이 각 게임 정중앙
- var v=(scrollY/loop.spacingPx)%3;return v<0?v+3:v;
+loop.phase=function(){ // 0~N, 정수 지점이 각 게임 정중앙
+ return mod(scrollY/loop.spacingPx);
 };
 function rebase(target){return target;}
-function normalizeY(){var c=loop.cyclePx,y=scrollY;if(y>=c*2-2||y<c){var idx=Math.round(y/loop.spacingPx);jumpTo(c+((idx%3)+3)%3*loop.spacingPx);}}
+function normalizeY(){var c=loop.cyclePx,y=scrollY;if(y>=c*2-2||y<c){var idx=Math.round(y/loop.spacingPx);jumpTo(c+mod(idx)*loop.spacingPx);}}
 loop.rebase=rebase;
 loop.goGame=function(i,instant){
  if(window.__transitioning||searchOpen())return;
  if(staticMode()){if(!instant&&GAME_HREFS[i])location.href=GAME_HREFS[i];return;}
  var ph=loop.phase();
- var d=((i-ph)%3+3)%3; if(d>1.5)d-=3;
+ var d=mod(i-ph); if(d>N/2)d-=N;
  if(instant){cancelPaging();pendingDir=0;jumpTo(loop.cyclePx+i*loop.spacingPx);return;} // 해시 진입 등 즉시 배치는 스크롤 힌트를 숨기지 않음
  if(Math.abs(d)<0.04&&!paging)return;
- if(paging&&pageTargetIdx!==null&&((pageTargetIdx%3)+3)%3===i)return; // 이미 그 게임으로 가는 중
+ if(paging&&pageTargetIdx!==null&&mod(pageTargetIdx)===i)return; // 이미 그 게임으로 가는 중
  loop.scrolled=true;
  var targetIdx=Math.round((scrollY+d*loop.spacingPx)/loop.spacingPx);
  var dist=Math.abs(targetIdx*loop.spacingPx-scrollY)/loop.spacingPx;
@@ -342,12 +344,12 @@ document.addEventListener("keydown",function(e){
  var tg=e.target;if(tg&&(tg.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName||"")))return;
  var dotFocus=tg&&tg.closest&&tg.closest("#dots")?tg:null;
  function followDot(i){if(dotFocus){var b=document.querySelector('#dots button[data-dot="'+i+'"]');if(b)b.focus();}}
- if((e.key==="ArrowDown"||e.key==="PageDown"||(e.key===" "&&!e.shiftKey&&!/^(BUTTON|A)$/.test(tg.tagName||"")))&&window.__loop){e.preventDefault();followDot(((Math.round(window.__loop.phase())+1)%3+3)%3);window.__loop.next();}
- if((e.key==="ArrowUp"||e.key==="PageUp"||(e.key===" "&&e.shiftKey&&!/^(BUTTON|A)$/.test(tg.tagName||"")))&&window.__loop){e.preventDefault();followDot(((Math.round(window.__loop.phase())-1)%3+3)%3);window.__loop.step(-1);}
+ if((e.key==="ArrowDown"||e.key==="PageDown"||(e.key===" "&&!e.shiftKey&&!/^(BUTTON|A)$/.test(tg.tagName||"")))&&window.__loop){e.preventDefault();followDot(window.__loop.mod(Math.round(window.__loop.phase())+1));window.__loop.next();}
+ if((e.key==="ArrowUp"||e.key==="PageUp"||(e.key===" "&&e.shiftKey&&!/^(BUTTON|A)$/.test(tg.tagName||"")))&&window.__loop){e.preventDefault();followDot(window.__loop.mod(Math.round(window.__loop.phase())-1));window.__loop.step(-1);}
  // 좌우 화살표도 한 칸(APG 캐러셀 관례, RTL에서는 방향 반전)
- if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&window.__loop){e.preventDefault();var dir=(e.key==="ArrowRight"?1:-1)*(document.documentElement.dir==="rtl"?-1:1);followDot(((Math.round(window.__loop.phase())+dir)%3+3)%3);window.__loop.step(dir);}
+ if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&window.__loop){e.preventDefault();var dir=(e.key==="ArrowRight"?1:-1)*(document.documentElement.dir==="rtl"?-1:1);followDot(window.__loop.mod(Math.round(window.__loop.phase())+dir));window.__loop.step(dir);}
  if(e.key==="Home"&&window.__loop){e.preventDefault();followDot(0);window.__loop.goGame(0);}
- if(e.key==="End"&&window.__loop){e.preventDefault();followDot(2);window.__loop.goGame(2);}
+ if(e.key==="End"&&window.__loop){e.preventDefault();followDot(window.__loop.count-1);window.__loop.goGame(window.__loop.count-1);}
 });
 if(panel)panel.addEventListener("click",function(e){
  var a=e.target.closest?e.target.closest("a"):null;if(!a)return;
@@ -369,8 +371,8 @@ var btn=document.getElementById("menuBtn");
 if(btn)btn.addEventListener("click",function(){setStudio(false);var p=document.getElementById("panelMenu");if(p)p.scrollTop=0;});
 })();
 // 옛 앵커 별칭: /#collection, /#news, /#start, /#game-N
-var m=location.hash.match(/^#game-([0-2])$/);
-var alias={"#collection":0,"#start":0,"#games":0,"#physics":0,"#products":0,"#trailer":0,"#boomhill":1,"#minigames":2};
+var m=location.hash.match(/^#game-([0-3])$/);
+var alias={"#collection":0,"#start":0,"#games":0,"#physics":0,"#products":0,"#trailer":0,"#boomhill":1,"#minigames":2,"#bananarun":3};
 function goHash(){
  if(!window.__loop)return;
  if(m)window.__loop.goGame(parseInt(m[1],10),true);
@@ -437,35 +439,36 @@ addEventListener("wheel",function(e){if(!e.ctrlKey&&wrap.classList.contains("is-
 addEventListener("touchstart",function(e){if(wrap.classList.contains("is-open")&&!wrap.contains(e.target))setOpen(false,false,true);},{passive:true});
 })();
 
-// 방향감 HUD(7시간 개선 1턴): GAME_01/03 코너 라벨 + 구간 진행 틱 + 다음/이전 예고 + 딥링크 해시 동기화
+// 방향감 HUD(7시간 개선 1턴): GAME_01/04 코너 라벨 + 구간 진행 틱 + 다음/이전 예고 + 딥링크 해시 동기화
 // 게임 이름은 도트 aria-label에서 가져와 7개 언어가 자동으로 동기화됨(HTML 중복 없음). HUD 자체는 장식이라 aria-hidden.
 ;(function(){"use strict";
 var dotBtns=[].slice.call(document.querySelectorAll("#dots button"));
-if(dotBtns.length!==3||!window.__loop)return;
-var names=dotBtns.map(function(b){return (b.getAttribute("aria-label")||"").replace(/\s*\(\d+\/3\)\s*$/,"");});
+if(dotBtns.length<2||!window.__loop)return;
+var N=window.__loop.count,mod=window.__loop.mod;
+var names=dotBtns.map(function(b){return (b.getAttribute("aria-label")||"").replace(/\s*\(\d+\/\d+\)\s*$/,"");});
 // 언어 전환 시 현재 게임 딥링크(#game-N)를 유지
 document.addEventListener("click",function(e){
  var a=e.target.closest?e.target.closest("a[data-lang]"):null;
- if(!a||!/^#game-[0-2]$/.test(location.hash))return;
+ if(!a||!/^#game-[0-3]$/.test(location.hash))return;
  var href=a.getAttribute("href")||"";
  if(href&&href.indexOf("#")===-1)a.setAttribute("href",href+location.hash);
 });
 // 도착 알림(스크린리더): HUD는 aria-hidden 장식이라 게임이 바뀌어도 알림이 없었음.
-// 도트 aria-label(언어별 게임 이름+N/3)을 그대로 읽어 7개 언어가 자동 동기화됨.
+// 도트 aria-label(언어별 게임 이름+순번/전체)을 그대로 읽어 7개 언어가 자동 동기화됨.
 var live=document.createElement("div");
 live.className="sr-only";live.setAttribute("aria-live","polite");live.setAttribute("aria-atomic","true");
 document.body.appendChild(live);
 var fullNames=dotBtns.map(function(b){return b.getAttribute("aria-label")||"";});
 // 브라우저 크롬 색도 구간을 따라감(runway ZONE_TINT와 동일 계열의 어두운 틴트)
 var themeMeta=document.querySelector('meta[name="theme-color"]');
-var THEME=["#000A24","#001A0E","#1C0016"];
+var THEME=["#000A24","#001A0E","#1C0016","#1F1200"];
 if(matchMedia("(prefers-reduced-motion: reduce)").matches)return; // 정적 목록에선 HUD·프레임 루프 없음(위 등록은 유지)
-var ZONE=["#2F7BFF","#2FE07A","#FF3FC4"]; // runway 구간 색과 동일
+var ZONE=["#2F7BFF","#2FE07A","#FF3FC4","#FFB61F"]; // runway 구간 색과 동일
 var hud=document.createElement("div");
 hud.className="hud";hud.setAttribute("aria-hidden","true");
-hud.innerHTML='<div class="hud-label">GAME_<span class="hud-num">01</span><span class="hud-total"> /03</span></div>'+
+hud.innerHTML='<div class="hud-label">GAME_<span class="hud-num">01</span><span class="hud-total"> /0'+N+'</span></div>'+
  '<div class="hud-name"></div>'+
- '<div class="hud-ticks"><span class="hud-seg"><i></i></span><span class="hud-seg"><i></i></span><span class="hud-seg"><i></i></span></div>'+
+ '<div class="hud-ticks">'+dotBtns.map(function(){return '<span class="hud-seg"><i></i></span>';}).join("")+'</div>'+
  '<div class="hud-next"><span class="hud-next-word">NEXT</span> <span class="hud-next-num">02</span> <span class="hud-next-name"></span> <span class="hud-arrow">↓</span></div>';
 document.body.appendChild(hud);
 var numEl=hud.querySelector(".hud-num"),nameEl=hud.querySelector(".hud-name"),
@@ -474,22 +477,22 @@ var numEl=hud.querySelector(".hud-num"),nameEl=hud.querySelector(".hud-name"),
  fills=[].slice.call(hud.querySelectorAll(".hud-seg i"));
 fills.forEach(function(f,i){f.style.background=ZONE[i];});
 // 딥링크: 해시로 들어왔거나(별칭 포함) 사용자가 스크롤한 뒤에만 안착 시 해시를 동기화(첫 화면 URL은 깨끗하게 유지)
-var ALIAS={"#collection":0,"#start":0,"#games":0,"#physics":0,"#products":0,"#trailer":0,"#boomhill":1,"#minigames":2};
-var hashArmed=/^#game-[0-2]$/.test(location.hash)||(location.hash in ALIAS);
+var ALIAS={"#collection":0,"#start":0,"#games":0,"#physics":0,"#products":0,"#trailer":0,"#boomhill":1,"#minigames":2,"#bananarun":3};
+var hashArmed=/^#game-[0-3]$/.test(location.hash)||(location.hash in ALIAS);
 // 해시를 직접 바꾸거나 뒤로/앞으로 오면 해당 게임으로 이동
 addEventListener("hashchange",function(){
  // 정적 폴백(reduced-motion·GL 실패)에서는 해시를 바꿔도 게임 페이지로 끌려가지 않게 함
  if(matchMedia("(prefers-reduced-motion: reduce)").matches||document.documentElement.classList.contains("gl-failed"))return;
- var m=location.hash.match(/^#game-([0-2])$/);
+ var m=location.hash.match(/^#game-([0-3])$/);
  var target=m?parseInt(m[1],10):(location.hash in ALIAS?ALIAS[location.hash]:null);
  if(target===null)return;
  hashArmed=true;
- var nearest=((Math.round(window.__loop.phase())%3)+3)%3;
+ var nearest=mod(Math.round(window.__loop.phase()));
  // 브라우저 앵커 점프가 스크롤을 사이클 밖으로 빼냈을 수 있어 중간 사이클로 정규화한 뒤 이동
  window.__loop.goGame(nearest,true);
  if(target!==nearest)window.__loop.goGame(target);
 });
-var lastNearest=-1,lastNextKey="",prevPhase=null,dir=1,dirUntil=0,lastFill=[-1,-1,-1],wasArrived=null,lastAnnounced=-1;
+var lastNearest=-1,lastNextKey="",prevPhase=null,dir=1,dirUntil=0,lastFill=dotBtns.map(function(){return -1;}),wasArrived=null,lastAnnounced=-1;
 function pad(n){return "0"+(n+1);}
 function frame(){
  if(document.documentElement.classList.contains("gl-failed")){hud.remove();if(themeMeta)themeMeta.setAttribute("content","#0A0B0D");return;} // 정적 폴백에선 HUD·해시 동기화 중단, 크롬 색 복원
@@ -497,15 +500,15 @@ function frame(){
  var loop=window.__loop,phase=loop.phase(),now=performance.now();
  if(prevPhase!==null){
   var d=phase-prevPhase;
-  if(d>1.5)d-=3;else if(d<-1.5)d+=3; // 사이클 경계 랩 보정
+  if(d>N/2)d-=N;else if(d<-N/2)d+=N; // 사이클 경계 랩 보정
   if(Math.abs(d)>0.0008){dir=d>0?1:-1;dirUntil=now+1400;}
  }
  prevPhase=phase;
  var effDir=now<dirUntil?dir:1; // 유휴 시에는 전진(NEXT) 예고로 복귀
- var nearest=((Math.round(phase)%3)+3)%3;
+ var nearest=mod(Math.round(phase));
  var dist=Math.abs(phase-Math.round(phase));
  if(nearest!==lastNearest){
-  var travel=lastNearest===-1?1:(((nearest-lastNearest)%3)+3)%3; // 1=전진, 2=후진
+  var travel=lastNearest===-1?1:mod(nearest-lastNearest); // 1=전진, N-1=후진
   lastNearest=nearest;
   if(themeMeta)themeMeta.setAttribute("content",THEME[nearest]);
   hud.style.setProperty("--hud-accent",ZONE[nearest]);
@@ -513,9 +516,9 @@ function frame(){
   nameEl.textContent=names[nearest];
   numEl.classList.remove("tick-fwd","tick-back");
   void numEl.offsetWidth; // 애니메이션 재시작
-  numEl.classList.add(travel===2?"tick-back":"tick-fwd");
+  numEl.classList.add(travel>N/2?"tick-back":"tick-fwd");
  }
- var target=((nearest+effDir)%3+3)%3;
+ var target=mod(nearest+effDir);
  var nextKey=nearest+"/"+effDir;
  if(nextKey!==lastNextKey){
   lastNextKey=nextKey;
@@ -528,7 +531,7 @@ function frame(){
  }
  // 진행 틱: 지나온 구간은 가득, 현재 구간은 안착도에 따라 차오름(도착 보상), 앞 구간은 비어 있음
  var arrival=Math.max(0,Math.min(1,1-dist*2));
- for(var i=0;i<3;i++){
+ for(var i=0;i<N;i++){
   var v=i<nearest?1:i>nearest?0:arrival;
   if(Math.abs(v-lastFill[i])>0.004){lastFill[i]=v;fills[i].style.transform="scaleX("+v+")";}
  }
@@ -585,7 +588,7 @@ requestAnimationFrame(frame);
 ;(function(){var tried=false,loading=false;
 function load(openAfter){if(window.__njSearch){if(openAfter&&window.__njSearchOpenFn)window.__njSearchOpenFn();return;}
  if(loading)return;loading=true;
- var s=document.createElement('script');s.src='/assets/search.js?v=68ad0983'+(tried?'&r=1':'');s.defer=true;
+ var s=document.createElement('script');s.src='/assets/search.js?v=33f828b8'+(tried?'&r=1':'');s.defer=true;
  s.onload=function(){loading=false;if(openAfter&&window.__njSearchOpenFn)window.__njSearchOpenFn();};
  s.onerror=function(){loading=false;if(!tried){tried=true;load(openAfter);}};
  document.head.appendChild(s);}

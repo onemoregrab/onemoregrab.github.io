@@ -242,9 +242,11 @@
     var href = a.getAttribute('href') || ''
     var store = href.indexOf('apps.apple.com') >= 0 ? 'app_store'
       : href.indexOf('play.google.com') >= 0 ? 'google_play'
-      : href.indexOf('onestore') >= 0 ? 'one_store' : null
+      : href.indexOf('onestore') >= 0 ? 'one_store'
+      : href.indexOf('verse8.io') >= 0 ? 'verse8' : null
     if (!store) return
     var game = href.indexOf('boomhill') >= 0 || href.indexOf('6843220475') >= 0 ? 'boomhill'
+      : href.indexOf('s5C2j4a') >= 0 ? 'one_more_banana_run'
       : href.indexOf('minigames') >= 0 || href.indexOf('6848177000') >= 0 ? 'one_more_mini_game'
       : href.indexOf('clawgame') >= 0 || href.indexOf('6832755431') >= 0 || href.indexOf('0001015142') >= 0 ? 'one_more_grab'
       : 'unknown'
